@@ -1,134 +1,106 @@
 {
- "date": "2026-11-28",
- "generatedAt": "2026-11-27T21:03:51.063Z",
+ "date": "2026-11-29",
+ "generatedAt": "2026-11-28T21:19:21.571Z",
  "via": "claude:claude-sonnet-5-5",
  "hours": 30,
- "headline": "국민연금 3분기 적립금 202조원 감소, 대체투자 마이너스 전환 속 Macquarie·EQT 딜 이어짐",
+ "headline": "국민연금 3분기 적립금 202조원 급감, 채권·대체투자 손실 부각",
  "points": [
   {
-   "text": "국민연금 9월 말 적립금은 1664조원으로 6월 말 대비 202조원(10.8%) 감소했고, 누적 수익률은 27.22%에서 13.28%로 13.94%p 하락함. 금리 상승과 원화 강세 영향이 컸음.",
+   "text": "국민연금 기금적립금이 9월 말 1664조원으로 6월 말 1866조원 대비 202조원(10.8%) 감소함. 누적 수익률은 27.22%에서 13.28%로 13.94%포인트 하락함.",
    "ids": [
-    "g1r1rpns",
-    "g1124vs1",
-    "gujy33r"
+    "g1agjilq",
+    "g18ls0nf",
+    "gpv4qh7"
    ]
   },
   {
-   "text": "자산군별 수익률은 국내주식 66.38%, 해외주식 6.61%, 국내채권 -3.25%, 해외채권 -7.20%, 대체투자 -1.24%로 국내주식이 전체 수익률을 방어했고 대체투자는 손실로 돌아섬.",
+   "text": "국내주식 수익률은 66.38%, 해외주식은 6.61%로 주식이 성과를 견인함. 국내주식 평가액은 543조2000억원에서 435조2000억원으로 108조원 줄었음.",
    "ids": [
-    "guxn3ts",
-    "g1ynkyfm",
-    "glzg3pf"
+    "gz3srmw",
+    "g12r0vp"
    ]
   },
   {
-   "text": "국민연금이 Invesco의 제5호 아시아 부동산 펀드에 앵커 투자자로 참여했으며, 약정액은 4억달러로 보도됨. 펀드는 13억5000만 달러로 결성돼 시리즈 역대 최대 규모이며 주거용 부동산과 데이터센터가 주요 투자처임.",
+   "text": "금리 상승과 원·달러 환율 하락이 겹치며 채권과 대체투자 부문은 손실로 돌아섬. 해외채권·대체투자는 마이너스 전환했음.",
    "ids": [
-    "g1qorvk4",
-    "g1klxqvq",
-    "g3xneq2"
+    "g1f2s1ae",
+    "gvbnwly",
+    "gnjnci9"
    ]
   },
   {
-   "text": "Macquarie Asset Management가 PEF를 통해 화장품 ODM 기업 화성코스메틱·나우코스 지분 100% 인수를 완료함. 거래 규모는 3000억원대 중반으로 알려졌고 매도자 어펄마캐피탈은 약 2배의 투자금을 회수함.",
+   "text": "Ares가 CVC의 Cary Group 엑시트와 관련해 약 SEK13bn 규모 unitranche 금융을 제공함. Nordic Capital, CPP Investments, Ontario Teachers' 컨소시엄이 30억 유로 이상 가치로 인수하기로 함.",
    "ids": [
-    "g1yfd55i",
-    "g1nlq97s",
-    "g1d5fz9x"
+    "ge6k54m"
    ]
   },
   {
-   "text": "EQT는 EQT Healthcare Growth를 통해 Kelso Pharma 과반 지분 인수 계약을 체결함. 한편 SK그룹의 SK팜테코 소수지분 매각에는 Macquarie 등이 인수 후보로 거론되고 있음.",
+   "text": "EQT는 EQT Healthcare Growth를 통해 켈소파마 과반 지분 인수 계약을 체결함. 거래는 2027년 1분기 마무리될 것으로 예상됨.",
    "ids": [
-    "gcdkltz",
-    "g9lffm2"
+    "gcdkltz"
    ]
   }
  ],
- "korea": "국민연금 대체투자 수익률이 -1.24%로 돌아섰음에도 Invesco 아시아 부동산 펀드에 앵커로 참여해 해외 대체투자 출자는 지속하는 모습임. Macquarie의 한국 ODM 인수와 SK팜테코 지분 매각 추진 등 국내 대상 딜에 해외 운용사 관심이 커 영업 접점으로 활용할 만함.",
+ "korea": "국민연금 대체투자 부문이 3분기 마이너스로 돌아서 국내 기관의 해외 대체투자 집행 시 금리·환율 변동과 환헤지 부담을 짚는 논의가 커질 수 있음. 연기금투자풀 25주년 행사에서 해외자산·대체투자로 투자 범위가 넓어진 점이 언급돼 연기금 대상 영업 접점은 유지됨.",
  "refs": {
-  "g1qorvk4": {
-   "t": "국민연금, 1.9조원 美 인베스코 아시아 부동산 펀드 앵커 출자",
-   "s": "한국신용신문",
-   "u": "https://www.creditnews.kr/news/articleView.html?idxno=32984",
-   "d": "2026-11-27"
-  },
-  "g1klxqvq": {
-   "t": "국민연금, 인베스코 '아시아부동산5호펀드'에 4억달러 약정…총 13억5000만달러 결성",
-   "s": "딜북뉴스",
-   "u": "https://www.dealbook.co.kr/gugminyeongeum-inbeseuko-asia-budongsan-5hoe-4eogdalreo-yagjeong-cong-13eog5000mandalreo-gyeolseong/",
-   "d": "2026-11-27"
-  },
   "gcdkltz": {
    "t": "EQT, 켈소파마 과반 지분 인수 계약",
    "s": "비건뉴스",
    "u": "https://www.vegannews.co.kr/news/article.html?no=412437",
    "d": "2026-11-27"
   },
-  "g1yfd55i": {
-   "t": "맥쿼리자산운용, 화장품 ODM 업체 화성코스메틱·나우코스 지분 전량 인수",
-   "s": "생생비즈플러스",
-   "u": "https://www.livebiz.today/news/articleView.html?idxno=206991",
+  "g1f2s1ae": {
+   "t": "국민연금 적립금 1천664조원…국내주식 66% 선방에도 채권·대체 손실",
+   "s": "글로벌에픽",
+   "u": "https://www.globalepic.co.kr/view.php?ud=2026112812202860437cc35ccc5c_29",
+   "d": "2026-11-28"
+  },
+  "g1agjilq": {
+   "t": "국민연금 적립금 3개월 만에 202조원 줄었어, 국내주식 수익률 반토막 난 이유는? 📉",
+   "s": "뉴닉",
+   "u": "https://newneek.co/@newneek/article/49089",
+   "d": "2026-11-28"
+  },
+  "g18ls0nf": {
+   "t": "국민연금 적립금 202조 감소…채권·대체투자 부진",
+   "s": "한스경제",
+   "u": "http://www.hansbiz.co.kr/news/articleView.html?idxno=888256",
+   "d": "2026-11-28"
+  },
+  "gnjnci9": {
+   "t": "국민연금 운용수익률 반토막…채권·대체투자 부진",
+   "s": "애드뉴스인천",
+   "u": "https://www.addnewsin.com/news/articleView.html?idxno=64164",
+   "d": "2026-11-28"
+  },
+  "gz3srmw": {
+   "t": "국민연금 9월 말 적립금 1663.7조원…국민연금, 3분기 수익률 13.28%…채권은 일제히 마이너스",
+   "s": "재경일보",
+   "u": "https://news.jkn.co.kr/post/1129163",
+   "d": "2026-11-28"
+  },
+  "gvbnwly": {
+   "t": "국민연금 적립금 석 달 새 202조 감소…올해 누적 수익률은 13.28%",
+   "s": "콜뉴스24",
+   "u": "https://www.callnews.co.kr/news/articleView.html?idxno=63815",
    "d": "2026-11-27"
   },
-  "g1d5fz9x": {
-   "t": "맥쿼리, 화성코스메틱·나우코스 인수 완료…“글로벌 ODM 추진” [시그널]",
-   "s": "서울경제",
-   "u": "https://www.sedaily.com/article/20119901",
+  "g12r0vp": {
+   "t": "국민연금 적립금 3개월새 202조 줄었다",
+   "s": "진일보 | 전남일보",
+   "u": "https://www.jnilbo.com/news/articleView.html?idxno=90000087475",
    "d": "2026-11-27"
   },
-  "g1nlq97s": {
-   "t": "맥쿼리, 화성코스메틱·나우코스 인수 완료… 어펄마는 투자금 2배 회수",
-   "s": "Chosunbiz",
-   "u": "https://biz.chosun.com/stock/stock_general/2026/11/27/MBLZEFLQENCR3NKPPQLO456P3Y/",
+  "gpv4qh7": {
+   "t": "국민연금 적립금… 석달새 202조 줄어",
+   "s": "동아일보",
+   "u": "https://www.donga.com/news/Society/article/all/20261127/135106505/2",
    "d": "2026-11-27"
   },
-  "g9lffm2": {
-   "t": "SK그룹, ‘SK팜테코’ 지분 매각 추진…맥쿼리·베인캐피탈·한앤컴 등 인수 후보 언급",
-   "s": "알파경제",
-   "u": "https://www.alphabiz.co.kr/news/articleView.html?idxno=200494",
-   "d": "2026-11-26"
-  },
-  "g3xneq2": {
-   "t": "Invesco Real Estate, 사이드카 자금 포함 13억5천만 달러 규모로 5호 아시아 밸류애드 펀드 최종 클로징... 역대 최대",
-   "s": "HedgeCo.Net",
-   "u": "https://hedgeco.net/news/11/2026/invesco-real-estate-closes-its-fifth-and-largest-asia-value-add-fund-at-1-35-billion-including-sidecar-capital.html",
-   "d": "2026-11-26"
-  },
-  "g1r1rpns": {
-   "t": "상반기 27% 벌었던 국민연금, 석 달 새 202조↓…수익률 13%대로",
-   "s": "조세일보",
-   "u": "https://m.joseilbo.com/news/view.htm?newsid=580636",
-   "d": "2026-11-27"
-  },
-  "gujy33r": {
-   "t": "3개월만에 202조원 사라진 국민연금 적립금…국내주식 하락률 가장 컸다",
-   "s": "매일경제 마켓",
-   "u": "https://stock.mk.co.kr/news/view/1207419",
-   "d": "2026-11-27"
-  },
-  "g1124vs1": {
-   "t": "국민연금 적립금 석 달 새 202조원 줄었다",
-   "s": "노컷뉴스",
-   "u": "https://www.nocutnews.co.kr/news/6614000",
-   "d": "2026-11-27"
-  },
-  "guxn3ts": {
-   "t": "국민연금 기금적립금, 올해 3분기까지 1664조원 쌓여",
-   "s": "데일리중앙",
-   "u": "http://www.dailiang.co.kr/news/articleView.html?idxno=237008",
-   "d": "2026-11-27"
-  },
-  "g1ynkyfm": {
-   "t": "국민연금, 반도체주 강세에 두 자릿수 운용수익률 달성",
-   "s": "뉴스핌",
-   "u": "https://www.newspim.com/news/view/20261127001357",
-   "d": "2026-11-27"
-  },
-  "glzg3pf": {
-   "t": "국민연금, 202조 줄고도 수익률 13%…국내주식이 버팀목 [fn마켓워치]",
-   "s": "파이낸셜뉴스",
-   "u": "https://www.fnnews.com/news/202611271813285297",
+  "ge6k54m": {
+   "t": "Ares, Cary Group 바이아웃에 SEK 130억 제공",
+   "s": "Wisevoter",
+   "u": "https://wisevoter.com/world/2026/11/27/ares-sek13bn-financing-cary-group-buyout",
    "d": "2026-11-27"
   }
  },

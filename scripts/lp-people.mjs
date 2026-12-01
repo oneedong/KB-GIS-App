@@ -136,12 +136,15 @@ export function aggregate(cache, nowMs = Date.now()) {
   return { cios, execs };
 }
 
-// 제목이 거의 같은 기사(같은 소식을 여러 매체가 낸 것)는 한 번만 묻는다.
-// 문턱 0.7·10일 이내 — 'KIC CIO에 신민식' 과 'KIC CIO에 김철수' 처럼 이름만 다른 제목(0.6)은 묶지 않는다.
+// 제목이 거의 같은 기사(같은 소식을 여러 매체가 낸 것)는 한 번만 묻는다. 기준: 낱말 겹침 0.7 이상 · 3일 이내 ·
+// 제목의 조치어(선임·내정·공모…)가 같을 것. 'KIC CIO에 신민식' 과 'KIC CIO에 김철수'(이름만 다름, 0.6)나
+// '…신민식 내정'(11.18)과 '…신민식 선임'(11.23)처럼 단계가 다른 소식은 묶지 않는다(2026-12 실측: 묶여서 내정 기사가 선임으로 잡혔다).
 const toks = (t) => new Set(String(t || '').replace(/\[[^\]]*\]/g, ' ').toLowerCase().split(/[^0-9a-z가-힣]+/).filter((w) => w.length >= 2));
 const jacc = (a, b) => { let i = 0; a.forEach((w) => { if (b.has(w)) i++; }); return i / Math.max(1, a.size + b.size - i); };
 const TWIN = 0.7;
-const isTwin = (ta, tsa, tb, tsb) => jacc(ta, tb) >= TWIN && days(tsa, tsb) <= 10;
+const ACT_RE = /선임|내정|임명|공모|퇴임|사임|승진|연임|직무대행|영입|취임|발탁|선출|교체|물러|유력|후보/g;
+const actsOf = (t) => [...new Set(String(t || '').match(ACT_RE) || [])].sort().join(',');
+export const isTwin = (a, tsa, b, tsb) => days(tsa, tsb) <= 3 && actsOf(a) === actsOf(b) && jacc(toks(a), toks(b)) >= TWIN;
 const hid = (s) => createHash('sha1').update(String(s)).digest('base64url').slice(0, 12);
 // 앱 표시용 날짜(KST) — 올해면 MM.DD, 아니면 YY.MM.DD
 export function dateOf(ts, nowMs = Date.now()) {
@@ -213,12 +216,11 @@ async function buildBackfill(cache, nowMs = Date.now()) {
       .sort((a, b) => b.ts.localeCompare(a.ts));
     const keep = [];
     for (const x of mine) {
-      const t = toks(x.ko);
-      if (keep.some((k) => isTwin(t, x.ts, k.t, k.ts))) continue;
-      keep.push({ ...x, t });
+      if (keep.some((k) => isTwin(x.ko, x.ts, k.ko, k.ts))) continue;
+      keep.push(x);
       if (keep.length >= PER_INST) break;
     }
-    keep.forEach(({ t, ...x }, rank) => found.push({ ...x, rank }));
+    keep.forEach((x, rank) => found.push({ ...x, rank }));
   }
   if (ok < BACKFILL.length * 0.5) { console.warn(`보강 검색 ${ok}/${BACKFILL.length}개만 응답 — 다음 회차에 다시`); return false; }
   // 기관마다 가장 최근 소식부터 돌아가며(1순위 전부 → 2순위 전부 …) 읽게 한다
@@ -247,6 +249,17 @@ async function main() {
   let cache = { v: 1, articles: {} };
   try { cache = JSON.parse(await readFile(PEOPLE_FILE, 'utf8')); cache.articles = cache.articles || {}; } catch {}
   cache.fail = cache.fail || {};
+  // 쌍둥이 재검사 — 규칙이 강화돼 지금 기준으로 쌍둥이가 아니거나, 원래 기사가 '원문 없음'이면 지워서 다시 읽는다
+  for (const [id, a] of Object.entries(cache.articles)) {
+    if (!a.twinOf) continue;
+    const src = cache.articles[a.twinOf];
+    if (!src || src.unread || !isTwin(a.title, a.ts, src.title, src.ts)) delete cache.articles[id];
+  }
+  // v2: 제목만 있어도 읽도록 바뀌어, 예전에 '원문 없음'으로 닫은 기사 중 제목이 있는 것은 다시 읽는다
+  if ((cache.v || 1) < 2) {
+    for (const [id, a] of Object.entries(cache.articles)) if (a.unread && !a.legacy && (a.title || '').length >= 12) delete cache.articles[id];
+    cache.v = 2;
+  }
 
   // ① 최근 국문 기사 중 제목에 인사 단서 + 국내 LP 이름(최신 기사부터)
   const since = Date.now() - WINDOW_DAYS * 864e5;
@@ -272,16 +285,15 @@ async function main() {
   console.log(`인사 후보: 최근 기사 ${cand.length}건 · 예전 항목 재확인 ${legacy.length}건 · 보강 대기 ${queued.length}건 → 아직 안 읽은 ${todo.length}건`);
 
   // ④ 제목이 거의 같은 기사는 이미 읽은 결과를 그대로 쓴다(같은 소식 중복 호출 방지)
-  const seen = Object.entries(cache.articles).filter(([, a]) => a.title && a.recs).map(([id, a]) => ({ id, t: toks(a.title), ts: a.ts }));
+  const seen = Object.entries(cache.articles).filter(([, a]) => a.title && a.recs && !a.unread).map(([id, a]) => ({ id, title: a.title, ts: a.ts }));
   const fresh = [];
   let twins = 0;
   for (const a of todo) {
     if (a.legacy) { fresh.push(a); continue; }
-    const t = toks(a.ko);
-    const twin = seen.find((x) => isTwin(t, a.ts, x.t, x.ts));
+    const twin = seen.find((x) => isTwin(a.ko, a.ts, x.title, x.ts));
     if (twin) { cache.articles[a.id] = { ts: a.ts, url: a.url, gurl: a.gurl, source: a.source, title: a.ko, twinOf: twin.id }; twins++; continue; }
     fresh.push(a);
-    seen.push({ id: a.id, t, ts: a.ts });
+    seen.push({ id: a.id, title: a.ko, ts: a.ts });
   }
 
   if (!claudeReady()) console.log('Claude 키 없음 — 새 기사는 다음 회차에');
@@ -295,7 +307,7 @@ async function main() {
     const group = [], texts = [];
     while (i < batch.length && group.length < PER_CALL) {
       const a = batch[i++], t = await textOf(a);
-      if (t.length < 30) { cache.articles[a.id] = { ts: a.ts, url: a.url, gurl: a.gurl, source: a.source, title: a.ko || '', recs: [], unread: true }; empty++; continue; }
+      if (t.length < 12) { cache.articles[a.id] = { ts: a.ts, url: a.url, gurl: a.gurl, source: a.source, title: a.ko || '', recs: [], unread: true }; empty++; continue; }
       group.push(a); texts.push(t);
     }
     if (!group.length) break;
@@ -323,7 +335,7 @@ async function main() {
     const src = cache.articles[a.twinOf];
     if (src && src.recs) a.recs = src.recs; else delete cache.articles[id];
   }
-  if (legacy.length && legacy.every((a) => cache.articles[a.id] || (cache.fail[a.id] || 0) >= 2)) cache.legacyDone = true;
+  if (legacy.every((a) => cache.articles[a.id] || (cache.fail[a.id] || 0) >= 2)) cache.legacyDone = true;
   if (cache.queue) cache.queue = cache.queue.filter((a) => !cache.articles[a.id] && (cache.fail[a.id] || 0) < 2);
 
   // 오래된 기록 정리 후 집계
@@ -375,10 +387,11 @@ function selftest() {
   const lee = execs.filter((e) => e.person === '이시완');
   const ok4 = lee.length === 1 && lee[0].title === '대체투자부문장' && execs.some((e) => e.person === '신용선') && !execs.some((e) => e.person === '홍길동') && !execs.some((e) => e.person === '신민식');
   const T = '2026-11-23T01:00:00Z', T2 = '2026-11-24T01:00:00Z';
-  const ok5 = isTwin(toks('KIC, 신임 CIO에 신민식 선임…COO엔 신용선'), T, toks('KIC, 신임 CIO에 한화생명 출신 신민식 선임…COO엔 신용선'), T2)
-    && !isTwin(toks('KIC 신임 CIO에 신민식'), T, toks('군인공제회 CIO 공모 착수'), T2)
-    && !isTwin(toks('KIC 신임 CIO에 신민식'), T, toks('KIC 신임 CIO에 김철수'), T2)                       // 이름만 다른 제목은 다른 소식
-    && !isTwin(toks('KIC, 신임 CIO에 신민식 선임…COO엔 신용선'), T, toks('KIC, 신임 CIO에 신민식 선임…COO엔 신용선'), '2026-12-20T00:00:00Z')
+  const ok5 = isTwin('KIC, 신임 CIO에 신민식 선임…COO엔 신용선', T, 'KIC, 신임 CIO에 한화생명 출신 신민식 선임…COO엔 신용선', T2)
+    && !isTwin('KIC 신임 CIO에 신민식', T, '군인공제회 CIO 공모 착수', T2)
+    && !isTwin('KIC 신임 CIO에 신민식', T, 'KIC 신임 CIO에 김철수', T2)                       // 이름만 다른 제목은 다른 소식
+    && !isTwin('KIC 신임 CIO에 한화 출신 신민식', T, 'KIC 신임 CIO에 한화 출신 신민식 선임', T2)      // 단계(조치어)가 다르면 다른 소식
+    && !isTwin('KIC, 신임 CIO에 신민식 선임…COO엔 신용선', T, 'KIC, 신임 CIO에 신민식 선임…COO엔 신용선', '2026-11-30T00:00:00Z')
     && dateOf('2026-11-22T16:30:00Z', Date.parse(T)) === '11.23' && dateOf('2025-12-01T00:00:00Z', Date.parse(T)) === '25.12.01';
   const all = ok1 && ok1b && ok2 && ok3 && ok4 && ok5;
   console.log(all ? 'SELFTEST PASS' : `SELFTEST FAIL (validate ${ok1}/${ok1b}/${ok2} cio ${ok3} execs ${ok4} twin ${ok5})`, all ? '' : JSON.stringify({ cios, execs: execs.map((e) => [e.inst, e.person, e.title]) }));

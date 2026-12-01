@@ -188,6 +188,8 @@ const BACKFILL = ['국민연금', '한국투자공사', '사학연금', '공무�
   '산림조합중앙회', '건설공제조합', '전문건설공제조합', '엔지니어링공제조합', '한국성장금융', '한국벤처투자', '근로복지공단', '산업은행', '수출입은행',
   '삼성생명', '한화생명', '교보생명', '신한라이프', 'NH농협생명', '미래에셋생명', '삼성화재', 'DB손해보험', '현대해상', 'KB손해보험', 'KB라이프', '동양생명', '흥국생명', '코리안리'];
 const PER_INST = 6;               // 기관당 서로 다른 소식 최대 건수(최신순)
+// 보험사 이름이 들어간 스포츠 구단 기사(프로배구 KB손해보험·흥국생명 등) — 인사 낱말(영입·교체)이 겹쳐 걸러 둔다
+const SPORTS = /프로배구|배구|농구|야구|축구|골프|씨름|선수|감독|구단|V-?리그|KBL|KBO/;
 async function rss(q) {
   const url = `https://news.google.com/rss/search?q=${encodeURIComponent(q)}&hl=ko&gl=KR&ceid=KR:ko`;
   for (let i = 0; i < 2; i++) {
@@ -211,7 +213,7 @@ async function buildBackfill(cache, nowMs = Date.now()) {
     const q = `${name} ${fin ? '(자산운용 OR 투자 OR CIO OR 대표) (부문장 OR 본부장 OR CIO OR 사장 OR 대표)' : '(CIO OR 기금이사 OR 본부장 OR 부문장 OR 실장 OR 이사장 OR 사장 OR 대표)'} (선임 OR 임명 OR 내정 OR 취임 OR 공모 OR 승진 OR 영입 OR 퇴임) when:365d`;
     let items;
     try { items = await rss(q); ok++; streak = 0; } catch { streak++; continue; }
-    const mine = items.filter((it) => CUE.test(it.title) && inst.re.test(it.title) && nowMs - (Date.parse(it.pub) || 0) <= 365 * 864e5)
+    const mine = items.filter((it) => CUE.test(it.title) && !SPORTS.test(it.title) && inst.re.test(it.title) && nowMs - (Date.parse(it.pub) || 0) <= 365 * 864e5)
       .map((it) => ({ id: 'Q' + hid(it.link), ts: new Date(Date.parse(it.pub)).toISOString(), gurl: it.link, source: it.source, ko: it.title, inst: inst.name }))
       .sort((a, b) => b.ts.localeCompare(a.ts));
     const keep = [];
@@ -279,6 +281,7 @@ async function main() {
   }
   // ③ 처음 한 번: 과거 1년 기관별 보강 대기열
   if (!cache.backfill && !process.env.PEOPLE_NO_BACKFILL && Date.now() - kstMs(cache.backfillTriedAt) > 3 * 36e5) await buildBackfill(cache);
+  if (cache.queue) cache.queue = cache.queue.filter((a) => !SPORTS.test(a.ko || ''));
   const queued = (cache.queue || []).map((a) => ({ ...a, queued: true }));
 
   const todo = [...cand, ...legacy, ...queued].filter((a) => !cache.articles[a.id] && (cache.fail[a.id] || 0) < 2);

@@ -1,81 +1,109 @@
 {
- "date": "2026-12-01",
- "generatedAt": "2026-11-30T21:17:34.819Z",
+ "date": "2026-12-02",
+ "generatedAt": "2026-12-01T21:53:34.413Z",
  "via": "claude:claude-sonnet-5-5",
  "hours": 30,
- "headline": "GTCR 157억 달러 펀드 마감과 Bridgepoint 영국 방산 5억 파운드 딜, 서울 투자 확대 부각",
+ "headline": "GTCR 157억 달러 등 대형 펀드 클로징 잇따르고 국민연금 대체투자 여력 확대",
  "points": [
   {
-   "text": "GTCR가 GTCR Fund XV를 약 157억 달러로 최종 클로징함. 목표 135억 달러를 웃돌고 직전 펀드 대비 약 37% 증가했으며 7개월 만에 모집을 마쳐 부진한 PE 펀드레이징 환경에서 대형 펀드 쏠림을 보여줌.",
+   "text": "GTCR가 Fund XV를 약 157억 달러로 최종 클로징함. 목표액 135억 달러를 웃돌고 직전 펀드 대비 약 37% 증가했으며 펀드레이징 기간은 7개월이었음.",
    "ids": [
-    "gt2tv53",
-    "g1cqdwl8",
-    "g129hqce"
+    "g9093jc",
+    "gt2tv53"
    ]
   },
   {
-   "text": "영국 국방부와 Bridgepoint가 영국 방산·안보 기업에 최소 5억 파운드 민간자본을 동원하는 파트너십을 11월 30일 발표함. 1,000만~2억5,000만 파운드 규모 성장자본을 공급하는 구조임.",
+   "text": "HPS가 첫 captive CLO 에퀴티 펀드(HPS Strategic CLO Opportunities Fund)를 5억 7,000만 달러 이상으로 최종 클로징함. 약 70억 달러 규모 CLO 발행을 뒷받침할 예정임.",
    "ids": [
-    "g182eop8",
-    "gdf0q6n",
-    "g1haueqz"
+    "g1n55jgo",
+    "gxydvol"
    ]
   },
   {
-   "text": "BlackRock 산하 HPS Investment Partners가 첫 CLO 에쿼티 펀드 HPS Strategic CLO Opportunities Fund를 5억7,000만 달러 이상으로 최종 마감함. Invesco Real Estate는 Asia Fund V를 13억5,000만 달러로 클로징함.",
+   "text": "PAG가 PAG Loan Fund VI 등 아시아 사모대출 전략으로 25억 달러를 조달함. 투자자들이 대출 전략을 더 엄격히 검증하는 선별적 환경에서 이뤄진 모금임.",
    "ids": [
-    "g1eq382",
-    "g1jib87g",
-    "g1m8c8kv"
+    "g184lls",
+    "gd1zt2s"
    ]
   },
   {
-   "text": "KKR가 CoCo Ichibanya 운영사 Ichibanya 상장폐지를 추진하며 기업가치를 약 2,000억 엔(13억 달러)으로 평가함. 또한 Ontario Teachers'로부터 Logoplaste 경영권 지분을 인수함.",
+   "text": "부동산·인프라 펀드 클로징도 이어짐. Ardian이 리얼에스테이트 플랫폼으로 27억 달러 이상, Invesco Real Estate가 Asia Fund V로 13억5,000만 달러, F2i가 Infrastructure Equity Fund VII 1차 클로징으로 6억 5000만 유로를 모집함.",
    "ids": [
-    "g1kkz74q",
-    "gypnzap"
+    "gueb1ml",
+    "g1m8c8kv",
+    "g9r3dov"
    ]
   },
   {
-   "text": "CVC가 여섯 번째 아시아 펀드로 EQT와 Tsai family가 보유한 중국 콘택트렌즈 업체 Ginko International을 인수하기로 함. Brookfield는 Blackstone 보유 PGP Glass를 약 15억~17억 달러에 인수 추진 중임.",
+   "text": "딜 측면에서는 CVC DIF가 DIF Infrastructure VIII 펀드로 스웨덴 지역난방 Vattenfall Värme 인수에 합의함. PAG는 호주 Aidacare 경영권 지분 인수를 합의했고, Brookfield는 호주 산업용 창고 부지 2곳을 인수·개발하기로 함(합산 가치 1억9,900만 달러).",
    "ids": [
-    "g1eeeztm",
-    "g13jze5u",
-    "g9rjg0m"
+    "gfyadxt",
+    "gzlj52w",
+    "g5y2p6c"
    ]
   }
  ],
- "korea": "Brookfield가 서울 IFC 인수에 이어 AI 인프라·오피스·호텔·물류로 투자 확대 의지를 밝혔고, Actis 안양·양평 데이터센터(약 11억 달러)는 코람코자산운용이 패키지 입찰을 준비 중이라 국내 기관의 인프라·부동산 딜 접점이 커짐. 국민연금 대체투자 수익률이 3분기 말 -1.24%로 집계돼 해외 대체투자 운용 환경을 점검할 필요가 있음.",
+ "korea": "국민연금이 프로젝트 펀드를 위탁운용 비중 산정에서 제외해 비중이 98.6%에서 76.8%로 낮아지면서 해외 대체투자 위탁 확대 여지가 커짐. 해외 대체투자 펀드를 소개하는 국내 기관 영업에 우호적인 환경이며, 향후 위탁 집행 일정 확인이 필요함.",
  "refs": {
-  "g182eop8": {
-   "t": "Bridgepoint Group, 영국 방산 분야 5억 파운드 투자 확정…영국 기술기업 지원·일자리 5,000개 창출",
-   "s": "Speaks Media",
-   "u": "https://speaks.co.in/business/bridgepoint-group-500-million-uk-defence-investment-deal/",
+  "g5y2p6c": {
+   "t": "Brookfield, 시드니·멜버른 산업용 창고 부지 2곳 인수…합산 가치 1억9,900만 달러",
+   "s": "Institutional Real Estate, Inc.",
+   "u": "https://irei.com/news/brookfield-acquires-two-industrial-warehouse-estates-in-sydney-melbourne-combined-199m-value/",
+   "d": "2026-12-01"
+  },
+  "g1n55jgo": {
+   "t": "HPS, CLO 기회 펀드 최종 클로징에서 5억 7,000만 달러 이상 모집",
+   "s": "Alternative Credit Investor",
+   "u": "https://alternativecreditinvestor.com/2026/12/01/hps-pulls-in-over-570m-for-clo-opps-fund-at-final-close/",
+   "d": "2026-12-01"
+  },
+  "gueb1ml": {
+   "t": "News | Ardian, 27억 달러 이상 규모의 리얼 에스테이트 플랫폼 펀드레이징 완료",
+   "s": "CoStar",
+   "u": "https://www.costar.com/article/1495307446/ardian-has-raised-more-than-2-7-billion-for-its-real-estate-platform",
+   "d": "2026-12-01"
+  },
+  "g184lls": {
+   "t": "PAG, 아시아 사모대출 전략을 위해 25억 달러 펀드레이징",
+   "s": "Private Equity Wire",
+   "u": "https://privateequitywire.com/news/pag-raises-2-5bn-for-asia-private-credit-strategy",
+   "d": "2026-12-01"
+  },
+  "gzlj52w": {
+   "t": "PAG, 호주 최대 보조공학 서비스 제공업체 Aidacare의 경영권 지분 인수 합의",
+   "s": "PAG Private Equity",
+   "u": "https://www.pag.com/en/pag-agrees-to-acquire-majority-stake-in-aidacare",
+   "d": "2026-12-01"
+  },
+  "gfyadxt": {
+   "t": "CVC DIF, 스웨덴 지역난방 사업자 Vattenfall Värme 인수",
+   "s": "Institutional Real Estate, Inc.",
+   "u": "https://irei.com/news/cvc-dif-to-acquire-swedish-district-heating-business-vattenfall-varme/",
+   "d": "2026-12-01"
+  },
+  "gd1zt2s": {
+   "t": "PAG, 펀드레이징 환경 악화에도 25억 달러 규모 아시아 크레딧 펀드 조성",
+   "s": "Traders Union",
+   "u": "https://tradersunion.com/news/business-wealth/show/4479620-pag-asia-credit-fund-2-5b/",
+   "d": "2026-12-01"
+  },
+  "gxydvol": {
+   "t": "HPS, 첫 전략적 CLO 기회 펀드에 5억7천만 달러 이상 모집",
+   "s": "Pulse 2.0",
+   "u": "https://pulse2.com/hps-raises-over-570-million-for-inaugural-strategic-clo-opportunities-fund/",
    "d": "2026-11-30"
   },
-  "g1eq382": {
-   "t": "BlackRock의 HPS Investment Partners, 첫 CLO 에쿼티 펀드로 5억7,000만 달러 이상 모집",
-   "s": "citybiz",
-   "u": "https://www.citybiz.co/article/939023/blackrocks-hps-investment-partners-raises-over-570-million-for-inaugural-clo-equity-fund/",
-   "d": "2026-11-30"
+  "g9093jc": {
+   "t": "GTCR, Fund XV 157억 달러로 클로징",
+   "s": "Private Equity Professional",
+   "u": "https://peprofessional.com/2026/12/gtcr-closes-fund-xv-at-15-7-billion/",
+   "d": "2026-12-01"
   },
-  "g1eeeztm": {
-   "t": "CVC, EQT와 Tsai family로부터 중국의 Ginko International 인수",
-   "s": "DealStreetAsia",
-   "u": "https://www.dealstreetasia.com/stories/cvc-ginko-eqt-tsai-family-502655/",
-   "d": "2026-11-30"
-  },
-  "gypnzap": {
-   "t": "KKR, Ontario Teachers' 엑시트 속 Logoplaste 경영권 지분 인수",
-   "s": "PEI Private Equity",
-   "u": "https://www.privateequityinternational.com/kkr-to-acquire-majority-stake-in-logoplaste-as-ontario-teachers-exits/",
-   "d": "2026-11-30"
-  },
-  "g9rjg0m": {
-   "t": "Brookfield의 PGP Glass 딜, 레버리지드 바이아웃 금융의 새 시대 열 수도",
-   "s": "The Economic Times",
-   "u": "https://m.economictimes.com/industry/indl-goods/svs/paper-/-wood-/-glass/-plastic/-marbles/brookfields-pgp-glass-deal-may-open-new-era-of-lbo-financing/articleshow/136275319.cms",
-   "d": "2026-11-29"
+  "g9r3dov": {
+   "t": "이탈리아의 F2i Infrastructure Equity Fund VII, 6억 5000만 유로 규모로 1차 클로징",
+   "s": "Institutional Real Estate, Inc.",
+   "u": "https://irei.com/news/italys-f2i-infrastructure-equity-fund-vii-raises-e650m-in-first-closing/",
+   "d": "2026-12-01"
   },
   "gt2tv53": {
    "t": "GTCR, 사모펀드 업계 펀드레이징 부진 속 바이아웃 펀드로 157억 달러 조달",
@@ -83,52 +111,10 @@
    "u": "https://www.pionline.com/alternative-investments/private-equity/pi-gtcr-private-equity-fundraise-november-2026/",
    "d": "2026-11-30"
   },
-  "g1cqdwl8": {
-   "t": "GTCR, 157억 달러 규모 Fund XV 클로징…바이아웃 투자 여력 확대",
-   "s": "https://www.connectmoney.com/",
-   "u": "https://www.connectmoney.com/stories/gtcr-closes-15-7b-fund-xv-expanding-buyout-capacity/",
-   "d": "2026-11-30"
-  },
   "g1m8c8kv": {
    "t": "Invesco Real Estate, Asia Fund V 총 13억5,000만 달러 약정액으로 클로징",
    "s": "Institutional Real Estate, Inc.",
    "u": "https://irei.com/news/invesco-real-estate-closes-asia-fund-v-with-1-35b-in-total-commitments/",
-   "d": "2026-11-30"
-  },
-  "g129hqce": {
-   "t": "GTCR, GTCR Fund XV 최종 마감 및 157억 달러 펀드레이징",
-   "s": "AltAssets Private Equity News",
-   "u": "https://www.altassets.net/premium/gtcr-announces-final-close-of-gtcr-fund-xv-and-raises-15-7bn.html",
-   "d": "2026-11-30"
-  },
-  "gdf0q6n": {
-   "t": "영국 국방부와 Bridgepoint, 방위산업 기술 확장 위한 5억 파운드 규모 민간자본 딜 출범",
-   "s": "FF News",
-   "u": "https://ffnews.com/news/mod-agrees-500m-private-capital-deal-with-bridgepoint-to-help-scale-up-uk-milita-1175317e",
-   "d": "2026-11-30"
-  },
-  "g1jib87g": {
-   "t": "HPS Investment Partners, HPS Strategic CLO Opportunities Fund로 5억7,000만 달러 이상 조달",
-   "s": "Business Wire",
-   "u": "https://www.businesswire.com/news/home/20261130962223/en/HPS-Investment-Partners-Raises-Over-%24570-Million-for-HPS-Strategic-CLO-Opportunities-Fund",
-   "d": "2026-11-30"
-  },
-  "g1kkz74q": {
-   "t": "KKR, 13억 달러 규모로 일본의 CoCo Ichibanya 상장 폐지 추진",
-   "s": "DealStreetAsia",
-   "u": "https://www.dealstreetasia.com/stories/kkr-coco-ichibanya-take-private-deal-502660",
-   "d": "2026-11-30"
-  },
-  "g13jze5u": {
-   "t": "EQT, 중국 콘택트렌즈 제조사 Ginko의 CVC에의 매각 합의",
-   "s": "PEI Private Equity",
-   "u": "https://www.privateequityinternational.com/eqt-agrees-sale-of-china-contact-lens-maker-ginko-to-cvc/",
-   "d": "2026-11-30"
-  },
-  "g1haueqz": {
-   "t": "Bridgepoint, 영국 방산 기업 위해 최소 5억 파운드 조달 추진",
-   "s": "Securities.io",
-   "u": "https://www.securities.io/bridgepoint-to-raise-at-least-500-million-for-uk-defence-firms/",
    "d": "2026-11-30"
   }
  },

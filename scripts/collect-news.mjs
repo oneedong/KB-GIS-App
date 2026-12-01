@@ -552,7 +552,7 @@ async function translatePass(list) {
 
 // ── 분류 사전 ────────────────────────────────────────────
 // 국내 LP 기관 (업권별) — 첨부 엑셀 기반 자동 생성. 긴 이름이 먼저 매칭됩니다.
-const KOREAN_LPS = [
+export const KOREAN_LPS = [
   [/사립학교교직원연금공단|사학연금|Korea Teachers Pension/i, '사립학교교직원연금공단', '연기금'],
   [/수산업협동조합중앙회|National Federation of Fisheries Cooperatives/i, '수산업협동조합중앙회', '중앙회'],
   [/파인스트리트자산운용|Pine Street Asset Management/i, '파인스트리트자산운용', '자산운용사'],
@@ -2808,6 +2808,15 @@ async function main() {
     aums: mergeBy('inst', prevIns.aums, fresh.aums).filter((x) => x.unit !== 'KRW' || aumSane(x.amount, refAum.get(x.inst))),
     relocations: mergeBy('inst', prevIns.relocations, fresh.relocations).slice(0, 30),
   };
+  // 국내 LP 인사(CIO 현황·기관장·투자 라인 인사)는 lp-people.mjs 결과(Claude 판독 + 원문 대조, people.json)가 있으면 그것을 쓴다.
+  // 위 정규식 추출은 이전 직장을 새 기관으로 잡거나 낱말을 이름으로 잡는 오류가 있어 people.json 이 비어 있을 때의 예비용이다.
+  // (판정 기준은 lp-people.mjs 의 peopleReady 와 같다 — 서로 불러오면 순환 참조라 여기 따로 둔다)
+  try {
+    const pp = JSON.parse(await readFile(new URL('../people.json', import.meta.url), 'utf8'));
+    if (Object.values(pp.articles || {}).some((a) => a.recs && !a.twinOf) && (pp.cios || []).length + (pp.execs || []).length > 0) {
+      insights.cios = pp.cios || []; insights.execs = pp.execs || []; insights.peopleAt = pp.updatedAt;
+    }
+  } catch { /* people.json 없음 → 정규식 결과 */ }
   // 예전 회차에 잘린 채 저장된 링크(…?idxno)는 열리지 않으므로 구글 뉴스 링크로 바꿔 둔다(다음 회차 원문 해석 시 갱신)
   for (const k of ['cios', 'execs', 'aums', 'relocations', 'assetReturns']) for (const x of insights[k] || []) if (truncatedUrl(x.url) && x.gurl) x.url = x.gurl;
   await writeFile(new URL('../insights.json', import.meta.url), JSON.stringify(insights, null, 0));

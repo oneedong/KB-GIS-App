@@ -391,11 +391,15 @@ function attachLeadership(p, name) {
   if (L) p.leadership = { asOf: L.asOf || UPDATED, ceo: L.ceo || null, cio: L.cio || null };
   // 기사에서 확인된 CIO 선임(insights.json)이 프로필과 다르면 자동 반영 — 수집기가 3시간마다, 이 생성기가
   // 매주(lp-refresh) 돈다. 사람이 검증한 이름과 같으면 그대로 두고, 다르면 '기사 기준'으로 표시해 덮는다.
-  const c = (INSIGHTS.cios || []).find((x) => x.inst === name && x.status === '선임' && x.person);
-  if (c && (!p.leadership || !p.leadership.cio || p.leadership.cio.name !== c.person)) {
-    const ym = String(c.ts || '').slice(0, 7).replace('-', '.');
-    p.leadership = { ...(p.leadership || { ceo: null }), asOf: ym || (p.leadership && p.leadership.asOf) || UPDATED,
-      cio: { title: (p.leadership && p.leadership.cio && p.leadership.cio.title) || 'CIO', name: c.person, note: `${ym} 선임 — 기사 기준(${c.source || '뉴스'})${c.background ? ` · ${c.background} 출신` : ''}`, auto: true } };
+  // 기사 기준 CIO 는 인사 기사 판독(lp-people.mjs → insights.peopleAt) 결과만 쓴다 — 예전 정규식 추출은 이전 직장을 새 기관으로
+  // 잡아(2026-11: KIC 신임 CIO 신민식이 한화생명·국민연금 CIO 로, 전 KIC CIO 이훈이 수출입은행 CIO 로) 검증된 이름을 덮었다.
+  // 기사 달이 검증 기준일(asOf)보다 이르면 검증 쪽이 더 새 정보이므로 덮지 않는다(과거 1년 보강분 대비).
+  const c = INSIGHTS.peopleAt ? (INSIGHTS.cios || []).find((x) => x.inst === name && x.status === '선임' && x.person) : null;
+  const ym = c ? String(c.ts || '').slice(0, 7).replace('-', '.') : '';
+  if (c && ym && !(p.leadership && p.leadership.asOf && ym < p.leadership.asOf) && (!p.leadership || !p.leadership.cio || p.leadership.cio.name !== c.person)) {
+    const bg = c.background ? (c.background === '내부' ? ' · 내부 출신' : ` · 전 ${c.background}`) : '';
+    p.leadership = { ...(p.leadership || { ceo: null }), asOf: ym,
+      cio: { title: (p.leadership && p.leadership.cio && p.leadership.cio.title) || c.title || 'CIO', name: c.person, note: `${ym} 선임 — 기사 기준(${c.source || '뉴스'})${bg}`, auto: true } };
   }
   return p;
 }

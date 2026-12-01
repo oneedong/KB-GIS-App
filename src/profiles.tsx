@@ -421,8 +421,11 @@ function LpProfile({ name, group, profile, alloc, cio, execs, aumNews, move, ret
     : alloc && alloc.aum != null ? (alloc.asOf || '공시 기준') : (p.aumAsOf || '');
   const latest = articles[0];
   const L = p.leadership || {};
-  // 기사에서 확인된 CIO 선임이 프로필 기준일(leadership.asOf)보다 새로우면 그것이 최신 — 프로필의 옛 CIO 줄은 숨긴다
-  const cioIsNewer = cio && cio.status === '선임' && cio.person && (!L.cio || !L.cio.name || L.cio.name !== cio.person);
+  // 기사에서 확인된 CIO 소식이 프로필 기준일(leadership.asOf, YYYY.MM)보다 새로우면 그것이 최신 — 프로필의 옛 CIO 줄은 숨긴다.
+  // 기준일보다 오래된 기사(과거 1년 보강분)는 프로필이 이미 반영한 것으로 보고 보이지 않는다.
+  const asOfMs = L.asOf ? Date.parse(String(L.asOf).replace('.', '-') + '-01T00:00:00+09:00') || 0 : 0;
+  const cioFresh = !!cio && (!asOfMs || (Date.parse(cio.ts || '') || 0) >= asOfMs);
+  const cioIsNewer = cioFresh && cio.status === '선임' && cio.person && (!L.cio || !L.cio.name || L.cio.name !== cio.person);
   const ovDeals = deals.filter((d) => d.overseas).length;
   const head = (
     <ProfileHead
@@ -486,7 +489,7 @@ function LpProfile({ name, group, profile, alloc, cio, execs, aumNews, move, ret
               <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                 <Tag tone="yellow">CIO · 기사 기준 최신</Tag>
                 <span style={{ font: F(700, 15.5), color: KB.ink }}>{cio.person}</span>
-                {cio.background && <span style={{ font: F(500, 13), color: KB.sub }}>{cio.background} 출신</span>}
+                {cio.background && <span style={{ font: F(500, 13), color: KB.sub }}>{cio.background === '내부' ? '내부 출신' : `전 ${cio.background}`}</span>}
               </div>
               <div style={{ font: F(500, 12), color: KB.mute, marginTop: 6 }}>{cio.date} · {cio.source}</div>
             </ExtLink>
@@ -501,7 +504,7 @@ function LpProfile({ name, group, profile, alloc, cio, execs, aumNews, move, ret
               {(x.bio || x.note) && <div style={{ font: F(400, 13.5, 1.65), color: KB.sub, marginTop: 6 }}>{x.bio || x.note}</div>}
             </div>
           ))}
-          {cio && !cioIsNewer && !(L.cio && L.cio.name && cio.person === L.cio.name) && (
+          {cioFresh && !cioIsNewer && !(L.cio && L.cio.name && cio.person === L.cio.name && cio.status === '선임') && (
             <ExtLink href={cio.url}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}><Tag tone="outline">CIO 인선</Tag><span style={{ font: F(600, 14), color: KB.ink }}>{cio.note}</span></div>
               <div style={{ font: F(500, 12), color: KB.mute, marginTop: 6 }}>{cio.date} · {cio.source}</div>
@@ -511,7 +514,7 @@ function LpProfile({ name, group, profile, alloc, cio, execs, aumNews, move, ret
       )}
 
       {execs && execs.length > 0 && (
-        <Section title="운용조직 인사" sub="본부장·실장·팀장 · 기사 자동 추출">
+        <Section title="기관장·운용조직 인사" sub="기관장·투자 라인 · 인사 기사 판독">
           {execs.map((e, i) => (
             <ExtLink key={e.key || i} first={i === 0} href={e.url}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
@@ -519,6 +522,7 @@ function LpProfile({ name, group, profile, alloc, cio, execs, aumNews, move, ret
                 <span style={{ font: F(500, 13.5), color: KB.sub }}>{nm(e.title)}</span>
                 <Tag tone="outline">{e.action}</Tag>
               </div>
+              {e.prev && <div style={{ font: F(500, 12.5), color: KB.sub, marginTop: 4 }}>전 {e.prev}</div>}
               <div style={{ font: F(500, 12), color: KB.mute, marginTop: 5 }}>{e.date} · {e.source}</div>
             </ExtLink>
           ))}
@@ -769,7 +773,7 @@ function AllocView({ alloc, insights, onOpenLp }) {
         {alloc.note && <div style={{ font: F(400, 12, 1.65), color: KB.mute, marginTop: 12 }}>※ {alloc.note}</div>}
       </Section>
 
-      <Section title="CIO 인선 현황" sub={`기사 자동 추출${ins.updatedAt ? ' · ' + ins.updatedAt : ''}`}>
+      <Section title="CIO 인선 현황" sub={`인사 기사 판독·원문 대조${ins.updatedAt ? ' · ' + ins.updatedAt : ''}`}>
         {(ins.cios || []).length ? ins.cios.map((c, i) => (
           <ListRow key={c.inst + i} first={i === 0} chevron onClick={() => onOpenLp(c.inst)}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
@@ -782,14 +786,14 @@ function AllocView({ alloc, insights, onOpenLp }) {
         )) : <Empty compact title="기사에서 확인된 CIO 인선 소식이 없습니다" />}
       </Section>
 
-      <Section title="대체투자 운용조직 인사" sub="본부장·실장·팀장">
-        {(ins.execs || []).length ? ins.execs.slice(0, 15).map((e, i) => (
+      <Section title="기관장·운용조직 인사" sub="기관장·본부장·실장·팀장 · 최근순">
+        {(ins.execs || []).length ? ins.execs.slice(0, 20).map((e, i) => (
           <ListRow key={e.key || i} first={i === 0} chevron onClick={() => onOpenLp(e.inst)}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
               <span style={{ font: F(700, 15), color: KB.ink }}>{e.inst}</span>
               <span style={{ font: F(500, 13.5), color: KB.sub }}>{nm(e.title)}</span>
             </div>
-            <div style={{ font: F(500, 13.5), color: KB.ink2, marginTop: 5 }}>{e.person} {e.action}</div>
+            <div style={{ font: F(500, 13.5), color: KB.ink2, marginTop: 5 }}>{e.person} {e.action}{e.prev ? ` · 전 ${e.prev}` : ''}</div>
             <div style={{ font: F(500, 12), color: KB.mute, marginTop: 4 }}>{e.date} · {e.source}</div>
           </ListRow>
         )) : <Empty compact title="기사에서 확인된 실무 인사가 없습니다" />}

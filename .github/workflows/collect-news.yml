@@ -39,7 +39,7 @@ on:
         default: '0'
   push:
     branches: [ main ]
-    paths: [ 'scripts/collect-news.mjs', 'article-clean.js', 'package.json', '.github/workflows/collect-news.yml' ]
+    paths: [ 'scripts/collect-news.mjs', 'scripts/lp-people.mjs', 'scripts/gen-lp-profiles.mjs', 'article-clean.js', 'package.json', '.github/workflows/collect-news.yml' ]
 
 permissions:
   contents: write
@@ -95,6 +95,20 @@ jobs:
         run: |
           n=$((RETRY + 1))
           if [ "$n" -le 2 ]; then gh workflow run collect-news.yml --ref main -f retry="$n" && echo "차단 — 다른 서버에서 재실행 요청(${n}/2)"; else echo "차단 — 재시도 2회 소진, 다음 예약 회차에 맡김"; fi
+      # 국내 LP 인사(CIO·기관장·투자 라인) — 인사 기사만 Claude 가 읽고 원문과 대조해 people.json·insights.json 갱신.
+      # 하루 한도는 claude.mjs JOB_CAP.people. 실패해도 수집 결과 커밋은 막지 않는다.
+      - name: LP people (Claude)
+        if: steps.gate.outputs.run == 'true' && steps.collect.outputs.blocked != 'true'
+        continue-on-error: true
+        timeout-minutes: 12
+        run: node scripts/lp-people.mjs
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY || secrets.CLAUDE_API_KEY }}
+      # 기관 프로필의 리더십(CIO)도 방금 갱신된 인사 판독 결과로 다시 만든다(로컬 파일만 읽음, 1초 미만)
+      - name: Refresh LP profile leadership
+        if: steps.gate.outputs.run == 'true' && steps.collect.outputs.blocked != 'true'
+        continue-on-error: true
+        run: node scripts/gen-lp-profiles.mjs
       - name: Rebuild LP roster
         if: steps.gate.outputs.run == 'true' && steps.collect.outputs.blocked != 'true'
         run: node scripts/gen-institutions.mjs
@@ -103,7 +117,7 @@ jobs:
         run: |
           git config user.name  "kbgis-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add -A news.json insights.json institutions.json fundraising.json investments.json bodies feed usage ai-rejected.json
+          git add -A news.json insights.json people.json lp-profiles.json institutions.json fundraising.json investments.json bodies feed usage ai-rejected.json
           if ! git diff --cached --quiet; then
             git commit -m "chore: refresh news feed [skip ci]"
             # 수집이 길어진 사이 main 이 앞서가면 리베이스 후 재시도 (푸시 경합 방지)
@@ -133,7 +147,7 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           for i in 1 2 3; do
             git fetch -q origin main && git reset -q --hard origin/main
-            mkdir -p usage && cp /tmp/usage-keep/*.collect.json usage/ 2>/dev/null || exit 0
+            mkdir -p usage && cp /tmp/usage-keep/*.collect.json /tmp/usage-keep/*.people.json usage/ 2>/dev/null; ls usage/*.json >/dev/null 2>&1 || exit 0
             git add -A usage
             git diff --cached --quiet && exit 0
             git commit -q -m "chore: Claude 사용액 기록(수집 실패 회차) [skip ci]"

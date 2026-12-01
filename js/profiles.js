@@ -371,8 +371,11 @@ function LpProfile({ name, group, profile, alloc, cio, execs, aumNews, move, ret
         : alloc && alloc.aum != null ? (alloc.asOf || '공시 기준') : (p.aumAsOf || '');
     const latest = articles[0];
     const L = p.leadership || {};
-    // 기사에서 확인된 CIO 선임이 프로필 기준일(leadership.asOf)보다 새로우면 그것이 최신 — 프로필의 옛 CIO 줄은 숨긴다
-    const cioIsNewer = cio && cio.status === '선임' && cio.person && (!L.cio || !L.cio.name || L.cio.name !== cio.person);
+    // 기사에서 확인된 CIO 소식이 프로필 기준일(leadership.asOf, YYYY.MM)보다 새로우면 그것이 최신 — 프로필의 옛 CIO 줄은 숨긴다.
+    // 기준일보다 오래된 기사(과거 1년 보강분)는 프로필이 이미 반영한 것으로 보고 보이지 않는다.
+    const asOfMs = L.asOf ? Date.parse(String(L.asOf).replace('.', '-') + '-01T00:00:00+09:00') || 0 : 0;
+    const cioFresh = !!cio && (!asOfMs || (Date.parse(cio.ts || '') || 0) >= asOfMs);
+    const cioIsNewer = cioFresh && cio.status === '선임' && cio.person && (!L.cio || !L.cio.name || L.cio.name !== cio.person);
     const ovDeals = deals.filter((d) => d.overseas).length;
     const head = (React.createElement(ProfileHead, { kicker: React.createElement(React.Fragment, null,
             React.createElement(Tag, { tone: "dark" }, group || '국내 LP'),
@@ -404,9 +407,7 @@ function LpProfile({ name, group, profile, alloc, cio, execs, aumNews, move, ret
                 React.createElement("div", { style: { display: 'flex', alignItems: 'center', gap: 6 } },
                     React.createElement(Tag, { tone: "yellow" }, "CIO \u00B7 \uAE30\uC0AC \uAE30\uC900 \uCD5C\uC2E0"),
                     React.createElement("span", { style: { font: F(700, 15.5), color: KB.ink } }, cio.person),
-                    cio.background && React.createElement("span", { style: { font: F(500, 13), color: KB.sub } },
-                        cio.background,
-                        " \uCD9C\uC2E0")),
+                    cio.background && React.createElement("span", { style: { font: F(500, 13), color: KB.sub } }, cio.background === '내부' ? '내부 출신' : `전 ${cio.background}`)),
                 React.createElement("div", { style: { font: F(500, 12), color: KB.mute, marginTop: 6 } },
                     cio.date,
                     " \u00B7 ",
@@ -419,7 +420,7 @@ function LpProfile({ name, group, profile, alloc, cio, execs, aumNews, move, ret
                         x.born,
                         "\uB144\uC0DD")),
                 (x.bio || x.note) && React.createElement("div", { style: { font: F(400, 13.5, 1.65), color: KB.sub, marginTop: 6 } }, x.bio || x.note)))),
-            cio && !cioIsNewer && !(L.cio && L.cio.name && cio.person === L.cio.name) && (React.createElement(ExtLink, { href: cio.url },
+            cioFresh && !cioIsNewer && !(L.cio && L.cio.name && cio.person === L.cio.name && cio.status === '선임') && (React.createElement(ExtLink, { href: cio.url },
                 React.createElement("div", { style: { display: 'flex', alignItems: 'center', gap: 6 } },
                     React.createElement(Tag, { tone: "outline" }, "CIO \uC778\uC120"),
                     React.createElement("span", { style: { font: F(600, 14), color: KB.ink } }, cio.note)),
@@ -427,11 +428,14 @@ function LpProfile({ name, group, profile, alloc, cio, execs, aumNews, move, ret
                     cio.date,
                     " \u00B7 ",
                     cio.source))))),
-        execs && execs.length > 0 && (React.createElement(Section, { title: "\uC6B4\uC6A9\uC870\uC9C1 \uC778\uC0AC", sub: "\uBCF8\uBD80\uC7A5\u00B7\uC2E4\uC7A5\u00B7\uD300\uC7A5 \u00B7 \uAE30\uC0AC \uC790\uB3D9 \uCD94\uCD9C" }, execs.map((e, i) => (React.createElement(ExtLink, { key: e.key || i, first: i === 0, href: e.url },
+        execs && execs.length > 0 && (React.createElement(Section, { title: "\uAE30\uAD00\uC7A5\u00B7\uC6B4\uC6A9\uC870\uC9C1 \uC778\uC0AC", sub: "\uAE30\uAD00\uC7A5\u00B7\uD22C\uC790 \uB77C\uC778 \u00B7 \uC778\uC0AC \uAE30\uC0AC \uD310\uB3C5" }, execs.map((e, i) => (React.createElement(ExtLink, { key: e.key || i, first: i === 0, href: e.url },
             React.createElement("div", { style: { display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' } },
                 React.createElement("span", { style: { font: F(700, 15), color: KB.ink } }, e.person),
                 React.createElement("span", { style: { font: F(500, 13.5), color: KB.sub } }, nm(e.title)),
                 React.createElement(Tag, { tone: "outline" }, e.action)),
+            e.prev && React.createElement("div", { style: { font: F(500, 12.5), color: KB.sub, marginTop: 4 } },
+                "\uC804 ",
+                e.prev),
             React.createElement("div", { style: { font: F(500, 12), color: KB.mute, marginTop: 5 } },
                 e.date,
                 " \u00B7 ",
@@ -587,7 +591,7 @@ function AllocView({ alloc, insights, onOpenLp }) {
             alloc.note && React.createElement("div", { style: { font: F(400, 12, 1.65), color: KB.mute, marginTop: 12 } },
                 "\u203B ",
                 alloc.note)),
-        React.createElement(Section, { title: "CIO \uC778\uC120 \uD604\uD669", sub: `기사 자동 추출${ins.updatedAt ? ' · ' + ins.updatedAt : ''}` }, (ins.cios || []).length ? ins.cios.map((c, i) => (React.createElement(ListRow, { key: c.inst + i, first: i === 0, chevron: true, onClick: () => onOpenLp(c.inst) },
+        React.createElement(Section, { title: "CIO \uC778\uC120 \uD604\uD669", sub: `인사 기사 판독·원문 대조${ins.updatedAt ? ' · ' + ins.updatedAt : ''}` }, (ins.cios || []).length ? ins.cios.map((c, i) => (React.createElement(ListRow, { key: c.inst + i, first: i === 0, chevron: true, onClick: () => onOpenLp(c.inst) },
             React.createElement("div", { style: { display: 'flex', alignItems: 'center', gap: 6 } },
                 React.createElement("span", { style: { font: F(700, 15), color: KB.ink } }, c.inst),
                 React.createElement(Tag, { tone: c.status === '선임' ? 'yellow' : 'outline' }, c.status)),
@@ -596,14 +600,15 @@ function AllocView({ alloc, insights, onOpenLp }) {
                 c.date,
                 " \u00B7 ",
                 c.source)))) : React.createElement(Empty, { compact: true, title: "\uAE30\uC0AC\uC5D0\uC11C \uD655\uC778\uB41C CIO \uC778\uC120 \uC18C\uC2DD\uC774 \uC5C6\uC2B5\uB2C8\uB2E4" })),
-        React.createElement(Section, { title: "\uB300\uCCB4\uD22C\uC790 \uC6B4\uC6A9\uC870\uC9C1 \uC778\uC0AC", sub: "\uBCF8\uBD80\uC7A5\u00B7\uC2E4\uC7A5\u00B7\uD300\uC7A5" }, (ins.execs || []).length ? ins.execs.slice(0, 15).map((e, i) => (React.createElement(ListRow, { key: e.key || i, first: i === 0, chevron: true, onClick: () => onOpenLp(e.inst) },
+        React.createElement(Section, { title: "\uAE30\uAD00\uC7A5\u00B7\uC6B4\uC6A9\uC870\uC9C1 \uC778\uC0AC", sub: "\uAE30\uAD00\uC7A5\u00B7\uBCF8\uBD80\uC7A5\u00B7\uC2E4\uC7A5\u00B7\uD300\uC7A5 \u00B7 \uCD5C\uADFC\uC21C" }, (ins.execs || []).length ? ins.execs.slice(0, 20).map((e, i) => (React.createElement(ListRow, { key: e.key || i, first: i === 0, chevron: true, onClick: () => onOpenLp(e.inst) },
             React.createElement("div", { style: { display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' } },
                 React.createElement("span", { style: { font: F(700, 15), color: KB.ink } }, e.inst),
                 React.createElement("span", { style: { font: F(500, 13.5), color: KB.sub } }, nm(e.title))),
             React.createElement("div", { style: { font: F(500, 13.5), color: KB.ink2, marginTop: 5 } },
                 e.person,
                 " ",
-                e.action),
+                e.action,
+                e.prev ? ` · 전 ${e.prev}` : ''),
             React.createElement("div", { style: { font: F(500, 12), color: KB.mute, marginTop: 4 } },
                 e.date,
                 " \u00B7 ",

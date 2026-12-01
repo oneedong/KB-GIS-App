@@ -22,10 +22,10 @@ const WORST = { in: 10, out: 50, cr: 1, cw: 12.5 };                 // 모르는
 const HAIKU_LONG = { in: 0.50, out: 2.50, cr: 0.05, cw: 0.625 };  // Haiku 5.5 는 프롬프트 10만 토큰 초과분 단가가 다르다
 
 // 작업별 하루 한도(USD). 합계 2.95 < 3.
-export const JOB_CAP = { collect: 1.70, weekly: 0.70, gp: 0.35, brief: 0.12, lp: 0.04, test: 0.04 };
+export const JOB_CAP = { collect: 1.70, weekly: 0.45, gp: 0.30, people: 0.30, brief: 0.12, lp: 0.04, test: 0.04 };
 export const DAILY_CAP = Math.min(2.7, Number(process.env.LLM_DAILY_CAP) || 2.7);
-// 작업별 모델 — 번역·기사 분석·펀드 정보 추출은 Sonnet 5.5, 주간 분석은 Opus 5.5, 대량·단순 판독은 Haiku 5.5
-export const MODELS = { tr: 'claude-sonnet-5-5', fund: 'claude-sonnet-5-5', analyze: 'claude-sonnet-5-5', weekly: 'claude-sonnet-5-5', brief: 'claude-sonnet-5-5', gp: 'claude-sonnet-5-5', lp: 'claude-haiku-5-5' };
+// 작업별 모델 — 번역·기사 분석·펀드 정보 추출·국내 LP 인사 추출(people)은 Sonnet 5.5, 주간 분석은 Opus 5.5, 대량·단순 판독은 Haiku 5.5
+export const MODELS = { tr: 'claude-sonnet-5-5', fund: 'claude-sonnet-5-5', analyze: 'claude-sonnet-5-5', weekly: 'claude-sonnet-5-5', brief: 'claude-sonnet-5-5', gp: 'claude-sonnet-5-5', people: 'claude-sonnet-5-5', lp: 'claude-haiku-5-5' };
 
 const DIR = new URL('../usage/', import.meta.url);
 export const kstDay = (ms = Date.now()) => new Date(ms + 9 * 3600e3).toISOString().slice(0, 10);

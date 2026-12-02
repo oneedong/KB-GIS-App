@@ -1,97 +1,111 @@
 {
- "date": "2026-12-02",
- "generatedAt": "2026-12-01T21:53:34.413Z",
+ "date": "2026-12-03",
+ "generatedAt": "2026-12-02T21:12:07.086Z",
  "via": "claude:claude-sonnet-5-5",
  "hours": 30,
- "headline": "GTCR 157억 달러 등 대형 펀드 클로징 잇따르고 국민연금 대체투자 여력 확대",
+ "headline": "Goldman·Ardian 등 대형 펀드 클로징 잇따라, 사모대출·성장주 자금 몰림",
  "points": [
   {
-   "text": "GTCR가 Fund XV를 약 157억 달러로 최종 클로징함. 목표액 135억 달러를 웃돌고 직전 펀드 대비 약 37% 증가했으며 펀드레이징 기간은 7개월이었음.",
+   "text": "Goldman Sachs가 West Street Growth Equity Partners II를 62억 달러로 최종 클로징했으며, 1호 펀드(52억 달러)보다 약 19% 큼. Anthropic, Revolut 지분을 보유하고 3~4년간 약 40건을 투자할 계획이며 자본의 70%는 미주 대상임.",
+   "ids": [
+    "g1044j84",
+    "gxysrgg",
+    "grjiady"
+   ]
+  },
+  {
+   "text": "Ardian이 역대 최대 사모대출 플랫폼 APC VI를 약 80억 유로로 클로징했으며, 북미 투자자 참여가 늘었음. PAG는 6호 아시아 대출 펀드로 25억 달러를 조성했고 Golding은 시니어 직접대출 II 1차 클로징에서 1억8,800만 유로를 모음.",
+   "ids": [
+    "g3mj1ha",
+    "g1diav1k",
+    "g1ytn7in"
+   ]
+  },
+  {
+   "text": "GTCR가 Fund XV를 약 157억 달러로 클로징해 목표 135억 달러를 웃돌았음. Ambienta V는 25억 유로 이상, YFM Buyout Fund IV는 하드캡 1억8,000만 파운드로 마감해 바이아웃 펀드 자금 모집이 이어짐.",
    "ids": [
     "g9093jc",
-    "gt2tv53"
+    "g1d2f6iq",
+    "g1vfm5sc"
    ]
   },
   {
-   "text": "HPS가 첫 captive CLO 에퀴티 펀드(HPS Strategic CLO Opportunities Fund)를 5억 7,000만 달러 이상으로 최종 클로징함. 약 70억 달러 규모 CLO 발행을 뒷받침할 예정임.",
+   "text": "Blackstone의 BXDC가 Amazon 임대 데이터센터 포트폴리오 과반 지분 인수 자금으로 CMBS 시장에서 약 7억2000만달러 조달을 추진 중이며 Morgan Stanley가 주관함. KKR은 CoCo Ichibanya 운영사를 39.35% 프리미엄 공개매수로 인수 추진함.",
    "ids": [
-    "g1n55jgo",
-    "gxydvol"
+    "g6uxlhd",
+    "g1ez27ro"
    ]
   },
   {
-   "text": "PAG가 PAG Loan Fund VI 등 아시아 사모대출 전략으로 25억 달러를 조달함. 투자자들이 대출 전략을 더 엄격히 검증하는 선별적 환경에서 이뤄진 모금임.",
+   "text": "KIC가 런던에서 제39차 국제금융협의체를 열어 연준 긴축 우려가 과도하다고 진단했으며, HSBC는 미국 국채 비중을 낮추고 유럽 국채를 선호한다고 밝힘. 증안펀드 투자관리위원장에는 강면욱 전 국민연금 CIO가 선임됨.",
    "ids": [
-    "g184lls",
-    "gd1zt2s"
-   ]
-  },
-  {
-   "text": "부동산·인프라 펀드 클로징도 이어짐. Ardian이 리얼에스테이트 플랫폼으로 27억 달러 이상, Invesco Real Estate가 Asia Fund V로 13억5,000만 달러, F2i가 Infrastructure Equity Fund VII 1차 클로징으로 6억 5000만 유로를 모집함.",
-   "ids": [
-    "gueb1ml",
-    "g1m8c8kv",
-    "g9r3dov"
-   ]
-  },
-  {
-   "text": "딜 측면에서는 CVC DIF가 DIF Infrastructure VIII 펀드로 스웨덴 지역난방 Vattenfall Värme 인수에 합의함. PAG는 호주 Aidacare 경영권 지분 인수를 합의했고, Brookfield는 호주 산업용 창고 부지 2곳을 인수·개발하기로 함(합산 가치 1억9,900만 달러).",
-   "ids": [
-    "gfyadxt",
-    "gzlj52w",
-    "g5y2p6c"
+    "g11c6kl",
+    "g1u4s6p",
+    "g1j331hw"
    ]
   }
  ],
- "korea": "국민연금이 프로젝트 펀드를 위탁운용 비중 산정에서 제외해 비중이 98.6%에서 76.8%로 낮아지면서 해외 대체투자 위탁 확대 여지가 커짐. 해외 대체투자 펀드를 소개하는 국내 기관 영업에 우호적인 환경이며, 향후 위탁 집행 일정 확인이 필요함.",
+ "korea": "국민연금이 대체투자 위탁운용 비중 산정 방식을 개선하고 ESG 고려 근거를 대체투자로 넓혀 해외 대체투자 펀드 제안 시 운용 여력과 책임투자 요건을 함께 점검할 필요가 있음. 운용사들의 전주 거점 확보 경쟁에서 보듯 국민연금 위탁운용사 평가에 전주 거점 여부가 반영되고 있음.",
  "refs": {
-  "g5y2p6c": {
-   "t": "Brookfield, 시드니·멜버른 산업용 창고 부지 2곳 인수…합산 가치 1억9,900만 달러",
-   "s": "Institutional Real Estate, Inc.",
-   "u": "https://irei.com/news/brookfield-acquires-two-industrial-warehouse-estates-in-sydney-melbourne-combined-199m-value/",
-   "d": "2026-12-01"
+  "g1044j84": {
+   "t": "Goldman Sachs, Anthropic·Revolut 지분 보유한 62억 달러 규모 성장 펀드 클로징",
+   "s": "Blockonomi",
+   "u": "https://blockonomi.com/goldman-sachs-closes-6-2-billion-growth-fund-with-anthropic-and-revolut-stakes/",
+   "d": "2026-12-02"
   },
-  "g1n55jgo": {
-   "t": "HPS, CLO 기회 펀드 최종 클로징에서 5억 7,000만 달러 이상 모집",
+  "gxysrgg": {
+   "t": "Goldman Sachs, 62억 달러 규모 그로스 에쿼티 펀드 클로징",
+   "s": "citybiz",
+   "u": "https://www.citybiz.co/article/940334/goldman-sachs-closes-6-2-billion-growth-equity-fund/",
+   "d": "2026-12-02"
+  },
+  "grjiady": {
+   "t": "Goldman Sachs, 그로스 에쿼티 펀드로 62억 달러 조성",
+   "s": "TradingView",
+   "u": "https://www.tradingview.com/news/seekingalpha:62b3bdb56094b:0-goldman-sachs-raises-6-2b-for-growth-equity-fund/",
+   "d": "2026-12-02"
+  },
+  "g1diav1k": {
+   "t": "PAG, 최신 아시아 사모대출 펀드로 25억 달러 조성 및 기타 아시아태평양 부동산 소식",
+   "s": "Mingtiandi",
+   "u": "https://www.mingtiandi.com/real-estate/crelist/pag-raises-2-5b-for-latest-asia-private-credit-fund-and-more-apac-real-estate-headlines/",
+   "d": "2026-12-02"
+  },
+  "g3mj1ha": {
+   "t": "Ardian, 역대 최대 규모인 80억 유로의 6세대 사모대출 플랫폼 클로징",
    "s": "Alternative Credit Investor",
-   "u": "https://alternativecreditinvestor.com/2026/12/01/hps-pulls-in-over-570m-for-clo-opps-fund-at-final-close/",
-   "d": "2026-12-01"
+   "u": "https://alternativecreditinvestor.com/2026/12/02/ardian-closes-sixth-generation-private-credit-platform-at-record-e8bn/",
+   "d": "2026-12-02"
   },
-  "gueb1ml": {
-   "t": "News | Ardian, 27억 달러 이상 규모의 리얼 에스테이트 플랫폼 펀드레이징 완료",
-   "s": "CoStar",
-   "u": "https://www.costar.com/article/1495307446/ardian-has-raised-more-than-2-7-billion-for-its-real-estate-platform",
-   "d": "2026-12-01"
+  "g1ez27ro": {
+   "t": "KKR, 공개 매수를 통해 CoCo Ichibanya 운영사 인수 추진",
+   "s": "QSR Media Asia",
+   "u": "https://qsrmedia.asia/legal/news/kkr-acquire-coco-ichibanya-operator-in-take-private-deal",
+   "d": "2026-12-02"
   },
-  "g184lls": {
-   "t": "PAG, 아시아 사모대출 전략을 위해 25억 달러 펀드레이징",
-   "s": "Private Equity Wire",
-   "u": "https://privateequitywire.com/news/pag-raises-2-5bn-for-asia-private-credit-strategy",
-   "d": "2026-12-01"
+  "g6uxlhd": {
+   "t": "[미국 특징주] 블랙스톤, 아마존 데이터센터 인수 자금 CMBS로 조달",
+   "s": "뉴스핌",
+   "u": "https://www.newspim.com/news/view/20261202000802",
+   "d": "2026-12-02"
   },
-  "gzlj52w": {
-   "t": "PAG, 호주 최대 보조공학 서비스 제공업체 Aidacare의 경영권 지분 인수 합의",
-   "s": "PAG Private Equity",
-   "u": "https://www.pag.com/en/pag-agrees-to-acquire-majority-stake-in-aidacare",
-   "d": "2026-12-01"
+  "g1ytn7in": {
+   "t": "Golding, 직접대출 펀드로 1억8,800만 유로 조성",
+   "s": "Wisevoter",
+   "u": "https://wisevoter.com/world/2026/12/02/golding-raises-188m-direct-lending-fund",
+   "d": "2026-12-02"
   },
-  "gfyadxt": {
-   "t": "CVC DIF, 스웨덴 지역난방 사업자 Vattenfall Värme 인수",
-   "s": "Institutional Real Estate, Inc.",
-   "u": "https://irei.com/news/cvc-dif-to-acquire-swedish-district-heating-business-vattenfall-varme/",
-   "d": "2026-12-01"
+  "g1vfm5sc": {
+   "t": "YFM Equity Partners, 역대 최대 바이아웃 펀드 1억8,000만 파운드 하드캡으로 클로징",
+   "s": "TheBusinessDesk.com",
+   "u": "https://www.thebusinessdesk.com/northwest/news/2183822-yfm-equity-partners-closes-largest-buyout-fund-to-date-at-180m-hard-cap",
+   "d": "2026-12-02"
   },
-  "gd1zt2s": {
-   "t": "PAG, 펀드레이징 환경 악화에도 25억 달러 규모 아시아 크레딧 펀드 조성",
-   "s": "Traders Union",
-   "u": "https://tradersunion.com/news/business-wealth/show/4479620-pag-asia-credit-fund-2-5b/",
-   "d": "2026-12-01"
-  },
-  "gxydvol": {
-   "t": "HPS, 첫 전략적 CLO 기회 펀드에 5억7천만 달러 이상 모집",
-   "s": "Pulse 2.0",
-   "u": "https://pulse2.com/hps-raises-over-570-million-for-inaugural-strategic-clo-opportunities-fund/",
-   "d": "2026-11-30"
+  "g1d2f6iq": {
+   "t": "Ambienta, 유럽 '환경 챔피언' 사모마켓 펀드로 25억 유로 이상 조달",
+   "s": "ESG Today",
+   "u": "https://www.esgtoday.com/ambienta-raises-over-e2-5-billion-for-european-sustainable-champions-private-equity-fund/",
+   "d": "2026-12-02"
   },
   "g9093jc": {
    "t": "GTCR, Fund XV 157억 달러로 클로징",
@@ -99,23 +113,23 @@
    "u": "https://peprofessional.com/2026/12/gtcr-closes-fund-xv-at-15-7-billion/",
    "d": "2026-12-01"
   },
-  "g9r3dov": {
-   "t": "이탈리아의 F2i Infrastructure Equity Fund VII, 6억 5000만 유로 규모로 1차 클로징",
-   "s": "Institutional Real Estate, Inc.",
-   "u": "https://irei.com/news/italys-f2i-infrastructure-equity-fund-vii-raises-e650m-in-first-closing/",
-   "d": "2026-12-01"
+  "g1j331hw": {
+   "t": "증안펀드 투자관리위원장에 강면욱 전 국민연금 CIO…실탄은 삼성운용",
+   "s": "뉴스핌",
+   "u": "https://www.newspim.com/news/view/20261202000850",
+   "d": "2026-12-02"
   },
-  "gt2tv53": {
-   "t": "GTCR, 사모펀드 업계 펀드레이징 부진 속 바이아웃 펀드로 157억 달러 조달",
-   "s": "Pensions & Investments",
-   "u": "https://www.pionline.com/alternative-investments/private-equity/pi-gtcr-private-equity-fundraise-november-2026/",
-   "d": "2026-11-30"
+  "g11c6kl": {
+   "t": "“美 긴축 우려 과도”…한국투자공사, 런던서 투자전략 논의 [시그널]",
+   "s": "서울경제",
+   "u": "https://www.sedaily.com/article/20121751",
+   "d": "2026-12-02"
   },
-  "g1m8c8kv": {
-   "t": "Invesco Real Estate, Asia Fund V 총 13억5,000만 달러 약정액으로 클로징",
-   "s": "Institutional Real Estate, Inc.",
-   "u": "https://irei.com/news/invesco-real-estate-closes-asia-fund-v-with-1-35b-in-total-commitments/",
-   "d": "2026-11-30"
+  "g1u4s6p": {
+   "t": "KIC, 글로벌 채권 투자 전략 논의...HSBC “美 연준 ‘빅스텝’ 우려 과도”",
+   "s": "투데이신문",
+   "u": "https://www.ntoday.co.kr/news/articleView.html?idxno=131299",
+   "d": "2026-12-02"
   }
  },
  "droppedSentences": 0

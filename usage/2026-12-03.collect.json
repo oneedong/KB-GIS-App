@@ -3,7 +3,7 @@
  "job": "collect",
  "cost": 1.692894,
  "calls": 125,
- "skipped": 16,
+ "skipped": 50,
  "tokens": {
   "in": 232747,
   "out": 122740,
@@ -13,5 +13,5 @@
  "byModel": {
   "claude-sonnet-5-5": 1.692894
  },
- "updatedAt": "2026-12-02T23:30:14.994Z"
+ "updatedAt": "2026-12-03T03:07:29.313Z"
 }

@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-11-30",
+ "updatedAt": "2026-12-07",
  "via": "claude:claude-sonnet-5-5",
  "days": 14,
  "gps": {
@@ -894,31 +894,6 @@
    "n": 4,
    "asOf": "2026-11-23"
   },
-  "PAG": {
-   "summary": "PAG가 최근 2주간 중국 Evergrande의 자회사 Evergrande Property Services 지분 51%를 약 5억 1,400만 달러에 인수하기로 하며 중국 부동산 딜에서 가시적 움직임을 보였음. 또한 PAG Infrastructure가 호주 Akaysha Energy 인수를 추진 중이며, 신임 재생에너지 인프라 헤드 Charlie Reid의 첫 대형 거래로 규모가 30억 달러 이상으로 보도됨. 같은 기간 펀드레이징 기록은 없었음.",
-   "points": [
-    {
-     "text": "Evergrande 붕괴 이후 채권자에게 드문 회수 사례로 평가되며, PAG가 경영권 지분을 확보하는 구조임.",
-     "ids": [
-      "g1t2njo5"
-     ]
-    },
-    {
-     "text": "PAG Infrastructure가 호주 최대 규모로 알려진 Akaysha Energy 지분 인수를 추진 중이며 거래 규모는 30억 달러 이상임.",
-     "ids": [
-      "g7ct70u"
-     ]
-    },
-    {
-     "text": "신임 재생에너지 인프라 헤드 Charlie Reid가 입사 4개월 만에 첫 대형 거래를 주도하고 있음.",
-     "ids": [
-      "g7ct70u"
-     ]
-    }
-   ],
-   "n": 4,
-   "asOf": "2026-11-03"
-  },
   "Campbell Lutyens": {
    "summary": "Lazard가 Campbell Lutyens 인수를 완료하고 사모자본 자문 사업 Lazard CL을 출범시킴. 인수 완료와 함께 Campbell Lutyens 경영진 개편이 보도되었으며, 최근 2주간 별도의 펀드레이징·딜 기록은 없음.",
    "points": [
@@ -1448,18 +1423,6 @@
    "s": "AFR",
    "u": "https://www.afr.com/street-talk/apac-investors-pile-into-advent-international-s-38b-flagship-fund-20261028-p619dp",
    "d": "2026-10-28"
-  },
-  "g1t2njo5": {
-   "t": "사모펀드 운용사 PAG, 채권자들의 드문 승리 속 헝다물업 지분 51% 인수",
-   "s": "streamlinefeed.co.ke",
-   "u": "https://streamlinefeed.co.ke/news/private-equity-firm-pag-to-acquire-51-of-evergrande-services-arm-in-rare-creditor-win",
-   "d": "2026-10-30"
-  },
-  "g7ct70u": {
-   "t": "PAG Infrastructure, 30억 달러 이상의 Akaysha Energy 인수 건 성사",
-   "s": "AFR",
-   "u": "https://www.afr.com/street-talk/pag-infrastructure-gets-a-good-reid-on-3b-plus-akaysha-energy-20261025-p618dl",
-   "d": "2026-10-25"
   },
   "g1pewfu6": {
    "t": "Castrol Stonepeak: 대담한 100억 달러 딜이자 bp의 현명한 승리",

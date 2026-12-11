@@ -1,135 +1,121 @@
 {
- "date": "2026-12-03",
- "generatedAt": "2026-12-02T21:12:07.086Z",
+ "date": "2026-12-12",
+ "generatedAt": "2026-12-11T22:28:52.124Z",
  "via": "claude:claude-sonnet-5-5",
  "hours": 30,
- "headline": "Goldman·Ardian 등 대형 펀드 클로징 잇따라, 사모대출·성장주 자금 몰림",
+ "headline": "AI 데이터센터 거래 차질 속 PEF·직접대출 펀드 대형 마감 지속",
  "points": [
   {
-   "text": "Goldman Sachs가 West Street Growth Equity Partners II를 62억 달러로 최종 클로징했으며, 1호 펀드(52억 달러)보다 약 19% 큼. Anthropic, Revolut 지분을 보유하고 3~4년간 약 40건을 투자할 계획이며 자본의 70%는 미주 대상임.",
+   "text": "Blue Owl이 Stack Infrastructure 데이터센터 매각(최대 250억달러)을 보류함. 인수 희망자와 밸류에이션 합의에 실패했다는 Bloomberg 보도이며 대형 데이터센터 금융거래 차질이 이어지고 있음.",
    "ids": [
-    "g1044j84",
-    "gxysrgg",
-    "grjiady"
+    "g1abahpe",
+    "g1p0boue",
+    "glaftp3"
    ]
   },
   {
-   "text": "Ardian이 역대 최대 사모대출 플랫폼 APC VI를 약 80억 유로로 클로징했으며, 북미 투자자 참여가 늘었음. PAG는 6호 아시아 대출 펀드로 25억 달러를 조성했고 Golding은 시니어 직접대출 II 1차 클로징에서 1억8,800만 유로를 모음.",
+   "text": "한편 Blackstone·Apollo·Blue Owl 등은 AI 인프라 금융을 확대 중임. Blackstone의 AI 투자는 운용자산의 7%, Apollo는 SpaceX에 GPU 금융 400억달러를 제공함.",
    "ids": [
-    "g3mj1ha",
-    "g1diav1k",
-    "g1ytn7in"
+    "gesu7yv"
    ]
   },
   {
-   "text": "GTCR가 Fund XV를 약 157억 달러로 클로징해 목표 135억 달러를 웃돌았음. Ambienta V는 25억 유로 이상, YFM Buyout Fund IV는 하드캡 1억8,000만 파운드로 마감해 바이아웃 펀드 자금 모집이 이어짐.",
+   "text": "사모대출 펀드 마감이 이어짐. Benefit Street Partners(BSP)가 3호 시니어 시큐어드 다이렉트 랜딩 펀드를 25억달러로 마감했고, Ares는 고금리가 구조적 특징일 수 있어 직접대출을 재고할 필요가 있다고 분석함.",
    "ids": [
-    "g9093jc",
-    "g1d2f6iq",
-    "g1vfm5sc"
+    "g19adju2",
+    "guyyun2",
+    "grpcius"
    ]
   },
   {
-   "text": "Blackstone의 BXDC가 Amazon 임대 데이터센터 포트폴리오 과반 지분 인수 자금으로 CMBS 시장에서 약 7억2000만달러 조달을 추진 중이며 Morgan Stanley가 주관함. KKR은 CoCo Ichibanya 운영사를 39.35% 프리미엄 공개매수로 인수 추진함.",
+   "text": "PEF 펀드는 목표 초과 마감이 다수임. TJC Resolute Fund VII는 목표 85억달러를 웃도는 109억달러, Reverence Capital PE Fund IV는 목표 27억5천만달러를 넘어 하드캡 40억달러로 마감함. Goldman Sachs도 West Street Growth Equity Partners II를 62억달러로 마감함.",
    "ids": [
-    "g6uxlhd",
-    "g1ez27ro"
+    "gyuqpug",
+    "g15li1cj",
+    "goiyvu4"
    ]
   },
   {
-   "text": "KIC가 런던에서 제39차 국제금융협의체를 열어 연준 긴축 우려가 과도하다고 진단했으며, HSBC는 미국 국채 비중을 낮추고 유럽 국채를 선호한다고 밝힘. 증안펀드 투자관리위원장에는 강면욱 전 국민연금 CIO가 선임됨.",
+   "text": "TPG Real Estate 계열 신설 법인이 Chiron Real Estate의 외래 의료시설 179곳과 메자닌 대출 2건을 최대 12억달러에 인수하는 계약을 체결함. Ares는 Vestas로부터 Copenhagen Infrastructure Partners 지분 2.5%를 인수함.",
    "ids": [
-    "g11c6kl",
-    "g1u4s6p",
-    "g1j331hw"
+    "gmuz3c9",
+    "g1lt5vol"
    ]
   }
  ],
- "korea": "국민연금이 대체투자 위탁운용 비중 산정 방식을 개선하고 ESG 고려 근거를 대체투자로 넓혀 해외 대체투자 펀드 제안 시 운용 여력과 책임투자 요건을 함께 점검할 필요가 있음. 운용사들의 전주 거점 확보 경쟁에서 보듯 국민연금 위탁운용사 평가에 전주 거점 여부가 반영되고 있음.",
+ "korea": "키움투자자산운용이 맨해튼 오피스 대출펀드 5억5000만달러를 만기 전 전액 회수했고 보험사·중앙회·공적 기금 등 국내 기관이 참여한 펀드였음. KKR은 한국 증시의 지배구조 개선 매력을 평가하면서도 반도체 쏠림을 경계했고, KIC 해외 협력사 설문에서는 지방이전 시 방문 축소 응답이 94.7%로 나와 공동투자·딜 소싱 영향이 변수로 거론됨.",
  "refs": {
-  "g1044j84": {
-   "t": "Goldman Sachs, Anthropic·Revolut 지분 보유한 62억 달러 규모 성장 펀드 클로징",
-   "s": "Blockonomi",
-   "u": "https://blockonomi.com/goldman-sachs-closes-6-2-billion-growth-fund-with-anthropic-and-revolut-stakes/",
-   "d": "2026-12-02"
-  },
-  "gxysrgg": {
-   "t": "Goldman Sachs, 62억 달러 규모 그로스 에쿼티 펀드 클로징",
-   "s": "citybiz",
-   "u": "https://www.citybiz.co/article/940334/goldman-sachs-closes-6-2-billion-growth-equity-fund/",
-   "d": "2026-12-02"
-  },
-  "grjiady": {
-   "t": "Goldman Sachs, 그로스 에쿼티 펀드로 62억 달러 조성",
-   "s": "TradingView",
-   "u": "https://www.tradingview.com/news/seekingalpha:62b3bdb56094b:0-goldman-sachs-raises-6-2b-for-growth-equity-fund/",
-   "d": "2026-12-02"
-  },
-  "g1diav1k": {
-   "t": "PAG, 최신 아시아 사모대출 펀드로 25억 달러 조성 및 기타 아시아태평양 부동산 소식",
-   "s": "Mingtiandi",
-   "u": "https://www.mingtiandi.com/real-estate/crelist/pag-raises-2-5b-for-latest-asia-private-credit-fund-and-more-apac-real-estate-headlines/",
-   "d": "2026-12-02"
-  },
-  "g3mj1ha": {
-   "t": "Ardian, 역대 최대 규모인 80억 유로의 6세대 사모대출 플랫폼 클로징",
+  "grpcius": {
+   "t": "Ares, 고금리 환경이 직접대출에 시사하는 바 분석",
    "s": "Alternative Credit Investor",
-   "u": "https://alternativecreditinvestor.com/2026/12/02/ardian-closes-sixth-generation-private-credit-platform-at-record-e8bn/",
-   "d": "2026-12-02"
+   "u": "https://alternativecreditinvestor.com/2026/12/11/ares-higher-rate-regime-has-implications-for-direct-lending/",
+   "d": "2026-12-11"
   },
-  "g1ez27ro": {
-   "t": "KKR, 공개 매수를 통해 CoCo Ichibanya 운영사 인수 추진",
-   "s": "QSR Media Asia",
-   "u": "https://qsrmedia.asia/legal/news/kkr-acquire-coco-ichibanya-operator-in-take-private-deal",
-   "d": "2026-12-02"
-  },
-  "g6uxlhd": {
-   "t": "[미국 특징주] 블랙스톤, 아마존 데이터센터 인수 자금 CMBS로 조달",
-   "s": "뉴스핌",
-   "u": "https://www.newspim.com/news/view/20261202000802",
-   "d": "2026-12-02"
-  },
-  "g1ytn7in": {
-   "t": "Golding, 직접대출 펀드로 1억8,800만 유로 조성",
+  "gmuz3c9": {
+   "t": "Chiron Real Estate, 외래 의료시설 179곳을 TPG 계열 법인에 최대 12억 달러에 매각",
    "s": "Wisevoter",
-   "u": "https://wisevoter.com/world/2026/12/02/golding-raises-188m-direct-lending-fund",
-   "d": "2026-12-02"
+   "u": "https://wisevoter.com/world/us/2026/12/11/chiron-sells-outpatient-medical-portfolio-tpg",
+   "d": "2026-12-11"
   },
-  "g1vfm5sc": {
-   "t": "YFM Equity Partners, 역대 최대 바이아웃 펀드 1억8,000만 파운드 하드캡으로 클로징",
-   "s": "TheBusinessDesk.com",
-   "u": "https://www.thebusinessdesk.com/northwest/news/2183822-yfm-equity-partners-closes-largest-buyout-fund-to-date-at-180m-hard-cap",
-   "d": "2026-12-02"
+  "goiyvu4": {
+   "t": "Goldman Sachs, 62억 달러 규모 그로스 에쿼티 펀드 마감…Anthropic·Databricks 지분 보유",
+   "s": "Wisevoter",
+   "u": "https://wisevoter.com/world/2026/12/11/goldman-sachs-closes-6-2-billion-growth-equity-fund",
+   "d": "2026-12-11"
   },
-  "g1d2f6iq": {
-   "t": "Ambienta, 유럽 '환경 챔피언' 사모마켓 펀드로 25억 유로 이상 조달",
-   "s": "ESG Today",
-   "u": "https://www.esgtoday.com/ambienta-raises-over-e2-5-billion-for-european-sustainable-champions-private-equity-fund/",
-   "d": "2026-12-02"
+  "g1abahpe": {
+   "t": "블루아울(Blue Owl), 250억달러 규모 데이터센터 매각 보류…AI 인프라 투자시장 긴장",
+   "s": "제민일보",
+   "u": "https://www.jemin.com/news/articleView.html?idxno=851249",
+   "d": "2026-12-10"
   },
-  "g9093jc": {
-   "t": "GTCR, Fund XV 157억 달러로 클로징",
-   "s": "Private Equity Professional",
-   "u": "https://peprofessional.com/2026/12/gtcr-closes-fund-xv-at-15-7-billion/",
-   "d": "2026-12-01"
+  "g1lt5vol": {
+   "t": "Ares, Copenhagen Infrastructure 지분 2.5% 인수",
+   "s": "Briefs Finance",
+   "u": "https://www.briefs.co/news/ares-takes-2-5-stake-in-copenhagen-infrastructure-partners-o/",
+   "d": "2026-12-10"
   },
-  "g1j331hw": {
-   "t": "증안펀드 투자관리위원장에 강면욱 전 국민연금 CIO…실탄은 삼성운용",
-   "s": "뉴스핌",
-   "u": "https://www.newspim.com/news/view/20261202000850",
-   "d": "2026-12-02"
+  "gesu7yv": {
+   "t": "Blackstone, Apollo, Blue Owl, AI용 사모대출 금융 확대",
+   "s": "Beinsure",
+   "u": "https://beinsure.com/news/blackstone-apollo-and-blue-owl-expand-private-credit-financing-for-ai/",
+   "d": "2026-12-10"
   },
-  "g11c6kl": {
-   "t": "“美 긴축 우려 과도”…한국투자공사, 런던서 투자전략 논의 [시그널]",
-   "s": "서울경제",
-   "u": "https://www.sedaily.com/article/20121751",
-   "d": "2026-12-02"
+  "g15li1cj": {
+   "t": "Reverence Capital Partners, 목표액 27억5천만 달러 웃도는 40억 달러 규모 PEF 클로징",
+   "s": "Pulse 2.0",
+   "u": "https://pulse2.com/reverence-capital-partners-closes-4-billion-private-equity-fund-above-2-75-billion-target/",
+   "d": "2026-12-11"
   },
-  "g1u4s6p": {
-   "t": "KIC, 글로벌 채권 투자 전략 논의...HSBC “美 연준 ‘빅스텝’ 우려 과도”",
-   "s": "투데이신문",
-   "u": "https://www.ntoday.co.kr/news/articleView.html?idxno=131299",
-   "d": "2026-12-02"
+  "gyuqpug": {
+   "t": "TJC, 중형 바이아웃 PEF 'Resolute Fund VII' 목표액 85억 달러 웃도는 109억 달러로 클로징",
+   "s": "Pulse 2.0",
+   "u": "https://pulse2.com/tjc-closes-10-9-billion-resolute-fund-vii-above-8-5-billion-target-for-middle-market-private-equity-investments/",
+   "d": "2026-12-11"
+  },
+  "g19adju2": {
+   "t": "BSP, 25억 달러 규모의 세 번째 시니어 시큐어드 다이렉트 랜딩 펀드레이징 완료",
+   "s": "Alternatives Watch",
+   "u": "https://www.alternativeswatch.com/2026/12/10/benefit-street-partners-close-senior-secured-opportunities-fund-iii/",
+   "d": "2026-12-10"
+  },
+  "guyyun2": {
+   "t": "BSP, 세 번째 선순위 다이렉트 렌딩 펀드로 25억 달러 유치",
+   "s": "Alternative Credit Investor",
+   "u": "https://alternativecreditinvestor.com/2026/12/10/bsp-pulls-in-2-5bn-for-third-senior-direct-lending-fund/",
+   "d": "2026-12-10"
+  },
+  "glaftp3": {
+   "t": "Blue Owl, 250억 달러 규모 Stack 데이터센터 매각 중단 보도 등 APAC 부동산 주요 소식",
+   "s": "Mingtiandi",
+   "u": "https://www.mingtiandi.com/real-estate/crelist/roundup-blue-owl-said-to-pause-25b-sale-of-stack/",
+   "d": "2026-12-11"
+  },
+  "g1p0boue": {
+   "t": "Blue Owl, 250억 달러 규모 데이터센터 매각 보류",
+   "s": "Private Equity Wire",
+   "u": "https://privateequitywire.com/news/blue-owl-shelves-25bn-data-centre-sale",
+   "d": "2026-12-11"
   }
  },
  "droppedSentences": 0

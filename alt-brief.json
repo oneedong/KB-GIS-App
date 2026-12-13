@@ -1,47 +1,49 @@
 {
- "date": "2026-12-13",
- "generatedAt": "2026-12-12T21:01:29.880Z",
+ "date": "2026-12-14",
+ "generatedAt": "2026-12-13T21:25:56.764Z",
  "via": "claude:claude-sonnet-5-5",
- "hours": 30,
- "headline": "TPG의 대형 부동산 딜과 사모대출 환매 압력 완화, 대체투자 자금 흐름 재편",
+ "hours": 72,
+ "headline": "AI 인프라 대형 거래 차질 속 대형 PEF 펀드 마감 잇따르고, KIC 지방이전 논란 부각",
  "points": [
   {
-   "text": "TPG Real Estate가 Chiron Real Estate의 외래 의료시설 179곳과 메자닌 대출 2건을 최대 12억 달러에 인수하는 확정 계약을 체결했고, TPG는 휴스턴 Hess Tower도 2억 2,430만 달러에 인수함.",
+   "text": "Blue Owl이 최대 250억달러 규모 Stack Infrastructure 데이터센터 매각을 보류함. 인수 희망자와 밸류에이션 합의에 실패한 것으로 전해져 AI 인프라 대형 금융거래 차질이 이어짐.",
    "ids": [
-    "gmuz3c9",
-    "gl6xeoe",
-    "gfkkvfh"
+    "g1abahpe",
+    "g1p0boue",
+    "glaftp3"
    ]
   },
   {
-   "text": "Morgan Stanley의 North Haven Private Income Fund 환매 요청이 4분기 보유자산의 약 9.1%로 3분기 11.4%에서 약 20% 감소해 준유동성 사모대출 상품의 불안이 완화될 조짐을 보임.",
+   "text": "TJC가 Resolute Fund VII를 목표 85억 달러를 웃도는 109억 달러로 마감함. Reverence Capital Partners는 PE Opportunities Fund IV를 목표 27억5천만 달러 대비 하드캡 40억 달러로 마감함.",
    "ids": [
-    "g99j6gt",
-    "g3h3fiz"
+    "gyuqpug",
+    "g15li1cj",
+    "g1heivmi"
    ]
   },
   {
-   "text": "Goldman Sachs와 이스라엘 Phoenix Financial이 전략적 파트너십을 맺어 Phoenix가 4억 달러 이상이 아닌 40억 달러 이상의 고객·기업 자산을 해외 사모대출에 투입할 예정임. 반면 Jim Chanos는 사모펀드 운용사 공매도 입장을 밝히며 사모대출 밸류에이션 우려를 제기함.",
+   "text": "Goldman Sachs가 West Street Growth Equity Partners II를 62억 달러로 마감함. Capital Group과 KKR은 사모주식·사모대출·실물자산을 묶은 멀티에셋 인터벌 펀드 Private Markets+의 SEC 등록신청서를 제출함.",
    "ids": [
-    "ghiikdq",
-    "gemhy48"
-   ]
-  },
-  {
-   "text": "Capital Group과 KKR이 사모주식·사모대출·실물자산을 결합한 멀티에셋 인터벌 펀드 Capital Group KKR Private Markets+의 SEC 등록서류를 제출했으며 2027년 여름까지 미국 출시를 예상함.",
-   "ids": [
+    "goiyvu4",
     "gabgpj2"
    ]
   },
   {
-   "text": "Reverence Capital Partners가 PE Opportunities Fund IV를 목표액 27억5천만 달러를 넘는 40억 달러 하드캡으로 클로징했고, Clearlake Capital은 골프장 운영사 Troon을 20억 달러 가까이에 인수하기로 함.",
+   "text": "TPG Real Estate 지원 법인이 Chiron Real Estate의 외래 의료시설 179곳과 메자닌 대출 2건을 최대 12억 달러에 인수하기로 함. TPG는 휴스턴 Hess Tower도 2억2,430만 달러에 매입함.",
    "ids": [
-    "g15li1cj",
-    "g1sedibk"
+    "gmuz3c9",
+    "gfkkvfh"
+   ]
+  },
+  {
+   "text": "KKR은 2027년 전망에서 신용 분산 확대에 대비해 실물자산 등 담보 기반 현금흐름 보유를 강조함. KKR은 아시아 에너지 투자 수요가 AI를 넘어 발전·전력망·저장으로 확대된다고 전망함.",
+   "ids": [
+    "gx0wf2b",
+    "g5rcsmu"
    ]
   }
  ],
- "korea": "국내 기관투자자는 사모대출 환매 압력 완화 조짐과 Goldman Sachs·Phoenix 같은 기관 간 사모대출 제휴 확대를 참고해 해외 사모대출 및 인프라 펀드 제안을 점검할 만함. 한국투자증권의 PE담당 신설은 국내 증권사의 PE 투자 역량 강화 흐름을 보여줌.",
+ "korea": "키움투자자산운용이 맨해튼 오피스 대출펀드 5억5000만달러를 만기 전 전액 회수해 국내 기관의 해외 선순위 대출 성과를 확인함. KIC 지방이전은 해외 협력사 94.7%가 방문 축소를 밝혀 공동투자·딜 소싱 네트워크 위축 우려가 제기됨.",
  "refs": {
   "gfkkvfh": {
    "t": "TPG, 오피스 거래를 통해 휴스턴 소재 Hess Tower를 2억 2,430만 달러에 인수",
@@ -55,17 +57,23 @@
    "u": "https://hedgeco.net/news/12/2026/capital-group-and-kkr-file-for-private-markets-a-multi-asset-interval-fund-combining-private-equity-private-credit-and-real-assets.html",
    "d": "2026-12-11"
   },
-  "gl6xeoe": {
-   "t": "TPG Real Estate, Chiron Real Estate의 메자닌 대출 480만 달러어치 인수 확정 계약 체결",
-   "s": "www.marketscreener.com",
-   "u": "https://www.marketscreener.com/news/tpg-real-estate-entered-into-definitive-agreement-to-acquire-4-8-million-of-mezzanine-loans-from-ch-ce7850d8d081f726",
-   "d": "2026-12-11"
-  },
   "gmuz3c9": {
    "t": "Chiron Real Estate, 외래 의료시설 179곳을 TPG 계열 법인에 최대 12억 달러에 매각",
    "s": "Wisevoter",
    "u": "https://wisevoter.com/world/us/2026/12/11/chiron-sells-outpatient-medical-portfolio-tpg",
    "d": "2026-12-11"
+  },
+  "goiyvu4": {
+   "t": "Goldman Sachs, 62억 달러 규모 그로스 에쿼티 펀드 마감…Anthropic·Databricks 지분 보유",
+   "s": "Wisevoter",
+   "u": "https://wisevoter.com/world/2026/12/11/goldman-sachs-closes-6-2-billion-growth-equity-fund",
+   "d": "2026-12-11"
+  },
+  "g1abahpe": {
+   "t": "블루아울(Blue Owl), 250억달러 규모 데이터센터 매각 보류…AI 인프라 투자시장 긴장",
+   "s": "제민일보",
+   "u": "https://www.jemin.com/news/articleView.html?idxno=851249",
+   "d": "2026-12-10"
   },
   "g15li1cj": {
    "t": "Reverence Capital Partners, 목표액 27억5천만 달러 웃도는 40억 달러 규모 PEF 클로징",
@@ -73,34 +81,40 @@
    "u": "https://pulse2.com/reverence-capital-partners-closes-4-billion-private-equity-fund-above-2-75-billion-target/",
    "d": "2026-12-11"
   },
-  "g1sedibk": {
-   "t": "Clearlake Capital, 골프장 운영사 Troon을 20억 달러 가까이에 인수한다",
-   "s": "재경일보",
-   "u": "https://news.jkn.co.kr/editions/english/post/1160295",
-   "d": "2026-12-12"
-  },
-  "ghiikdq": {
-   "t": "Goldman Sachs, 이스라엘 Phoenix와 40억 달러 규모 사모대출 파트너십 구축",
-   "s": "https://www.connectmoney.com/",
-   "u": "https://www.connectmoney.com/stories/goldman-sachs-israels-phoenix-form-4b-private-credit-partnership/",
+  "gyuqpug": {
+   "t": "TJC, 중형 바이아웃 PEF 'Resolute Fund VII' 목표액 85억 달러 웃도는 109억 달러로 클로징",
+   "s": "Pulse 2.0",
+   "u": "https://pulse2.com/tjc-closes-10-9-billion-resolute-fund-vii-above-8-5-billion-target-for-middle-market-private-equity-investments/",
    "d": "2026-12-11"
   },
-  "gemhy48": {
-   "t": "공매도 투자자 Jim Chanos \"사모펀드 운용사는 공매도, 주식시장은 롱\"",
-   "s": "Wisevoter",
-   "u": "https://wisevoter.com/world/us/2026/12/11/jim-chanos-short-private-equity",
+  "g1heivmi": {
+   "t": "Reverence Capital, 4호 PEF로 40억 달러 조성",
+   "s": "Securities.io",
+   "u": "https://www.securities.io/reverence-capital-raises-4-billion-for-fourth-private-equity-fund/",
    "d": "2026-12-11"
   },
-  "g3h3fiz": {
-   "t": "Morgan Stanley 사모대출 펀드, 4분기 환매 요청 20% 감소…투자자 불안 진정 신호",
-   "s": "BigGo Finance",
-   "u": "https://finance.biggo.com/news/d71ce4bd-1ff4-43d4-bcd2-9f31d2217bf3",
+  "g5rcsmu": {
+   "t": "KKR, 아시아 에너지 투자 붐이 AI를 넘어 1조 달러를 상회할 것으로 전망",
+   "s": "DealStreetAsia",
+   "u": "https://www.dealstreetasia.com/stories/kkr-asia-energy-investment-boom-503821",
+   "d": "2026-12-13"
+  },
+  "gx0wf2b": {
+   "t": "KKR, 2027년 전망서 실물자산에 '강력 추천' 의견",
+   "s": "Alternative Credit Investor",
+   "u": "https://alternativecreditinvestor.com/2026/12/11/kkr-pounding-the-table-on-real-assets-in-2027-outlook/",
    "d": "2026-12-11"
   },
-  "g99j6gt": {
-   "t": "사모대출 환매 우려 진정 조짐…Morgan Stanley 펀드 환매 요청 20% 감소",
-   "s": "Benzinga",
-   "u": "https://www.benzinga.com/markets/private-markets/26/12/64086089/private-credit-redemption-fears-may-be-cooling-as-morgan-stanley-fund-sees-20-drop-in-requests",
+  "glaftp3": {
+   "t": "Blue Owl, 250억 달러 규모 Stack 데이터센터 매각 중단 보도 등 APAC 부동산 주요 소식",
+   "s": "Mingtiandi",
+   "u": "https://www.mingtiandi.com/real-estate/crelist/roundup-blue-owl-said-to-pause-25b-sale-of-stack/",
+   "d": "2026-12-11"
+  },
+  "g1p0boue": {
+   "t": "Blue Owl, 250억 달러 규모 데이터센터 매각 보류",
+   "s": "Private Equity Wire",
+   "u": "https://privateequitywire.com/news/blue-owl-shelves-25bn-data-centre-sale",
    "d": "2026-12-11"
   }
  },

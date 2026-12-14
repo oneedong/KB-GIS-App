@@ -1,0 +1,17 @@
+{
+ "day": "2026-12-14",
+ "job": "gp",
+ "cost": 0.17778,
+ "calls": 30,
+ "skipped": 0,
+ "tokens": {
+  "in": 83380,
+  "out": 18880,
+  "cacheRead": 0,
+  "cacheWrite": 0
+ },
+ "byModel": {
+  "claude-sonnet-5-5": 0.17778
+ },
+ "updatedAt": "2026-12-14T09:42:31.213Z"
+}

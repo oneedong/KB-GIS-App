@@ -1,121 +1,114 @@
 {
- "date": "2026-12-14",
- "generatedAt": "2026-12-13T21:25:56.764Z",
+ "date": "2026-12-15",
+ "generatedAt": "2026-12-14T23:31:30.814Z",
  "via": "claude:claude-sonnet-5-5",
- "hours": 72,
- "headline": "AI 인프라 대형 거래 차질 속 대형 PEF 펀드 마감 잇따르고, KIC 지방이전 논란 부각",
+ "hours": 30,
+ "headline": "대형 인프라·세컨더리 펀드 자금은 몰리나 아시아 바이아웃은 부진, 국내 연기금은 데이터센터 출자",
  "points": [
   {
-   "text": "Blue Owl이 최대 250억달러 규모 Stack Infrastructure 데이터센터 매각을 보류함. 인수 희망자와 밸류에이션 합의에 실패한 것으로 전해져 AI 인프라 대형 금융거래 차질이 이어짐.",
+   "text": "국민연금·KIC가 I Squared Capital의 엣지 데이터센터 중심 블라인드풀 인프라 펀드에 1조 원 가까이 출자함. 국민연금·교직원공제회는 삼성전자 반도체 공장에 산업용 가스를 공급하는 AirFirst 전용 펀드에 합산 약 5,900억 원을 투자함.",
    "ids": [
-    "g1abahpe",
-    "g1p0boue",
-    "glaftp3"
+    "g1i2wadr",
+    "g1nrypf3",
+    "g1gub2g"
    ]
   },
   {
-   "text": "TJC가 Resolute Fund VII를 목표 85억 달러를 웃도는 109억 달러로 마감함. Reverence Capital Partners는 PE Opportunities Fund IV를 목표 27억5천만 달러 대비 하드캡 40억 달러로 마감함.",
+   "text": "Pantheon이 Pantheon Global Infrastructure Fund V 등으로 101억 달러를 모집해 사상 최대 인프라 세컨더리 펀드를 기록함. TJC는 Resolute Fund VII를 목표 85억 달러 초과인 109억 달러로 마감함.",
    "ids": [
-    "gyuqpug",
-    "g15li1cj",
-    "g1heivmi"
+    "g117thr5",
+    "gbfpf3m"
    ]
   },
   {
-   "text": "Goldman Sachs가 West Street Growth Equity Partners II를 62억 달러로 마감함. Capital Group과 KKR은 사모주식·사모대출·실물자산을 묶은 멀티에셋 인터벌 펀드 Private Markets+의 SEC 등록신청서를 제출함.",
+   "text": "I Squared Fund IV는 180억 달러를 넘어 목표를 초과했음. Brookfield Asset Management는 AI 전력 수요 증가 속에 사상 최대 인프라 펀드를 추진함.",
    "ids": [
-    "goiyvu4",
-    "gabgpj2"
+    "g1acwv4f",
+    "gb4yb9g"
    ]
   },
   {
-   "text": "TPG Real Estate 지원 법인이 Chiron Real Estate의 외래 의료시설 179곳과 메자닌 대출 2건을 최대 12억 달러에 인수하기로 함. TPG는 휴스턴 Hess Tower도 2억2,430만 달러에 매입함.",
+   "text": "Hillhouse는 바이아웃 펀드 1차 클로징에서 약 25억 달러를 모았으며 하드캡 70억 달러에 크게 못 미침. 외부 투자자 약 15억 달러와 GP 출자 10억 달러로 구성되어 아시아 운용사의 펀드레이징 환경이 어려움을 보여줌.",
    "ids": [
-    "gmuz3c9",
-    "gfkkvfh"
+    "g10ck44s",
+    "grm1kt"
    ]
   },
   {
-   "text": "KKR은 2027년 전망에서 신용 분산 확대에 대비해 실물자산 등 담보 기반 현금흐름 보유를 강조함. KKR은 아시아 에너지 투자 수요가 AI를 넘어 발전·전력망·저장으로 확대된다고 전망함.",
+   "text": "Blackstone Digital Infrastructure Trust가 Amazon JAN 캠퍼스 4개 동을 약 14억 달러에 인수함. 신용평가사 2곳은 이 포트폴리오를 매입가보다 낮게 평가해 밸류에이션 논란이 있음.",
    "ids": [
-    "gx0wf2b",
-    "g5rcsmu"
+    "gr1bylu",
+    "g1b89oh1"
    ]
   }
  ],
- "korea": "키움투자자산운용이 맨해튼 오피스 대출펀드 5억5000만달러를 만기 전 전액 회수해 국내 기관의 해외 선순위 대출 성과를 확인함. KIC 지방이전은 해외 협력사 94.7%가 방문 축소를 밝혀 공동투자·딜 소싱 네트워크 위축 우려가 제기됨.",
+ "korea": "국민연금·KIC가 I Squared 엣지 데이터센터 펀드에 1조 원 가까이, 국민연금·교직원공제회가 AirFirst 펀드에 약 5,900억 원을 출자해 인프라 선호가 뚜렷함. 삼천리자산운용 SCM 대출 약 1조 원 전액 회수는 해외 에너지 인프라 대출 투자의 회수 사례로 참고할 만함.",
  "refs": {
-  "gfkkvfh": {
-   "t": "TPG, 오피스 거래를 통해 휴스턴 소재 Hess Tower를 2억 2,430만 달러에 인수",
-   "s": "Wisevoter",
-   "u": "https://wisevoter.com/world/us/tx/houston/2026/12/12/tpg-buys-houston-hess-tower-office-deal",
-   "d": "2026-12-12"
+  "g1gub2g": {
+   "t": "[단독] 국민연금·교직원공제회, 5,900억 원 베팅… 삼성 공급망 내 Airfirst는 '국내 보유' 유지",
+   "s": "머니투데이",
+   "u": "https://www.mt.co.kr/en/stock/2026/12/14/2026121415350288634",
+   "d": "2026-12-14"
   },
-  "gabgpj2": {
-   "t": "Capital Group과 KKR, 사모주식·사모대출·실물자산 결합한 멀티에셋 인터벌 펀드 'Private Markets+' 출시 신청",
-   "s": "HedgeCo.Net",
-   "u": "https://hedgeco.net/news/12/2026/capital-group-and-kkr-file-for-private-markets-a-multi-asset-interval-fund-combining-private-equity-private-credit-and-real-assets.html",
-   "d": "2026-12-11"
+  "g117thr5": {
+   "t": "Pantheon, 인프라 세컨더리 펀드 사상 최대 101억 달러 모집",
+   "s": "https://www.connectmoney.com/",
+   "u": "https://www.connectmoney.com/stories/pantheon-raises-record-10-1b-for-infrastructure-secondaries/",
+   "d": "2026-12-14"
   },
-  "gmuz3c9": {
-   "t": "Chiron Real Estate, 외래 의료시설 179곳을 TPG 계열 법인에 최대 12억 달러에 매각",
-   "s": "Wisevoter",
-   "u": "https://wisevoter.com/world/us/2026/12/11/chiron-sells-outpatient-medical-portfolio-tpg",
-   "d": "2026-12-11"
+  "gr1bylu": {
+   "t": "Blackstone Digital Infrastructure Trust, Amazon JAN 캠퍼스 건물 4개 동을 약 14억 달러에 인수",
+   "s": "Crypto Briefing",
+   "u": "https://cryptobriefing.com/blackstone-bxdc-amazon-jan-campus-deal/",
+   "d": "2026-12-14"
   },
-  "goiyvu4": {
-   "t": "Goldman Sachs, 62억 달러 규모 그로스 에쿼티 펀드 마감…Anthropic·Databricks 지분 보유",
-   "s": "Wisevoter",
-   "u": "https://wisevoter.com/world/2026/12/11/goldman-sachs-closes-6-2-billion-growth-equity-fund",
-   "d": "2026-12-11"
+  "g10ck44s": {
+   "t": "Hillhouse, 바이아웃 펀드로 25억 달러 모집…목표 상한 크게 밑돌아",
+   "s": "Bloomberg.com",
+   "u": "https://www.bloomberg.com/news/articles/2026-12-14/hillhouse-raises-2-5-billion-for-buyout-fund-well-below-cap",
+   "d": "2026-12-14"
   },
-  "g1abahpe": {
-   "t": "블루아울(Blue Owl), 250억달러 규모 데이터센터 매각 보류…AI 인프라 투자시장 긴장",
-   "s": "제민일보",
-   "u": "https://www.jemin.com/news/articleView.html?idxno=851249",
-   "d": "2026-12-10"
-  },
-  "g15li1cj": {
-   "t": "Reverence Capital Partners, 목표액 27억5천만 달러 웃도는 40억 달러 규모 PEF 클로징",
-   "s": "Pulse 2.0",
-   "u": "https://pulse2.com/reverence-capital-partners-closes-4-billion-private-equity-fund-above-2-75-billion-target/",
-   "d": "2026-12-11"
-  },
-  "gyuqpug": {
-   "t": "TJC, 중형 바이아웃 PEF 'Resolute Fund VII' 목표액 85억 달러 웃도는 109억 달러로 클로징",
-   "s": "Pulse 2.0",
-   "u": "https://pulse2.com/tjc-closes-10-9-billion-resolute-fund-vii-above-8-5-billion-target-for-middle-market-private-equity-investments/",
-   "d": "2026-12-11"
-  },
-  "g1heivmi": {
-   "t": "Reverence Capital, 4호 PEF로 40억 달러 조성",
-   "s": "Securities.io",
-   "u": "https://www.securities.io/reverence-capital-raises-4-billion-for-fourth-private-equity-fund/",
-   "d": "2026-12-11"
-  },
-  "g5rcsmu": {
-   "t": "KKR, 아시아 에너지 투자 붐이 AI를 넘어 1조 달러를 상회할 것으로 전망",
-   "s": "DealStreetAsia",
-   "u": "https://www.dealstreetasia.com/stories/kkr-asia-energy-investment-boom-503821",
-   "d": "2026-12-13"
-  },
-  "gx0wf2b": {
-   "t": "KKR, 2027년 전망서 실물자산에 '강력 추천' 의견",
-   "s": "Alternative Credit Investor",
-   "u": "https://alternativecreditinvestor.com/2026/12/11/kkr-pounding-the-table-on-real-assets-in-2027-outlook/",
-   "d": "2026-12-11"
-  },
-  "glaftp3": {
-   "t": "Blue Owl, 250억 달러 규모 Stack 데이터센터 매각 중단 보도 등 APAC 부동산 주요 소식",
-   "s": "Mingtiandi",
-   "u": "https://www.mingtiandi.com/real-estate/crelist/roundup-blue-owl-said-to-pause-25b-sale-of-stack/",
-   "d": "2026-12-11"
-  },
-  "g1p0boue": {
-   "t": "Blue Owl, 250억 달러 규모 데이터센터 매각 보류",
+  "grm1kt": {
+   "t": "Hillhouse는 첫 번째 매수 펀드 마감으로 25억 달러를 모금했다.",
    "s": "Private Equity Wire",
-   "u": "https://privateequitywire.com/news/blue-owl-shelves-25bn-data-centre-sale",
-   "d": "2026-12-11"
+   "u": "https://privateequitywire.com/news/hillhouse-raises-2-5bn-at-first-close-of-buyout-fund",
+   "d": "2026-12-14"
+  },
+  "g1acwv4f": {
+   "t": "I Squared는 Fund IV가 180억 달러를 초과함에 따라 목표를 초과했다 – 독점",
+   "s": "Infrastructure Investor",
+   "u": "https://www.infrastructureinvestor.com/i-squared-cruises-past-target-as-fund-iv-exceeds-18-billion-exclusive/",
+   "d": "2026-12-14"
+  },
+  "gbfpf3m": {
+   "t": "북미 중심 TJC, Resolute Fund로 109억 달러 모집",
+   "s": "AltAssets Private Equity News",
+   "u": "https://www.altassets.net/premium/north-america-focused-tjc-rakes-in-10-9bn-from-resolute-fund.html",
+   "d": "2026-12-14"
+  },
+  "g1i2wadr": {
+   "t": "[단독]국민연금·KIC 美 엣지 데이터센터 펀드에 1조 베팅",
+   "s": "아시아경제",
+   "u": "https://www.asiae.co.kr/article/2026121415125759904",
+   "d": "2026-12-14"
+  },
+  "g1nrypf3": {
+   "t": "[단독] 국민연금-KIC, 미국 엣지 데이터센터 펀드에 1조 원 베팅",
+   "s": "아시아경제",
+   "u": "https://www.asiae.co.kr/en/article/2026121415125759904",
+   "d": "2026-12-14"
+  },
+  "g1b89oh1": {
+   "t": "Blackstone의 14억 달러 Amazon 데이터센터 거래, 밸류에이션 격차 드러내",
+   "s": "CoStar",
+   "u": "https://www.costar.com/article/1734900526/blackstones-1-4-billion-amazon-data-center-deal-reveals-valuation-gap",
+   "d": "2026-12-14"
+  },
+  "gb4yb9g": {
+   "t": "Brookfield Asset Management, AI 전력 수요 증가 속에 사상 최대 인프라 펀드 추진",
+   "s": "Yahoo Finance",
+   "u": "https://finance.yahoo.com/technology/ai/articles/brookfield-asset-management-eyes-record-151210846.html",
+   "d": "2026-12-14"
   }
  },
  "droppedSentences": 0

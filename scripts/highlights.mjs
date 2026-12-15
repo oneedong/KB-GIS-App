@@ -24,6 +24,7 @@ const MAX_PER_RUN = 90;           // 한 회차 최대 기사 수(나머지는 �
 const MAX_PARAS = 14;             // 기사당 읽는 문단 수(뒤쪽 문단은 앱이 규칙으로 칠한다)
 const MAX_CHARS = 6500;           // 기사당 언어별 글자 수 상한
 const CONCURRENCY = 3;
+const PER_CALL = 7;                // 한 번에 보내는 문단 수 — 응답이 길어져 잘리지 않게(2026-12 실측: 14문단 한 번에는 18% 가 출력 한도 초과)
 
 export const hashOf = (j) => createHash('sha1').update(String(j.body || '') + '\n' + ((j.ko && j.ko.p) || []).join('\n')).digest('base64url').slice(0, 12);
 const paras = (t) => String(t || '').split(/\n+/).map((x) => x.trim()).filter(Boolean);
@@ -125,6 +126,25 @@ export function collect(pairs, items) {
   return { p: [...new Set(out)], k: [...new Set(keys)] };
 }
 
+// 출력 한도로 잘린 응답에서도 끝까지 쓰인 문단 항목({"n":…,"en":[…],"ko":[…]})은 살려 쓴다
+export function salvage(text) {
+  const out = [], t = String(text || ''), START = /\{\s*"n"\s*:/g;
+  let m = START.exec(t);
+  while (m) {
+    const i = m.index;
+    let depth = 0, inStr = false, esc = false, end = -1;
+    for (let k = i; k < t.length; k++) {
+      const c = t[k];
+      if (inStr) { if (esc) esc = false; else if (c === '\\') esc = true; else if (c === '"') inStr = false; continue; }
+      if (c === '"') inStr = true; else if (c === '{') depth++; else if (c === '}') { depth--; if (!depth) { end = k; break; } }
+    }
+    if (end < 0) break;
+    try { const o = JSON.parse(t.slice(i, end + 1)); if (o && Number.isInteger(o.n)) out.push(o); } catch {}
+    START.lastIndex = end + 1; m = START.exec(t);
+  }
+  return out;
+}
+
 async function pool(list, n, fn) {
   let i = 0;
   await Promise.all(Array.from({ length: Math.min(n, list.length) }, async () => { while (i < list.length) { const k = i++; await fn(list[k], k); } }));
@@ -153,21 +173,25 @@ async function main() {
   await pool(todo, CONCURRENCY, async ({ a, j, h }) => {
     if (stopped || Date.now() - T0 > 6 * 60e3) { stopped = true; return; }
     const pairs = pairsOf(j);
-    let r = { p: [], k: [] };
-    if (pairs.length) {
-      const res = await ask(budget, { model: MODELS.hl, system: SYSTEM, prompt: promptOf(a.ko, pairs), maxTokens: 4500, schema: SCHEMA });
-      if (!res) { stopped = true; return; }                                  // 한도·오류 → 남은 기사는 다음 회차
-      if (!res.json || !Array.isArray(res.json.paras)) {                     // 형식 오류·출력 잘림 → 한 번만 다시(그래도 안 되면 앱은 규칙으로)
-        failed++;
-        console.warn(`형광펜: ${a.id} 응답 형식 오류(${res.stop || '?'})`);
-        j.hl = { h, p: [], k: [], err: ((j.hl && j.hl.h === h && j.hl.err) || 0) + 1 };
-        await writeFile(new URL(`bodies/${a.id}.json`, ROOT), JSON.stringify(j));
-        return;
-      }
-      r = collect(pairs, res.json.paras);
+    const r = { p: [], k: [] };
+    let bad = 0;
+    for (let c = 0; c < pairs.length; c += PER_CALL) {
+      const part = pairs.slice(c, c + PER_CALL);
+      const res = await ask(budget, { model: MODELS.hl, system: SYSTEM, prompt: promptOf(a.ko, part), maxTokens: 3000, schema: SCHEMA });
+      if (!res) { stopped = true; if (!c) return; break; }                   // 한도·오류 → 첫 묶음부터 못 했으면 다음 회차에 이 기사 전체를 다시
+      const items = res.json && Array.isArray(res.json.paras) ? res.json.paras : salvage(res.text);   // 잘린 응답은 끝난 문단만
+      if (!items.length) { bad++; console.warn(`형광펜: ${a.id} 응답 형식 오류(${res.stop || '?'})`); continue; }
+      const got = collect(part, items);
+      r.p.push(...got.p); r.k.push(...got.k);
+    }
+    if (bad && !r.p.length) {                                                // 전부 실패 → 한 번만 다시(그래도 안 되면 앱은 규칙으로)
+      failed++;
+      j.hl = { h, p: [], k: [], err: ((j.hl && j.hl.h === h && j.hl.err) || 0) + 1 };
+      await writeFile(new URL(`bodies/${a.id}.json`, ROOT), JSON.stringify(j));
+      return;
     }
     // k: Claude 가 읽고 '칠할 것 없음'으로 본 문단(앞 20자) — 앱은 이 문단은 칠하지 않고, 그 밖의 문단은 규칙으로 칠한다
-    j.hl = { h, p: r.p, k: r.k };
+    j.hl = { h, p: [...new Set(r.p)], k: [...new Set(r.k)] };
     await writeFile(new URL(`bodies/${a.id}.json`, ROOT), JSON.stringify(j));
     done++; phrases += r.p.length;
   });
@@ -197,8 +221,11 @@ function selftest() {
   const ok3 = pick([t], t, true).length === 0;                                                         // 문단 전부는 강조가 아님
   const ok4 = pairsOf({ body: '가'.repeat(30) + '\n' + '국내 기관이 해외 사모대출 펀드에 출자했다. '.repeat(3) }).length === 1;   // 짧은 줄 제외
   const ok5 = hashOf(j) === hashOf({ ...j }) && hashOf(j) !== hashOf({ ...j, body: j.body + ' ' });
-  const all = ok1 && ok2 && ok3 && ok4 && ok5 && ok6;
-  console.log(all ? 'SELFTEST PASS' : `SELFTEST FAIL ${[ok1, ok2, ok3, ok4, ok5, ok6]}`, all ? '' : JSON.stringify(got));
+  // 잘린 응답: 끝까지 쓰인 항목만 살림(문자열 속 중괄호·따옴표도 처리)
+  const sv = salvage('{"paras":[{"n":1,"en":["a {b} \\"c\\""],"ko":[]}, { "n": 2, "en": ["x"], "ko": ["y"] },{"n":3,"en":["잘린');
+  const ok7 = sv.length === 2 && sv[0].en[0] === 'a {b} "c"' && sv[1].ko[0] === 'y';
+  const all = ok1 && ok2 && ok3 && ok4 && ok5 && ok6 && ok7;
+  console.log(all ? 'SELFTEST PASS' : `SELFTEST FAIL ${[ok1, ok2, ok3, ok4, ok5, ok6, ok7]}`, all ? '' : JSON.stringify(got));
   if (!all) process.exit(1);
 }
 

@@ -6,7 +6,7 @@
  * 상세 화면
  *   - 전문: 수집기가 확보한 bodies/<id>.json → 없으면 원문 페이지를 받아 브라우저에서 추출(reader.tsx)
  *   - 광고·관련기사·기자 정보·사진 설명 등 기사와 무관한 부분은 article-clean.js 규칙으로 제외
- *   - 문단별 핵심 주제: 문단마다 한 구절만 형광펜
+ *   - 문단별 핵심 구절 형광펜: 문단마다 맥락상 중요한 구절 1~2개(수집기가 Claude 로 골라 둔 것, 없으면 규칙). 영문·번역문 모두
  *   - 용어: 처음 나온 곳에 점선 밑줄 → 누르면 쉬운 설명·그림, 본문 아래에 '이 기사에 나온 용어'
  */
 // 형광펜 — 글자 높이 전체를 덮도록 인라인 배경 + 위아래 여백, 줄이 바뀌어도 각 줄에 같은 모양
@@ -77,7 +77,7 @@ function BodySkeleton() {
 }
 function ArticleDetail({ sel, bookmarked, onToggleBm, onShare, onBack, showBack, deals, onOpenDeal, onOpenInst, onOpenTerm, onDead }) {
     const desktop = useDesktop();
-    const [st, setSt] = React.useState({ id: null, body: '', ko: null, loading: false, dead: false, src: '' });
+    const [st, setSt] = React.useState({ id: null, body: '', ko: null, hl: null, loading: false, dead: false, src: '' });
     const [lang, setLang] = React.useState('both'); // 영문 기사: both(한영 병기) | ko | en
     const [openTerm, setOpenTerm] = React.useState(null);
     const [retryOf, setRetryOf] = React.useState({ id: null, n: 0 }); // 본문 다시 불러오기(기사별)
@@ -89,14 +89,14 @@ function ArticleDetail({ sel, bookmarked, onToggleBm, onShare, onBack, showBack,
         setOpenTerm(null);
         if (scrollRef.current && !retry)
             scrollRef.current.scrollTop = 0;
-        setSt({ id: sel.id, body: '', ko: null, loading: true, dead: false, src: '' });
+        setSt({ id: sel.id, body: '', ko: null, hl: null, loading: true, dead: false, src: '' });
         const ctrl = new AbortController();
         let off = false;
         loadArticleBody(sel, ctrl.signal)
             .then((r) => {
             if (off)
                 return;
-            setSt({ id: sel.id, body: r.body || '', ko: r.ko || null, loading: false, dead: !!r.dead, src: r.src || '' });
+            setSt({ id: sel.id, body: r.body || '', ko: r.ko || null, hl: r.hl || null, loading: false, dead: !!r.dead, src: r.src || '' });
             if (r.dead && onDead)
                 onDead(sel.id);
         })
@@ -121,15 +121,26 @@ function ArticleDetail({ sel, bookmarked, onToggleBm, onShare, onBack, showBack,
     const rawParas = ko && fetched ? String(fetched).split(/\n+/).map((x) => x.trim()).filter(Boolean) : toParagraphs(text, sel.ko);
     const paragraphs = rawParas.some((p) => isSentencey(p.replace(/…$/, '')) || p.length > 90) ? rawParas : [];
     const mark = makeTermMarker(12);
-    // 문단 하나 그리기 — 용어 밑줄 + (있으면) 핵심 주제 구절 형광펜
+    // 문단 하나 그리기 — 용어 밑줄 + 핵심 구절 형광펜(문단마다 최대 2곳, 영문·번역문 모두)
+    const hl = mine ? st.hl : null;
     let hlCount = 0;
     const renderText = (t, withHl) => {
-        const r = withHl ? keyPhrase(t, sel.inst) : null;
+        const spans = withHl ? hlSpans(t, hl, sel.inst) : [];
         const run = (x, base) => mark(x).map((y, k) => (y.g ? React.createElement(TermMark, { key: base + k, g: y.g, onOpen: onOpenTerm }, y.t) : React.createElement(React.Fragment, { key: base + k }, y.t)));
-        if (!r)
+        if (!spans.length)
             return run(t, 'a');
         hlCount++;
-        return [...run(t.slice(0, r[0]), 'a'), React.createElement("span", { key: "hl", style: HIGHLIGHT }, run(t.slice(r[0], r[1]), 'h')), ...run(t.slice(r[1]), 'z')];
+        const out = [];
+        let at = 0;
+        spans.forEach(([a, b], i) => {
+            if (a > at)
+                out.push(...run(t.slice(at, a), 'a' + i + '-'));
+            out.push(React.createElement("span", { key: 'hl' + i, style: HIGHLIGHT }, run(t.slice(a, b), 'h' + i + '-')));
+            at = b;
+        });
+        if (at < t.length)
+            out.push(...run(t.slice(at), 'z'));
+        return out;
     };
     const realUrl = sel.url && /^https?:\/\//i.test(sel.url) ? sel.url : '';
     const viewUrl = sel.gurl && /^https?:\/\//i.test(sel.gurl) ? sel.gurl : realUrl;
@@ -162,7 +173,7 @@ function ArticleDetail({ sel, bookmarked, onToggleBm, onShare, onBack, showBack,
                 showKo && koNode(pi, true));
         }
         return (React.createElement(React.Fragment, { key: pi },
-            React.createElement("p", { style: { font: F(400, 16.5, 1.9), color: KB.ink2, margin: '0 0 20px', wordBreak: 'keep-all', overflowWrap: 'anywhere' } }, renderText(p, !(showKo && koOf(pi)))),
+            React.createElement("p", { style: { font: F(400, 16.5, 1.9), color: KB.ink2, margin: '0 0 20px', wordBreak: 'keep-all', overflowWrap: 'anywhere' } }, renderText(p, true)),
             showKo && koNode(pi, false)));
     });
     return (React.createElement("div", { style: { flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', background: KB.bg } },
@@ -197,7 +208,7 @@ function ArticleDetail({ sel, bookmarked, onToggleBm, onShare, onBack, showBack,
                             : paragraphs.length ? React.createElement(Tag, null, "\uAE30\uC0AC \uC55E\uBD80\uBD84") : null,
                     hlCount > 0 && React.createElement("span", { style: { display: 'inline-flex', alignItems: 'center', gap: 5 } },
                         React.createElement("span", { style: { ...HIGHLIGHT, padding: '0 6px', fontWeight: 600, font: F(600, 11.5) } }, "\uD575\uC2EC"),
-                        "\uBB38\uB2E8\uBCC4 \uD575\uC2EC \uC8FC\uC81C"),
+                        "\uBB38\uB2E8\uBCC4 \uD575\uC2EC \uAD6C\uC808"),
                     terms.length > 0 && React.createElement("span", { style: { display: 'inline-flex', alignItems: 'center', gap: 5 } },
                         React.createElement("span", { style: { borderBottom: `1.5px dotted ${KB.gray}`, color: KB.ink2 } }, "\uC6A9\uC5B4"),
                         "\uB204\uB974\uBA74 \uC124\uBA85"),

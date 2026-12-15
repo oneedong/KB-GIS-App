@@ -2355,6 +2355,7 @@ async function restoreBodies(list) {
       const j = JSON.parse(await readFile(bodyFile(a.id), 'utf8'));
       if (j && j.body) a.body = j.body;
       if (j && j.ko) a.bodyKo = j.ko;
+      if (j && j.hl) a.bodyHl = j.hl;            // 형광펜 구절(highlights.mjs) — 본문이 바뀌면 그쪽이 해시로 알아보고 다시 고른다
       recleanBody(a);
     } catch { /* 파일이 없으면 리드만으로 계속 */ }
   });
@@ -2395,11 +2396,11 @@ async function splitBodies(list) {
   for (const a of list) {
     const body = a.body || '';
     // 앱이 쓰지 않는 필드(추출 요약 ai·고정 문구 metricLabel·제목과 같은 en)는 목록 파일에서 빼서 첫 로딩을 가볍게 한다
-    const { fetchedLen, bodyKo, b: _b, bl: _bl, tr: _tr, ai: _ai, metricLabel: _ml, ...rest } = a;
+    const { fetchedLen, bodyKo, bodyHl, b: _b, bl: _bl, tr: _tr, ai: _ai, metricLabel: _ml, ...rest } = a;
     if (rest.en && rest.en === rest.ko) delete rest.en;
     if (body.length > LEAD_MAX + 80 || bodyKo) {
       keep.add(`${a.id}.json`);
-      const json = JSON.stringify(bodyKo ? { id: a.id, body, ko: bodyKo } : { id: a.id, body });
+      const json = JSON.stringify({ id: a.id, body, ...(bodyKo ? { ko: bodyKo } : {}), ...(bodyHl ? { hl: bodyHl } : {}) });
       let same = false;
       try { same = (await readFile(bodyFile(a.id), 'utf8')) === json; } catch {}
       if (!same) { await writeFile(bodyFile(a.id), json); written++; }
@@ -2557,6 +2558,7 @@ async function main() {
     const old = prevById.get(a.id);
     if (old && old.tko) { a.tko = old.tko; if (old.tv) a.tv = old.tv; }   // 번역은 재수집돼도 유지
     if (old && old.bodyKo) a.bodyKo = old.bodyKo;
+    if (old && old.bodyHl) a.bodyHl = old.bodyHl;      // 형광펜도 유지(본문이 바뀌면 해시로 다시 고름)
     if (old && old.frx) a.frx = old.frx;
     const oldReal = old && old.url && !/news\.google\.com/.test(old.url) && !truncatedUrl(old.url);
     if (oldReal) a.url = old.url;                       // 이전에 해석한 실제 URL 재사용

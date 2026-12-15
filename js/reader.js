@@ -205,6 +205,8 @@ async function fetchBodyViaProxies(url, signal, title) {
 const titleOk = (title, body) => (typeof ArticleClean === 'undefined' || !ArticleClean.matchesTitle) ? true : ArticleClean.matchesTitle(title, body);
 // 영문 기사 번역(수집기가 문단 단위로 저장): { n: 번역된 앞 문단 수, p: [한국어 문단…] }
 const koCache = {};
+// 수집기가 Claude 로 골라 둔 문단별 핵심 구절(bodies/<id>.json 의 hl: { p: 구절, k: 읽은 문단 앞 20자 })
+const hlCache = {};
 // 수집기가 저장해 둔 본문 파일 — 같은 기사를 동시에 두 번 받지 않도록 진행 중 요청을 공유한다
 const archivePending = {};
 function fetchArchiveBody(sel) {
@@ -223,6 +225,8 @@ function fetchArchiveBody(sel) {
             bodyCache[sel.id] = b;
             if (j.ko && Array.isArray(j.ko.p))
                 koCache[sel.id] = j.ko;
+            if (j.hl && Array.isArray(j.hl.p))
+                hlCache[sel.id] = j.hl;
             return b;
         });
     }
@@ -238,7 +242,7 @@ function prefetchBodies(list, n = 24) {
 }
 async function loadArticleBody(sel, signal) {
     if (bodyCache[sel.id] && (!sel.tr || koCache[sel.id]))
-        return { body: bodyCache[sel.id], ko: koCache[sel.id] || null, src: 'cache' };
+        return { body: bodyCache[sel.id], ko: koCache[sel.id] || null, hl: hlCache[sel.id] || null, src: 'cache' };
     const stored = !sel.tr && bodyStore.get(sel.id);
     if (stored && titleOk(sel.ko, stored)) {
         bodyCache[sel.id] = stored;
@@ -247,7 +251,7 @@ async function loadArticleBody(sel, signal) {
     if (sel.b) {
         const b = await fetchArchiveBody(sel);
         if (b)
-            return { body: b, ko: koCache[sel.id] || null, src: 'archive' };
+            return { body: b, ko: koCache[sel.id] || null, hl: hlCache[sel.id] || null, src: 'archive' };
     }
     if (!sel.url || /news\.google\.com/i.test(sel.url) || !/^https?:\/\//i.test(sel.url))
         return { body: '', src: '' };
@@ -351,38 +355,10 @@ function clauseSpans(s, ko) {
     out.push([last, s.length]);
     return out.filter(([a, b]) => b - a >= 4);
 }
-function keyPhrase(p, inst) {
-    const text = String(p || '');
-    if (text.length < 40)
-        return null;
-    const ko = /[가-힣]/.test(text);
-    const sents = [];
-    let cur = 0;
-    for (const s of splitSentences(text)) {
-        const at = text.indexOf(s, cur);
-        if (at < 0)
-            continue;
-        sents.push({ s, at });
-        cur = at + s.length;
-    }
-    let best = null;
-    sents.forEach((x, si) => {
-        for (const [a, b] of clauseSpans(x.s, ko)) {
-            const c = x.s.slice(a, b);
-            let sc = (AMOUNT_RE.test(c) ? 3 : 0) + (TOPIC_ACTION_RE.test(c) ? 2 : 0) + (TREND_RE.test(c) ? 1 : 0)
-                + (inst && inst !== '출처 미상' && c.toLowerCase().includes(String(inst).toLowerCase()) ? 1 : 0)
-                + (/CIO|기금이사|본부장|최고투자책임자|Chief Investment Officer/.test(c) ? 1 : 0)
-                + (si === 0 ? 2.2 : 0) + (a === 0 ? 0.3 : 0) - (ko && b < x.s.length ? 0.5 : 0);
-            if (c.length < (ko ? 10 : 20))
-                sc -= 2;
-            if (sc >= 1.5 && (!best || sc > best.sc))
-                best = { sc, at: x.at, s: x.s, a, b };
-        }
-    });
-    if (!best)
-        return null;
-    let { a, b } = best;
-    const s = best.s;
+// 회사 연혁·일반 소개·출처 표현 — 형광펜 후보에서 감점
+const BOILER_RE = /설립(?:된|했|한)|창업|본사를\s*둔|본사는|에\s*따르면|라고\s*밝혔|founded in|headquartered|is a (?:leading|global|privately)|according to|said in a statement/i;
+// 절 하나를 뜻이 통하는 구절로 다듬는다 → [시작, 끝](문장 안 위치) 또는 null
+function tidySpan(s, a, b, ko) {
     // 너무 짧은 절은 옆 절까지 붙여 뜻이 통하게
     if (b - a < (ko ? 14 : 30)) {
         const sp = clauseSpans(s, ko);
@@ -458,9 +434,81 @@ function keyPhrase(p, inst) {
         seg = seg.slice(x0, x1).replace(/[\s,.;:]+$/, '');
         b = a + seg.length;
     }
-    if (seg.length < 6)
-        return null;
-    return [best.at + a, best.at + b];
+    return seg.length < 6 ? null : [a, b];
+}
+// 문단별 핵심 구절(규칙) — 최대 2개 [[시작, 끝], …](문단 안 위치, 앞에서부터).
+// 첫 구절은 점수가 가장 높은 절, 두 번째는 다른 문장에서 금액·행위어가 함께 있는 등 충분히 중요한 절만.
+function keyPhrases(p, inst, max = 2) {
+    const text = String(p || '');
+    if (text.length < 40)
+        return [];
+    const ko = /[가-힣]/.test(text);
+    const sents = [];
+    let cur = 0;
+    for (const s of splitSentences(text)) {
+        const at = text.indexOf(s, cur);
+        if (at < 0)
+            continue;
+        sents.push({ s, at });
+        cur = at + s.length;
+    }
+    const cands = [];
+    sents.forEach((x, si) => {
+        for (const [a, b] of clauseSpans(x.s, ko)) {
+            const c = x.s.slice(a, b);
+            let sc = (AMOUNT_RE.test(c) ? 3 : 0) + (TOPIC_ACTION_RE.test(c) ? 2 : 0) + (TREND_RE.test(c) ? 1 : 0)
+                + (inst && inst !== '출처 미상' && c.toLowerCase().includes(String(inst).toLowerCase()) ? 1 : 0)
+                + (/CIO|기금이사|본부장|최고투자책임자|Chief Investment Officer/.test(c) ? 1 : 0)
+                + (/연기금|공제회|국민연금|기관투자가|기관 투자자|출자자|LP\b|pension|endowment|sovereign|insurer/i.test(c) ? 1 : 0)
+                + (si === 0 ? 2.2 : 0) + (a === 0 ? 0.3 : 0) - (ko && b < x.s.length ? 0.5 : 0)
+                - (BOILER_RE.test(c) ? 2 : 0);
+            if (c.length < (ko ? 10 : 20))
+                sc -= 2;
+            if (sc >= 1.5)
+                cands.push({ sc, si, at: x.at, s: x.s, a, b });
+        }
+    });
+    cands.sort((x, y) => y.sc - x.sc);
+    const out = [];
+    for (const c of cands) {
+        if (out.length >= max)
+            break;
+        if (out.length === 1 && (c.sc < 3 || out[0].si === c.si))
+            continue; // 두 번째는 다른 문장의 확실히 중요한 절만
+        const r = tidySpan(c.s, c.a, c.b, ko);
+        if (!r)
+            continue;
+        const span = [c.at + r[0], c.at + r[1]];
+        if (out.some((o) => span[0] < o.span[1] && o.span[0] < span[1]))
+            continue;
+        out.push({ si: c.si, span });
+    }
+    return out.map((o) => o.span).sort((x, y) => x[0] - y[0]);
+}
+// 수집기가 Claude 로 골라 둔 핵심 구절(hl.p) 중 이 문단에 그대로 들어 있는 것 → 최대 2개 위치.
+// Claude 가 읽은 문단(hl.k: 문단 앞 20자)인데 고른 구절이 없으면 칠하지 않는다(광고·기자 소개 등).
+// Claude 가 읽지 않은 문단(긴 기사의 뒷부분)이나 hl 이 없는 기사는 규칙(keyPhrases)으로. 반환: [[시작, 끝], …]
+function hlSpans(text, hl, inst) {
+    const t = String(text || '');
+    if (hl && Array.isArray(hl.p)) {
+        const out = [];
+        for (const ph of hl.p) {
+            if (out.length >= 2)
+                break;
+            const at = ph ? t.indexOf(ph) : -1;
+            if (at < 0)
+                continue;
+            const sp = [at, at + ph.length];
+            if (out.some((o) => sp[0] < o[1] && o[0] < sp[1]))
+                continue;
+            out.push(sp);
+        }
+        if (out.length)
+            return out.sort((x, y) => x[0] - y[0]);
+        if (Array.isArray(hl.k) && hl.k.includes(t.trim().slice(0, 20)))
+            return [];
+    }
+    return keyPhrases(t, inst, 2);
 }
 // 소제목 판정 — 짧고 문장이 아니며 바로 뒤에 본문 문단이 이어지는 줄
 function isSubhead(p, next) {

@@ -39,7 +39,7 @@ on:
         default: '0'
   push:
     branches: [ main ]
-    paths: [ 'scripts/collect-news.mjs', 'scripts/lp-people.mjs', 'scripts/gen-lp-profiles.mjs', 'article-clean.js', 'package.json', '.github/workflows/collect-news.yml' ]
+    paths: [ 'scripts/collect-news.mjs', 'scripts/lp-people.mjs', 'scripts/highlights.mjs', 'scripts/gen-lp-profiles.mjs', 'article-clean.js', 'package.json', '.github/workflows/collect-news.yml' ]
 
 permissions:
   contents: write
@@ -104,6 +104,15 @@ jobs:
         run: node scripts/lp-people.mjs
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY || secrets.CLAUDE_API_KEY }}
+      # 기사 본문 형광펜 — 문단마다 맥락상 핵심 구절 1~2개를 Claude Haiku 가 고른다(원문 그대로인 구절만 저장, bodies/<id>.json 의 hl).
+      # 하루 한도 claude.mjs JOB_CAP.hl. 실패해도 수집 결과 커밋은 막지 않는다(앱은 규칙으로 표시).
+      - name: Article highlights (Claude Haiku)
+        if: steps.gate.outputs.run == 'true' && steps.collect.outputs.blocked != 'true'
+        continue-on-error: true
+        timeout-minutes: 9
+        run: node scripts/highlights.mjs
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY || secrets.CLAUDE_API_KEY }}
       # 기관 프로필의 리더십(CIO)도 방금 갱신된 인사 판독 결과로 다시 만든다(로컬 파일만 읽음, 1초 미만)
       - name: Refresh LP profile leadership
         if: steps.gate.outputs.run == 'true' && steps.collect.outputs.blocked != 'true'
@@ -147,7 +156,7 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           for i in 1 2 3; do
             git fetch -q origin main && git reset -q --hard origin/main
-            mkdir -p usage && cp /tmp/usage-keep/*.collect.json /tmp/usage-keep/*.people.json usage/ 2>/dev/null; ls usage/*.json >/dev/null 2>&1 || exit 0
+            mkdir -p usage && cp /tmp/usage-keep/*.collect.json /tmp/usage-keep/*.people.json /tmp/usage-keep/*.hl.json usage/ 2>/dev/null; ls usage/*.json >/dev/null 2>&1 || exit 0
             git add -A usage
             git diff --cached --quiet && exit 0
             git commit -q -m "chore: Claude 사용액 기록(수집 실패 회차) [skip ci]"

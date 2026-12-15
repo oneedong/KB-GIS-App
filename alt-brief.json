@@ -1,114 +1,122 @@
 {
- "date": "2026-12-15",
- "generatedAt": "2026-12-14T23:31:30.814Z",
+ "date": "2026-12-16",
+ "generatedAt": "2026-12-15T21:34:09.835Z",
  "via": "claude:claude-sonnet-5-5",
  "hours": 30,
- "headline": "대형 인프라·세컨더리 펀드 자금은 몰리나 아시아 바이아웃은 부진, 국내 연기금은 데이터센터 출자",
+ "headline": "국민연금, 내년 AI·에너지 중심 대체투자 재편 선언…글로벌 사모시장 펀드 출시·모집 활발",
  "points": [
   {
-   "text": "국민연금·KIC가 I Squared Capital의 엣지 데이터센터 중심 블라인드풀 인프라 펀드에 1조 원 가까이 출자함. 국민연금·교직원공제회는 삼성전자 반도체 공장에 산업용 가스를 공급하는 AirFirst 전용 펀드에 합산 약 5,900억 원을 투자함.",
+   "text": "김성주 국민연금 이사장은 취임 1주년 설명회에서 내년 AI·에너지 전환 중심으로 대체투자 포트폴리오를 재편하고 주주권 행사도 강화하겠다고 밝힘. 상업용 부동산 부진 속에 신규 투자처를 발굴하겠다는 구상임.",
    "ids": [
-    "g1i2wadr",
-    "g1nrypf3",
-    "g1gub2g"
+    "g1edrrzx",
+    "g1nrebc2",
+    "gwlhwld"
    ]
   },
   {
-   "text": "Pantheon이 Pantheon Global Infrastructure Fund V 등으로 101억 달러를 모집해 사상 최대 인프라 세컨더리 펀드를 기록함. TJC는 Resolute Fund VII를 목표 85억 달러 초과인 109억 달러로 마감함.",
+   "text": "국민연금은 스튜어드십 코드 2.0으로 책임투자 범위를 대체투자까지 넓히고, 국내주식 위탁운용사의 책임활동 평가를 자금 배정·회수에 반영하기로 함. 싱가포르 사무소는 하루 수십 건을 검토하며 상시 소통 운용사가 50곳을 넘음.",
    "ids": [
-    "g117thr5",
-    "gbfpf3m"
+    "gwlhwld",
+    "gla9d8o"
    ]
   },
   {
-   "text": "I Squared Fund IV는 180억 달러를 넘어 목표를 초과했음. Brookfield Asset Management는 AI 전력 수요 증가 속에 사상 최대 인프라 펀드를 추진함.",
+   "text": "PGIM·Partners Group이 멀티에셋 사모시장 펀드를 출시했고, Capital Group은 KKR 전략을 담은 인터벌 펀드의 SEC 등록을 신청함. Deutsche AM·Russell도 유럽 개인투자자 대상 멀티에셋 사모펀드를 선보임.",
    "ids": [
-    "g1acwv4f",
-    "gb4yb9g"
+    "g4ours3",
+    "g1k6hgyk",
+    "g95vzqg"
    ]
   },
   {
-   "text": "Hillhouse는 바이아웃 펀드 1차 클로징에서 약 25억 달러를 모았으며 하드캡 70억 달러에 크게 못 미침. 외부 투자자 약 15억 달러와 GP 출자 10억 달러로 구성되어 아시아 운용사의 펀드레이징 환경이 어려움을 보여줌.",
+   "text": "Pantheon은 인프라 세컨더리 펀드 PGIF V로 101억 달러를 조달해 동종 최대 규모를 기록함. Hillhouse는 바이아웃 펀드 1차 클로징에서 약 25억 달러, Chorus Capital은 6호 사모대출 펀드로 약 44억 달러를 확보함.",
    "ids": [
-    "g10ck44s",
-    "grm1kt"
+    "gjdesms",
+    "gjiw5dg",
+    "gcneo49"
    ]
   },
   {
-   "text": "Blackstone Digital Infrastructure Trust가 Amazon JAN 캠퍼스 4개 동을 약 14억 달러에 인수함. 신용평가사 2곳은 이 포트폴리오를 매입가보다 낮게 평가해 밸류에이션 논란이 있음.",
+   "text": "Blackstone Property Partners에서 Pennsylvania SERS와 Maine PERS가 환매를 결정해 개방형 코어플러스 부동산 펀드의 부담이 이어짐. LODAS는 Blackstone·Apollo BDC 지분을 NAV 대비 최대 10% 할인 경매에 부침.",
    "ids": [
-    "gr1bylu",
-    "g1b89oh1"
+    "gtol4lk",
+    "gzbiors"
    ]
   }
  ],
- "korea": "국민연금·KIC가 I Squared 엣지 데이터센터 펀드에 1조 원 가까이, 국민연금·교직원공제회가 AirFirst 펀드에 약 5,900억 원을 출자해 인프라 선호가 뚜렷함. 삼천리자산운용 SCM 대출 약 1조 원 전액 회수는 해외 에너지 인프라 대출 투자의 회수 사례로 참고할 만함.",
+ "korea": "국민연금이 내년 AI·에너지 전환 중심으로 대체투자를 재편하고 책임투자를 대체투자까지 확대할 방침이어서 관련 테마 인프라·에너지 펀드 제안이 유효함. 한국 기관 4곳이 I Squared 인프라 펀드에 7억4700만 달러 출자를 검토 중이어서 엣지 데이터센터 등 인프라 수요가 확인됨.",
  "refs": {
-  "g1gub2g": {
-   "t": "[단독] 국민연금·교직원공제회, 5,900억 원 베팅… 삼성 공급망 내 Airfirst는 '국내 보유' 유지",
-   "s": "머니투데이",
-   "u": "https://www.mt.co.kr/en/stock/2026/12/14/2026121415350288634",
-   "d": "2026-12-14"
+  "g1edrrzx": {
+   "t": "국민연금이 찍은 내년 투자처는 AI·에너지…퇴직연금에도 출사표",
+   "s": "이데일리",
+   "u": "https://www.edaily.co.kr/News/Read?newsId=02952006645678848&mediaCodeNo=257",
+   "d": "2026-12-15"
   },
-  "g117thr5": {
-   "t": "Pantheon, 인프라 세컨더리 펀드 사상 최대 101억 달러 모집",
-   "s": "https://www.connectmoney.com/",
-   "u": "https://www.connectmoney.com/stories/pantheon-raises-record-10-1b-for-infrastructure-secondaries/",
-   "d": "2026-12-14"
+  "g4ours3": {
+   "t": "2026-12-15 | PGIM·Partners Group, 프라이빗 마켓 멀티에셋 펀드 출시 | NYSE:PFH | 보도자료",
+   "s": "Stockhouse",
+   "u": "https://stockhouse.com/news/press-releases/2026/12/15/pgim-and-partners-group-launch-private-markets-multi-asset-fund",
+   "d": "2026-12-15"
   },
-  "gr1bylu": {
-   "t": "Blackstone Digital Infrastructure Trust, Amazon JAN 캠퍼스 건물 4개 동을 약 14억 달러에 인수",
-   "s": "Crypto Briefing",
-   "u": "https://cryptobriefing.com/blackstone-bxdc-amazon-jan-campus-deal/",
-   "d": "2026-12-14"
-  },
-  "g10ck44s": {
-   "t": "Hillhouse, 바이아웃 펀드로 25억 달러 모집…목표 상한 크게 밑돌아",
-   "s": "Bloomberg.com",
-   "u": "https://www.bloomberg.com/news/articles/2026-12-14/hillhouse-raises-2-5-billion-for-buyout-fund-well-below-cap",
-   "d": "2026-12-14"
-  },
-  "grm1kt": {
-   "t": "Hillhouse는 첫 번째 매수 펀드 마감으로 25억 달러를 모금했다.",
-   "s": "Private Equity Wire",
-   "u": "https://privateequitywire.com/news/hillhouse-raises-2-5bn-at-first-close-of-buyout-fund",
-   "d": "2026-12-14"
-  },
-  "g1acwv4f": {
-   "t": "I Squared는 Fund IV가 180억 달러를 초과함에 따라 목표를 초과했다 – 독점",
-   "s": "Infrastructure Investor",
-   "u": "https://www.infrastructureinvestor.com/i-squared-cruises-past-target-as-fund-iv-exceeds-18-billion-exclusive/",
-   "d": "2026-12-14"
-  },
-  "gbfpf3m": {
-   "t": "북미 중심 TJC, Resolute Fund로 109억 달러 모집",
+  "gjiw5dg": {
+   "t": "Hillhouse, 첫 번째 아시아 바이아웃 펀드 마감에서 25억 달러 확보",
    "s": "AltAssets Private Equity News",
-   "u": "https://www.altassets.net/premium/north-america-focused-tjc-rakes-in-10-9bn-from-resolute-fund.html",
+   "u": "https://www.altassets.net/premium/hillhouse-secures-2-5bn-in-first-close-of-asia-buyout-fund.html",
+   "d": "2026-12-15"
+  },
+  "gjdesms": {
+   "t": "Pantheon, 인프라 2차 펀드로 101억 달러 조달",
+   "s": "Fund Selector Asia",
+   "u": "https://fundselectorasia.com/pantheon-raises-10-1bn-for-infrastructure-secondaries-fund/",
+   "d": "2026-12-15"
+  },
+  "g1k6hgyk": {
+   "t": "Capital Group·KKR, 사모시장 인터벌 펀드 등록 신청",
+   "s": "https://www.connectmoney.com/",
+   "u": "https://www.connectmoney.com/stories/capital-group-kkr-file-for-private-markets-interval-fund/",
    "d": "2026-12-14"
   },
-  "g1i2wadr": {
-   "t": "[단독]국민연금·KIC 美 엣지 데이터센터 펀드에 1조 베팅",
-   "s": "아시아경제",
-   "u": "https://www.asiae.co.kr/article/2026121415125759904",
-   "d": "2026-12-14"
+  "gcneo49": {
+   "t": "코러스 캐피털(Chorus Capital), 44억 달러로 6번째 사모대출 펀드 마감",
+   "s": "Alternative Credit Investor",
+   "u": "https://alternativecreditinvestor.com/2026/12/15/chorus-capital-closes-sixth-private-credit-fund-at-4-4bn/",
+   "d": "2026-12-15"
   },
-  "g1nrypf3": {
-   "t": "[단독] 국민연금-KIC, 미국 엣지 데이터센터 펀드에 1조 원 베팅",
-   "s": "아시아경제",
-   "u": "https://www.asiae.co.kr/en/article/2026121415125759904",
-   "d": "2026-12-14"
+  "g95vzqg": {
+   "t": "Deutsche AM과 Russell, 개인 투자자 대상 사모펀드 출시",
+   "s": "Private Equity Wire",
+   "u": "https://privateequitywire.com/news/deutsche-am-and-russell-launch-retail-private-markets-fund",
+   "d": "2026-12-15"
   },
-  "g1b89oh1": {
-   "t": "Blackstone의 14억 달러 Amazon 데이터센터 거래, 밸류에이션 격차 드러내",
-   "s": "CoStar",
-   "u": "https://www.costar.com/article/1734900526/blackstones-1-4-billion-amazon-data-center-deal-reveals-valuation-gap",
-   "d": "2026-12-14"
+  "gla9d8o": {
+   "t": "아태 대체투자 전초기지 된 국민연금 싱가포르 사무소 [시그널]",
+   "s": "서울경제",
+   "u": "https://www.sedaily.com/article/20127060",
+   "d": "2026-12-15"
   },
-  "gb4yb9g": {
-   "t": "Brookfield Asset Management, AI 전력 수요 증가 속에 사상 최대 인프라 펀드 추진",
-   "s": "Yahoo Finance",
-   "u": "https://finance.yahoo.com/technology/ai/articles/brookfield-asset-management-eyes-record-151210846.html",
-   "d": "2026-12-14"
+  "g1nrebc2": {
+   "t": "김성주 국민연금 이사장 “리밸런싱 논쟁 끝낼 때”…내년 AI·에너지 투자 확대",
+   "s": "메트로신문",
+   "u": "https://www.metroseoul.co.kr/article/20261215500735",
+   "d": "2026-12-15"
+  },
+  "gwlhwld": {
+   "t": "국민연금, 스튜어드십 코드 2.0 본격화…운용사 책임활동 평가해 자금 배정·회수",
+   "s": "이투데이",
+   "u": "https://www.etoday.co.kr/news/view/2661030",
+   "d": "2026-12-15"
+  },
+  "gtol4lk": {
+   "t": "Blackstone 개방형 부동산 펀드서 자금 회수 나서는 연기금 2곳 추가",
+   "s": "Pensions & Investments",
+   "u": "https://www.pionline.com/institutional-investors/pension-funds/pi-pennsylvania-maine-employees-retirement-blackstone-real-estate-december-2026/",
+   "d": "2026-12-15"
+  },
+  "gzbiors": {
+   "t": "LODAS, Blackstone·Apollo BDC 지분 경매 추진",
+   "s": "SecondaryLink",
+   "u": "https://secondarylink.com/seclink/news/6b217a5dad3b49b7de345f28/lodas-to-auction-shares-in-blackstone-and-apollo-bdcs",
+   "d": "2026-12-15"
   }
  },
  "droppedSentences": 0

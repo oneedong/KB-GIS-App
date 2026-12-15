@@ -21,7 +21,7 @@ import { openBudget, ask, claudeReady, MODELS } from './claude.mjs';
 
 const ROOT = new URL('../', import.meta.url);
 const MAX_PER_RUN = 90;           // 한 회차 최대 기사 수(나머지는 다음 회차 — 최신 기사부터)
-const MAX_PARAS = 16;             // 기사당 읽는 문단 수
+const MAX_PARAS = 14;             // 기사당 읽는 문단 수(뒤쪽 문단은 앱이 규칙으로 칠한다)
 const MAX_CHARS = 6500;           // 기사당 언어별 글자 수 상한
 const CONCURRENCY = 3;
 
@@ -58,17 +58,27 @@ export function pairsOf(j) {
   return out.filter((x) => (x.en || x.ko).length >= 40);   // 짧은 줄(소제목·사진설명)은 칠하지 않는다
 }
 
+const QUOTE = `['"‘’“”]`, DOT = '[·・ㆍ∙]', DASH = '[-‐–—]';
+function fuzzyRe(s) {
+  const esc = s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return new RegExp(esc.replace(/\s+/g, '\\s*').replace(/['"‘’“”]/g, QUOTE).replace(/[·・ㆍ∙]/g, DOT).replace(/[-‐–—]/g, DASH));
+}
 // 고른 구절 검증 — 문단 원문에 그대로 있어야 하고, 길이가 적당하고, 서로 겹치지 않아야 한다
 export function pick(list, text, ko) {
   const out = [];
   for (const raw of (list || []).slice(0, 3)) {
     const s = String(raw || '').trim().replace(/^[\s"“‘'(]+|[\s,.;:"”’')]+$/g, '');
     if (s.length < (ko ? 6 : 12) || s.length > (ko ? 80 : 170)) continue;
-    const at = text.indexOf(s);
-    if (at < 0) continue;                                                   // 원문에 없는 구절(바꿔 쓴 표현)은 버린다
-    if (s.length > text.length * 0.85) continue;                            // 문단 거의 전부를 칠하면 강조가 아니다
-    if (out.some((o) => { const b = text.indexOf(o); return at < b + o.length && b < at + s.length; })) continue;
-    out.push(s);
+    let at = text.indexOf(s), got = s;
+    if (at < 0) {
+      // 띄어쓰기·따옴표·가운뎃점만 다르게 옮긴 경우는 원문에서 찾아 원문 그대로를 쓴다(내용이 다르면 여전히 버림)
+      const m = text.match(fuzzyRe(s));
+      if (!m) continue;                                                     // 원문에 없는 구절(바꿔 쓴 표현)은 버린다
+      at = m.index; got = m[0];
+    }
+    if (got.length > text.length * 0.85) continue;                          // 문단 거의 전부를 칠하면 강조가 아니다
+    if (out.some((o) => { const b = text.indexOf(o); return at < b + o.length && b < at + got.length; })) continue;
+    out.push(got);
     if (out.length >= 2) break;
   }
   return out;
@@ -98,15 +108,21 @@ const SCHEMA = {
 export function promptOf(title, pairs) {
   return `제목: ${title || ''}\n\n` + pairs.map((x, i) => `[${i + 1}]` + (x.en ? `\nEN: ${x.en}` : '') + (x.ko ? `\nKO: ${x.ko}` : '')).join('\n\n');
 }
+// → { p: 구절들, k: Claude 가 '칠할 것 없음'으로 판단한 것으로 볼 수 있는 문단 앞 20자 }
+// 한쪽 언어만 구절이 살아남은 문단(다른 쪽은 검증에서 탈락)은 k 에 넣지 않아 앱이 규칙으로 칠하게 한다.
 export function collect(pairs, items) {
-  const out = [];
+  const out = [], keys = [];
+  const key = (t) => t.trim().slice(0, 20);
   pairs.forEach((x, i) => {
     const it = (items || []).find((y) => y && y.n === i + 1);
     if (!it) return;
-    if (x.en) out.push(...pick(it.en, x.en, false));
-    if (x.ko) out.push(...pick(it.ko, x.ko, true));
+    const en = x.en ? pick(it.en, x.en, false) : [], ko = x.ko ? pick(it.ko, x.ko, true) : [];
+    out.push(...en, ...ko);
+    const none = !en.length && !ko.length;
+    if (x.en && (en.length || none)) keys.push(key(x.en));
+    if (x.ko && (ko.length || none)) keys.push(key(x.ko));
   });
-  return [...new Set(out)];
+  return { p: [...new Set(out)], k: [...new Set(keys)] };
 }
 
 async function pool(list, n, fn) {
@@ -126,32 +142,38 @@ async function main() {
     try { j = JSON.parse(await readFile(new URL(`bodies/${a.id}.json`, ROOT), 'utf8')); } catch { continue; }
     if (!j || !j.body) continue;
     const h = hashOf(j);
-    if (j.hl && j.hl.h === h) continue;
+    if (j.hl && j.hl.h === h && !(j.hl.err && j.hl.err < 2)) continue;   // 이미 골랐거나 두 번 실패한 기사는 건너뜀
     todo.push({ a, j, h });
   }
   console.log(`형광펜: 새로 고를 기사 ${todo.length}건(최대 ${MAX_PER_RUN}/회차)`);
   if (!todo.length) return;
   const budget = await openBudget('hl');
-  let done = 0, phrases = 0, stopped = false;
+  let done = 0, phrases = 0, failed = 0, stopped = false;
   const T0 = Date.now();
   await pool(todo, CONCURRENCY, async ({ a, j, h }) => {
     if (stopped || Date.now() - T0 > 6 * 60e3) { stopped = true; return; }
     const pairs = pairsOf(j);
-    let p = [];
+    let r = { p: [], k: [] };
     if (pairs.length) {
-      const res = await ask(budget, { model: MODELS.hl, system: SYSTEM, prompt: promptOf(a.ko, pairs), maxTokens: 2500, schema: SCHEMA });
+      const res = await ask(budget, { model: MODELS.hl, system: SYSTEM, prompt: promptOf(a.ko, pairs), maxTokens: 4500, schema: SCHEMA });
       if (!res) { stopped = true; return; }                                  // 한도·오류 → 남은 기사는 다음 회차
-      if (!res.json || !Array.isArray(res.json.paras)) return;               // 형식 오류 → 다음 회차에 다시
-      p = collect(pairs, res.json.paras);
+      if (!res.json || !Array.isArray(res.json.paras)) {                     // 형식 오류·출력 잘림 → 한 번만 다시(그래도 안 되면 앱은 규칙으로)
+        failed++;
+        console.warn(`형광펜: ${a.id} 응답 형식 오류(${res.stop || '?'})`);
+        j.hl = { h, p: [], k: [], err: ((j.hl && j.hl.h === h && j.hl.err) || 0) + 1 };
+        await writeFile(new URL(`bodies/${a.id}.json`, ROOT), JSON.stringify(j));
+        return;
+      }
+      r = collect(pairs, res.json.paras);
     }
-    // k: Claude 가 읽은 문단(앞 20자) — 앱은 여기 든 문단에 고른 구절이 없으면 칠하지 않고, 없는 문단은 규칙으로 칠한다
-    j.hl = { h, p, k: [...new Set(pairs.flatMap((x) => [x.en, x.ko].filter(Boolean).map((t) => t.trim().slice(0, 20))))] };
+    // k: Claude 가 읽고 '칠할 것 없음'으로 본 문단(앞 20자) — 앱은 이 문단은 칠하지 않고, 그 밖의 문단은 규칙으로 칠한다
+    j.hl = { h, p: r.p, k: r.k };
     await writeFile(new URL(`bodies/${a.id}.json`, ROOT), JSON.stringify(j));
-    done++; phrases += p.length;
+    done++; phrases += r.p.length;
   });
   await budget.save();
   console.log(budget.summary());
-  console.log(`형광펜: ${done}건 저장(구절 ${phrases}개)${stopped ? ' · 한도·시간으로 나머지는 다음 회차' : ''}`);
+  console.log(`형광펜: ${done}건 저장(구절 ${phrases}개)${failed ? ` · 형식 오류 ${failed}건` : ''}${stopped ? ' · 한도·시간으로 나머지는 다음 회차' : ''}`);
 }
 
 function selftest() {
@@ -164,15 +186,19 @@ function selftest() {
     { n: 1, en: ['ClickHouse raised $500 million in a Series E financing', 'lifting the database infrastructure company’s valuation to $25 billion'], ko: ['시리즈 E 라운드에서 5억 달러를 조달했다', '기업가치는 250억 달러로 높아졌다'] },
     { n: 2, en: ['ClickHouse acquired Langfuse', 'ClickHouse bought Langfuse'], ko: ['Langfuse를 인수했다'] },   // 두 번째 EN 은 원문에 없음 → 버림
   ];
-  const got = collect(pairs, items);
+  const got = collect(pairs, items).p;
   const ok1 = got.length === 6 && !got.includes('ClickHouse bought Langfuse') && got.includes('lifting the database infrastructure company’s valuation to $25 billion');
+  // 띄어쓰기·따옴표만 다르게 옮긴 구절은 원문 그대로로 복원, 내용이 다르면 버림. KO 가 탈락한 문단은 k 에서 빠져 앱이 규칙으로 칠함
+  const fz = pick(['ClickHouse 는 오픈소스 플랫폼', '오픈 소스 플랫폼 Langfuse를 샀다'], j.ko.p[1], true);
+  const c2 = collect(pairs, [{ n: 1, en: ['ClickHouse raised $500 million in a Series E financing'], ko: ['없는 구절입니다 정말로'] }, { n: 2, en: [], ko: [] }]);
+  const ok6 = fz.length === 1 && fz[0] === 'ClickHouse는 오픈소스 플랫폼' && !c2.k.includes(j.ko.p[0].slice(0, 20)) && c2.k.includes(j.body.split('\n')[1].slice(0, 20));
   const t = '국내 주요 기관투자가 4곳은 글로벌 인프라 전문 투자운용사 아이스퀘어드 캐피탈이 조성하는 펀드에 출자 약정을 검토 중이다. 출자 규모는 약 1조원이다.';
   const ok2 = pick(['국내 주요 기관투자가 4곳은', '출자 약정을 검토 중이다', '출자 약정을 검토', '없는 구절이다'], t, true).join('|') === '국내 주요 기관투자가 4곳은|출자 약정을 검토 중이다';   // 겹치는 구절·없는 구절 제외, 최대 2개
   const ok3 = pick([t], t, true).length === 0;                                                         // 문단 전부는 강조가 아님
   const ok4 = pairsOf({ body: '가'.repeat(30) + '\n' + '국내 기관이 해외 사모대출 펀드에 출자했다. '.repeat(3) }).length === 1;   // 짧은 줄 제외
   const ok5 = hashOf(j) === hashOf({ ...j }) && hashOf(j) !== hashOf({ ...j, body: j.body + ' ' });
-  const all = ok1 && ok2 && ok3 && ok4 && ok5;
-  console.log(all ? 'SELFTEST PASS' : `SELFTEST FAIL ${[ok1, ok2, ok3, ok4, ok5]}`, all ? '' : JSON.stringify(got));
+  const all = ok1 && ok2 && ok3 && ok4 && ok5 && ok6;
+  console.log(all ? 'SELFTEST PASS' : `SELFTEST FAIL ${[ok1, ok2, ok3, ok4, ok5, ok6]}`, all ? '' : JSON.stringify(got));
   if (!all) process.exit(1);
 }
 

@@ -1,122 +1,128 @@
 {
- "date": "2026-12-16",
- "generatedAt": "2026-12-15T21:34:09.835Z",
+ "date": "2026-12-17",
+ "generatedAt": "2026-12-16T21:54:54.166Z",
  "via": "claude:claude-sonnet-5-5",
  "hours": 30,
- "headline": "국민연금, 내년 AI·에너지 중심 대체투자 재편 선언…글로벌 사모시장 펀드 출시·모집 활발",
+ "headline": "AI 인프라 금융과 CLO·사모대출 펀드레이징 활발, 반면 비상장 BDC 환매 압력은 지속",
  "points": [
   {
-   "text": "김성주 국민연금 이사장은 취임 1주년 설명회에서 내년 AI·에너지 전환 중심으로 대체투자 포트폴리오를 재편하고 주주권 행사도 강화하겠다고 밝힘. 상업용 부동산 부진 속에 신규 투자처를 발굴하겠다는 구상임.",
+   "text": "Anthropic이 Nvidia 칩 구매용 약 170억 달러 조달을 위해 Goldman Sachs·Apollo·Blackstone 등과 협상 중인 것으로 보도됨.",
    "ids": [
-    "g1edrrzx",
-    "g1nrebc2",
-    "gwlhwld"
+    "gsxplmq",
+    "gjkj7a5"
    ]
   },
   {
-   "text": "국민연금은 스튜어드십 코드 2.0으로 책임투자 범위를 대체투자까지 넓히고, 국내주식 위탁운용사의 책임활동 평가를 자금 배정·회수에 반영하기로 함. 싱가포르 사무소는 하루 수십 건을 검토하며 상시 소통 운용사가 50곳을 넘음.",
+   "text": "Brookfield는 2030년까지 한국 투자 자산을 500억 달러로 확대 추진하며, 네이버와의 AI 인프라 사업은 국내 첫 GPU 파이낸싱 대출약정 체결을 앞두고 있음.",
    "ids": [
-    "gwlhwld",
-    "gla9d8o"
+    "g1lhc51p",
+    "g1h5ovji",
+    "g178ojq1"
    ]
   },
   {
-   "text": "PGIM·Partners Group이 멀티에셋 사모시장 펀드를 출시했고, Capital Group은 KKR 전략을 담은 인터벌 펀드의 SEC 등록을 신청함. Deutsche AM·Russell도 유럽 개인투자자 대상 멀티에셋 사모펀드를 선보임.",
+   "text": "Nuveen이 세 번째 CLO 에쿼티 펀드(Nuveen CLO Issuance Fund III)를 5억4,100만 달러로 클로징했으며 목표를 상회하고 역대 최대 규모임.",
    "ids": [
-    "g4ours3",
-    "g1k6hgyk",
-    "g95vzqg"
+    "g1vlp4vx",
+    "ghyti3w"
    ]
   },
   {
-   "text": "Pantheon은 인프라 세컨더리 펀드 PGIF V로 101억 달러를 조달해 동종 최대 규모를 기록함. Hillhouse는 바이아웃 펀드 1차 클로징에서 약 25억 달러, Chorus Capital은 6호 사모대출 펀드로 약 44억 달러를 확보함.",
+   "text": "BlackRock의 HPS Corporate Lending Fund에 지분 9.4% 환매 요청이 접수되어 4분기 연속 환매 한도가 제한됨.",
    "ids": [
-    "gjdesms",
-    "gjiw5dg",
-    "gcneo49"
+    "gcc6mgq",
+    "gxrjv5c",
+    "g7fl6dw"
    ]
   },
   {
-   "text": "Blackstone Property Partners에서 Pennsylvania SERS와 Maine PERS가 환매를 결정해 개방형 코어플러스 부동산 펀드의 부담이 이어짐. LODAS는 Blackstone·Apollo BDC 지분을 NAV 대비 최대 10% 할인 경매에 부침.",
+   "text": "펀드 결성 소식이 이어졌음. American Industrial Partners 9호 펀드 80억 달러(하드캡), Urban Partners 유럽 밸류애드 부동산 펀드 40억 유로, Allianz European Private Credit IV 첫 클로징 약 12억 유로 등임.",
    "ids": [
-    "gtol4lk",
-    "gzbiors"
+    "gc38j3n",
+    "gyhjonz",
+    "g25ukbk"
    ]
   }
  ],
- "korea": "국민연금이 내년 AI·에너지 전환 중심으로 대체투자를 재편하고 책임투자를 대체투자까지 확대할 방침이어서 관련 테마 인프라·에너지 펀드 제안이 유효함. 한국 기관 4곳이 I Squared 인프라 펀드에 7억4700만 달러 출자를 검토 중이어서 엣지 데이터센터 등 인프라 수요가 확인됨.",
+ "korea": "Brookfield가 2030년까지 한국 투자 자산을 500억 달러(약 65조 원)로 늘리겠다고 밝혔고 네이버 AI 인프라 GPU 파이낸싱이 연내 대출약정을 앞두고 있어, 국내 기관의 AI 인프라 공동투자·대출 참여 접점이 넓어지고 있음. 한편 국민연금 위탁운용 일부 회수 전망 등 운용역 변경 이슈도 위탁 운용사 점검 포인트임.",
  "refs": {
-  "g1edrrzx": {
-   "t": "국민연금이 찍은 내년 투자처는 AI·에너지…퇴직연금에도 출사표",
-   "s": "이데일리",
-   "u": "https://www.edaily.co.kr/News/Read?newsId=02952006645678848&mediaCodeNo=257",
-   "d": "2026-12-15"
-  },
-  "g4ours3": {
-   "t": "2026-12-15 | PGIM·Partners Group, 프라이빗 마켓 멀티에셋 펀드 출시 | NYSE:PFH | 보도자료",
-   "s": "Stockhouse",
-   "u": "https://stockhouse.com/news/press-releases/2026/12/15/pgim-and-partners-group-launch-private-markets-multi-asset-fund",
-   "d": "2026-12-15"
-  },
-  "gjiw5dg": {
-   "t": "Hillhouse, 첫 번째 아시아 바이아웃 펀드 마감에서 25억 달러 확보",
-   "s": "AltAssets Private Equity News",
-   "u": "https://www.altassets.net/premium/hillhouse-secures-2-5bn-in-first-close-of-asia-buyout-fund.html",
-   "d": "2026-12-15"
-  },
-  "gjdesms": {
-   "t": "Pantheon, 인프라 2차 펀드로 101억 달러 조달",
-   "s": "Fund Selector Asia",
-   "u": "https://fundselectorasia.com/pantheon-raises-10-1bn-for-infrastructure-secondaries-fund/",
-   "d": "2026-12-15"
-  },
-  "g1k6hgyk": {
-   "t": "Capital Group·KKR, 사모시장 인터벌 펀드 등록 신청",
-   "s": "https://www.connectmoney.com/",
-   "u": "https://www.connectmoney.com/stories/capital-group-kkr-file-for-private-markets-interval-fund/",
-   "d": "2026-12-14"
-  },
-  "gcneo49": {
-   "t": "코러스 캐피털(Chorus Capital), 44억 달러로 6번째 사모대출 펀드 마감",
+  "g1vlp4vx": {
+   "t": "Nuveen, 역대 최대 CLO 에쿼티 펀드 5억 4,100만 달러 규모로 클로징",
    "s": "Alternative Credit Investor",
-   "u": "https://alternativecreditinvestor.com/2026/12/15/chorus-capital-closes-sixth-private-credit-fund-at-4-4bn/",
-   "d": "2026-12-15"
+   "u": "https://alternativecreditinvestor.com/2026/12/16/nuveen-closes-largest-clo-equity-fund-yet-at-541m/",
+   "d": "2026-12-16"
   },
-  "g95vzqg": {
-   "t": "Deutsche AM과 Russell, 개인 투자자 대상 사모펀드 출시",
-   "s": "Private Equity Wire",
-   "u": "https://privateequitywire.com/news/deutsche-am-and-russell-launch-retail-private-markets-fund",
-   "d": "2026-12-15"
+  "g178ojq1": {
+   "t": "Naver의 AI 팩토리 추진: Brookfield Capital과 Nvidia GPU가 뒷받침하는 90억 달러 규모 인프라",
+   "s": "BigGo Finance",
+   "u": "https://finance.biggo.com/news/34295980-2fef-4ebc-b221-2310cbefd926",
+   "d": "2026-12-16"
   },
-  "gla9d8o": {
-   "t": "아태 대체투자 전초기지 된 국민연금 싱가포르 사무소 [시그널]",
+  "ghyti3w": {
+   "t": "Nuveen의 세 번째 CLO 에쿼티 펀드, 목표 넘어선 5억 4,100만 달러 모집",
+   "s": "Securities.io",
+   "u": "https://www.securities.io/nuveens-third-clo-equity-fund-exceeds-target-at-541-million/",
+   "d": "2026-12-16"
+  },
+  "gcc6mgq": {
+   "t": "HPS Corporate Lending Fund, 지분 9.4%에 해당하는 환매 요청 접수",
+   "s": "TradingView",
+   "u": "https://www.tradingview.com/news/reuters.com,2026:newsml_FWN47R0KK:0-hps-corporate-lending-fund-received-repurchase-requests-totaling-9-4-shares/",
+   "d": "2026-12-16"
+  },
+  "g1h5ovji": {
+   "t": "브룩필드·네이버 데이터센터, 국내 첫 GPU 파이낸싱 약정 눈앞",
+   "s": "매일경제 마켓",
+   "u": "https://stock.mk.co.kr/news/view/1218423",
+   "d": "2026-12-16"
+  },
+  "g1lhc51p": {
+   "t": "브룩필드, 2030년까지 韓에 65조 투자…“산업 전환 파트너 될 것” [시그널]",
    "s": "서울경제",
-   "u": "https://www.sedaily.com/article/20127060",
+   "u": "https://www.sedaily.com/article/20127310",
+   "d": "2026-12-16"
+  },
+  "gyhjonz": {
+   "t": "Urban Partners, 40억 유로 규모 유럽 밸류애드 부동산 펀드 클로징",
+   "s": "Alternatives Watch",
+   "u": "https://www.alternativeswatch.com/2026/12/16/urban-partners-closes-e4bn-european-value-add-real-estate-fund/",
+   "d": "2026-12-16"
+  },
+  "gc38j3n": {
+   "t": "American Industrial Partners, 9호 펀드레이징 80억 달러로 마감",
+   "s": "AltAssets Private Equity News",
+   "u": "https://www.altassets.net/private-equity-news/american-industrial-partners-wraps-up-8bn-for-its-ninth-fund.html",
+   "d": "2026-12-16"
+  },
+  "g25ukbk": {
+   "t": "AllianzGI, European Private Credit IV 첫 클로징서 약 12억 유로 조성…이전 펀드 세대 웃돌아",
+   "s": "HedgeCo.Net",
+   "u": "https://hedgeco.net/news/12/2026/allianzgi-raises-nearly-e1-2-billion-at-first-close-of-european-private-credit-iv-already-above-prior-fund-generations.html",
    "d": "2026-12-15"
   },
-  "g1nrebc2": {
-   "t": "김성주 국민연금 이사장 “리밸런싱 논쟁 끝낼 때”…내년 AI·에너지 투자 확대",
-   "s": "메트로신문",
-   "u": "https://www.metroseoul.co.kr/article/20261215500735",
-   "d": "2026-12-15"
+  "gsxplmq": {
+   "t": "Goldman Sachs·Apollo, Anthropic 대상 170억 달러 규모 칩 부채 거래 검토 — 보도",
+   "s": "TradingView",
+   "u": "https://www.tradingview.com/news/seekingalpha:587871937094b:0-goldman-sachs-apollo-mull-17b-chip-debt-deal-for-anthropic-report/",
+   "d": "2026-12-16"
   },
-  "gwlhwld": {
-   "t": "국민연금, 스튜어드십 코드 2.0 본격화…운용사 책임활동 평가해 자금 배정·회수",
-   "s": "이투데이",
-   "u": "https://www.etoday.co.kr/news/view/2661030",
-   "d": "2026-12-15"
+  "gxrjv5c": {
+   "t": "BlackRock의 HPS Corporate Lending Fund, 4분기 연속 환매 한도 제한",
+   "s": "marketscreener.com",
+   "u": "https://www.marketscreener.com/news/blackrock-s-hps-corporate-lending-fund-caps-withdrawals-for-fourth-consecutive-quarter-ce7850dcda89f02d",
+   "d": "2026-12-16"
   },
-  "gtol4lk": {
-   "t": "Blackstone 개방형 부동산 펀드서 자금 회수 나서는 연기금 2곳 추가",
-   "s": "Pensions & Investments",
-   "u": "https://www.pionline.com/institutional-investors/pension-funds/pi-pennsylvania-maine-employees-retirement-blackstone-real-estate-december-2026/",
-   "d": "2026-12-15"
+  "g7fl6dw": {
+   "t": "BlackRock 사모대출 펀드, 4분기 환매 요청 9.4% 기록",
+   "s": "Zawya",
+   "u": "https://www.zawya.com/en/business/americas/blackrock-private-credit-fund-redemption-requests-hit-9.4-in-q4-2994414",
+   "d": "2026-12-16"
   },
-  "gzbiors": {
-   "t": "LODAS, Blackstone·Apollo BDC 지분 경매 추진",
-   "s": "SecondaryLink",
-   "u": "https://secondarylink.com/seclink/news/6b217a5dad3b49b7de345f28/lodas-to-auction-shares-in-blackstone-and-apollo-bdcs",
-   "d": "2026-12-15"
+  "gjkj7a5": {
+   "t": "Anthropic, Goldman·Apollo·Blackstone과 170억 달러 규모 부채 거래 협상 중",
+   "s": "marketscreener.com",
+   "u": "https://www.marketscreener.com/news/anthropic-in-talks-with-goldman-apollo-blackstone-on-17-billion-debt-deal-ce7850dcda89f327",
+   "d": "2026-12-16"
   }
  },
  "droppedSentences": 0

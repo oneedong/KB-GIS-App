@@ -1,128 +1,114 @@
 {
- "date": "2026-12-17",
- "generatedAt": "2026-12-16T21:54:54.166Z",
+ "date": "2026-12-18",
+ "generatedAt": "2026-12-17T21:25:34.750Z",
  "via": "claude:claude-sonnet-5-5",
  "hours": 30,
- "headline": "AI 인프라 금융과 CLO·사모대출 펀드레이징 활발, 반면 비상장 BDC 환매 압력은 지속",
+ "headline": "해외 대체투자 펀드레이징 호조 속 아시아 자금 부상, 국내선 인프라·AI 금융 확대",
  "points": [
   {
-   "text": "Anthropic이 Nvidia 칩 구매용 약 170억 달러 조달을 위해 Goldman Sachs·Apollo·Blackstone 등과 협상 중인 것으로 보도됨.",
+   "text": "Chorus Capital이 Credit Fund VI를 약 44억 달러로 마감해 목표를 25% 초과했고 18개월 내 클로징함. Urban Partners는 NSF VI를 40억 유로로 클로징해 유럽 역대 최대 밸류애드 부동산 펀드가 됨.",
    "ids": [
-    "gsxplmq",
-    "gjkj7a5"
+    "gm6s1zd",
+    "gwfv68k"
    ]
   },
   {
-   "text": "Brookfield는 2030년까지 한국 투자 자산을 500억 달러로 확대 추진하며, 네이버와의 AI 인프라 사업은 국내 첫 GPU 파이낸싱 대출약정 체결을 앞두고 있음.",
+   "text": "Pantheon Global Infrastructure Fund V(101억 달러)는 아시아 투자자가 최대 자금 출처이며 역대 최대급 인프라 세컨더리 펀드 중 하나임. Deka Immobilien은 첫 인프라 펀드오브펀드를 3억2,000만 유로 이상으로 마감함.",
    "ids": [
-    "g1lhc51p",
-    "g1h5ovji",
-    "g178ojq1"
+    "g19d15s6",
+    "g1u6pi7s"
    ]
   },
   {
-   "text": "Nuveen이 세 번째 CLO 에쿼티 펀드(Nuveen CLO Issuance Fund III)를 5억4,100만 달러로 클로징했으며 목표를 상회하고 역대 최대 규모임.",
+   "text": "사모대출 펀드 마감이 이어짐. Perceptive Credit Opportunities Fund V는 19억 달러 이상, Synergy Capital 3호는 8억2,700만 달러를 모았고, Nuveen CLO Issuance Fund III는 5억4,100만 달러로 시리즈 최대 규모임.",
    "ids": [
-    "g1vlp4vx",
-    "ghyti3w"
+    "g174b2lr",
+    "gze18io",
+    "g1vlp4vx"
    ]
   },
   {
-   "text": "BlackRock의 HPS Corporate Lending Fund에 지분 9.4% 환매 요청이 접수되어 4분기 연속 환매 한도가 제한됨.",
+   "text": "Fortress는 두 번째 리걸 에셋 펀드를 하드캡 20억 달러로 마감해 목표(15억 달러)를 넘겼고 직전 펀드의 약 5배임. Ardian Semiconductor는 10억 유로를 조달함.",
    "ids": [
-    "gcc6mgq",
-    "gxrjv5c",
-    "g7fl6dw"
+    "ghksrij",
+    "g1eekgro"
    ]
   },
   {
-   "text": "펀드 결성 소식이 이어졌음. American Industrial Partners 9호 펀드 80억 달러(하드캡), Urban Partners 유럽 밸류애드 부동산 펀드 40억 유로, Allianz European Private Credit IV 첫 클로징 약 12억 유로 등임.",
+   "text": "BlackRock의 Asia Pacific Private Credit Opportunities Fund II는 투자기간 1년 연장 중 신규 투자를 한 건도 완료하지 못함(Bloomberg 보도). Ardian은 중대한 사이버 사고로 플랫폼이 중단됨.",
    "ids": [
-    "gc38j3n",
-    "gyhjonz",
-    "g25ukbk"
+    "g1ml4rj9",
+    "gc7f8b4"
    ]
   }
  ],
- "korea": "Brookfield가 2030년까지 한국 투자 자산을 500억 달러(약 65조 원)로 늘리겠다고 밝혔고 네이버 AI 인프라 GPU 파이낸싱이 연내 대출약정을 앞두고 있어, 국내 기관의 AI 인프라 공동투자·대출 참여 접점이 넓어지고 있음. 한편 국민연금 위탁운용 일부 회수 전망 등 운용역 변경 이슈도 위탁 운용사 점검 포인트임.",
+ "korea": "국민연금은 국내주식 비중이 목표치를 5.4%p 초과해 24일 기금운용위원회에서 자산배분 조정 방향이 논의될 예정이며, 대체투자 운용사 선정 여력이 커졌다는 보도가 있어 해외 대체투자 블라인드펀드 출자 수요를 점검할 필요가 있음. 아시아 투자자가 Pantheon 인프라 세컨더리 펀드의 최대 자금원으로 부상한 점은 국내 기관의 해외 인프라 세컨더리 출자 논의에 참고가 됨.",
  "refs": {
+  "g19d15s6": {
+   "t": "아시아 투자자, Pantheon의 101억 달러 인프라 세컨더리 펀드 최대 자금 출처로 부상",
+   "s": "The Business Times",
+   "u": "https://www.businesstimes.com.sg/companies-markets/asian-investors-are-largest-source-capital-pantheons-us10-1-billion-infrastructure-secondaries-fund",
+   "d": "2026-12-17"
+  },
+  "ghksrij": {
+   "t": "Fortress Investment Group, 두 번째 리걸 에셋 펀드로 20억 달러 조달",
+   "s": "citybiz",
+   "u": "https://www.citybiz.co/article/948141/fortress-investment-group-raises-2-billion-for-second-legal-assets-fund/",
+   "d": "2026-12-16"
+  },
+  "g1eekgro": {
+   "t": "Ardian, 반도체 밸류체인 전용 최초의 사모펀드 플랫폼 중 하나로 10억 유로 조달",
+   "s": "WebWire",
+   "u": "https://www.webwire.com/ViewPressRel.asp?aId=365625",
+   "d": "2026-12-16"
+  },
   "g1vlp4vx": {
    "t": "Nuveen, 역대 최대 CLO 에쿼티 펀드 5억 4,100만 달러 규모로 클로징",
    "s": "Alternative Credit Investor",
    "u": "https://alternativecreditinvestor.com/2026/12/16/nuveen-closes-largest-clo-equity-fund-yet-at-541m/",
    "d": "2026-12-16"
   },
-  "g178ojq1": {
-   "t": "Naver의 AI 팩토리 추진: Brookfield Capital과 Nvidia GPU가 뒷받침하는 90억 달러 규모 인프라",
-   "s": "BigGo Finance",
-   "u": "https://finance.biggo.com/news/34295980-2fef-4ebc-b221-2310cbefd926",
-   "d": "2026-12-16"
+  "g174b2lr": {
+   "t": "Perceptive Advisors, 다섯 번째 사모대출 펀드로 19억 달러 이상 모집",
+   "s": "Pulse 2.0",
+   "u": "https://pulse2.com/perceptive-advisors-raises-over-1-9-billion-for-fifth-private-credit-fund/",
+   "d": "2026-12-17"
   },
-  "ghyti3w": {
-   "t": "Nuveen의 세 번째 CLO 에쿼티 펀드, 목표 넘어선 5억 4,100만 달러 모집",
-   "s": "Securities.io",
-   "u": "https://www.securities.io/nuveens-third-clo-equity-fund-exceeds-target-at-541-million/",
-   "d": "2026-12-16"
-  },
-  "gcc6mgq": {
-   "t": "HPS Corporate Lending Fund, 지분 9.4%에 해당하는 환매 요청 접수",
-   "s": "TradingView",
-   "u": "https://www.tradingview.com/news/reuters.com,2026:newsml_FWN47R0KK:0-hps-corporate-lending-fund-received-repurchase-requests-totaling-9-4-shares/",
-   "d": "2026-12-16"
-  },
-  "g1h5ovji": {
-   "t": "브룩필드·네이버 데이터센터, 국내 첫 GPU 파이낸싱 약정 눈앞",
-   "s": "매일경제 마켓",
-   "u": "https://stock.mk.co.kr/news/view/1218423",
-   "d": "2026-12-16"
-  },
-  "g1lhc51p": {
-   "t": "브룩필드, 2030년까지 韓에 65조 투자…“산업 전환 파트너 될 것” [시그널]",
-   "s": "서울경제",
-   "u": "https://www.sedaily.com/article/20127310",
-   "d": "2026-12-16"
-  },
-  "gyhjonz": {
-   "t": "Urban Partners, 40억 유로 규모 유럽 밸류애드 부동산 펀드 클로징",
-   "s": "Alternatives Watch",
-   "u": "https://www.alternativeswatch.com/2026/12/16/urban-partners-closes-e4bn-european-value-add-real-estate-fund/",
-   "d": "2026-12-16"
-  },
-  "gc38j3n": {
-   "t": "American Industrial Partners, 9호 펀드레이징 80억 달러로 마감",
-   "s": "AltAssets Private Equity News",
-   "u": "https://www.altassets.net/private-equity-news/american-industrial-partners-wraps-up-8bn-for-its-ninth-fund.html",
-   "d": "2026-12-16"
-  },
-  "g25ukbk": {
-   "t": "AllianzGI, European Private Credit IV 첫 클로징서 약 12억 유로 조성…이전 펀드 세대 웃돌아",
+  "g1u6pi7s": {
+   "t": "Deka Immobilien, 첫 인프라 펀드오브펀드 3억2,000만 유로 넘겨 마감…2027년 후속 펀드 추진",
    "s": "HedgeCo.Net",
-   "u": "https://hedgeco.net/news/12/2026/allianzgi-raises-nearly-e1-2-billion-at-first-close-of-european-private-credit-iv-already-above-prior-fund-generations.html",
-   "d": "2026-12-15"
+   "u": "https://hedgeco.net/news/12/2026/deka-immobilien-closes-its-debut-infrastructure-fund-of-funds-above-e320-million-and-plans-a-follow-on-for-2027.html",
+   "d": "2026-12-17"
   },
-  "gsxplmq": {
-   "t": "Goldman Sachs·Apollo, Anthropic 대상 170억 달러 규모 칩 부채 거래 검토 — 보도",
-   "s": "TradingView",
-   "u": "https://www.tradingview.com/news/seekingalpha:587871937094b:0-goldman-sachs-apollo-mull-17b-chip-debt-deal-for-anthropic-report/",
+  "gm6s1zd": {
+   "t": "Chorus Capital, Fund VI를 약 44억 달러 규모로 마감",
+   "s": "AltAssets Private Equity News",
+   "u": "https://www.altassets.net/premium/chorus-capital-brings-fund-vi-to-a-close-on-around-4-4bn.html",
+   "d": "2026-12-17"
+  },
+  "gze18io": {
+   "t": "Synergy Capital, 세 번째 사모대출 펀드로 8억 2,700만 달러 조달",
+   "s": "Private Equity Wire",
+   "u": "https://privateequitywire.com/news/synergy-capital-raises-827m-for-third-private-credit-fund",
+   "d": "2026-12-17"
+  },
+  "gwfv68k": {
+   "t": "Urban Partners, NSF VI를 40억 유로로 클로징…유럽 역대 최대 밸류애드 부동산 펀드",
+   "s": "Institutional Real Estate, Inc.",
+   "u": "https://irei.com/news/urban-partners-closes-nsf-vi-at-e4b-making-it-the-largest-european-real-estate-value-add-fund-ever-raised/",
    "d": "2026-12-16"
   },
-  "gxrjv5c": {
-   "t": "BlackRock의 HPS Corporate Lending Fund, 4분기 연속 환매 한도 제한",
-   "s": "marketscreener.com",
-   "u": "https://www.marketscreener.com/news/blackrock-s-hps-corporate-lending-fund-caps-withdrawals-for-fourth-consecutive-quarter-ce7850dcda89f02d",
-   "d": "2026-12-16"
+  "gc7f8b4": {
+   "t": "프랑스 사모펀드 대형 운용사 Ardian, '중대한' 사이버 보안 사고로 플랫폼 중단",
+   "s": "CEO Economy",
+   "u": "https://ceoeconomy.com/article/french-private-equity-giant-ardian-hit-by-major-cybersecurity-incident",
+   "d": "2026-12-17"
   },
-  "g7fl6dw": {
-   "t": "BlackRock 사모대출 펀드, 4분기 환매 요청 9.4% 기록",
-   "s": "Zawya",
-   "u": "https://www.zawya.com/en/business/americas/blackrock-private-credit-fund-redemption-requests-hit-9.4-in-q4-2994414",
-   "d": "2026-12-16"
-  },
-  "gjkj7a5": {
-   "t": "Anthropic, Goldman·Apollo·Blackstone과 170억 달러 규모 부채 거래 협상 중",
-   "s": "marketscreener.com",
-   "u": "https://www.marketscreener.com/news/anthropic-in-talks-with-goldman-apollo-blackstone-on-17-billion-debt-deal-ce7850dcda89f327",
-   "d": "2026-12-16"
+  "g1ml4rj9": {
+   "t": "BlackRock의 아시아 사모대출 펀드, 연장 중 자본 배치 실패",
+   "s": "Private Equity Wire",
+   "u": "https://privateequitywire.com/news/blackrocks-asian-private-credit-fund-fails-to-deploy-capital-during-extension",
+   "d": "2026-12-17"
   }
  },
  "droppedSentences": 0

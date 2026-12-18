@@ -1,114 +1,114 @@
 {
- "date": "2026-12-18",
- "generatedAt": "2026-12-17T21:25:34.750Z",
+ "date": "2026-12-19",
+ "generatedAt": "2026-12-18T21:26:45.572Z",
  "via": "claude:claude-sonnet-5-5",
  "hours": 30,
- "headline": "해외 대체투자 펀드레이징 호조 속 아시아 자금 부상, 국내선 인프라·AI 금융 확대",
+ "headline": "미드마켓·사모대출 중심 펀드 클로징 잇따르고 인프라·AI 금융 거래도 활발",
  "points": [
   {
-   "text": "Chorus Capital이 Credit Fund VI를 약 44억 달러로 마감해 목표를 25% 초과했고 18개월 내 클로징함. Urban Partners는 NSF VI를 40억 유로로 클로징해 유럽 역대 최대 밸류애드 부동산 펀드가 됨.",
+   "text": "Advent가 첫 미드마켓 바이아웃 펀드로 35억 달러를 모집했으며 75개 이상 투자자가 참여하고 대부분 기존 LP 자금임. J.F. Lehman은 Fund VII을 40억 달러 하드캡으로 마감했고, Godspeed는 Fund IV를 4개월 만에 14억 달러 하드캡으로 마감함.",
    "ids": [
-    "gm6s1zd",
-    "gwfv68k"
+    "ghgqa6w",
+    "g1htypv3",
+    "g1t0jyn6"
    ]
   },
   {
-   "text": "Pantheon Global Infrastructure Fund V(101억 달러)는 아시아 투자자가 최대 자금 출처이며 역대 최대급 인프라 세컨더리 펀드 중 하나임. Deka Immobilien은 첫 인프라 펀드오브펀드를 3억2,000만 유로 이상으로 마감함.",
+   "text": "Perceptive Advisors가 Perceptive Credit Opportunities Fund V를 목표 15억 달러를 넘어선 19억 달러 이상으로 클로징함. Nuveen은 세 번째 CLO 에쿼티 펀드로 5억 4100만 달러를 조달해 2020년 8월 첫 펀드 이후 최대 규모임.",
    "ids": [
-    "g19d15s6",
-    "g1u6pi7s"
+    "g1ycemmn",
+    "gzh9vcv"
    ]
   },
   {
-   "text": "사모대출 펀드 마감이 이어짐. Perceptive Credit Opportunities Fund V는 19억 달러 이상, Synergy Capital 3호는 8억2,700만 달러를 모았고, Nuveen CLO Issuance Fund III는 5억4,100만 달러로 시리즈 최대 규모임.",
+   "text": "Third Harbor Partners가 1호 펀드를 목표 5억 5000만 달러를 2억 달러 웃도는 7억 5000만 달러 하드캡으로 결성했으며 공식 출범 3개월 만에 마감함. TerraMar는 데뷔 펀드를 목표 2억 달러를 넘어선 2억 5000만 달러로 마감함.",
    "ids": [
-    "g174b2lr",
-    "gze18io",
-    "g1vlp4vx"
+    "ghu48g0",
+    "gzencrx"
    ]
   },
   {
-   "text": "Fortress는 두 번째 리걸 에셋 펀드를 하드캡 20억 달러로 마감해 목표(15억 달러)를 넘겼고 직전 펀드의 약 5배임. Ardian Semiconductor는 10억 유로를 조달함.",
+   "text": "Stonepeak과 Bernhard Capital Partners가 Cleco 인수를 완료했으며 Stonepeak이 과반 지분을 보유함. Blackstone 신용·보험 부문의 유럽 인프라 대출 책임자 Christopher Yonan은 퇴사 예정임.",
    "ids": [
-    "ghksrij",
-    "g1eekgro"
+    "guishui",
+    "ga5e32a"
    ]
   },
   {
-   "text": "BlackRock의 Asia Pacific Private Credit Opportunities Fund II는 투자기간 1년 연장 중 신규 투자를 한 건도 완료하지 못함(Bloomberg 보도). Ardian은 중대한 사이버 사고로 플랫폼이 중단됨.",
+   "text": "Brookfield가 Sharon AI에 GPU 및 계약 현금흐름을 담보로 4억 달러 부채 금융을 제공함. 한국산업은행은 현대차그룹 AI 컴퓨팅 인프라 사업에 국내 최초 GPU 파이낸싱을 주선함.",
    "ids": [
-    "g1ml4rj9",
-    "gc7f8b4"
+    "gna5dqs",
+    "g1969vri"
    ]
   }
  ],
- "korea": "국민연금은 국내주식 비중이 목표치를 5.4%p 초과해 24일 기금운용위원회에서 자산배분 조정 방향이 논의될 예정이며, 대체투자 운용사 선정 여력이 커졌다는 보도가 있어 해외 대체투자 블라인드펀드 출자 수요를 점검할 필요가 있음. 아시아 투자자가 Pantheon 인프라 세컨더리 펀드의 최대 자금원으로 부상한 점은 국내 기관의 해외 인프라 세컨더리 출자 논의에 참고가 됨.",
+ "korea": "우정사업본부가 우체국보험 글로벌크레디트형 펀드 GP로 UBS와 블랙록을 선정해 해외 크레딧 위탁이 이어지고 있음. KIC 뉴욕 포럼에서는 Bridgewater가 AI 투자와 현대판 중상주의에 따른 불확실성 속 분산투자를 강조해 자산배분 논의에 참고할 만함.",
  "refs": {
-  "g19d15s6": {
-   "t": "아시아 투자자, Pantheon의 101억 달러 인프라 세컨더리 펀드 최대 자금 출처로 부상",
-   "s": "The Business Times",
-   "u": "https://www.businesstimes.com.sg/companies-markets/asian-investors-are-largest-source-capital-pantheons-us10-1-billion-infrastructure-secondaries-fund",
+  "gzh9vcv": {
+   "t": "Nuveen, 세 번째 CLO 에쿼티 펀드로 5억4,100만 달러 조달",
+   "s": "Briefs Finance",
+   "u": "https://www.briefs.co/news/nuveen-closes-third-clo-equity-fund-with-541-million-in-comm/",
    "d": "2026-12-17"
   },
-  "ghksrij": {
-   "t": "Fortress Investment Group, 두 번째 리걸 에셋 펀드로 20억 달러 조달",
-   "s": "citybiz",
-   "u": "https://www.citybiz.co/article/948141/fortress-investment-group-raises-2-billion-for-second-legal-assets-fund/",
-   "d": "2026-12-16"
-  },
-  "g1eekgro": {
-   "t": "Ardian, 반도체 밸류체인 전용 최초의 사모펀드 플랫폼 중 하나로 10억 유로 조달",
-   "s": "WebWire",
-   "u": "https://www.webwire.com/ViewPressRel.asp?aId=365625",
-   "d": "2026-12-16"
-  },
-  "g1vlp4vx": {
-   "t": "Nuveen, 역대 최대 CLO 에쿼티 펀드 5억 4,100만 달러 규모로 클로징",
-   "s": "Alternative Credit Investor",
-   "u": "https://alternativecreditinvestor.com/2026/12/16/nuveen-closes-largest-clo-equity-fund-yet-at-541m/",
-   "d": "2026-12-16"
-  },
-  "g174b2lr": {
-   "t": "Perceptive Advisors, 다섯 번째 사모대출 펀드로 19억 달러 이상 모집",
-   "s": "Pulse 2.0",
-   "u": "https://pulse2.com/perceptive-advisors-raises-over-1-9-billion-for-fifth-private-credit-fund/",
-   "d": "2026-12-17"
-  },
-  "g1u6pi7s": {
-   "t": "Deka Immobilien, 첫 인프라 펀드오브펀드 3억2,000만 유로 넘겨 마감…2027년 후속 펀드 추진",
+  "g1ycemmn": {
+   "t": "Perceptive Advisors, 다섯 번째 라이프사이언스 사모대출 펀드를 목표 초과한 19억 달러 이상으로 클로징",
    "s": "HedgeCo.Net",
-   "u": "https://hedgeco.net/news/12/2026/deka-immobilien-closes-its-debut-infrastructure-fund-of-funds-above-e320-million-and-plans-a-follow-on-for-2027.html",
-   "d": "2026-12-17"
+   "u": "https://hedgeco.net/news/12/2026/perceptive-advisors-closes-fifth-life-sciences-private-credit-fund-above-target-at-over-1-9-billion.html",
+   "d": "2026-12-18"
   },
-  "gm6s1zd": {
-   "t": "Chorus Capital, Fund VI를 약 44억 달러 규모로 마감",
+  "ghu48g0": {
+   "t": "Third Harbor Partners, 7억 5,000만 달러 하드캡으로 1호 사모펀드 결성",
+   "s": "citybiz",
+   "u": "https://www.citybiz.co/article/949106/third-harbor-partners-closes-inaugural-private-equity-fund-at-750-million-hard-cap/",
+   "d": "2026-12-18"
+  },
+  "gzencrx": {
+   "t": "TerraMar, 목표 초과 달성하며 2억 5,000만 달러 규모 데뷔 사모펀드 결성",
    "s": "AltAssets Private Equity News",
-   "u": "https://www.altassets.net/premium/chorus-capital-brings-fund-vi-to-a-close-on-around-4-4bn.html",
-   "d": "2026-12-17"
+   "u": "https://www.altassets.net/premium/terramar-beats-target-with-250m-debut-private-equity-fund.html",
+   "d": "2026-12-18"
   },
-  "gze18io": {
-   "t": "Synergy Capital, 세 번째 사모대출 펀드로 8억 2,700만 달러 조달",
+  "g1t0jyn6": {
+   "t": "Godspeed Capital Management, 14억 달러 규모의 Fund IV 조성 완료",
+   "s": "AltAssets Private Equity News",
+   "u": "https://www.altassets.net/premium/godspeed-capital-management-closes-fund-iv-at-1-4bn.html",
+   "d": "2026-12-18"
+  },
+  "ghgqa6w": {
+   "t": "Advent, 첫 미드마켓 펀드 위해 35억 달러 모집",
    "s": "Private Equity Wire",
-   "u": "https://privateequitywire.com/news/synergy-capital-raises-827m-for-third-private-credit-fund",
+   "u": "https://privateequitywire.com/news/advent-raises-3-5bn-for-debut-mid-market-fund",
+   "d": "2026-12-18"
+  },
+  "g1htypv3": {
+   "t": "J.F. Lehman, 항공우주·방산 바이아웃 위해 40억 달러 조달",
+   "s": "Alternatives Watch",
+   "u": "https://www.alternativeswatch.com/2026/12/17/jf-lehman-fund-vii-4-billion-hard-cap-aerospace-defense/",
+   "d": "2026-12-18"
+  },
+  "g1969vri": {
+   "t": "산업은행, 국내 첫 GPU 파이낸싱…현대차그룹 AI 인프라 구축 지원",
+   "s": "비즈월드",
+   "u": "http://www.bizwnews.com/news/articleView.html?idxno=155678",
    "d": "2026-12-17"
   },
-  "gwfv68k": {
-   "t": "Urban Partners, NSF VI를 40억 유로로 클로징…유럽 역대 최대 밸류애드 부동산 펀드",
-   "s": "Institutional Real Estate, Inc.",
-   "u": "https://irei.com/news/urban-partners-closes-nsf-vi-at-e4b-making-it-the-largest-european-real-estate-value-add-fund-ever-raised/",
-   "d": "2026-12-16"
+  "guishui": {
+   "t": "Stonepeak, 인수 완료로 Cleco 최대 지분 확보",
+   "s": "Securities.io",
+   "u": "https://www.securities.io/stonepeak-takes-majority-interest-in-cleco-as-acquisition-closes/",
+   "d": "2026-12-18"
   },
-  "gc7f8b4": {
-   "t": "프랑스 사모펀드 대형 운용사 Ardian, '중대한' 사이버 보안 사고로 플랫폼 중단",
-   "s": "CEO Economy",
-   "u": "https://ceoeconomy.com/article/french-private-equity-giant-ardian-hit-by-major-cybersecurity-incident",
-   "d": "2026-12-17"
+  "ga5e32a": {
+   "t": "Blackstone 유럽 인프라 대출 헤드, 회사 떠나",
+   "s": "Bloomberg.com",
+   "u": "https://www.bloomberg.com/news/articles/2026-12-18/blackstone-s-head-of-european-infrastructure-lending-leaves-firm",
+   "d": "2026-12-18"
   },
-  "g1ml4rj9": {
-   "t": "BlackRock의 아시아 사모대출 펀드, 연장 중 자본 배치 실패",
-   "s": "Private Equity Wire",
-   "u": "https://privateequitywire.com/news/blackrocks-asian-private-credit-fund-fails-to-deploy-capital-during-extension",
-   "d": "2026-12-17"
+  "gna5dqs": {
+   "t": "Sharon AI, 6만 8,000개 NVIDIA GPU 도입 자금 조달 위해 Brookfield로부터 4억 달러 유치",
+   "s": "TradingView",
+   "u": "https://www.tradingview.com/news/seekingalpha:da588db76094b:0-sharon-ai-secures-400m-from-brookfield-to-fund-68k-nvidia-gpu-rollouts/",
+   "d": "2026-12-18"
   }
  },
  "droppedSentences": 0

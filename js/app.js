@@ -117,6 +117,7 @@ function App() {
     const [investments, setInvestments] = useState(null);
     const [lpSel, setLpSel] = useState(null);
     const [lpTab, setLpTab] = useState('inst');
+    const [moveAll, setMoveAll] = useState(false); // 지방이전 탭: 기관별 현황 전부 펼치기
     const [lpGroup, setLpGroup] = useState('전체');
     const [lpQuery, setLpQuery] = useState('');
     const [gpSel, setGpSel] = useState(null);
@@ -487,6 +488,10 @@ function App() {
         return { name: r.name, group: r.group, arts: (artsByInst[r.name] || []).length, deals: d.length, ov: d.filter((x) => x.overseas).length, aum: al ? al.aum : (pr && pr.aum), curated: !!(pr && pr.curated) };
     }).sort((a, b) => (b.deals * 3 + b.arts) - (a.deals * 3 + a.arts) || a.name.localeCompare(b.name)), [roster, dealsByInst, artsByInst, alloc, profiles]);
     const lpDeals = invItems.filter((e) => e.role === 'LP');
+    // 지방이전 — 기관별 최신 상황(insights.relocations) + 관련 기사 전체(분류 '이전')
+    const moveNews = items.filter((i) => i.cat === '이전');
+    const moves = (insights && insights.relocations) || [];
+    const MOVE_TONE = { '이전 확정': 'dark', '이전 추진': 'yellow' };
     const lpScreen = (() => {
         if (lpSel) {
             const r = (roster || []).find((x) => x.name === lpSel);
@@ -498,7 +503,7 @@ function App() {
         const rows = lpRows.filter((r) => (lpGroup === '전체' || r.group === lpGroup) && (!ql || r.name.includes(ql)));
         return (React.createElement("div", { style: { flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', background: KB.bg } },
             React.createElement(TopBar, { big: true, title: "Korea LP", sub: `국내 기관 ${(roster || []).length}곳 · 기관 개요 ${profilesAt || '-'} 검증 · 배분·운용자산 매주, CIO·투자내역 수시 자동 갱신`, border: false }),
-            React.createElement(Tabs, { items: [['inst', '기관', (roster || []).length], ['deals', '투자내역', lpDeals.length], ['alloc', '배분·인사']], value: lpTab, onChange: setLpTab }),
+            React.createElement(Tabs, { items: [['inst', '기관', (roster || []).length], ['deals', '투자내역', lpDeals.length], ['alloc', '배분·인사'], ['move', '지방이전', moveNews.length]], value: lpTab, onChange: setLpTab }),
             React.createElement("div", { style: { flex: 1, minHeight: 0, overflowY: 'auto', background: isDesktop && lpTab === 'alloc' ? KB.band : KB.bg } },
                 React.createElement("div", { style: { maxWidth: isDesktop ? 880 : 'none', margin: '0 auto', padding: isDesktop && lpTab === 'alloc' ? '20px 24px 40px' : 0 } },
                     lpTab === 'inst' && (React.createElement("div", { style: { padding: '16px 20px 30px' } },
@@ -512,7 +517,26 @@ function App() {
                     lpTab === 'deals' && (React.createElement("div", { style: { padding: '16px 20px 30px' } },
                         dealBar('기관', '기관·상대방·거래 검색 (예: 국민연금, 인수)'),
                         React.createElement(DealList, { events: lpDeals, query: dealQuery, onOpen: openDeal, onInst: openInst, showInst: true, grouped: dealView, limit: dealView === 'date' ? 40 : null, emptyTitle: "\uC544\uC9C1 \uC218\uC9D1\uB41C \uAD6D\uB0B4 LP \uD22C\uC790\uB0B4\uC5ED\uC774 \uC5C6\uC2B5\uB2C8\uB2E4", emptyDesc: "\uAE30\uAD00\uC758 \uCD9C\uC790\u00B7\uC778\uC218\u00B7\uC704\uD0C1\uC6B4\uC6A9\uC0AC \uC120\uC815 \uAE30\uC0AC\uAC00 \uB098\uC624\uBA74 \uC790\uB3D9\uC73C\uB85C \uC313\uC785\uB2C8\uB2E4." }))),
-                    lpTab === 'alloc' && React.createElement(AllocView, { alloc: alloc, insights: insights, onOpenLp: (n) => setLpSel(n) })))));
+                    lpTab === 'alloc' && React.createElement(AllocView, { alloc: alloc, insights: insights, onOpenLp: (n) => setLpSel(n) }),
+                    lpTab === 'move' && (React.createElement("div", { style: { paddingBottom: 30 } },
+                        React.createElement("div", { style: { padding: '18px 20px 2px' } },
+                            React.createElement("div", { style: { font: F(700, 16), color: KB.ink } }, "\uAE30\uAD00\uBCC4 \uD604\uD669"),
+                            React.createElement("div", { style: { font: F(500, 12.5), color: KB.mute, marginTop: 3 } }, "\uAE30\uAD00\uB9C8\uB2E4 \uAC00\uC7A5 \uCD5C\uADFC \uAE30\uC0AC \uAE30\uC900 \u00B7 \uB204\uB974\uBA74 \uAE30\uAD00 \uD504\uB85C\uD544")),
+                        React.createElement("div", { style: { padding: '6px 20px 0' } },
+                            moves.length ? (moveAll ? moves : moves.slice(0, 5)).map((m, i) => (React.createElement("div", { key: m.inst + i, onClick: () => setLpSel(m.inst), style: { padding: '11px 0', borderTop: i ? `1px solid ${KB.line2}` : 'none', cursor: 'pointer', minWidth: 0 } },
+                                React.createElement("div", { style: { display: 'flex', alignItems: 'center', gap: 6, minWidth: 0 } },
+                                    React.createElement("span", { style: { font: F(700, 14.5), color: KB.ink, whiteSpace: 'nowrap' } }, m.inst),
+                                    React.createElement(Tag, { tone: MOVE_TONE[m.stage] || 'outline' }, m.stage),
+                                    React.createElement("span", { style: { marginLeft: 'auto', font: F(500, 12), color: KB.mute, whiteSpace: 'nowrap' } }, m.date)),
+                                React.createElement("div", { style: { font: F(500, 13, 1.45), color: KB.sub, marginTop: 4, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' } }, nm(m.title))))) : React.createElement(Empty, { compact: true, title: "\uC218\uC9D1\uB41C \uC9C0\uBC29\uC774\uC804 \uC774\uC288\uAC00 \uC5C6\uC2B5\uB2C8\uB2E4" }),
+                            moves.length > 5 && (React.createElement("div", { onClick: () => setMoveAll((v) => !v), style: { textAlign: 'center', padding: '10px 0 2px', font: F(600, 13.5), color: KB.sub, cursor: 'pointer', borderTop: `1px solid ${KB.line2}` } }, moveAll ? '접기' : `기관 ${moves.length - 5}곳 더 보기`))),
+                        React.createElement("div", { style: { height: 8, background: KB.band, margin: '18px 0 0' } }),
+                        React.createElement("div", { style: { padding: '18px 20px 2px' } },
+                            React.createElement("div", { style: { font: F(700, 16), color: KB.ink } },
+                                "\uAD00\uB828 \uAE30\uC0AC ",
+                                React.createElement("span", { style: { font: F(600, 14), color: KB.mute } }, moveNews.length)),
+                            React.createElement("div", { style: { font: F(500, 12.5), color: KB.mute, marginTop: 3 } }, "\uACF5\uC81C\uD68C\u00B7\uC5F0\uAE30\uAE08\u00B7\uAD6D\uCC45\uC740\uD589 \uBCF8\uC0AC\u00B7\uC6B4\uC6A9\uC870\uC9C1 \uC774\uC804, \uB178\uC870 \uBC18\uBC1C, 2\uCC28 \uACF5\uACF5\uAE30\uAD00 \uC774\uC804 \u00B7 \uCD5C\uC2E0\uC21C")),
+                        moveNews.length ? feedList(moveNews, { all: true }) : React.createElement(Empty, { compact: true, title: "\uCD5C\uADFC \uC218\uC9D1\uB41C \uC9C0\uBC29\uC774\uC804 \uAE30\uC0AC\uAC00 \uC5C6\uC2B5\uB2C8\uB2E4" })))))));
     })();
     // Global GP
     const gpNames = gpProfiles ? Object.keys(gpProfiles) : [];

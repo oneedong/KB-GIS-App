@@ -799,19 +799,6 @@ function AllocView({ alloc, insights, onOpenLp }) {
         )) : <Empty compact title="기사에서 확인된 실무 인사가 없습니다" />}
       </Section>
 
-      <Section title="지방이전 이슈" sub="공제회·국책은행·연기금">
-        {(ins.relocations || []).length ? ins.relocations.slice(0, 12).map((m, i) => (
-          <ListRow key={m.inst + i} first={i === 0} chevron onClick={() => onOpenLp(m.inst)}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-              <span style={{ font: F(700, 15), color: KB.ink }}>{m.inst}</span>
-              <Tag tone="outline">{m.stage}</Tag>
-            </div>
-            <div style={{ font: F(500, 13.5, 1.5), color: KB.ink2, marginTop: 5 }}>{nm(m.title)}</div>
-            <div style={{ font: F(500, 12), color: KB.mute, marginTop: 4 }}>{m.date} · {m.source}</div>
-          </ListRow>
-        )) : <Empty compact title="수집된 지방이전 이슈가 없습니다" />}
-      </Section>
-
       <Section title="운용자산(AUM) 최신화" sub="기사 스크리닝">
         {(ins.aums || []).filter((x) => x.unit === 'KRW').length ? ins.aums.filter((x) => x.unit === 'KRW').map((x, i) => (
           <ListRow key={x.inst + i} first={i === 0} chevron onClick={() => onOpenLp(x.inst)}>

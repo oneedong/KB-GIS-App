@@ -131,6 +131,7 @@ function App() {
 
   const [lpSel, setLpSel] = useState(null);
   const [lpTab, setLpTab] = useState('inst');
+  const [moveAll, setMoveAll] = useState(false);     // 지방이전 탭: 기관별 현황 전부 펼치기
   const [lpGroup, setLpGroup] = useState('전체');
   const [lpQuery, setLpQuery] = useState('');
   const [gpSel, setGpSel] = useState(null);
@@ -442,6 +443,10 @@ function App() {
     return { name: r.name, group: r.group, arts: (artsByInst[r.name] || []).length, deals: d.length, ov: d.filter((x) => x.overseas).length, aum: al ? al.aum : (pr && pr.aum), curated: !!(pr && pr.curated) };
   }).sort((a, b) => (b.deals * 3 + b.arts) - (a.deals * 3 + a.arts) || a.name.localeCompare(b.name)), [roster, dealsByInst, artsByInst, alloc, profiles]);
   const lpDeals = invItems.filter((e) => e.role === 'LP');
+  // 지방이전 — 기관별 최신 상황(insights.relocations) + 관련 기사 전체(분류 '이전')
+  const moveNews = items.filter((i) => i.cat === '이전');
+  const moves = (insights && insights.relocations) || [];
+  const MOVE_TONE = { '이전 확정': 'dark', '이전 추진': 'yellow' };
   const lpScreen = (() => {
     if (lpSel) {
       const r = (roster || []).find((x) => x.name === lpSel);
@@ -463,7 +468,7 @@ function App() {
     return (
       <div style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', background: KB.bg }}>
         <TopBar big title="Korea LP" sub={`국내 기관 ${(roster || []).length}곳 · 기관 개요 ${profilesAt || '-'} 검증 · 배분·운용자산 매주, CIO·투자내역 수시 자동 갱신`} border={false} />
-        <Tabs items={[['inst', '기관', (roster || []).length], ['deals', '투자내역', lpDeals.length], ['alloc', '배분·인사']]} value={lpTab} onChange={setLpTab} />
+        <Tabs items={[['inst', '기관', (roster || []).length], ['deals', '투자내역', lpDeals.length], ['alloc', '배분·인사'], ['move', '지방이전', moveNews.length]]} value={lpTab} onChange={setLpTab} />
         <div style={{ flex: 1, minHeight: 0, overflowY: 'auto', background: isDesktop && lpTab === 'alloc' ? KB.band : KB.bg }}>
           <div style={{ maxWidth: isDesktop ? 880 : 'none', margin: '0 auto', padding: isDesktop && lpTab === 'alloc' ? '20px 24px 40px' : 0 }}>
             {lpTab === 'inst' && (
@@ -493,6 +498,37 @@ function App() {
               </div>
             )}
             {lpTab === 'alloc' && <AllocView alloc={alloc} insights={insights} onOpenLp={(n) => setLpSel(n)} />}
+            {lpTab === 'move' && (
+              <div style={{ paddingBottom: 30 }}>
+                <div style={{ padding: '18px 20px 2px' }}>
+                  <div style={{ font: F(700, 16), color: KB.ink }}>기관별 현황</div>
+                  <div style={{ font: F(500, 12.5), color: KB.mute, marginTop: 3 }}>기관마다 가장 최근 기사 기준 · 누르면 기관 프로필</div>
+                </div>
+                <div style={{ padding: '6px 20px 0' }}>
+                  {moves.length ? (moveAll ? moves : moves.slice(0, 5)).map((m, i) => (
+                    <div key={m.inst + i} onClick={() => setLpSel(m.inst)} style={{ padding: '11px 0', borderTop: i ? `1px solid ${KB.line2}` : 'none', cursor: 'pointer', minWidth: 0 }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 6, minWidth: 0 }}>
+                        <span style={{ font: F(700, 14.5), color: KB.ink, whiteSpace: 'nowrap' }}>{m.inst}</span>
+                        <Tag tone={MOVE_TONE[m.stage] || 'outline'}>{m.stage}</Tag>
+                        <span style={{ marginLeft: 'auto', font: F(500, 12), color: KB.mute, whiteSpace: 'nowrap' }}>{m.date}</span>
+                      </div>
+                      <div style={{ font: F(500, 13, 1.45), color: KB.sub, marginTop: 4, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{nm(m.title)}</div>
+                    </div>
+                  )) : <Empty compact title="수집된 지방이전 이슈가 없습니다" />}
+                  {moves.length > 5 && (
+                    <div onClick={() => setMoveAll((v) => !v)} style={{ textAlign: 'center', padding: '10px 0 2px', font: F(600, 13.5), color: KB.sub, cursor: 'pointer', borderTop: `1px solid ${KB.line2}` }}>
+                      {moveAll ? '접기' : `기관 ${moves.length - 5}곳 더 보기`}
+                    </div>
+                  )}
+                </div>
+                <div style={{ height: 8, background: KB.band, margin: '18px 0 0' }}></div>
+                <div style={{ padding: '18px 20px 2px' }}>
+                  <div style={{ font: F(700, 16), color: KB.ink }}>관련 기사 <span style={{ font: F(600, 14), color: KB.mute }}>{moveNews.length}</span></div>
+                  <div style={{ font: F(500, 12.5), color: KB.mute, marginTop: 3 }}>공제회·연기금·국책은행 본사·운용조직 이전, 노조 반발, 2차 공공기관 이전 · 최신순</div>
+                </div>
+                {moveNews.length ? feedList(moveNews, { all: true }) : <Empty compact title="최근 수집된 지방이전 기사가 없습니다" />}
+              </div>
+            )}
           </div>
         </div>
       </div>

@@ -1,96 +1,92 @@
 {
- "date": "2026-12-19",
- "generatedAt": "2026-12-18T21:26:45.572Z",
+ "date": "2026-12-20",
+ "generatedAt": "2026-12-19T21:10:18.418Z",
  "via": "claude:claude-sonnet-5-5",
  "hours": 30,
- "headline": "미드마켓·사모대출 중심 펀드 클로징 잇따르고 인프라·AI 금융 거래도 활발",
+ "headline": "인프라·AI 데이터센터로 자금 쏠리고 사모대출은 구조 다변화 속 시험대",
  "points": [
   {
-   "text": "Advent가 첫 미드마켓 바이아웃 펀드로 35억 달러를 모집했으며 75개 이상 투자자가 참여하고 대부분 기존 LP 자금임. J.F. Lehman은 Fund VII을 40억 달러 하드캡으로 마감했고, Godspeed는 Fund IV를 4개월 만에 14억 달러 하드캡으로 마감함.",
+   "text": "Stonepeak·Bernhard Capital Partners가 루이지애나 유틸리티 Cleco 인수를 완료했으며 Stonepeak이 75% 지분으로 최대주주가 됨. Morgan Stanley Infrastructure Partners는 Colovore에 최대 6억 달러 우선주 투자를 약정함.",
    "ids": [
-    "ghgqa6w",
-    "g1htypv3",
-    "g1t0jyn6"
-   ]
-  },
-  {
-   "text": "Perceptive Advisors가 Perceptive Credit Opportunities Fund V를 목표 15억 달러를 넘어선 19억 달러 이상으로 클로징함. Nuveen은 세 번째 CLO 에쿼티 펀드로 5억 4100만 달러를 조달해 2020년 8월 첫 펀드 이후 최대 규모임.",
-   "ids": [
-    "g1ycemmn",
-    "gzh9vcv"
-   ]
-  },
-  {
-   "text": "Third Harbor Partners가 1호 펀드를 목표 5억 5000만 달러를 2억 달러 웃도는 7억 5000만 달러 하드캡으로 결성했으며 공식 출범 3개월 만에 마감함. TerraMar는 데뷔 펀드를 목표 2억 달러를 넘어선 2억 5000만 달러로 마감함.",
-   "ids": [
-    "ghu48g0",
-    "gzencrx"
-   ]
-  },
-  {
-   "text": "Stonepeak과 Bernhard Capital Partners가 Cleco 인수를 완료했으며 Stonepeak이 과반 지분을 보유함. Blackstone 신용·보험 부문의 유럽 인프라 대출 책임자 Christopher Yonan은 퇴사 예정임.",
-   "ids": [
+    "g705ucc",
     "guishui",
-    "ga5e32a"
+    "g1fkdaqj"
    ]
   },
   {
-   "text": "Brookfield가 Sharon AI에 GPU 및 계약 현금흐름을 담보로 4억 달러 부채 금융을 제공함. 한국산업은행은 현대차그룹 AI 컴퓨팅 인프라 사업에 국내 최초 GPU 파이낸싱을 주선함.",
+   "text": "Brookfield는 Sharon AI에 GPU 담보 부채 금융 4억 달러를 제공함. Blue Owl의 Marc Lipschultz는 사모대출이 2025년 스트레스 테스트를 통과했고 이제 AI 데이터센터에 자금을 공급한다고 밝힘.",
    "ids": [
-    "gna5dqs",
-    "g1969vri"
+    "g1q70hrd",
+    "gq5zxi"
+   ]
+  },
+  {
+   "text": "Perceptive Advisors는 Perceptive Credit Opportunities Fund V를 19억 달러 이상 약정액으로 클로징함. 미국에서 사모대출과 신디케이티드 대출을 혼합한 첫 CLO가 판매되었고 Bumble은 상장폐지를 위해 3억 달러 사모대출을 조달함.",
+   "ids": [
+    "g2vfd6h",
+    "g1cauc8y",
+    "g189qw1y"
+   ]
+  },
+  {
+   "text": "세컨더리 시장이 활발함. StepStone 6호 펀드는 60억 달러 목표의 절반 이상을 모았고 순IRR 16% 이상을 목표로 하며 대만 보험사가 최대 2,000만 달러를 약정함. Five Arrows는 7호 펀드를 추진하고, 캘리포니아 연기금은 Blackstone Property Partners 지분 약 3,100만 달러를 약 6% 할인된 NAV로 매각 추진함.",
+   "ids": [
+    "g18hjdst",
+    "g167ssm0",
+    "gtowam9"
+   ]
+  },
+  {
+   "text": "CVC는 스톡홀름 상장 1년여 된 베리슈어에 비구속 인수 제안을 내고 협상에 들어감. 유럽 사모대출은 가치 눈높이 불일치와 지정학 불확실성으로 2026년 내내 회복이 더뎠음.",
+   "ids": [
+    "g1azljbq",
+    "g1jj87wj"
    ]
   }
  ],
- "korea": "우정사업본부가 우체국보험 글로벌크레디트형 펀드 GP로 UBS와 블랙록을 선정해 해외 크레딧 위탁이 이어지고 있음. KIC 뉴욕 포럼에서는 Bridgewater가 AI 투자와 현대판 중상주의에 따른 불확실성 속 분산투자를 강조해 자산배분 논의에 참고할 만함.",
+ "korea": "국민연금이 올해 자산군별 목표비중을 두 번 조정했고 국내주식 평가액이 435.2조 원에 달해, 해외 대체투자 확대 논의 때 비중 규정 변화가 변수가 됨. 세컨더리·인프라·사모대출 펀드 모집이 활발해 국내 기관의 LP 지분 거래와 펀드 출자 검토 소재로 활용 가능함.",
  "refs": {
-  "gzh9vcv": {
-   "t": "Nuveen, 세 번째 CLO 에쿼티 펀드로 5억4,100만 달러 조달",
-   "s": "Briefs Finance",
-   "u": "https://www.briefs.co/news/nuveen-closes-third-clo-equity-fund-with-541-million-in-comm/",
-   "d": "2026-12-17"
+  "g1azljbq": {
+   "t": "CVC, 유럽 가정용 보안 1위 베리슈어 인수 타진…상장 1년 만에 사모펀드 품 되나",
+   "s": "제민일보",
+   "u": "https://www.jemin.com/news/articleView.html?idxno=853172",
+   "d": "2026-12-19"
   },
-  "g1ycemmn": {
-   "t": "Perceptive Advisors, 다섯 번째 라이프사이언스 사모대출 펀드를 목표 초과한 19억 달러 이상으로 클로징",
-   "s": "HedgeCo.Net",
-   "u": "https://hedgeco.net/news/12/2026/perceptive-advisors-closes-fifth-life-sciences-private-credit-fund-above-target-at-over-1-9-billion.html",
+  "g1q70hrd": {
+   "t": "Brookfield, Sharon AI에 GPU 담보 부채 금융 4억 달러 제공",
+   "s": "Dealroom",
+   "u": "https://app.dealroom.co/news/note/brookfield-backs-sharon-ai-with-400m-gpu-secured-debt-facility",
+   "d": "2026-12-19"
+  },
+  "g18hjdst": {
+   "t": "대만 보험사, StepStone 6호 세컨더리 펀드에 최대 2,000만 달러 출자 약정",
+   "s": "SecondaryLink",
+   "u": "https://secondarylink.com/seclink/news/6b259b961cd3767437c673c6/taiwanese-insurer-commits-up-to-20-million-to-stepstone-s-sixth-secondary-fund",
    "d": "2026-12-18"
   },
-  "ghu48g0": {
-   "t": "Third Harbor Partners, 7억 5,000만 달러 하드캡으로 1호 사모펀드 결성",
-   "s": "citybiz",
-   "u": "https://www.citybiz.co/article/949106/third-harbor-partners-closes-inaugural-private-equity-fund-at-750-million-hard-cap/",
+  "g2vfd6h": {
+   "t": "Perceptive Advisors, 최신 사모대출 펀드 클로징",
+   "s": "FIN News",
+   "u": "https://www.fin-news.com/2026/12/18/perceptive-advisors-closes-latest-private-credit-fund/",
    "d": "2026-12-18"
   },
-  "gzencrx": {
-   "t": "TerraMar, 목표 초과 달성하며 2억 5,000만 달러 규모 데뷔 사모펀드 결성",
-   "s": "AltAssets Private Equity News",
-   "u": "https://www.altassets.net/premium/terramar-beats-target-with-250m-debut-private-equity-fund.html",
+  "g705ucc": {
+   "t": "Bernhard Capital Partners·Stonepeak, Cleco 인수 완료",
+   "s": "Baton Rouge Business Report",
+   "u": "https://www.businessreport.com/bernhard-capital-partners-stonepeak-complete-acquisition-of-cleco/",
    "d": "2026-12-18"
   },
-  "g1t0jyn6": {
-   "t": "Godspeed Capital Management, 14억 달러 규모의 Fund IV 조성 완료",
-   "s": "AltAssets Private Equity News",
-   "u": "https://www.altassets.net/premium/godspeed-capital-management-closes-fund-iv-at-1-4bn.html",
+  "gq5zxi": {
+   "t": "Blue Owl의 Marc Lipschultz \"사모대출, 2025년 스트레스 테스트 통과…이제 AI 데이터센터에 자금 공급\"",
+   "s": "BigGo Finance",
+   "u": "https://finance.biggo.com/news/d6f0bf40d0a72f21",
    "d": "2026-12-18"
   },
-  "ghgqa6w": {
-   "t": "Advent, 첫 미드마켓 펀드 위해 35억 달러 모집",
-   "s": "Private Equity Wire",
-   "u": "https://privateequitywire.com/news/advent-raises-3-5bn-for-debut-mid-market-fund",
+  "gtowam9": {
+   "t": "캘리포니아 연기금, Blackstone Property Partners 지분 약 3,100만 달러어치 매각 추진",
+   "s": "SecondaryLink",
+   "u": "https://secondarylink.com/seclink/news/6b2568621cd3767437c6308f/california-pension-seeks-31-million-blackstone-property-partners-exit",
    "d": "2026-12-18"
-  },
-  "g1htypv3": {
-   "t": "J.F. Lehman, 항공우주·방산 바이아웃 위해 40억 달러 조달",
-   "s": "Alternatives Watch",
-   "u": "https://www.alternativeswatch.com/2026/12/17/jf-lehman-fund-vii-4-billion-hard-cap-aerospace-defense/",
-   "d": "2026-12-18"
-  },
-  "g1969vri": {
-   "t": "산업은행, 국내 첫 GPU 파이낸싱…현대차그룹 AI 인프라 구축 지원",
-   "s": "비즈월드",
-   "u": "http://www.bizwnews.com/news/articleView.html?idxno=155678",
-   "d": "2026-12-17"
   },
   "guishui": {
    "t": "Stonepeak, 인수 완료로 Cleco 최대 지분 확보",
@@ -98,16 +94,34 @@
    "u": "https://www.securities.io/stonepeak-takes-majority-interest-in-cleco-as-acquisition-closes/",
    "d": "2026-12-18"
   },
-  "ga5e32a": {
-   "t": "Blackstone 유럽 인프라 대출 헤드, 회사 떠나",
+  "g1fkdaqj": {
+   "t": "Morgan Stanley 인프라 부문, Colovore에 최대 6억 달러 투자 약정",
+   "s": "ET Datacenters",
+   "u": "https://datacenters.economictimes.indiatimes.com/news/investments-deals/morgan-stanley-infrastructure-unit-commits-up-to-600m-to-colovore/136867017?utm_source=latest_news&utm_medium=latestNews",
+   "d": "2026-12-19"
+  },
+  "g189qw1y": {
+   "t": "Bumble, 상장폐지 인수 위해 3억 달러 규모 사모대출 활용",
    "s": "Bloomberg.com",
-   "u": "https://www.bloomberg.com/news/articles/2026-12-18/blackstone-s-head-of-european-infrastructure-lending-leaves-firm",
+   "u": "https://www.bloomberg.com/news/articles/2026-12-18/bumble-taps-300-million-private-credit-loan-for-take-private",
    "d": "2026-12-18"
   },
-  "gna5dqs": {
-   "t": "Sharon AI, 6만 8,000개 NVIDIA GPU 도입 자금 조달 위해 Brookfield로부터 4억 달러 유치",
-   "s": "TradingView",
-   "u": "https://www.tradingview.com/news/seekingalpha:da588db76094b:0-sharon-ai-secures-400m-from-brookfield-to-fund-68k-nvidia-gpu-rollouts/",
+  "g1cauc8y": {
+   "t": "CLO, 사모대출과 신디케이티드 대출 혼합…미국 시장 최초",
+   "s": "Bloomberg.com",
+   "u": "https://www.bloomberg.com/news/articles/2026-12-18/clo-mixes-private-credit-syndicated-debt-in-first-for-us-market",
+   "d": "2026-12-18"
+  },
+  "g167ssm0": {
+   "t": "Rothschild 계열 Five Arrows, 7호 세컨더리 펀드 조성 추진",
+   "s": "SecondaryLink",
+   "u": "https://secondarylink.com/seclink/news/6b2546c71cd3767437c61aa9/rothschild-s-five-arrows-eyes-seventh-secondaries-fund",
+   "d": "2026-12-18"
+  },
+  "g1jj87wj": {
+   "t": "유럽 사모대출, 경매 지연 속에 더딘 회복세",
+   "s": "PitchBook",
+   "u": "https://pitchbook.com/news/articles/european-private-credit-stages-patchy-recovery-as-auctions-stall",
    "d": "2026-12-18"
   }
  },

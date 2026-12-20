@@ -219,6 +219,11 @@ for (const d of [...new Set(TRADE_SITES)]) QUERIES.push(`site:${d} (fund OR clos
 for (const d of ['thebell.co.kr', 'dealsite.co.kr', 'investchosun.com', 'marketinsight.hankyung.com', 'signal.sedaily.com', 'dealbook.co.kr'])
   QUERIES.push(`site:${d} (해외 OR 글로벌 OR 美 OR 유럽) (펀드 OR 출자 OR 인수 OR 결성 OR 클로징 OR 사모대출 OR 인프라)`);
 QUERIES.push('(칼라일 OR 블랙스톤 OR KKR OR 아폴로 OR 브룩필드 OR 아레스 OR EQT OR CVC OR 블랙록) (펀드 OR 비히클) (결성 OR 클로징 OR 조성 OR 모집 완료) when:30d');
+// (25) 중견 운용사 한글 이름 — 국내 매체는 '아크라이트 8호 펀드'처럼 한글로 쓰고 영문 이름을 안 쓴다(2026-12 fn마켓워치 기사 누락).
+//      한 검색어에 4~5곳씩 묶어 국내 기관 출자·약정·모집 기사를 찾는다.
+for (const g of [['아크라이트', '아이스퀘어드', '스톤피크', '크레센트', '베네핏스트리트'], ['코펜하겐인프라', '그레이스타', '퍼미라', '에이팩스', '실버레이크'],
+  ['오크트리', '골든트리', '스텝스톤', '판테온', '콜러캐피탈'], ['파트너스그룹', '노이버거', '펨버턴', '아디안', '해밀턴레인'], ['인프라레드', '맥쿼리', '라살', '누빈', '알리안츠']])
+  QUERIES.push(`(${g.join(' OR ')}) (펀드 OR 호) (출자 OR 약정 OR 모집 OR 결성 OR 클로징 OR 위탁) when:30d`);
 
 // ── (선택) 무료 LLM 요약: Google Gemini ──────────────────
 // 저장소 Secrets 에 GEMINI_API_KEY 가 있으면 "기사 본문"을 근거로 진짜 요약을
@@ -2483,6 +2488,39 @@ async function fetchAllQueries(queries, fetchOne = fetchQuery) {
   return { all, ok, skipped, blocked };
 }
 
+// ── 직접 넣는 기사 주소(extra-urls.json: ["https://…", …]) ──
+// 검색어에 안 걸리는 기사(예: 운용사를 한글로만 쓴 국내 기사)를 사용자가 알려 주면 여기 더한다.
+// 페이지 메타(og:title·article:published_time·og:site_name)로 검색 결과와 같은 꼴을 만들어 일반 기사처럼 처리한다.
+// 게시일이 90일(보관 창)보다 오래된 주소는 건너뛴다.
+export function rawFromMeta(html, url) {
+  const title = cleanTitle(stripTags(metaContent(html, 'og:title') || (html.match(/<title[^>]*>([^<]+)/i) || [])[1] || ''));
+  const pub = metaContent(html, 'article:published_time') || metaContent(html, 'og:article:published_time') || metaContent(html, 'pubdate') || metaContent(html, 'date');
+  const desc = stripTags(metaContent(html, 'og:description') || metaContent(html, 'description'));
+  let source = metaContent(html, 'og:site_name');
+  if (!source) { try { source = new URL(url).hostname.replace(/^www\./, ''); } catch { source = '출처 미상'; } }
+  const t = Date.parse(pub);
+  if (!title || isNaN(t)) return null;
+  return { title, link: url, pub: new Date(t).toUTCString(), desc, source };
+}
+async function extraItems() {
+  let urls = [];
+  try { urls = JSON.parse(await readFile(new URL('../extra-urls.json', import.meta.url), 'utf8')); } catch { return []; }
+  const out = [];
+  for (const url of [...new Set(urls.filter((u) => typeof u === 'string' && /^https?:\/\//.test(u)))]) {
+    try {
+      const res = await fetch(url, { headers: { 'User-Agent': UA, 'Accept-Language': 'ko,en;q=0.8' }, redirect: 'follow', signal: AbortSignal.timeout(15000) });
+      if (!res.ok) { console.warn('extra-url', res.status, url); continue; }
+      const html = decodeHtml(new Uint8Array(await res.arrayBuffer()), res.headers.get('content-type') || '');
+      const raw = rawFromMeta(html, url);
+      if (!raw) { console.warn('extra-url: 제목·게시일 없음', url); continue; }
+      if (Date.now() - Date.parse(raw.pub) > 90 * 864e5) continue;
+      out.push(raw);
+    } catch (e) { console.warn('extra-url', e.message, url); }
+  }
+  if (out.length) console.log(`extra urls: ${out.length}건`);
+  return out;
+}
+
 async function main() {
   if (process.argv.includes('--selftest')) return selftest();
   if (process.argv.includes('--feeds')) return writeFeeds();      // 수집 없이 앱용 피드만 다시 만들기
@@ -2494,7 +2532,9 @@ async function main() {
     if (process.env.GITHUB_OUTPUT) await appendFile(process.env.GITHUB_OUTPUT, 'blocked=true\n');
     return;
   }
-  let all = dedupe(got.all.filter(isRelevant).map(enrich));
+  // extra-urls.json — 검색에 안 걸린 기사를 주소로 직접 넣는다(관련성 거름 없이, 보관 기간은 일반 기사와 같다)
+  const extra = await extraItems();
+  let all = dedupe([...got.all.filter(isRelevant), ...extra].map(enrich));
   BUDGET = await openBudget('collect', { runCap: 0.6 });
   const rejected = await loadRejected();
   { const n = all.length; all = all.filter((a) => !rejected[a.id]); if (n !== all.length) console.log(`ai-rejected: ${n - all.length} fresh articles skipped`); }
@@ -3029,8 +3069,12 @@ async function selftest() {
   const ok11 = okA && okB && okC;
   console.log(`fetch guard: ${ok11 ? 'ok' : `FAIL (all-blocked=${okA} partial=${okB} flaky=${okC})`}`);
 
-  const all7 = ok && ok2 && ok3 && ok4 && ok5 && ok6 && ok7 && ok8 && ok9 && ok10 && ok11;
-  console.log(all7 ? '\nSELFTEST PASS' : `\nSELFTEST FAIL (ok=${ok} ok2=${ok2} ok3=${ok3} ok4=${ok4} ok5=${ok5} ok6=${ok6} ok7=${ok7} ok8=${ok8} ok9=${ok9} ok10=${ok10} ok11=${ok11})`);
+  // 직접 넣는 기사 주소: 페이지 메타 → 검색 결과와 같은 꼴(게시일 없으면 건너뜀)
+  const rm = rawFromMeta('<meta property="og:title" content="전력이 돈 되는 시대…韓 기관, 북미 에너지에 쏜다 [fn마켓워치]"><meta property="article:published_time" content="2026-12-14T09:23:29+09:00"><meta property="og:site_name" content="파이낸셜뉴스"><meta property="og:description" content="아크라이트 8호 펀드 출자약정">', 'https://example.com/x');
+  const ok12 = !!rm && rm.source === '파이낸셜뉴스' && rm.pub === 'Mon, 14 Dec 2026 00:23:29 GMT' && /아크라이트/.test(rm.desc) && rawFromMeta('<meta property="og:title" content="t">', 'https://example.com/y') === null;
+  console.log('extra-url meta:', ok12 ? 'ok' : JSON.stringify(rm));
+  const all7 = ok && ok2 && ok3 && ok4 && ok5 && ok6 && ok7 && ok8 && ok9 && ok10 && ok11 && ok12;
+  console.log(all7 ? '\nSELFTEST PASS' : `\nSELFTEST FAIL (ok=${ok} ok2=${ok2} ok3=${ok3} ok4=${ok4} ok5=${ok5} ok6=${ok6} ok7=${ok7} ok8=${ok8} ok9=${ok9} ok10=${ok10} ok11=${ok11} ok12=${ok12})`);
   if (!all7) process.exit(1);
 }
 

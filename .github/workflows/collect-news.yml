@@ -39,7 +39,7 @@ on:
         default: '0'
   push:
     branches: [ main ]
-    paths: [ 'scripts/collect-news.mjs', 'scripts/lp-people.mjs', 'scripts/highlights.mjs', 'scripts/gen-lp-profiles.mjs', 'article-clean.js', 'package.json', '.github/workflows/collect-news.yml' ]
+    paths: [ 'scripts/collect-news.mjs', 'extra-urls.json', 'scripts/lp-people.mjs', 'scripts/highlights.mjs', 'scripts/gen-lp-profiles.mjs', 'article-clean.js', 'package.json', '.github/workflows/collect-news.yml' ]
 
 permissions:
   contents: write

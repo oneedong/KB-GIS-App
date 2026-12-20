@@ -3,7 +3,7 @@
  "job": "hl",
  "cost": 0.200142,
  "calls": 234,
- "skipped": 2,
+ "skipped": 5,
  "tokens": {
   "in": 517019,
   "out": 296869,
@@ -13,5 +13,5 @@
  "byModel": {
   "claude-haiku-5-5": 0.200142
  },
- "updatedAt": "2026-12-20T21:34:39.081Z"
+ "updatedAt": "2026-12-20T23:42:19.518Z"
 }

@@ -1,114 +1,128 @@
 {
- "date": "2026-12-21",
- "generatedAt": "2026-12-20T21:35:29.171Z",
+ "date": "2026-12-22",
+ "generatedAt": "2026-12-21T21:05:59.893Z",
  "via": "claude:claude-sonnet-5-5",
- "hours": 72,
- "headline": "글로벌 PE 대형 펀드 하드캡 마감 잇따르고 인프라·크레딧 딜 활발",
+ "hours": 30,
+ "headline": "Blackstone 50억 달러 AWS 데이터센터 딜 마무리, 대형 하드캡 펀드 클로징 잇따르고 국민연금 공시 논란",
  "points": [
   {
-   "text": "J.F. Lehman이 Fund VII을 40억 달러 하드캡으로 마감했고, Godspeed Capital은 Fund IV를 14억 달러 하드캡으로 4개월 만에 조성 완료함.",
+   "text": "Blackstone Digital Infrastructure Trust(BXDC)가 Amazon Data Services 계열사와 총 50억 달러 규모 데이터센터 합작 거래를 18일(현지시간) 완료함. 합작법인 지분 75.1%를 확보하고 25억 달러 비소구 모기지 대출을 실행했으며, AWS에 12년 장기 임대함.",
    "ids": [
-    "g1htypv3",
-    "g1t0jyn6",
-    "g1rxzwcs"
+    "g1q2hts0",
+    "g2p8wa1",
+    "gha3kzw"
    ]
   },
   {
-   "text": "Advent가 첫 미드마켓 바이아웃 펀드로 35억 달러를 모집했고 75개 이상 투자자 중 대부분이 기존 LP였음. Third Harbor Partners는 1호 펀드를 7억 5,000만 달러 하드캡으로 결성해 목표(5억 5,000만 달러)를 약 36% 초과함.",
+   "text": "하드캡 펀드 클로징이 이어짐. Advent 첫 미드마켓 펀드 35억 달러, JF Lehman 주력 펀드 40억 달러, Fortress 법률자산 2호 펀드 20억 달러, Harbert 7호 전력 펀드 10억 달러, Banner Ridge DSCO III 12억6천만 달러임.",
    "ids": [
-    "ghgqa6w",
-    "ghu48g0"
+    "gr7do6p",
+    "g12qpfxk",
+    "g1l447tm"
    ]
   },
   {
-   "text": "Stonepeak과 Bernhard Capital Partners가 Macquarie·BCI·Manulife로부터 Cleco 인수를 완료했고, Stonepeak이 75% 지분을 보유한 최대주주임.",
+   "text": "Oaktree 사모대출 펀드는 4분기 환매 요청이 한도 직전까지 늘었으나 요청을 모두 충족함. 환매를 제한한 경쟁 펀드들과 대비되며, 사모대출 시장 규모는 1.8조 달러로 전해짐.",
    "ids": [
-    "g1gi55if",
-    "g705ucc"
+    "g1pscvcd",
+    "g9vc515"
    ]
   },
   {
-   "text": "Brookfield가 Sharon AI에 GPU 담보 부채 금융 4억 달러를 제공함. Blackstone은 Hoffmann Bros.를 3억 달러에 매각하는 딜과 연계된 홈서비스 인수 건이 있었음.",
+   "text": "사모시장 멀티에셋 상품이 확대됨. PGIM과 Partners Group이 미국 투자자 대상 인터벌 펀드를 출시했고, Nuveen은 3호 CLO 주식 펀드로 5억 4100만 달러를 조달함.",
    "ids": [
-    "gna5dqs",
-    "g1s9gmd8"
+    "g1iul7g1",
+    "ge78ia7"
    ]
   },
   {
-   "text": "Blackstone 유럽 인프라 대출 총괄 Christopher Yonan이 퇴사 예정임. 또한 Blackstone이 약 50억 유로로 평가되는 티케이엘리베이터 유럽 사업 인수전의 후보로 거론됨.",
+   "text": "Ares 펀드가 EDP의 이베리아 태양광 포트폴리오 49%를 인수함. Cerberus는 BFF Bank 4억 유로 증자에 최대 1억 3400만 유로를 투자하고, CVC Credit은 GBA Group 인수금융에 참여함.",
    "ids": [
-    "ga5e32a",
-    "g1ofk1jg"
+    "glcasus",
+    "gxmsmzm",
+    "g2g7b28"
    ]
   }
  ],
- "korea": "우정사업본부가 우체국보험 글로벌크레디트형 펀드 GP로 UBS와 블랙록을 선정해 해외 크레딧 위탁 수요가 이어지고 있음. KIC 뉴욕 포럼에서 Bridgewater가 분산투자와 유연한 자산배분을 강조해 국내 기관의 배분 논의에 참고할 만함.",
+ "korea": "국민연금이 스틱 SSF 2호 공시 논란에 놓였고 듀크에너지 플로리다 사업에 투자한 것으로 확인돼, 국내 기관의 해외 대체투자 평가·공시 투명성 요구가 커질 수 있음. 2차 공공기관 지방 이전 발표를 앞두고 공제회 이전 이슈도 있어 기관 출자 일정에 영향을 줄 변수로 볼 필요가 있음.",
  "refs": {
-  "g1ofk1jg": {
-   "t": "블랙스톤, 50억 유로 승강기 사업 눈독…글로벌 사모펀드 인수전 가열",
-   "s": "제민일보",
-   "u": "https://www.jemin.com/news/articleView.html?idxno=853647",
-   "d": "2026-12-20"
+  "g1iul7g1": {
+   "t": "PGIM, Partners Group과 멀티에셋 사모시장 인터벌 펀드 출시",
+   "s": "https://www.connectmoney.com/",
+   "u": "https://www.connectmoney.com/stories/pgim-partners-group-launch-multi-asset-private-markets-interval-fund/",
+   "d": "2026-12-21"
   },
-  "g1s9gmd8": {
-   "t": "HVAC 기업 Hoffmann Bros., Blackstone이 지원하는 전국 가전 홈서비스 기업에 3억 달러에 매각",
-   "s": "The Business Journals",
-   "u": "https://www.bizjournals.com/stlouis/news/2026/12/17/hoffmann-brothers-sold-california-company.html",
-   "d": "2026-12-18"
+  "ge78ia7": {
+   "t": "Nuveen, 자사 최대 CLO 주식 펀드로 5억 4100만 달러 조달",
+   "s": "https://www.connectmoney.com/",
+   "u": "https://www.connectmoney.com/stories/nuveen-raises-541m-for-its-largest-clo-equity-fund/",
+   "d": "2026-12-21"
   },
-  "ghu48g0": {
-   "t": "Third Harbor Partners, 7억 5,000만 달러 하드캡으로 1호 사모펀드 결성",
-   "s": "citybiz",
-   "u": "https://www.citybiz.co/article/949106/third-harbor-partners-closes-inaugural-private-equity-fund-at-750-million-hard-cap/",
-   "d": "2026-12-18"
+  "g2g7b28": {
+   "t": "CVC Credit은 Bridgepoint의 GBA Group 인수를 지원하기 위한 자금 조달을 제공한다.",
+   "s": "CVC Capital Partners",
+   "u": "https://www.cvc.com/media/news/2026/cvc-credit-provides-financing-to-support-bridgepoint-s-acquisition-of-gba-group/",
+   "d": "2026-12-21"
   },
-  "g1t0jyn6": {
-   "t": "Godspeed Capital Management, 14억 달러 규모의 Fund IV 조성 완료",
+  "g2p8wa1": {
+   "t": "Blackstone의 BXDC, AWS 데이터센터 벤처 인수 완료",
+   "s": "Unite.AI",
+   "u": "https://www.unite.ai/ko/blackstones-bxdc-completes-acquisition-of-aws-data-center-ventures/",
+   "d": "2026-12-21"
+  },
+  "glcasus": {
+   "t": "EDP, 이베리아 태양광 포트폴리오의 49%를 Ares 펀드에 매각",
+   "s": "Power Technology",
+   "u": "https://www.power-technology.com/news/edp-to-sell-49-iberian-solar-portfolio-ares-fund/",
+   "d": "2026-12-21"
+  },
+  "gxmsmzm": {
+   "t": "Cerberus는 'Reset, Refocus, Rise' 전략을 촉진하기 위해 BFF 은행 자본 조달에 1억 3400만 유로를 투자했다.",
+   "s": "FF News",
+   "u": "https://ffnews.com/news/cerberus-to-become-a-key-shareholder-in-bff-through-participation-in-400-million-2273d8f7",
+   "d": "2026-12-21"
+  },
+  "g1q2hts0": {
+   "t": "블랙스톤 디지털 인프라, 아마존 계열사와 50억 달러 규모 데이터센터 합작 지분 인수 완료",
+   "s": "데이터투자",
+   "u": "https://www.datatooza.com/article/20261221211017193452ef3467fa_80",
+   "d": "2026-12-21"
+  },
+  "g1l447tm": {
+   "t": "Fortress는 20억 달러의 하드캡을 마감하여 법적 자산 모금을 거의 5배로 늘렸다.",
    "s": "AltAssets Private Equity News",
-   "u": "https://www.altassets.net/premium/godspeed-capital-management-closes-fund-iv-at-1-4bn.html",
-   "d": "2026-12-18"
+   "u": "https://www.altassets.net/private-equity-news/by-region/north-america-by-region/united-states-north-america-by-region/fortress-almost-quintuples-legal-assets-fundraise-with-2bn-hard-cap-close.html",
+   "d": "2026-12-21"
   },
-  "ghgqa6w": {
-   "t": "Advent, 첫 미드마켓 펀드 위해 35억 달러 모집",
-   "s": "Private Equity Wire",
-   "u": "https://privateequitywire.com/news/advent-raises-3-5bn-for-debut-mid-market-fund",
-   "d": "2026-12-18"
+  "gr7do6p": {
+   "t": "Advent, 첫 전용 미드마켓 펀드 35억 달러 하드캡 달성",
+   "s": "AltAssets Private Equity News",
+   "u": "https://www.altassets.net/private-equity-news/by-region/north-america-by-region/united-states-north-america-by-region/advent-hits-3-5bn-hard-cap-for-debut-dedicated-mid-market-fund.html",
+   "d": "2026-12-21"
   },
-  "g1rxzwcs": {
-   "t": "Godspeed Capital, 14억 달러 규모의 네 번째 펀드 조성 완료",
-   "s": "Private Equity Wire",
-   "u": "https://privateequitywire.com/news/godspeed-capital-closes-fourth-fund-at-1-4bn",
-   "d": "2026-12-18"
+  "g12qpfxk": {
+   "t": "JF Lehman, 주력 펀드 규모 거의 두 배로 늘려 40억 달러 하드캡 마감",
+   "s": "AltAssets Private Equity News",
+   "u": "https://www.altassets.net/private-equity-news/by-region/north-america-by-region/united-states-north-america-by-region/jf-lehman-almost-doubles-flagship-fund-size-with-4bn-hard-cap-close.html",
+   "d": "2026-12-21"
   },
-  "g1htypv3": {
-   "t": "J.F. Lehman, 항공우주·방산 바이아웃 위해 40억 달러 조달",
-   "s": "Alternatives Watch",
-   "u": "https://www.alternativeswatch.com/2026/12/17/jf-lehman-fund-vii-4-billion-hard-cap-aerospace-defense/",
-   "d": "2026-12-18"
+  "g1pscvcd": {
+   "t": "Oaktree 사모대출 펀드는 경쟁사의 한도가 종료됨에 따라 모든 인출 요청을 충족한다.",
+   "s": "Traders Union",
+   "u": "https://tradersunion.com/news/institutions/show/4806806-oaktree-private-credit-fund-withdrawals/",
+   "d": "2026-12-21"
   },
-  "g1gi55if": {
-   "t": "Stonepeak·Bernhard Capital Partners, Macquarie·BCI·Manulife로부터 Cleco 인수 완료",
-   "s": "Pulse 2.0",
-   "u": "https://pulse2.com/stonepeak-and-bernhard-capital-partners-complete-cleco-acquisition-from-macquarie-bci-and-manulife/",
-   "d": "2026-12-19"
+  "g9vc515": {
+   "t": "Oaktree 사모대출펀드 벅스 환매 한도 추세",
+   "s": "Bloomberg.com",
+   "u": "https://www.bloomberg.com/news/articles/2026-12-21/oaktree-private-credit-fund-bucks-trend-of-capping-redemptions",
+   "d": "2026-12-21"
   },
-  "g705ucc": {
-   "t": "Bernhard Capital Partners·Stonepeak, Cleco 인수 완료",
-   "s": "Baton Rouge Business Report",
-   "u": "https://www.businessreport.com/bernhard-capital-partners-stonepeak-complete-acquisition-of-cleco/",
-   "d": "2026-12-18"
-  },
-  "ga5e32a": {
-   "t": "Blackstone 유럽 인프라 대출 헤드, 회사 떠나",
-   "s": "Bloomberg",
-   "u": "https://www.bloomberg.com/news/articles/2026-12-18/blackstone-s-head-of-european-infrastructure-lending-leaves-firm",
-   "d": "2026-12-18"
-  },
-  "gna5dqs": {
-   "t": "Sharon AI, 6만 8,000개 NVIDIA GPU 도입 자금 조달 위해 Brookfield로부터 4억 달러 유치",
-   "s": "TradingView",
-   "u": "https://www.tradingview.com/news/seekingalpha:da588db76094b:0-sharon-ai-secures-400m-from-brookfield-to-fund-68k-nvidia-gpu-rollouts/",
-   "d": "2026-12-18"
+  "gha3kzw": {
+   "t": "Blackstone Digital, 50억 달러 규모 AWS 데이터센터 거래 마무리",
+   "s": "Breakingthenews.net",
+   "u": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNUkVfS1RRN0pYQXBNOHpjbU5BZDRDb0I2emRNc3hSSUFoUDBRTlRLNzBkcWdnUG1jMjRocTRsTWlHN3RwaTlfOTRoZV9qc3ZuZTVQVkU5RmplUGMwV29udTFPY1hJQVBQWXY5YnZGYkpUeS1iVG9PT0VsaW9VUzlDdUZCcmhuVjVDbWRtU0ZweDVaWlNWT2tJbC1SeHpXR3VqVnAyck1R?oc=5",
+   "d": "2026-12-21"
   }
  },
  "droppedSentences": 0

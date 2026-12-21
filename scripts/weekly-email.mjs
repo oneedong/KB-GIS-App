@@ -21,6 +21,7 @@ import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { fmtSize } from './money.mjs';
+import { fundLabel } from './fund-label.mjs';
 
 const ROOT = new URL('../', import.meta.url);
 const APP = 'https://oneedong.github.io/KB-GIS-App/';
@@ -63,7 +64,7 @@ export function shape(rep) {
       ...(A.finals || []).map((x) => ({ ...x, stage: '파이널 클로즈', fin: true })),
       ...(A.launches || []).map((x) => ({ ...x, stage: '모집 개시' })),
       ...(A.closes || []).map((x) => ({ ...x, stage: x.stage || '클로즈' })),
-    ].map((x) => ({ stage: x.stage, fin: !!x.fin, gp: x.gp || '', fund: x.fund && x.fund !== x.gp ? x.fund : '', size: x.size || '미상', src: src([x.id], 1) }))
+    ].map((x) => ({ stage: x.stage, fin: !!x.fin, gp: x.gp || '', fund: x.fund && x.fund !== x.gp ? x.fund : '', label: x.label || fundLabel(x.gp, x.fund), size: x.size || '미상', src: src([x.id], 1) }))
       // 같은 운용사·같은 단계·같은 금액이 이름만 달리 두 번 잡힌 펀드는 하나로(기사마다 펀드명 표기가 달라 생김)
       .filter((f, i, arr) => {
         const key = (g) => `${g.gp.toLowerCase().replace(/[^0-9a-z가-힣]/g, '').slice(0, 8)}|${g.stage}|${g.size.toLowerCase().replace(/\s/g, '')}`;
@@ -201,8 +202,9 @@ function attachment(M) {
     if (a.gp.length) H.push(`<div class="sub">운용사별 이슈</div>${a.gp.map((g) => `<div class="it"><b>${E(g.gp)}</b><span class="w">${E(g.text)}</span>${srcA(g.src)}</div>`).join('')}`);
     if (a.trends.length) H.push(`<div class="sub">트렌드와 그 이유</div>${a.trends.map((t) => `<div class="it"><b>${E(t.trend)}</b>${t.why ? `<span class="w">${E(t.why)}</span>` : ''}${srcA(t.src)}</div>`).join('')}`);
     if (a.funds.length) {
-      H.push(`<div class="sub">펀드레이징</div><table class="fd"><thead><tr><th>단계</th><th>운용사</th><th class="hide-m">펀드</th><th>규모</th></tr></thead><tbody>`
-        + a.funds.map((f) => `<tr${f.fin ? ' class="fin"' : ''}><td class="stg">${E(f.stage)}</td><td>${f.src[0] ? `<a href="${E(f.src[0].u)}">${E(f.gp)}</a>` : E(f.gp)}</td><td class="hide-m">${E(f.fund || '–')}</td><td class="n">${E(f.size)}</td></tr>`).join('') + '</tbody></table>');
+      // 펀드 = '[운용사] 펀드명'(펀드명이 없으면 운용사만) — 사용자 요청 2026-12-21
+      H.push(`<div class="sub">펀드레이징</div><table class="fd"><thead><tr><th>단계</th><th>펀드</th><th>규모</th></tr></thead><tbody>`
+        + a.funds.map((f) => `<tr${f.fin ? ' class="fin"' : ''}><td class="stg">${E(f.stage)}</td><td>${f.src[0] ? `<a href="${E(f.src[0].u)}">${E(f.label)}</a>` : E(f.label)}</td><td class="n">${E(f.size)}</td></tr>`).join('') + '</tbody></table>');
     }
     H.push('</section>');
   }
@@ -296,7 +298,7 @@ function emailBody(M, withPage) {
     const fins = a.funds.filter((f) => f.fin), rest = a.funds.length - fins.length;
     if (fins.length) {
       R.push(label('파이널 클로즈'));
-      R.push(ROW(`${TB}>${fins.map((f, i) => `<tr><td style="${X(14.5, 1.5)}padding:7px 8px 7px 0;${i ? `border-top:1px solid ${LN}` : ''}">${E(f.fund || f.gp)}${f.fund && !f.fund.includes(f.gp) ? ` <span style="color:${MUT};font-size:12.5px">${E(f.gp)}</span>` : ''}</td><td align="right" valign="top" style="${X(14.5, 1.5)}font-weight:bold;white-space:nowrap;padding:7px 0;${i ? `border-top:1px solid ${LN}` : ''}">${E(f.size)}</td></tr>`).join('')}</table>`, 'padding:0 16px 4px'));
+      R.push(ROW(`${TB}>${fins.map((f, i) => `<tr><td style="${X(14.5, 1.5)}padding:7px 8px 7px 0;${i ? `border-top:1px solid ${LN}` : ''}">${E(f.label)}</td><td align="right" valign="top" style="${X(14.5, 1.5)}font-weight:bold;white-space:nowrap;padding:7px 0;${i ? `border-top:1px solid ${LN}` : ''}">${E(f.size)}</td></tr>`).join('')}</table>`, 'padding:0 16px 4px'));
     }
     if (rest && withPage) R.push(ROW(`모집 개시·기타 클로즈 ${rest}건 — <a href="${E(M.page)}#a-${a.k}" style="color:${BL}">웹에서 표로 보기</a>`, `${X(13, 1.5, MUT)}padding:4px 16px 4px`));
     R.push(ROW(`<a href="#nav" style="color:${GOLD};text-decoration:none">&#9650; 자산군 바로가기</a>`, `${X(12.5, 1.4, GOLD)}text-align:right;padding:10px 16px 6px`));

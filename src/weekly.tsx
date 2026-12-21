@@ -86,14 +86,14 @@ function WkAsset({ A, rep, onOpen, q }) {
           <>
             <SubHead>펀드레이징</SubHead>
             <table style={GRID.table}>
-              <colgroup><col style={{ width: desktop ? 110 : 76 }} /><col style={{ width: desktop ? 180 : 92 }} /><col /><col style={{ width: desktop ? 120 : 78 }} /></colgroup>
-              <thead><tr>{['단계', '운용사', '펀드', '규모'].map((h) => <th key={h} style={GRID.th}>{h}</th>)}</tr></thead>
+              <colgroup><col style={{ width: desktop ? 110 : 76 }} /><col /><col style={{ width: desktop ? 120 : 78 }} /></colgroup>
+              <thead><tr>{['단계', '펀드', '규모'].map((h) => <th key={h} style={GRID.th}>{h}</th>)}</tr></thead>
               <tbody>
                 {[...(A.finals || []).map((x) => ({ ...x, stage: '파이널 클로즈', fin: true })), ...(A.launches || []).map((x) => ({ ...x, stage: '모집 개시' })), ...(A.closes || [])].map((x, i) => (
                   <tr key={x.id + i} onClick={() => onOpen(x.id, rep.refs && rep.refs[x.id] ? { url: rep.refs[x.id].u } : null)} style={{ cursor: 'pointer', background: x.fin ? KB.yellowTint : undefined }}>
                     <td style={{ ...GRID.tag, font: F(700, 12.5), color: x.fin ? KB.yellowText : KB.blue, background: x.fin ? KB.yellowTint : KB.cell }}>{x.stage}</td>
-                    <td style={{ ...GRID.td, font: F(700, 13.5), color: KB.ink }}>{x.gp}</td>
-                    <td style={{ ...GRID.td, font: F(400, 13, 1.45) }}>{x.fund && x.fund !== x.gp ? x.fund : '–'}</td>
+                    {/* 펀드 = '[운용사] 펀드명'(사용자 요청 2026-12-21, scripts/fund-label.mjs 의 label — 예전 보고서는 짧은 판) */}
+                    <td style={{ ...GRID.td, font: F(600, 13.5, 1.45), color: KB.ink }}>{x.label || (x.fund && x.fund !== x.gp ? `[${x.gp}] ${x.fund}` : x.gp)}</td>
                     <td style={{ ...GRID.td, textAlign: 'center', font: F(700, 13), color: KB.ink, whiteSpace: 'nowrap' }}>{x.size || '미상'}</td>
                   </tr>
                 ))}

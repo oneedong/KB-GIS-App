@@ -27,6 +27,7 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fmtSize } from './money.mjs';
 import { openBudget, ask, MODELS } from './claude.mjs';
+import { fundLabel, gpTagText } from './fund-label.mjs';
 const AC = createRequire(import.meta.url)('../article-clean.js');
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -160,9 +161,10 @@ async function gather(reportDay) {
     const dealTypes = {};
     deals.forEach((e) => { const t = DEAL_TYPE(e.kind); dealTypes[t] = (dealTypes[t] || 0) + 1; });
     const frs = stageEvents.filter(({ f }) => (FR_ASSET[f.strategy] || f.asset) === k);
-    const finals = frs.filter(({ s }) => s.stage === '파이널 클로즈').map(({ f, s }) => ({ gp: f.gp, fund: f.fund || '', size: fmtSize(s.size || f.finalSize || ''), id: s.id }));
-    const launches = frs.filter(({ s }) => s.stage === '모집 중').map(({ f, s }) => ({ gp: f.gp, fund: f.fund || '', size: fmtSize(s.size || f.target || ''), id: s.id }));
-    const closes = frs.filter(({ s }) => /1차|중간|^클로즈$/.test(s.stage)).map(({ f, s }) => ({ gp: f.gp, fund: f.fund || '', stage: s.stage, size: fmtSize(s.size || ''), id: s.id }));
+    // label = '[운용사] 펀드명'(사용자 요청 2026-12-21 — 펀드명 앞에 항상 [GP 운용사명], scripts/fund-label.mjs)
+    const finals = frs.filter(({ s }) => s.stage === '파이널 클로즈').map(({ f, s }) => ({ gp: f.gp, fund: f.fund || '', label: fundLabel(f.gp, f.fund), size: fmtSize(s.size || f.finalSize || ''), id: s.id }));
+    const launches = frs.filter(({ s }) => s.stage === '모집 중').map(({ f, s }) => ({ gp: f.gp, fund: f.fund || '', label: fundLabel(f.gp, f.fund), size: fmtSize(s.size || f.target || ''), id: s.id }));
+    const closes = frs.filter(({ s }) => /1차|중간|^클로즈$/.test(s.stage)).map(({ f, s }) => ({ gp: f.gp, fund: f.fund || '', label: fundLabel(f.gp, f.fund), stage: s.stage, size: fmtSize(s.size || ''), id: s.id }));
     // 운용사 언급 순위
     const gpCount = {};
     arts.filter((a) => a.instType === '해외 GP' && a.inst).forEach((a) => { (gpCount[a.inst] = gpCount[a.inst] || []).push(a); });
@@ -213,6 +215,7 @@ const SYSTEM = `당신은 한국 기관투자자(연기금·공제회·보험·�
 - '이유 분석'은 자료에서 읽히는 원인(예: 금리, 규제, 수요, 공급, 엑시트 환경, 자금 흐름)을 근거와 함께 설명하되, 자료로 뒷받침되지 않으면 "보도만으로는 원인을 단정하기 어렵다"고 씁니다.
 - 한국 투자자 관련 내용은 국내 기관 기사·국내 LP 딜 목록에서만 뽑습니다. 해당 자료가 없으면 "이번 주 국내 투자자 관련 보도 없음"이라고 씁니다.
 - 운용사·펀드·해외 기관 이름은 영문 표기 그대로(예: Blackstone, KKR), 한국 기관은 한글 공식 명칭을 씁니다.
+- 펀드 이름(고유명)을 쓸 때는 항상 바로 앞에 대괄호로 운용사명을 붙입니다: '[운용사] 펀드명'(예: [Urban Partners] NSF VI, [I Squared] Global Infrastructure Fund IV, [Synergy Capital] Private Credit 3호 펀드). 펀드명이 운용사명으로 시작하면 대괄호 뒤에서는 운용사명을 뺍니다. 자료의 펀드 목록에 '[운용사] 펀드명' 으로 적힌 표기를 그대로 쓰고, '바이아웃 펀드'처럼 고유명이 아닌 일반 명칭에는 붙이지 않습니다.
 - 문체는 간결한 보고서체(~함, ~임)로 씁니다. '~했습니다·~입니다' 같은 경어체를 쓰지 않습니다.
 - 자산군은 'PC·RE·IN·AV' 같은 약어로 쓰지 않고 Private Equity·사모대출·부동산·인프라·항공기금융으로 씁니다.
 - 각 자산군 항목에는 그 자산군 목록에 있는 기사만 근거로 씁니다(다른 자산군 기사 인용 금지).
@@ -229,9 +232,9 @@ function buildPrompt(ctx) {
     const A = ctx.perAsset[k];
     lines.push(`\n## ${k} — ${label}`);
     lines.push(`집계: 보도 ${A.stats.articles}건(직전 주 ${pv(A.stats.prevArticles)}) · 딜 ${A.stats.deals}건 ${JSON.stringify(A.stats.dealTypes)} · 파이널 클로즈 ${A.stats.finals}건 · 모집 개시 ${A.stats.launches}건 · 기타 클로즈 ${A.stats.otherCloses}건 · 국내 투자자 관련 보도 ${A.stats.krArticles}건`);
-    if (A.finals.length) lines.push('파이널 클로즈: ' + A.finals.map((x) => `[${x.id}] ${x.gp} ${x.fund} ${x.size}`).join(' / '));
-    if (A.launches.length) lines.push('모집 개시: ' + A.launches.map((x) => `[${x.id}] ${x.gp} ${x.fund} ${x.size}`).join(' / '));
-    if (A.closes.length) lines.push('1차·중간 클로즈: ' + A.closes.map((x) => `[${x.id}] ${x.gp} ${x.fund} ${x.stage} ${x.size}`).join(' / '));
+    if (A.finals.length) lines.push('파이널 클로즈: ' + A.finals.map((x) => `[${x.id}] ${x.label} ${x.size}`).join(' / '));
+    if (A.launches.length) lines.push('모집 개시: ' + A.launches.map((x) => `[${x.id}] ${x.label} ${x.size}`).join(' / '));
+    if (A.closes.length) lines.push('1차·중간 클로즈: ' + A.closes.map((x) => `[${x.id}] ${x.label} ${x.stage} ${x.size}`).join(' / '));
     if (A.krDeals.length) lines.push('국내 LP 딜: ' + A.krDeals.map((x) => `[${x.id}] ${x.inst} ${x.kind} ${x.amount} ${x.cp ? '← ' + x.cp : ''} ${x.overseas ? '(해외)' : '(국내)'} (${x.t})`).join(' / '));
     if (A.themes.length) lines.push('테마 보도 건수(이번 주/직전 주/국내): ' + A.themes.map((t) => `${t.name} ${t.n}/${t.prev == null ? '-' : t.prev}/${t.kr}`).join(', '));
     if (A.gps.length) {
@@ -380,7 +383,7 @@ function autoReport(ctx) {
     const dt = Object.entries(S.dealTypes).map(([t, n]) => `${t} ${n}`).join('·');
     assets[k] = {
       summary: S.articles ? `${label} 관련 보도 ${S.articles}건${S.prevArticles == null ? '' : `(직전 주 ${S.prevArticles}건)`}, 딜 ${S.deals}건${dt ? `(${dt})` : ''}, 파이널 클로즈 ${S.finals}건·모집 개시 ${S.launches}건이 집계됨.` : '이번 주 수집된 관련 보도 없음.',
-      status: A.finals.length ? `파이널 클로즈: ${A.finals.map((x) => `${x.gp}${x.size ? ` ${x.size}` : ''}`).join(', ')}.` : '',
+      status: A.finals.length ? `파이널 클로즈: ${A.finals.map((x) => `${x.label || x.gp}${x.size ? ` ${x.size}` : ''}`).join(', ')}.` : '',
       korea: A.krDeals.length ? `국내 LP 딜: ${A.krDeals.map((x) => `${x.inst} ${x.kind}${x.amount ? ` ${x.amount}` : ''}`).join(', ')}.` : (S.krArticles ? `국내 투자자 관련 보도 ${S.krArticles}건.` : '이번 주 국내 투자자 관련 보도 없음.'),
       strategies: A.themes.filter((t) => t.kr).slice(0, 4).map((t) => t.name),
       gpIssues: A.gps.slice(0, 5).map((g) => ({ gp: g.gp, issue: g.items[0].t, refs: g.items.map((x) => x.id).slice(0, 3) })),
@@ -393,6 +396,20 @@ function autoReport(ctx) {
     korea: `국내 투자자 관련 보도는 ${top.filter((x) => x.articles).map((x) => `${x.label} ${x.articles}건`).join(', ') || '없음'}.`,
     assets,
   };
+}
+
+// 보고서 문장의 펀드명 앞에 '[운용사]'(scripts/fund-label.mjs) — 문장 칸만(표·수치는 그대로)
+export function tagFunds(body, recs, gpNames) {
+  // 운용사 이름: 그 주 운용사 언급 목록 + 운용사별 이슈의 운용사 + 펀드 기록의 운용사
+  const gps = [...(gpNames || []), ...Object.values(body.assets || {}).flatMap((a) => (a.gpIssues || []).map((g) => g.gp)), ...(recs || []).map((r) => r.gp)];
+  const T = (s) => (typeof s === 'string' ? gpTagText(s, recs, gps) : s);
+  body.headline = T(body.headline); body.korea = T(body.korea);
+  for (const a of Object.values(body.assets || {})) {
+    for (const k of ['summary', 'status', 'korea']) a[k] = T(a[k]);
+    for (const g of a.gpIssues || []) g.issue = T(g.issue);
+    for (const t of a.trends || []) { t.trend = T(t.trend); t.why = T(t.why); }
+  }
+  return body;
 }
 
 // 언제 만들지 — 지난주(월~일)분을 월요일 05:00 KST 이후에 만든다. 일요일 밤(미국 일요일 낮) 기사까지
@@ -440,6 +457,8 @@ async function main() {
     if (ans) console.warn('LLM 응답을 읽지 못해 자동 집계 판으로 냄');
     body = autoReport(ctx);
   }
+  // 펀드명 앞 '[운용사]' — LLM 이 빠뜨린 것도 그 주 펀드 기록으로 맞춘다(사용자 요청 2026-12-21)
+  tagFunds(body, Object.values(ctx.perAsset).flatMap((A) => [...A.finals, ...A.launches, ...A.closes]), Object.values(ctx.perAsset).flatMap((A) => A.gps.map((g) => g.gp)));
   // 수치 표는 LLM 과 무관하게 집계값으로 붙인다
   for (const [k] of ASSETS) {
     const A = ctx.perAsset[k];

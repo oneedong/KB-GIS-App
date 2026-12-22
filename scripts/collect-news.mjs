@@ -1970,9 +1970,10 @@ export function stripSiteFooter(t) {
   s = s.split(/\n{1,}/).map(x => x.trim())
     .filter(x => {
       if (!x || FOOTER_RE.test(x) || RELATED_RE.test(x.slice(0, 24)) || TTS_RE.test(x) || isLangList(x) || isNavBlob(x) || isHeadlineRun(x)) return false;
-      const n = x.replace(/[\s\W]/g, '').slice(0, 200);
+      // \W 는 한글도 지운다 — 숫자만 남아 '정부의 2차…'("2")가 앞 문단의 '200여명'에 걸려 버려졌다(2026-12-22). 글자·숫자는 모두 남겨 비교한다.
+      const n = x.replace(/[^\p{L}\p{N}]/gu, '').slice(0, 200);
       const head = n.slice(0, 40);
-      if (head && norms.some(p => p.includes(head))) return false;   // 중복 문단 제거
+      if (n && (norms.includes(n) || (head.length >= 12 && norms.some(p => p.includes(head))))) return false;   // 중복 문단 제거
       norms.push(n);
       return true;
     })
@@ -2370,6 +2371,7 @@ async function pool(items, n, fn) {
 // 떼어 두고 앱은 기사를 열 때 그 파일만 받는다.
 const BODY_DIR = new URL('../bodies/', import.meta.url);
 const LEAD_MAX = 420;
+const REGRAB_V = 1;   // 국내 기사 본문을 한 번 다시 받은 표시(rg) — 올리면 전부 다시 받는다
 const bodyFile = (id) => new URL(`${id}.json`, BODY_DIR);
 export function leadOf(body) {
   const paras = String(body || '').split(/\n+/).map((x) => x.trim()).filter(Boolean);
@@ -2626,6 +2628,8 @@ async function main() {
     if (old && old.bodyKo) a.bodyKo = old.bodyKo;
     if (old && old.bodyHl) a.bodyHl = old.bodyHl;      // 형광펜도 유지(본문이 바뀌면 해시로 다시 고름)
     if (old && old.frx) a.frx = old.frx;
+    if (old && old.rg) a.rg = old.rg;                  // 국내 기사 본문 다시 받기 완료 표시(아래 '문단 복구')
+    if (old && old.rgTries) a.rgTries = old.rgTries;
     const oldReal = old && old.url && !/news\.google\.com/.test(old.url) && !truncatedUrl(old.url);
     if (oldReal) a.url = old.url;                       // 이전에 해석한 실제 URL 재사용
     if (old && old.linkOk) a.linkOk = true;             // 링크 검증 결과 승계
@@ -2678,6 +2682,7 @@ async function main() {
       a.ai = extractiveSummary(text);
       a.fetched = true;
       a.fetchedLen = text.length;
+      a.rg = REGRAB_V;
       fetched++;
     }
   });
@@ -2732,6 +2737,21 @@ async function main() {
     }
   });
   if (deadArchived || verifiedOk || upgraded || staleArchived) console.log(`archive re-check: ${verifiedOk} verified, ${upgraded} bodies upgraded, ${deadArchived} dead removed, ${staleArchived} stale (old article re-dated) removed`);
+
+  // ── 문단 복구 ── 예전 중복 문단 규칙이 국내 기사의 멀쩡한 문단을 버렸다(stripSiteFooter 주석).
+  // 이미 저장된 국내 기사는 원문을 한 번만 다시 받아, 같은 정제를 거친 본문이 더 길 때만 바꾼다. 두 번 실패하면 그대로 둔다.
+  const regrab = [...all, ...prev.filter(p => !allIds.has(p.id))]
+    .filter(a => a.lang === 'ko' && a.fetched && !a.pinned && !a.paywalled && !a.linkDead && !a.stale && realUrl(a) && (a.rg || 0) < REGRAB_V)
+    .sort((x, y) => (x.ts < y.ts ? 1 : x.ts > y.ts ? -1 : 0)).slice(0, 220);
+  let regrown = 0, regrabFail = 0;
+  await pool(regrab, 6, async (a) => {
+    const chk = await fetchArticleText(a.url, a.ko);
+    if (!chk.ok || !chk.text) { regrabFail++; a.rgTries = (a.rgTries || 0) + 1; if (a.rgTries >= 2) { a.rg = REGRAB_V; delete a.rgTries; } return; }
+    a.rg = REGRAB_V; delete a.rgTries;
+    const text = AC.clean(stripSiteFooter(chk.text).split(/\n+/), { title: a.ko }).paragraphs.join('\n\n');
+    if (text.length > (a.body || '').length + 20 && AC.matchesTitle(a.ko, text)) { a.body = text; a.ai = extractiveSummary(text); regrown++; }
+  });
+  if (regrab.length) console.log(`korean bodies re-fetched: ${regrab.length} (${regrown} restored, ${regrabFail} failed)`);
 
   // 관련성 필터를 통과한 최근 3개월(92일) 기사를 모두 노출합니다. 본문 크롤링
   // 여부와 무관하게 기사를 유지합니다 — 본문은 예산(fetchBudget) 안에서 회차마다
@@ -3137,15 +3157,19 @@ async function selftest() {
   };
   const ok13 = Object.values(fgn).every(Boolean);
   console.log(`foreign article cut: ${ok13 ? 'ok' : 'FAIL ' + JSON.stringify(fgn)}`);
-  const all7 = ok && ok2 && ok3 && ok4 && ok5 && ok6 && ok7 && ok8 && ok9 && ok10 && ok11 && ok12 && ok13;
-  console.log(all7 ? '\nSELFTEST PASS' : `\nSELFTEST FAIL (ok=${ok} ok2=${ok2} ok3=${ok3} ok4=${ok4} ok5=${ok5} ok6=${ok6} ok7=${ok7} ok8=${ok8} ok9=${ok9} ok10=${ok10} ok11=${ok11} ok12=${ok12} ok13=${ok13})`);
+  // 숫자가 겹치는 한글 문단은 남기고, 정말 같은 문단이 되풀이될 때만 지운다
+  const kp = ['한빛연금 이전 뒤 운용역 200여명→430여명으로 늘어', '정부의 2차 기관 이전을 앞두고 한빛연금 이사장이 반대 논리를 비판했다.', '이사장은 지난 20일 올린 글에서 해법을 모색해야 한다고 했다.', '한편 이사회는 다음 달 열린다.'];
+  const ok14 = stripSiteFooter([...kp, kp[1], kp[3]].join('\n\n')) === kp.join('\n\n');
+  console.log(`korean paragraphs kept: ${ok14 ? 'ok' : 'FAIL'}`);
+  const all7 = ok && ok2 && ok3 && ok4 && ok5 && ok6 && ok7 && ok8 && ok9 && ok10 && ok11 && ok12 && ok13 && ok14;
+  console.log(all7 ? '\nSELFTEST PASS' : `\nSELFTEST FAIL (ok=${ok} ok2=${ok2} ok3=${ok3} ok4=${ok4} ok5=${ok5} ok6=${ok6} ok7=${ok7} ok8=${ok8} ok9=${ok9} ok10=${ok10} ok11=${ok11} ok12=${ok12} ok13=${ok13} ok14=${ok14})`);
   if (!all7) process.exit(1);
 }
 
 // ── 앱용 경량 피드(feed/*.json) ─────────────────────────────
 // news/fundraising/investments.json 은 수집기의 상태 저장소(재시도 횟수·구글 뉴스 링크 등)를 겸해 크다.
 // 앱은 그중 일부만 쓰므로, 수집기 전용 필드와 이미 원문 주소로 풀린 구글 뉴스 링크(gurl)를 뺀 사본을 따로 낸다.
-const COLLECTOR_ONLY = new Set(['metric', 'fetched', 'fetchTries', 'pubChecked', 'linkOk', 'tv', 'bl', 'frx', 'ax', 'upgradeTries', 'tsrc', 'bodyMismatch', 'sizeLlm', 'resolveTries', 'stale', 'linkDead', 'pinned']);
+const COLLECTOR_ONLY = new Set(['metric', 'fetched', 'fetchTries', 'pubChecked', 'linkOk', 'tv', 'bl', 'frx', 'ax', 'upgradeTries', 'tsrc', 'bodyMismatch', 'sizeLlm', 'resolveTries', 'stale', 'linkDead', 'pinned', 'rg', 'rgTries']);
 const SIZE_KEYS = new Set(['size', 'target', 'hardcap', 'finalSize', 'amount']);   // 금액 표기 통일("$8 Billion" → "$8bn")
 export function slimForApp(x) {
   if (Array.isArray(x)) return x.map(slimForApp);

@@ -60,6 +60,7 @@
     // 페이지 코드가 본문에 섞여 들어온 조각 (onclick 스크립트·CSS 유틸리티 클래스)
     /this\.(?:removeAttribute|setAttribute)\(|class=["'][\w\s:-]{6,}["']|\[&>[\w:>\[\]-]+\]|=>\s*\{|function\s*\(\)\s*\{/,
     // 증권 정보 사이트의 유료 서비스 광고(기사 뒤·중간에 끼움)
+    /^본 콘텐츠는 투자 결과에 대한 법적 책임의 근거로 사용될 수 없습니다\.?$/,   // 뉴스핌 AI 요약 면책 문구
     /InvestingPro(?:의\s*적정가치|는\s*기관급)|ProPicks\s*AI|WarrenAI|AI\s*기반으로\s*\*{0,2}선정된\s*종목|적정가치\s*추정치를\s*살펴보는\s*것입니다|^대부분의\s*트레이더는\s*차트를\s*읽을\s*수|^Get a plan for [A-Z.]{1,8} before you enter|^Ask twice, get the same plan|^Set the suggested alerts and you[’']ll know/,
     // 쿠키 설정 안내
     /^These cookies (?:are necessary|enable|allow us|may be set)\b|^Under the California Consumer Privacy Act, you have the right/i,

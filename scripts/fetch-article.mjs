@@ -28,6 +28,18 @@ const art = extractArticle(html, title);
 console.log(`\n=== STORED BODY (via ${art.via || '-'}) ===`);
 String(art.text || '').split('\n\n').forEach((p, i) => console.log(`${i} [${p.length}] ${p.slice(0, 80)}`));
 
+// 추출 엔진이 뽑은 원래 문단 — 정제에서 빠진 문단은 '-' 표시(본문 문단이 잘못 빠졌는지 확인)
+try {
+  const { createRequire } = await import('node:module');
+  const require = createRequire(import.meta.url);
+  const { Readability } = require('@mozilla/readability'), { parseHTML } = require('linkedom'), AC = require('../article-clean.js');
+  const r = new Readability(parseHTML(html).document, { charThreshold: 200, keepClasses: false }).parse();
+  const { document } = parseHTML(`<html><body><div id="r">${(r && r.content) || ''}</div></body></html>`);
+  const kept = String(art.text || '');
+  console.log('\n=== RAW PARAGRAPHS ===');
+  AC.paragraphsFromNode(document.getElementById('r')).slice(0, 60).forEach((p, i) => console.log(`${kept.includes(p.slice(0, 40)) ? ' ' : '-'} ${i} [${p.length}] ${p.slice(0, 60)}${p.length > 120 ? ' … ' + p.slice(-60) : p.slice(60)}`));
+} catch (e) { console.log('raw paragraphs: 건너뜀', e.message); }
+
 const raw = { title, desc: body.slice(0, 300), source: og('site_name') || 'daum' };
 console.log('\n=== RELEVANCE ===');
 console.log('isRelevant:', isRelevant(raw));

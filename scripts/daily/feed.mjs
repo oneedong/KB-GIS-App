@@ -37,8 +37,8 @@ const LP_KEEP = /해외|글로벌|[美英獨佛濠日]|미국|유럽|영국|독�
 const LP_SKIP = /지방\s*이전|부산\s*이전|전북\s*이전|노조|봉사|브랜드평판|주식\s*리밸런싱/;
 const RULE_KR = /(?:금융위|금감원|금융당국|공정위|국회|정부).{0,30}(?:사모펀드|PEF|대체투자|사모대출|퇴직연금|자본시장법)|(?:사모펀드|PEF|대체투자|사모대출|퇴직연금|자본시장법).{0,30}(?:규제|개정|개편|감독|검사|제재|금융위|금감원|당국)/;
 
-// 국내 LP 보강용 지면 — 이데일리는 프롬프트의 /news/Section/finance 가 오류로 첫 화면에 돌아가 현재 주소로 바꿨다(2026-12-22)
-const PRESS = [['파이낸셜뉴스 증권', 'https://www.fnnews.com/section/002000000'], ['파이낸셜뉴스 시사', 'https://www.fnnews.com/section/001000000'], ['인베스트조선', 'https://www.investchosun.com/'], ['이데일리 경제·금융', 'https://www.edaily.co.kr/article/finance']];
+// 국내 LP 보강용 지면 — 파이낸셜뉴스 001·002 는 분야 구분 없는 최신기사 15건이라 기관 소식이 실리는 면으로 바꿨다. 이데일리는 프롬프트의 /news/Section/finance 가 오류로 첫 화면에 돌아가 현재 주소로 바꿨다(2026-12-22)
+const PRESS = [['파이낸셜뉴스 fn마켓워치(기관 출자·딜)', 'https://www.fnnews.com/series/4687'], ['파이낸셜뉴스 금융·증권', 'https://www.fnnews.com/section/002001002002'], ['인베스트조선', 'https://www.investchosun.com/'], ['이데일리 경제·금융', 'https://www.edaily.co.kr/article/finance']];
 
 const DAY = 864e5, KST = 9 * 36e5;
 const kst = (ms) => { const s = new Date(ms + KST).toISOString(); return `${+s.slice(5, 7)}/${+s.slice(8, 10)} ${s.slice(11, 16)}`; };

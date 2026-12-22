@@ -37,6 +37,23 @@
   /* 탭 글자: 선택되면 굵어지며 폭이 달라지므로, 굵은 글씨 폭을 보이지 않게 미리 잡아 둔다 */
   .kb-tabw::before { content: attr(data-b); display: block; height: 0; overflow: hidden; visibility: hidden; font-weight: 700; }
 
+  /* 앱 마크 — 열거나 새로고침할 때 가운데 보였다가 옅어지며 사라진다(사용자 요청 2026-12-23). 켜고 끄기 = src/app.tsx appMark().
+     .veil = 새로고침 단추(보던 화면 위에 옅게), .out = 사라짐(바탕이 먼저 걷히고 마크가 천천히 — 그동안에도 화면을 누를 수 있다).
+     8초 넘게 못 열면 흰 화면으로 두지 않고 이유를 보여 준다. */
+  #mark { position: fixed; inset: 0; z-index: 90; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; background: #FFFFFF; }
+  #mark img { width: 88px; height: 88px; }
+  #mark span { height: 0; opacity: 0; visibility: hidden; text-align: center; font-size: 14px; line-height: 1.7; color: #6E665B; animation: markslow .3s 8s forwards; }
+  #mark a { display: inline-block; margin-top: 10px; color: #222222; font-weight: 700; }
+  @keyframes markslow { to { opacity: 1; visibility: visible; } }
+  #mark.veil, #mark.out { pointer-events: none; }
+  #mark.veil span, #mark.out span { display: none; }
+  #mark.veil { background: rgba(255,255,255,.6); transition: background-color .15s; }
+  #mark.veil img { opacity: .8; transition: opacity .15s; }
+  #mark.out { background: rgba(255,255,255,0); visibility: hidden; transition: background-color .35s ease-out, visibility 0s 1s; }
+  #mark.out img { opacity: 0; transform: scale(1.06); transition: opacity .9s ease-out, transform .9s ease-out; }
+  @media (prefers-reduced-motion: reduce) { #mark.out img { transform: none; } }
+  @media print { #mark { display: none; } }
+
   /* #root centers the phone frame and fills the viewport */
   #root {
     box-sizing: border-box;
@@ -102,12 +119,8 @@
 </style>
 </head>
 <body>
-<div id="root"><div style="position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-family:-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:#7A7268;font-size:14px;text-align:center;padding:24px">
-  <b style="font-size:19px;color:#2B2722">KB GIS Market</b><span id="bootMsg">불러오는 중…</span></div></div>
-<script>
-  // 처음 받는 중이라 저장본이 없을 때만 보인다. 오래 걸리면 이유와 다시 열기 단추를 보여 준다(흰 화면으로 두지 않기).
-  setTimeout(function () { var m = document.getElementById('bootMsg'); if (m) m.innerHTML = '인터넷 연결이 느립니다.<br>Wi-Fi 나 데이터 연결을 바꿔 보세요.<br><br><a href="./" style="color:#2B2722;font-weight:700">다시 열기</a>'; }, 8000);
-</script>
+<div id="mark"><img src="./icons/icon-512.png" alt="KB GIS Market"><span>인터넷 연결이 느립니다.<br>Wi-Fi 나 데이터 연결을 바꿔 보세요.<br><a href="./">다시 열기</a></span></div>
+<div id="root"></div>
 
 <script src="./vendor/react.production.min.js"></script>
 <script src="./vendor/react-dom.production.min.js"></script>

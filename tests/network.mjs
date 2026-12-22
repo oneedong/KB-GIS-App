@@ -10,11 +10,11 @@ const { chromium } = createRequire(import.meta.url)('playwright');
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.svg': 'image/svg+xml' };
-const net = { stall: false, delay: 0, log: [], swap: {} };
+const net = { stall: false, noJs: false, delay: 0, log: [], swap: {} };
 const server = http.createServer((q, r) => {
   let p = decodeURIComponent(new URL(q.url, 'http://x').pathname); if (p.endsWith('/')) p += 'index.html';
   net.log.push(p);
-  if (net.stall) return;                                                // 연결은 됐는데 답이 없는 상태
+  if (net.stall || (net.noJs && p.endsWith('.js'))) return;                                                // 연결은 됐는데 답이 없는 상태
   const f = join(ROOT, p), body = net.swap[p] || (existsSync(f) && statSync(f).isFile() ? readFileSync(f) : null);
   setTimeout(() => {
     if (!body) { r.writeHead(404); return r.end(); }
@@ -30,7 +30,7 @@ const ok = (c, m) => { console.log(`${c ? 'ok  ' : 'FAIL'} ${m}`); if (!c) faile
 const browser = await chromium.launch();
 const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
 const open = async (set, limit) => {
-  Object.assign(net, { stall: false, delay: 0, log: [] }, set);
+  Object.assign(net, { stall: false, noJs: false, delay: 0, log: [] }, set);
   const p = await ctx.newPage(), errs = []; p.on('pageerror', (e) => errs.push(e.message));
   const t = Date.now(); p.goto(url).catch(() => {});
   const ms = await p.waitForFunction(() => document.body && document.body.innerText.length > 400, null, { timeout: limit, polling: 50 }).then(() => Date.now() - t, () => null);
@@ -40,7 +40,14 @@ try {
   const a = await open({}, 15000);
   ok(a.ms !== null && !a.errs.length, `첫 방문 ${a.ms}ms ${a.errs.join(' / ')}`);
   await a.p.waitForFunction(() => navigator.serviceWorker.controller, null, { timeout: 15000 });
-  await a.p.waitForTimeout(800); await a.p.close();
+  await a.p.waitForTimeout(800);
+  // 앱 마크: 다 열리면 사라지고, 새로고침 단추를 누르면 옅게 보였다가 사라진다
+  const vis = () => a.p.evaluate(() => { const m = document.getElementById('mark'); return [m.className, getComputedStyle(m).visibility, +getComputedStyle(m.firstElementChild).opacity]; });
+  await a.p.waitForFunction(() => getComputedStyle(document.getElementById('mark')).visibility === 'hidden', null, { timeout: 5000 });
+  const m0 = await vis(); await a.p.getByLabel('새로고침').click(); await a.p.waitForTimeout(250); const m1 = await vis();
+  await a.p.waitForFunction(() => document.getElementById('mark').className === 'out', null, { timeout: 3000 }); await a.p.waitForTimeout(300); const m2 = await vis(); await a.p.waitForTimeout(1000); const m3 = await vis();
+  ok(m0[1] === 'hidden' && m1[0] === 'veil' && m1[2] > .5 && m2[2] > 0 && m2[2] < m1[2] && m3[1] === 'hidden' && m3[2] === 0, `앱 마크 — 새로고침하면 보였다가 옅어지며 사라짐 ${JSON.stringify([m0, m1, m2, m3])}`);
+  await a.p.close();
 
   const b = await open({ stall: true }, 8000);
   ok(b.ms !== null && b.ms < 3000 && !b.errs.length, `연결 멈춤 — 저장본으로 열림 ${b.ms}ms ${b.errs.join(' / ')}`);
@@ -59,6 +66,12 @@ try {
   ok(got, '느린 망 — 늦게 온 새 기사가 화면에 반영');
   ok(!net.log.some((p) => /^\/js\/|^\/vendor\//.test(p)), '다시 열 때 화면 파일을 서버에 묻지 않음');
   await c.p.close();
+
+  // 저장본이 없는 첫 방문인데 연결이 멈추면: 흰 화면 대신 앱 마크 + 안내
+  const x = await browser.newContext({ viewport: { width: 390, height: 844 } }), xp = await x.newPage();
+  Object.assign(net, { stall: false, noJs: true, delay: 0 }); xp.goto(url).catch(() => {});
+  ok(await xp.getByText('다시 열기').waitFor({ state: 'visible', timeout: 12000 }).then(() => true, () => false), '첫 방문에 연결이 멈추면 안내와 다시 열기');
+  await x.close();
 } finally { await browser.close(); server.closeAllConnections(); server.close(); }
 console.log(failed ? `실패 ${failed}건` : '네트워크 테스트 통과');
 process.exit(failed ? 1 : 0);

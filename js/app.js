@@ -79,6 +79,10 @@ function Shortcut({ icon, label, onClick, note }) {
         note != null && React.createElement("span", { style: { font: F(500, 11), color: KB.mute, marginTop: -5 } }, note)));
 }
 // ─── App ────────────────────────────────────────────────────
+const pause = (ms) => new Promise((r) => setTimeout(r, ms));
+// 가운데 앱 마크(index.html #mark): 'veil' = 보던 화면 위에 옅게, 'out' = 옅어지며 사라짐
+const appMark = (cls) => { const m = document.getElementById('mark'); if (m)
+    m.className = cls; };
 function App() {
     const [screen, setScreen] = useState('home');
     const [prevScreen, setPrevScreen] = useState('home');
@@ -203,16 +207,25 @@ function App() {
     const syncAll = (showToast) => {
         lastSync.current = Date.now();
         const first = FIRST.map((u) => loadData(u, showToast));
+        if (showToast) {
+            appMark('veil');
+            Promise.race([Promise.all([first[0], pause(350)]), pause(1200)]).then(() => appMark('out'));
+        } // 느려도 1.2초면 걷는다 — 결과는 알림으로
         if (showToast)
             first[0].then((d) => flash(Array.isArray(d) ? '최신 기사를 불러왔습니다' : d === undefined ? '이미 최신입니다' : '새로고침하지 못했습니다'));
         // 나머지 탭 자료(투자내역·펀드레이징 등 큰 파일)는 첫 화면 자료를 받은 뒤에 — 느린 망에서 서로 회선을 다투지 않게
-        Promise.race([Promise.all(first), new Promise((r) => setTimeout(r, 2500))]).then(() => { Object.keys(LOADERS).filter((u) => !FIRST.includes(u)).forEach((u) => loadData(u, showToast)); });
+        Promise.race([Promise.all(first), pause(2500)]).then(() => { Object.keys(LOADERS).filter((u) => !FIRST.includes(u)).forEach((u) => loadData(u, showToast)); });
         if (navigator.serviceWorker && navigator.serviceWorker.getRegistration)
             navigator.serviceWorker.getRegistration().then((reg) => { if (reg)
                 reg.update(); }).catch(() => { }); // 새 버전 배포 확인
+        return first[0];
     };
     useEffect(() => {
-        syncAll(false);
+        const news = syncAll(false), show = () => requestAnimationFrame(() => requestAnimationFrame(() => appMark('out')));
+        if (articles.length)
+            show();
+        else
+            news.then(show, show); // 저장된 기사가 있으면 바로, 처음이면 기사가 온 뒤에
         const maybe = () => { if (!document.hidden && Date.now() - lastSync.current > 5 * 60 * 1000)
             syncAll(false); };
         const t = setInterval(maybe, 10 * 60 * 1000);

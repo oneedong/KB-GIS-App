@@ -27,7 +27,7 @@ const getJson = (url) => fetch(url, { cache: 'no-cache' }).then((r) => (r.ok ? r
 // 주기적 재확인용 — 지난번에 받은 것과 같은 파일(ETag·Last-Modified 동일)이면 undefined 를 돌려줘
 // 화면을 다시 그리지 않게 한다. 실패는 null, 새 내용은 데이터.
 const _jsonVer = {};
-const getJsonIfChanged = (url) => fetch(url, { cache: 'no-cache' }).then((r) => {
+const getJsonIfChanged = (url, fresh) => fetch(fresh ? url + '?fresh' : url, { cache: 'no-cache' }).then((r) => {
   if (!r.ok) return null;
   const v = r.headers.get('etag') || r.headers.get('last-modified') || '';
   if (v && _jsonVer[url] === v) return undefined;

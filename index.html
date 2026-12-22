@@ -102,7 +102,12 @@
 </style>
 </head>
 <body>
-<div id="root"></div>
+<div id="root"><div style="position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-family:-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:#7A7268;font-size:14px;text-align:center;padding:24px">
+  <b style="font-size:19px;color:#2B2722">KB GIS Market</b><span id="bootMsg">불러오는 중…</span></div></div>
+<script>
+  // 처음 받는 중이라 저장본이 없을 때만 보인다. 오래 걸리면 이유와 다시 열기 단추를 보여 준다(흰 화면으로 두지 않기).
+  setTimeout(function () { var m = document.getElementById('bootMsg'); if (m) m.innerHTML = '인터넷 연결이 느립니다.<br>Wi-Fi 나 데이터 연결을 바꿔 보세요.<br><br><a href="./" style="color:#2B2722;font-weight:700">다시 열기</a>'; }, 8000);
+</script>
 
 <script src="./vendor/react.production.min.js"></script>
 <script src="./vendor/react-dom.production.min.js"></script>
@@ -122,17 +127,15 @@
 
 <script>
   // Register the service worker so the app works offline and is installable.
-  // 새 버전 배포 시: 앱을 껐다 켜면(또는 새로고침) 새 서비스워커가 즉시 적용되고
-  // 페이지가 한 번 자동 새로고침되어 최신 화면으로 갱신됩니다.
+  // 화면 파일은 기기에 저장한 것으로 바로 열고(sw.js), 새 버전은 뒤에서 받아 앱을 내렸을 때 적용한다.
   if ('serviceWorker' in navigator) {
-    var refreshing = false;
-    // 처음 설치할 때는 지금 화면이 이미 최신이다 — 새로고침하면 방금 받은 파일을 전부 한 번 더 받게 된다.
-    var hadController = !!navigator.serviceWorker.controller;
+    var refreshing = false, hadController = !!navigator.serviceWorker.controller;
     navigator.serviceWorker.addEventListener('controllerchange', function () {
-      if (!hadController) { hadController = true; return; }
-      if (refreshing) return;            // 새 SW가 제어권을 잡으면 한 번만 새로고침
-      refreshing = true;
-      window.location.reload();
+      if (refreshing || !hadController) { hadController = true; return; }   // 처음 설치할 때는 지금 화면이 이미 최신이다
+      // 읽는 도중 화면이 갑자기 새로 열리지 않게, 앱을 내렸을 때(다른 앱·홈 화면) 새 버전으로 다시 연다
+      var go = function () { if (refreshing) return; refreshing = true; window.location.reload(); };
+      if (document.visibilityState === 'hidden') go();
+      else document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') go(); });
     });
     window.addEventListener('load', function () {
       // updateViaCache:'none' → sw.js 를 항상 새로 받아 새 버전을 놓치지 않음

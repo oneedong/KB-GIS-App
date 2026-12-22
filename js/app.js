@@ -160,53 +160,53 @@ function App() {
     };
     // 기사 목록은 수집기 결과(news.json)를 그대로 따른다 — 수집기에서 빠진 기사는 화면에서도 사라진다.
     // 받아 온 파일이 지난번과 같으면(undefined) 화면을 다시 그리지 않는다.
-    const refreshNews = (showToast) => {
-        getJsonIfChanged(API.news).then((incoming) => {
-            if (Array.isArray(incoming) && incoming.length) {
-                newsLoaded.current = true;
-                setArticles(sortArticles(incoming.filter(isRealArticle).filter((a) => !deadIds()[a.id])));
-            }
-            if (showToast)
-                flash(Array.isArray(incoming) ? '최신 기사를 불러왔습니다' : incoming === undefined ? '이미 최신입니다' : '새로고침하지 못했습니다');
-        });
-        getJsonIfChanged(API.investments).then((d) => { if (d && Array.isArray(d.items))
-            setInvestments(d); });
-    };
-    const refreshData = () => {
-        getJsonIfChanged(API.alloc).then((d) => { if (d && Array.isArray(d.institutions)) {
+    const LOADERS = {
+        [API.news]: (d) => { if (Array.isArray(d) && d.length) {
+            newsLoaded.current = true;
+            setArticles(sortArticles(d.filter(isRealArticle).filter((a) => !deadIds()[a.id])));
+        } },
+        [API.market]: (d) => { if (Array.isArray(d.kr) || Array.isArray(d.global))
+            setMarket(d); },
+        [API.altBrief]: (d) => { if (Array.isArray(d.points))
+            setAltBrief(d); },
+        [API.insights]: (d) => { if (d.cios || d.aums)
+            setInsights(d); },
+        [API.investments]: (d) => { if (Array.isArray(d.items))
+            setInvestments(d); },
+        [API.fundraising]: (d) => { if (Array.isArray(d.items))
+            setFundraising(d); },
+        [API.alloc]: (d) => { if (Array.isArray(d.institutions)) {
             d.institutions = d.institutions.slice().sort((a, b) => b.altPct - a.altPct);
             setAlloc(d);
-        } });
-        getJsonIfChanged(API.insights).then((d) => { if (d && (d.cios || d.aums))
-            setInsights(d); });
-        getJsonIfChanged(API.market).then((d) => { if (d && (Array.isArray(d.kr) || Array.isArray(d.global)))
-            setMarket(d); });
-        getJsonIfChanged(API.altBrief).then((d) => { if (d && Array.isArray(d.points))
-            setAltBrief(d); });
-        getJsonIfChanged(API.gpBriefs).then((d) => { if (d && d.gps)
-            setGpBriefs(d); });
-        getJsonIfChanged(API.briefIndex).then((d) => { if (Array.isArray(d))
-            setBriefIndex(d); });
-        getJsonIfChanged(API.roster).then((d) => { if (d && Array.isArray(d.institutions))
-            setRoster(d.institutions); });
-        getJsonIfChanged(API.lpProfiles).then((d) => { if (d && d.profiles) {
+        } },
+        [API.gpBriefs]: (d) => { if (d.gps)
+            setGpBriefs(d); },
+        [API.briefIndex]: (d) => { if (Array.isArray(d))
+            setBriefIndex(d); },
+        [API.roster]: (d) => { if (Array.isArray(d.institutions))
+            setRoster(d.institutions); },
+        [API.lpProfiles]: (d) => { if (d.profiles) {
             setProfiles(d.profiles);
             setProfilesAt(d.updatedAt || '');
-        } });
-        getJsonIfChanged(API.gpProfiles).then((d) => { if (d && d.profiles) {
+        } },
+        [API.gpProfiles]: (d) => { if (d.profiles) {
             setGpProfiles(d.profiles);
             setGpProfilesAt(d.updatedAt || '');
-        } });
-        getJsonIfChanged(API.fundraising).then((d) => { if (d && Array.isArray(d.items))
-            setFundraising(d); });
+        } },
     };
+    const loadData = (url, fresh) => getJsonIfChanged(url, fresh).then((d) => { if (d)
+        LOADERS[url](d); return d; });
+    const FIRST = [API.news, API.market, API.altBrief]; // 첫 화면에 보이는 것
     // 전체 다시 확인. 앱을 켜 둔 채(또는 홈 화면 앱을 다시 열어) 오래 지나도 어제 내용에 머물지 않게,
     // 화면으로 돌아올 때와 10분마다 서버에 바뀐 것이 있는지 묻는다(안 바뀐 파일은 다시 내려받지 않는다).
     const lastSync = useRef(0);
     const syncAll = (showToast) => {
         lastSync.current = Date.now();
-        refreshNews(showToast);
-        refreshData();
+        const first = FIRST.map((u) => loadData(u, showToast));
+        if (showToast)
+            first[0].then((d) => flash(Array.isArray(d) ? '최신 기사를 불러왔습니다' : d === undefined ? '이미 최신입니다' : '새로고침하지 못했습니다'));
+        // 나머지 탭 자료(투자내역·펀드레이징 등 큰 파일)는 첫 화면 자료를 받은 뒤에 — 느린 망에서 서로 회선을 다투지 않게
+        Promise.race([Promise.all(first), new Promise((r) => setTimeout(r, 2500))]).then(() => { Object.keys(LOADERS).filter((u) => !FIRST.includes(u)).forEach((u) => loadData(u, showToast)); });
         if (navigator.serviceWorker && navigator.serviceWorker.getRegistration)
             navigator.serviceWorker.getRegistration().then((reg) => { if (reg)
                 reg.update(); }).catch(() => { }); // 새 버전 배포 확인
@@ -219,7 +219,14 @@ function App() {
         document.addEventListener('visibilitychange', maybe);
         window.addEventListener('focus', maybe);
         window.addEventListener('online', maybe);
-        return () => { clearInterval(t); document.removeEventListener('visibilitychange', maybe); window.removeEventListener('focus', maybe); window.removeEventListener('online', maybe); };
+        // 느린 망에서 저장본을 먼저 보여 준 뒤 새 자료가 도착하면 서비스워커가 알려 준다(sw.js) → 그 파일만 다시 읽는다
+        const sw = navigator.serviceWorker;
+        const onData = (e) => { const m = e.data || {}; if (m.t === 'kb-data' && LOADERS[m.path])
+            loadData(m.path); };
+        if (sw && sw.addEventListener)
+            sw.addEventListener('message', onData);
+        return () => { if (sw && sw.removeEventListener)
+            sw.removeEventListener('message', onData); clearInterval(t); document.removeEventListener('visibilitychange', maybe); window.removeEventListener('focus', maybe); window.removeEventListener('online', maybe); };
     }, []);
     // 과거 일자 시황은 고를 때 받는다
     useEffect(() => {

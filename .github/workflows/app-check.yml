@@ -6,7 +6,7 @@ name: App check (배포 전 점검)
 on:
   push:
     branches: [ main ]
-    paths: [ 'src/**', 'js/**', 'index.html', 'sw.js', 'article-clean.js', 'vendor/**', 'manifest.webmanifest', 'tests/**', 'package.json', '.github/workflows/app-check.yml' ]
+    paths: [ 'src/**', 'js/**', 'index.html', 'sw.js', 'article-clean.js', 'vendor/**', 'icons/**', 'scripts/sw-version.mjs', 'manifest.webmanifest', 'tests/**', 'package.json', '.github/workflows/app-check.yml' ]
   workflow_dispatch: {}
   schedule:
     - cron: '37 22 * * *'   # 매일 07:37 KST — 데이터 갱신으로 화면이 깨지지 않았는지도 확인
@@ -27,6 +27,7 @@ jobs:
         run: npm i --no-save --no-audit --no-fund typescript@6.0.2 playwright@1.56.1
       - name: Build from source and compare
         run: |
+          node scripts/sw-version.mjs --check   # 화면 파일이 바뀌었는데 sw.js 버전이 그대로면 기기에 반영되지 않는다
           npm run -s build
           if ! git diff --quiet -- js/; then
             echo "::error::src/*.tsx 를 바꾸고 빌드(npm run build)한 js/ 를 함께 올리지 않았습니다."
@@ -37,3 +38,5 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Smoke test
         run: node tests/smoke.mjs
+      - name: Slow & stalled network test
+        run: node tests/network.mjs

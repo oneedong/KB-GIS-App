@@ -207,6 +207,17 @@ for (const n of ['Blackstone', 'KKR', '"Apollo Global"', 'Carlyle', '"Ares Manag
   'TPG', '"Blue Owl"', '"Partners Group"', 'Macquarie', 'Ardian', '"Bain Capital"', 'Stonepeak', '"Global Infrastructure Partners"', '"Sixth Street"', 'Oaktree']) {
   QUERIES.push(`${n} (partnership OR platform OR acquire OR acquisition OR stake OR financing OR "joint venture" OR invests) when:10d`);
 }
+// (23-3) 중견 운용사 딜·인사 — (23)은 펀드 결성만, (23-2)는 대형사 20곳만 찾아서 나머지 운용사의 인수·매각·인사가 비었다
+//        (2026-12 확인: 30일 0건인 운용사 25곳). 데일리 스크리닝 메일 대상 운용사를 3곳씩 묶어 최근 5일만 찾는다.
+for (const g of [['"Oak Hill Advisors"', 'Apax', '"Jefferies Credit Partners"'], ['"Allianz Global Investors"', '"Neuberger Berman"', '"Wellington Management"'],
+  ['"BC Partners"', 'DigitalBridge', 'BBAM'], ['"Crescent Capital"', '"I Squared Capital"', '"TD Asset Management"'], ['"CVC DIF"', '"Advent International"', 'Permira'],
+  ['"Warburg Pincus"', '"Vista Equity"', '"Silver Lake"'], ['"Thoma Bravo"', '"General Atlantic"', '"Hellman & Friedman"'], ['Cinven', '"Clayton Dubilier"', 'CD&R'],
+  ['"Clearlake Capital"', '"Francisco Partners"', '"Platinum Equity"'], ['"Insight Partners"', '"L Catterton"', 'Bridgepoint'], ['"Golub Capital"', '"Intermediate Capital"', 'Tikehau'],
+  ['PIMCO', 'PGIM', 'Nuveen'], ['"Fortress Investment"', 'Cerberus', 'Centerbridge'], ['"Lone Star Funds"', '"Angelo Gordon"', '"Davidson Kempner"'],
+  ['Vontobel', '"TwentyFour Asset Management"', 'Actis'], ['"Starwood Capital"', 'Hines', 'Greystar'], ['PATRIZIA', '"Hamilton Lane"', 'StepStone'],
+  ['"Coller Capital"', '"Lexington Partners"', 'Pantheon']])
+  QUERIES.push(`(${g.join(' OR ')}) (acquires OR acquisition OR "agreed to" OR sells OR invests OR stake OR fund OR appoints OR names OR lawsuit) when:5d`);
+QUERIES.push('(MBK파트너스 OR 힐하우스 OR 어피니티 OR PAG OR 론스타) (인수 OR 매각 OR 펀드 OR 투자 OR 출자 OR 소송) when:7d');
 for (const n of ['블랙스톤', 'KKR', '아폴로', '칼라일', '브룩필드', '블랙록', '아레스', '맥쿼리', 'EQT', '골드만삭스 PE'])
   QUERIES.push(`${n} (펀드 OR 인수 OR 매각 OR 투자 OR 출자 OR 협력 OR 플랫폼) when:14d`);
 // (24) 대체투자 전문지 — 사이트별 최신 기사(펀드레이징·딜·LP 소식이 집중되는 매체)

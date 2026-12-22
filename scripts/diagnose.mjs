@@ -138,6 +138,7 @@ async function quotes() {
   }
 }
 if (mode === 'gpq') await gpQueries();
+if (mode.startsWith('q=')) for (const q of mode.slice(2).split('|')) { try { const xs = await fetchQuery(q); console.log(`== ${q} → ${xs.length}건`); for (const r of xs.slice(0, 8)) console.log(`  ${isRelevant(r) ? '+' : '-'} ${String(r.pub).slice(5, 16)} ${r.title.slice(0, 110)}`); } catch (e) { console.log('실패', q, e.message); } }   // q=검색어1|검색어2
 if (mode === 'quotes') await quotes();
 if (mode === 'peek') await peek();
 if (mode === 'bodies' || mode === 'all') await bodies();

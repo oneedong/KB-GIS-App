@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'bodies | translate | gemini | quotes | gpq(운용사 묶음 검색) | all'
+        description: 'bodies | translate | gemini | quotes | gpq(운용사 묶음 검색) | q=검색어1|검색어2 | all'
         required: false
         default: 'all'
 

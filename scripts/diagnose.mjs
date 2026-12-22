@@ -5,11 +5,31 @@
  */
 import { readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
-import { fetchArticleText, fetchViaReader, resolveGoogleNewsUrlAsync } from './collect-news.mjs';
+import { fetchArticleText, fetchViaReader, resolveGoogleNewsUrlAsync, QUERIES, fetchQuery, isRelevant, enGpDeal } from './collect-news.mjs';
+import { MAJOR, GENERAL, firmsOf } from './daily/feed.mjs';
 const AC = createRequire(import.meta.url)('../article-clean.js');
 const mode = process.argv[2] || 'all';
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36';
 const host = (u) => (String(u).match(/https?:\/\/([^/]+)/) || [])[1] || '?';
+
+// 운용사 묶음 검색(23-3)이 무엇을 받아 오고 무엇을 버리는지 — 저장하지 않고 화면에만 찍는다
+async function gpQueries() {
+  const qs = QUERIES.filter((q) => /when:5d$/.test(q)), seen = new Set(), by = new Map();
+  let got = 0, pass = 0, byDeal = 0; const newly = [], dropped = [];
+  for (const q of qs) {
+    let items = []; try { items = await fetchQuery(q); } catch (e) { console.log('실패', q.slice(0, 60), e.message); continue; }
+    for (const r of items) {
+      if (seen.has(r.title)) continue; seen.add(r.title); got++;
+      const ok = isRelevant(r), f = firmsOf({ ko: r.title }, [...MAJOR, ...GENERAL]);
+      for (const n of (f && f.names) || []) { const c = by.get(n) || [0, 0]; c[0]++; if (ok) c[1]++; by.set(n, c); }
+      if (ok) { pass++; if (enGpDeal(r.title) && !/acquisition|deal|fund|raises?|private equity|infrastructure|real estate|names?|appoint/i.test(r.title)) { byDeal++; newly.push(r.title); } } else if (f) dropped.push(r.title);
+    }
+  }
+  console.log(`== 묶음 검색 ${qs.length}개 · 받은 기사 ${got} · 통과 ${pass} · 그중 딜 동사 규칙 덕분(추정) ${byDeal}`);
+  console.log([...by].sort((a, b) => b[1][1] - a[1][1]).map(([n, c]) => `${n} ${c[1]}/${c[0]}`).join(' · '));
+  console.log('-- 새로 통과'); for (const t of newly.slice(0, 60)) console.log('  + ' + t.slice(0, 130));
+  console.log('-- 운용사 이름이 있는데 버림'); for (const t of dropped.slice(0, 50)) console.log('  - ' + t.slice(0, 130));
+}
 
 async function bodies() {
   const news = JSON.parse(await readFile('news.json', 'utf8'));
@@ -117,6 +137,7 @@ async function quotes() {
     }
   }
 }
+if (mode === 'gpq') await gpQueries();
 if (mode === 'quotes') await quotes();
 if (mode === 'peek') await peek();
 if (mode === 'bodies' || mode === 'all') await bodies();

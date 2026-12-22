@@ -22,7 +22,7 @@ try { ({ Readability } = require('@mozilla/readability')); ({ parseHTML } = requ
 
 // 검색어: placement agent 관점의 해외 alternative investment fund 중심.
 // (1) 글로벌 펀드레이징/자산군  (2) 글로벌 GP  (3) 국내 LP의 해외 출자.
-const QUERIES = [
+export const QUERIES = [
   // (1) 글로벌 펀드레이징 · 자산군 (영어)
   'private equity fund final close billion',
   'private credit fund close billion',
@@ -2273,6 +2273,12 @@ export function isNoise(raw) {
 }
 // 같은 제목에 실제 딜(매입·출자 등)이 함께 나오면 잡음으로 보지 않는다("…포트폴리오 매입… 회원 감사이벤트")
 const RETAIL_KEEP_RE = /매입|인수|매각|출자|약정|대체투자|사모펀드|블라인드|위탁운용|인프라\s*펀드|부동산\s*펀드/;
+// 영문 딜 제목 — 국문은 MARKET_RE 의 '인수·매각·투자'로 통과하는데 영문은 'acquisition'·'deal' 밖에 없어서
+// "Cinven agrees to sell …", "Starwood Capital acquires hotel portfolio" 가 버려졌다(2026-12-22: Thoma Bravo·Vista·Cinven 30일 0건).
+// 추적 운용사가 제목에 직접 나올 때만 인정하고, 포트폴리오 회사 소식(…-backed)·주식 매매 공시는 계속 뺀다.
+const EN_DEAL_VERB_RE = /\b(?:acquir(?:e|es|ed|ing)|buys?|buying|bought|sells?|selling|sold|sale of|divest\w*|invests?|invested|investment in|stake|merg(?:e|es|er)|take[- ]private|joint venture|sues?|sued|lawsuit|fined|probe)\b/i;
+const EN_DEAL_SKIP_RE = /[-‑–](?:backed|owned|led|sponsored|controlled)\b|portfolio company|\bshares? (?:of|in)\b|\b(?:position|holdings?) in\b|\b(?:stock|NYSE|NASDAQ|insider|form (?:8\.3|4|13[FDG]))\b/i;
+export const enGpDeal = (title = '') => !hasHangul(title) && EN_DEAL_VERB_RE.test(title) && !EN_DEAL_SKIP_RE.test(title) && isForeignGP(title);
 export function isRelevant(raw) {
   if (raw.source && SOURCE_BLOCK_RE.test(raw.source)) return false;   // 깨진 링크 매체 제외
   if (HARD_NOISE_RE.test(raw.title || '')) return false;             // 공시·주식 데이터·코멘터리 등
@@ -2297,7 +2303,7 @@ export function isRelevant(raw) {
     return FUND_RE.test(text) || MARKET_RE.test(text) || ALT_RE.test(text)
         || PEOPLE_RE.test(text) || ORG_RE.test(text) || CIO_TITLE.test(text)
         || EXEC_TITLE.test(text) || MOVE_RE.test(text) || AUM_CUE.test(text)
-        || CAPITAL_RE.test(text);
+        || CAPITAL_RE.test(text) || enGpDeal(raw.title);
   }
   // 기관 미식별 일반 뉴스는 엄격 기준: 대체투자 자산군 + 해외 맥락 + 펀드/시장 맥락.
   // 영문 기사는 지역 키워드가 없어도 해외 뉴스이므로 글로벌 맥락으로 간주한다
@@ -2453,7 +2459,7 @@ function dedupe(list) {
 // 영문은 결과가 많아 최신순 상위 N건만 쓰고, 503/429 는 물러났다가 재시도한다.
 const EN_PER_QUERY = 30;
 // quick: 직전 검색어가 차단(503/429)·시간 초과였을 때는 한 번만 짧게 시도한다(차단된 서버에서 검색어마다 40초씩 쓰지 않게).
-async function fetchQuery(q, { quick = false } = {}) {
+export async function fetchQuery(q, { quick = false } = {}) {
   const en = !/[가-힣]/.test(q);
   const loc = en ? 'hl=en-US&gl=US&ceid=US:en' : 'hl=ko&gl=KR&ceid=KR:ko';
   const url = `https://news.google.com/rss/search?q=${encodeURIComponent(q)}&${loc}`;
@@ -2937,6 +2943,9 @@ async function selftest() {
   // 관련성 필터: 마켓 뉴스 포함 + 잡음 배제
   const mkt = isRelevant({ title: '미국 사모대출 시장, 올해 1조 달러 돌파 전망', desc: '글로벌 사모대출 시장이 빠르게 성장하고 있다' }); // 펀드 결성 아님 → 마켓 뉴스로 통과
   const gpDeal = isRelevant({ title: 'Blackstone explores $5B infrastructure deal', desc: 'private markets dealmaking rebounds' }); // GP 마켓/딜 뉴스 통과
+  const enDealOk = ['Cinven agrees to sell Synlab stake', 'Starwood Capital acquires hotel portfolio', 'Thoma Bravo to buy software maker', 'Vista Equity Partners invests in AI software firm'].every((title) => isRelevant({ title, desc: '' }))
+    && !['Thoma Bravo-backed vendor buys rival', 'Blackstone Inc. sells 5,000 shares of Acme', 'Local hotel owner acquires second site'].some((title) => isRelevant({ title, desc: '' }));
+  if (!enDealOk) { console.error('SELFTEST FAIL: 영문 운용사 딜 제목'); process.exit(1); }
   const noise1 = isRelevant({ title: '코스피 2700 돌파…증시 강세', desc: '주가 상승' });          // 시황 잡음 → 배제
   const noise2 = isRelevant({ title: '서울 아파트 분양 청약 시작', desc: '부동산 청약' });        // 국내 분양 잡음 → 배제
   const ok3 = mkt === true && gpDeal === true && noise1 === false && noise2 === false;

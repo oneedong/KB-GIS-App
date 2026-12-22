@@ -1,128 +1,107 @@
 {
- "date": "2026-12-22",
- "generatedAt": "2026-12-21T21:05:59.893Z",
+ "date": "2026-12-23",
+ "generatedAt": "2026-12-22T21:01:57.251Z",
  "via": "claude:claude-sonnet-5-5",
  "hours": 30,
- "headline": "Blackstone 50억 달러 AWS 데이터센터 딜 마무리, 대형 하드캡 펀드 클로징 잇따르고 국민연금 공시 논란",
+ "headline": "사모대출 환매 압력 속 대형 PEF 딜·펀드 결성 지속, 국내는 MBK·국민연금 이슈 부각",
  "points": [
   {
-   "text": "Blackstone Digital Infrastructure Trust(BXDC)가 Amazon Data Services 계열사와 총 50억 달러 규모 데이터센터 합작 거래를 18일(현지시간) 완료함. 합작법인 지분 75.1%를 확보하고 25억 달러 비소구 모기지 대출을 실행했으며, AWS에 12년 장기 임대함.",
+   "text": "Apollo 운용 펀드가 Shell New Energies US LLC 보유 Silicon Ranch 지분 32.35%를 15억 달러에 인수하기로 계약함(Reuters는 14억6천만 달러로 보도).",
    "ids": [
-    "g1q2hts0",
-    "g2p8wa1",
-    "gha3kzw"
+    "g1kvzay6",
+    "gfcaauk"
    ]
   },
   {
-   "text": "하드캡 펀드 클로징이 이어짐. Advent 첫 미드마켓 펀드 35억 달러, JF Lehman 주력 펀드 40억 달러, Fortress 법률자산 2호 펀드 20억 달러, Harbert 7호 전력 펀드 10억 달러, Banner Ridge DSCO III 12억6천만 달러임.",
+   "text": "Apollo는 프라이빗 크레딧 펀드 환매를 5%로 제한했으며, Oaktree는 Strategic Credit Fund의 4분기 환매 요청을 모두 이행했으나 인출 수요는 늘었음.",
    "ids": [
-    "gr7do6p",
-    "g12qpfxk",
-    "g1l447tm"
+    "gb0zyf6",
+    "g5yj39j"
    ]
   },
   {
-   "text": "Oaktree 사모대출 펀드는 4분기 환매 요청이 한도 직전까지 늘었으나 요청을 모두 충족함. 환매를 제한한 경쟁 펀드들과 대비되며, 사모대출 시장 규모는 1.8조 달러로 전해짐.",
+   "text": "Ares 주도로 Butterfly가 Actus Nutrition 대상 21억 달러 규모 단일자산 컨티뉴에이션 펀드를 클로징함.",
    "ids": [
-    "g1pscvcd",
-    "g9vc515"
+    "g17vsajl",
+    "g1f0101k"
    ]
   },
   {
-   "text": "사모시장 멀티에셋 상품이 확대됨. PGIM과 Partners Group이 미국 투자자 대상 인터벌 펀드를 출시했고, Nuveen은 3호 CLO 주식 펀드로 5억 4100만 달러를 조달함.",
+   "text": "KKR의 Arctos가 NFL 특화 펀드를 34억 달러로 마감해 목표를 36% 초과했고, Banner Ridge는 크레딧 공동투자 펀드를 12억6천만 달러로 클로징함.",
    "ids": [
-    "g1iul7g1",
-    "ge78ia7"
+    "g1yy4iv9",
+    "g1yqocaj"
    ]
   },
   {
-   "text": "Ares 펀드가 EDP의 이베리아 태양광 포트폴리오 49%를 인수함. Cerberus는 BFF Bank 4억 유로 증자에 최대 1억 3400만 유로를 투자하고, CVC Credit은 GBA Group 인수금융에 참여함.",
+   "text": "I Squared Capital이 Brookfield가 지배해온 콜롬비아 가스 배급사 Vanti 지분 74.95%를 인수하기로 합의함.",
    "ids": [
-    "glcasus",
-    "gxmsmzm",
-    "g2g7b28"
+    "g1fiythh",
+    "gl15qof"
    ]
   }
  ],
- "korea": "국민연금이 스틱 SSF 2호 공시 논란에 놓였고 듀크에너지 플로리다 사업에 투자한 것으로 확인돼, 국내 기관의 해외 대체투자 평가·공시 투명성 요구가 커질 수 있음. 2차 공공기관 지방 이전 발표를 앞두고 공제회 이전 이슈도 있어 기관 출자 일정에 영향을 줄 변수로 볼 필요가 있음.",
+ "korea": "미래에셋운용이 국내 기관투자자 자금 약 3600억원으로 BlackRock과 글로벌 인프라 대출에 나서 인프라 대출 수요를 확인함. 국민연금 출자펀드 SSF 2호는 순손실에도 공시 투자잔액이 늘어 평가·공시 투명성 이슈가 있고, 홈플러스 매각 난항으로 MBK 관련 리스크도 재부각됨.",
  "refs": {
-  "g1iul7g1": {
-   "t": "PGIM, Partners Group과 멀티에셋 사모시장 인터벌 펀드 출시",
-   "s": "https://www.connectmoney.com/",
-   "u": "https://www.connectmoney.com/stories/pgim-partners-group-launch-multi-asset-private-markets-interval-fund/",
+  "g1f0101k": {
+   "t": "Ares, 21억 달러 규모 Actus Nutrition 컨티뉴에이션 펀드 주도",
+   "s": "MarketScreener",
+   "u": "https://www.marketscreener.com/news/ares-leads-2-1-billion-actus-nutrition-continuation-fund-ce7959dad980fe27",
+   "d": "2026-12-22"
+  },
+  "gfcaauk": {
+   "t": "Shell, Silicon Ranch 지분을 14억6천만 달러에 Apollo Global에 매각",
+   "s": "Reuters",
+   "u": "https://www.reuters.com/business/energy/shell-sell-silicon-ranch-stake-apollo-global-146-billion-2026-12-22/",
+   "d": "2026-12-22"
+  },
+  "g1kvzay6": {
+   "t": "Apollo Global Management 운용 펀드, Shell New Energies US LLC가 보유한 Silicon Ranch Corporation 지분 32.35%를 15억 달러에 인수키로 계약",
+   "s": "MarketScreener",
+   "u": "https://www.marketscreener.com/news/funds-managed-by-apollo-global-management-inc-signed-an-agreement-to-acquire-32-35-stake-in-silic-ce7959dad98df125",
+   "d": "2026-12-22"
+  },
+  "g17vsajl": {
+   "t": "Butterfly, Ares 주도로 Actus Nutrition 대상 21억 달러 규모 단일자산 컨티뉴에이션 펀드 클로징",
+   "s": "PEI Private Equity",
+   "u": "https://www.privateequityinternational.com/butterfly-closes-2-1bn-single-asset-continuation-fund-for-actus-nutrition-led-by-ares/",
+   "d": "2026-12-22"
+  },
+  "g1yy4iv9": {
+   "t": "KKR의 Arctos, NFL 특화 펀드로 34억 달러 조성",
+   "s": "Connect Money",
+   "u": "https://www.connectmoney.com/stories/kkrs-arctos-raises-3-4b-for-nfl-focused-fund/",
+   "d": "2026-12-22"
+  },
+  "g1fiythh": {
+   "t": "I Squared Capital, Vanti 경영권 인수 합의하며 콜롬비아 가스 시장 진입",
+   "s": "International Business Times",
+   "u": "https://mx.ibtimes.com/i-squared-capital-vanti-acquisition-8190",
+   "d": "2026-12-22"
+  },
+  "gl15qof": {
+   "t": "I Squared Capital, 콜롬비아 가스 배급사 Vanti 지분 75% 인수",
+   "s": "IPE Real Assets",
+   "u": "https://realassets.ipe.com/news/i-squared-capital-acquires-75-stake-in-colombian-gas-distributor-vanti/10139858.article",
+   "d": "2026-12-22"
+  },
+  "g1yqocaj": {
+   "t": "Banner Ridge Partners, 12억6천만 달러 규모로 크레딧 공동투자 펀드 클로징",
+   "s": "citybiz",
+   "u": "https://www.citybiz.co/article/949765/banner-ridge-partners-closes-credit-co-investment-fund-at-1-26-billion/",
    "d": "2026-12-21"
   },
-  "ge78ia7": {
-   "t": "Nuveen, 자사 최대 CLO 주식 펀드로 5억 4100만 달러 조달",
-   "s": "https://www.connectmoney.com/",
-   "u": "https://www.connectmoney.com/stories/nuveen-raises-541m-for-its-largest-clo-equity-fund/",
-   "d": "2026-12-21"
+  "g5yj39j": {
+   "t": "Oaktree, 모든 사모대출 펀드 환매 요청 대응 완료",
+   "s": "Private Equity Wire",
+   "u": "https://privateequitywire.com/news/oaktree-meets-all-private-credit-fund-redemption-requests",
+   "d": "2026-12-22"
   },
-  "g2g7b28": {
-   "t": "CVC Credit은 Bridgepoint의 GBA Group 인수를 지원하기 위한 자금 조달을 제공한다.",
-   "s": "CVC Capital Partners",
-   "u": "https://www.cvc.com/media/news/2026/cvc-credit-provides-financing-to-support-bridgepoint-s-acquisition-of-gba-group/",
-   "d": "2026-12-21"
-  },
-  "g2p8wa1": {
-   "t": "Blackstone의 BXDC, AWS 데이터센터 벤처 인수 완료",
-   "s": "Unite.AI",
-   "u": "https://www.unite.ai/ko/blackstones-bxdc-completes-acquisition-of-aws-data-center-ventures/",
-   "d": "2026-12-21"
-  },
-  "glcasus": {
-   "t": "EDP, 이베리아 태양광 포트폴리오의 49%를 Ares 펀드에 매각",
-   "s": "Power Technology",
-   "u": "https://www.power-technology.com/news/edp-to-sell-49-iberian-solar-portfolio-ares-fund/",
-   "d": "2026-12-21"
-  },
-  "gxmsmzm": {
-   "t": "Cerberus는 'Reset, Refocus, Rise' 전략을 촉진하기 위해 BFF 은행 자본 조달에 1억 3400만 유로를 투자했다.",
-   "s": "FF News",
-   "u": "https://ffnews.com/news/cerberus-to-become-a-key-shareholder-in-bff-through-participation-in-400-million-2273d8f7",
-   "d": "2026-12-21"
-  },
-  "g1q2hts0": {
-   "t": "블랙스톤 디지털 인프라, 아마존 계열사와 50억 달러 규모 데이터센터 합작 지분 인수 완료",
-   "s": "데이터투자",
-   "u": "https://www.datatooza.com/article/20261221211017193452ef3467fa_80",
-   "d": "2026-12-21"
-  },
-  "g1l447tm": {
-   "t": "Fortress는 20억 달러의 하드캡을 마감하여 법적 자산 모금을 거의 5배로 늘렸다.",
-   "s": "AltAssets Private Equity News",
-   "u": "https://www.altassets.net/private-equity-news/by-region/north-america-by-region/united-states-north-america-by-region/fortress-almost-quintuples-legal-assets-fundraise-with-2bn-hard-cap-close.html",
-   "d": "2026-12-21"
-  },
-  "gr7do6p": {
-   "t": "Advent, 첫 전용 미드마켓 펀드 35억 달러 하드캡 달성",
-   "s": "AltAssets Private Equity News",
-   "u": "https://www.altassets.net/private-equity-news/by-region/north-america-by-region/united-states-north-america-by-region/advent-hits-3-5bn-hard-cap-for-debut-dedicated-mid-market-fund.html",
-   "d": "2026-12-21"
-  },
-  "g12qpfxk": {
-   "t": "JF Lehman, 주력 펀드 규모 거의 두 배로 늘려 40억 달러 하드캡 마감",
-   "s": "AltAssets Private Equity News",
-   "u": "https://www.altassets.net/private-equity-news/by-region/north-america-by-region/united-states-north-america-by-region/jf-lehman-almost-doubles-flagship-fund-size-with-4bn-hard-cap-close.html",
-   "d": "2026-12-21"
-  },
-  "g1pscvcd": {
-   "t": "Oaktree 사모대출 펀드는 경쟁사의 한도가 종료됨에 따라 모든 인출 요청을 충족한다.",
-   "s": "Traders Union",
-   "u": "https://tradersunion.com/news/institutions/show/4806806-oaktree-private-credit-fund-withdrawals/",
-   "d": "2026-12-21"
-  },
-  "g9vc515": {
-   "t": "Oaktree 사모대출펀드 벅스 환매 한도 추세",
-   "s": "Bloomberg.com",
-   "u": "https://www.bloomberg.com/news/articles/2026-12-21/oaktree-private-credit-fund-bucks-trend-of-capping-redemptions",
-   "d": "2026-12-21"
-  },
-  "gha3kzw": {
-   "t": "Blackstone Digital, 50억 달러 규모 AWS 데이터센터 거래 마무리",
-   "s": "Breakingthenews.net",
-   "u": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNUkVfS1RRN0pYQXBNOHpjbU5BZDRDb0I2emRNc3hSSUFoUDBRTlRLNzBkcWdnUG1jMjRocTRsTWlHN3RwaTlfOTRoZV9qc3ZuZTVQVkU5RmplUGMwV29udTFPY1hJQVBQWXY5YnZGYkpUeS1iVG9PT0VsaW9VUzlDdUZCcmhuVjVDbWRtU0ZweDVaWlNWT2tJbC1SeHpXR3VqVnAyck1R?oc=5",
-   "d": "2026-12-21"
+  "gb0zyf6": {
+   "t": "아폴로, 프라이빗 크레딧 펀드 환매 5%로 제한",
+   "s": "데일리바이트",
+   "u": "https://www.mydailybyte.com/littlebit/news/729e8551-96d2-43a8-a8e7-157d40ffd74a?iscd=APO",
+   "d": "2026-12-22"
   }
  },
  "droppedSentences": 0

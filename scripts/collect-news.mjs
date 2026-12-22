@@ -3084,8 +3084,42 @@ async function selftest() {
   const rm = rawFromMeta('<meta property="og:title" content="전력이 돈 되는 시대…韓 기관, 북미 에너지에 쏜다 [fn마켓워치]"><meta property="article:published_time" content="2026-12-14T09:23:29+09:00"><meta property="og:site_name" content="파이낸셜뉴스"><meta property="og:description" content="아크라이트 8호 펀드 출자약정">', 'https://example.com/x');
   const ok12 = !!rm && rm.source === '파이낸셜뉴스' && rm.pub === 'Mon, 14 Dec 2026 00:23:29 GMT' && /아크라이트/.test(rm.desc) && rawFromMeta('<meta property="og:title" content="t">', 'https://example.com/y') === null;
   console.log('extra-url meta:', ok12 ? 'ok' : JSON.stringify(rm));
-  const all7 = ok && ok2 && ok3 && ok4 && ok5 && ok6 && ok7 && ok8 && ok9 && ok10 && ok11 && ok12;
-  console.log(all7 ? '\nSELFTEST PASS' : `\nSELFTEST FAIL (ok=${ok} ok2=${ok2} ok3=${ok3} ok4=${ok4} ok5=${ok5} ok6=${ok6} ok7=${ok7} ok8=${ok8} ok9=${ok9} ok10=${ok10} ok11=${ok11} ok12=${ok12})`);
+
+  // 같은 페이지에 이어 붙은 다른 기사(무한 스크롤·속보 위젯)는 잘라내고, 정상 본문은 건드리지 않는지
+  const T13 = '한빛연금 이사장 “본사 지방 이전 반대 논리는 과장”…기금 수익률 영향 반박';
+  const real = [
+    '한빛연금 이사장은 21일 기자간담회에서 본사 지방 이전이 기금 수익률을 떨어뜨린다는 주장은 과장이라고 반박했다. 그는 이전 뒤에도 수익률이 오히려 올랐다고 설명했다.',
+    '이사장은 “해외 운용사들이 지방 사무소를 잇달아 열고 있다”며 “서울에 있어야만 기금을 운용할 수 있다는 논리는 근거가 부족하다”고 말했다. 이날 간담회에는 기자 40여 명이 참석했다.',
+    '그는 “수도권 집중을 이유로 이전을 미루면 지역 금융 생태계가 자라지 못한다”며 “국회와 정부가 정한 원칙을 따르되 직원의 정착을 돕는 대책을 함께 내놓겠다”고 강조했다.',
+    '한빛연금은 내년 상반기까지 해외 사무소 인력을 늘리고 대체투자 비중을 확대할 계획이다. 이사장은 이전 논의와 별개로 운용 인력의 처우를 개선하겠다고 덧붙였다.',
+  ];
+  const other = ['채용 플랫폼의 자동 면접 서비스가 지원자를 차별했다는 집단소송이 미국 캘리포니아 법원에서 진행되고 있다. 원고 측은 알고리즘이 나이와 장애를 이유로 서류를 걸러냈다고 주장한다.',
+    '피고 회사는 채용 결정권이 고객사에 있다며 책임을 부인했다. 그러나 재판부는 소프트웨어가 단순한 도구를 넘어 심사 과정에 깊이 관여했다고 보고 소송 절차를 이어가도록 허가했다.',
+    '유럽에서는 고위험 인공지능 규제가 시행되면서 면접 영상 분석, 표정 인식, 음성 평가 같은 기능이 엄격한 검증 대상에 올랐다. 위반한 업체에는 매출의 일정 비율을 과징금으로 물린다.',
+    '국내 노동단체도 토론회를 열어 탈락 사유 공개와 이의 제기 절차를 법률로 보장하라고 요구했다. 변호사들은 구직자가 자신이 어떤 점수를 받았는지조차 알기 어렵다고 지적했다.',
+    '플랫폼 업계는 편향 검사를 외부 기관에 맡기고 결과를 해마다 발표하겠다고 약속했다. 전문가들은 학습 자료에 담긴 과거의 불평등이 그대로 되풀이될 위험이 크다고 경고한다.',
+    '구직 청년 다섯 명은 화면 속 가상 면접관 앞에서 느낀 불안과 당혹감을 털어놓았다. 한 참가자는 조명과 카메라 각도 때문에 감점됐다는 의심을 지울 수 없었다고 회상했다.',
+    '교육부 산하 연구소는 학교 진로 수업에서 디지털 권리를 가르치는 교재를 만들었다. 교사들은 학생이 개인정보 동의서의 의미를 먼저 이해해야 한다고 입을 모았다.',
+    '일부 기업은 자동 평가를 중단하고 사람이 직접 읽는 방식으로 돌아섰다. 인사 담당자는 시간이 두 배로 들지만 지원자의 항의가 크게 줄었다고 전했다.',
+    '해외 연구진은 동일한 이력서에 이름만 바꿔 넣는 실험을 통해 합격률이 달라지는 현상을 확인했다. 논문은 학술지에 실렸고 각국 감독 기구가 근거 자료로 인용했다.',
+    '다음 공판은 봄에 열리며 배심원 선정 여부가 관심사다. 판결이 확정되면 비슷한 분쟁을 겪는 보험 심사, 주택 임대, 신용카드 발급 분야에도 파장이 미칠 것으로 보인다.'].join(' ');
+  const cut = (ps, t = T13) => AC.clean(ps, { title: t }).paragraphs;
+  const same = (x, y) => x.length === y.length && x.every((p, i) => p === y[i]);
+  const fgn = {
+    blob: same(cut([...real, other, '자동 채용 소송 다음 단락도 함께 버린다. 재판은 내년에 열린다.']), real),
+    dateline: same(cut([...real, '구청장 "안전 지킬 것" [서울=가나통신] 김가나 기자 = 구청장이 15일 현충원을 참배하고 업무를 시작했다. 그는 안전을 약속했다.', '전직 재판관 "선 넘었다"']), real),
+    opener: same(cut([...real, '구청장 새 업무 시작', '[서울=가나통신] 김가나 기자 = 구청장이 15일 현충원을 참배하고 업무를 시작했다. 그는 안전을 약속했다.']), real),
+    list: same(cut(['1. News • 4 hours ago His will leaves millions 2. News • 5 hours ago Fed chairman under fire 3. News • 7 hours ago Outages spread', ...real]), real),
+    risk: same(cut([...real, '리스크 고지: 금융 상품 거래는 투자액의 전부를 상실할 수 있는 높은 리스크를 동반합니다.']), real),
+    // 남겨야 하는 것: 제목과 이어지는 긴 단락, 짧은 도입 뒤의 통 본문, 같은 기사를 다시 붙인 포털 본문의 머리, 여러 소식을 모은 기사
+    keepLong: cut([...real, '한빛연금 이사장은 기금 수익률과 지방 이전 논리를 두고 길게 설명했다. '.repeat(30).trim()]).length === real.length + 1,
+    keepLead: cut(['한빛연금 이사장이 지방 이전 논란에 답했다.', other]).length === 2,
+    keepRoundup: cut(['가나은행은 21일 재생에너지 펀드에 6000억원을 출자한다고 밝혔다. 대상은 국내 사업자다.', ...Array.from({ length: 4 }, (_, i) => `가나은행은 펀드 출자 ${i + 1}차 대상을 재생에너지 발전 사업자로 정했다. 심사는 다음 달 시작한다.`), ...other.split(/(?<=다\.) /).slice(0, 5)], '[은행 풍향계] 가나은행, 재생에너지 펀드 6000억원 출자 外').length >= 8,
+  };
+  const ok13 = Object.values(fgn).every(Boolean);
+  console.log(`foreign article cut: ${ok13 ? 'ok' : 'FAIL ' + JSON.stringify(fgn)}`);
+  const all7 = ok && ok2 && ok3 && ok4 && ok5 && ok6 && ok7 && ok8 && ok9 && ok10 && ok11 && ok12 && ok13;
+  console.log(all7 ? '\nSELFTEST PASS' : `\nSELFTEST FAIL (ok=${ok} ok2=${ok2} ok3=${ok3} ok4=${ok4} ok5=${ok5} ok6=${ok6} ok7=${ok7} ok8=${ok8} ok9=${ok9} ok10=${ok10} ok11=${ok11} ok12=${ok12} ok13=${ok13})`);
   if (!all7) process.exit(1);
 }
 

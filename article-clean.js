@@ -7,6 +7,7 @@
  *   - 기자 바이라인·이메일·사진 설명·저작권/등록정보 꼬리
  *   - 포털 TTS 안내·언어 선택 목록·메뉴 뭉치·다른 기사 헤드라인 나열
  *   - 영문 매체 꼬리(Reporting by… / Sign up… 등)
+ *   - 같은 페이지에 이어 붙은 '다른 기사' 전문(무한 스크롤·속보 위젯) — cutForeign
  *
  * 브라우저에서는 <script> 로 불러 window.ArticleClean 으로, 수집기(Node)에서는
  * require() 로 같은 코드를 쓴다 — 거르는 기준이 두 곳에서 어긋나지 않게 하기 위함.
@@ -25,6 +26,14 @@
     /(?:저작권자|Copyright)\s*[ⓒ©(]/i,
     // 보도자료 꼬리: "About Blackstone", "Forward-Looking Statements", "Media Contact" 이후는 회사 소개·연락처
     /^(?:About\s+[A-Z][\w&.,'’ ()-]{1,60}|Forward[- ]Looking Statements?|Cautionary (?:Note|Statement)[\w ]{0,40}|(?:Media|Press|Investor)\s+(?:Contacts?|Relations|Inquiries)|Contacts?|Disclaimer\b.*|More news and analyses on .*)\s*:?\s*$/i,
+    // 본문이 끝난 뒤의 약관·위험 고지·쿠키 안내·댓글창·후원 안내 — 이 뒤로는 기사가 이어지지 않는다
+    /^By accepting, you agree to our updated Terms of Service/i,
+    /^(?:리스크\s*고지|Risk Disclosure)\s*:/i,
+    /^This disclaimer \("Disclaimer"\) is applicable to the entire Site/i,
+    /^(?:By using this site, you agree with our use of cookies|When you visit (?:our|any) website, (?:we|it may) store)/i,
+    /^(?:No comments yet\b|Be the first to (?:share your thoughts|comment)|You must be logged in to post a comment|Your voice matters\. Discussions are moderated)/i,
+    /^["“]?본지에\s*게재된\s*외부\s*기고\s*및\s*칼럼은/,
+    /이\s*포스트는\s*네이버\s*블로그에서\s*작성된\s*게시글입니다/,
   ];
 
   // ── 단락 단위로 버리는 패턴 ──
@@ -49,6 +58,20 @@
     /맥락을\s*이해하기\s*위해서는|본문\s*보기를\s*권장|기사를\s*질문\S{0,3}\s*응답\s*구조로|이\s*기사를\s*추천합니다|Simply\s*Wall\s*St.{0,12}(?:이\s*기사는|is general in nature)|arrow_(?:downward|upward|forward|back)|BigGo Finance|for reference only and (?:do|does) not constitute|Not investment advice|Past performance is no guarantee|(?:Seeking Alpha's|Analyst[’']s)\s*Disclosure|^Disclosure:\s*This article was edited|information released\.\s*What[’']s the impact|^Read our updated .{0,40}analysis|Join [\d,]+\+?\s*readers|verification email will be sent|you need to subscribe to read this article|become a Premium Subscriber|Premium subscribers receive|Registered users get \d+ free articles|See here for more information on licences/i,
     // 페이지 코드가 본문에 섞여 들어온 조각 (onclick 스크립트·CSS 유틸리티 클래스)
     /this\.(?:removeAttribute|setAttribute)\(|class=["'][\w\s:-]{6,}["']|\[&>[\w:>\[\]-]+\]|=>\s*\{|function\s*\(\)\s*\{/,
+    // 증권 정보 사이트의 유료 서비스 광고(기사 뒤·중간에 끼움)
+    /InvestingPro(?:의\s*적정가치|는\s*기관급)|ProPicks\s*AI|WarrenAI|AI\s*기반으로\s*\*{0,2}선정된\s*종목|적정가치\s*추정치를\s*살펴보는\s*것입니다|^대부분의\s*트레이더는\s*차트를\s*읽을\s*수|^Get a plan for [A-Z.]{1,8} before you enter|^Ask twice, get the same plan|^Set the suggested alerts and you[’']ll know/,
+    // 쿠키 설정 안내
+    /^These cookies (?:are necessary|enable|allow us|may be set)\b|^Under the California Consumer Privacy Act, you have the right/i,
+    // 통신사 페이지의 AI 요약 위젯 문구
+    /^분석\s*중\.{2,}$|^!?\s*AI가\s*자동\s*생성한\s*요약|^결과물\s*출력을\s*준비하고\s*있어요/,
+    // 이전 글·다음 글 이동 줄, 본문 사이에 끼운 다른 기사 카드("Markets ##### Character.AI Wins …")
+    /^Previous Post\s*#{2,4}\s/i, /^[A-Z][A-Za-z &]{2,30} #{3,6} \S/,
+    // 매체별 고정 안내·후원·가입 문구
+    /^무통장\s*입금\s*:|^후원금은\s|영향력\s*있는\s*미디어가\s*되는데|무료로\s*공개된\s*기사입니다/,
+    /^Get unlimited online stories|^How often would you like to receive our newsletter|^A password will be e-mailed to you|^If you would like to access this article you must become|^Unlock the global benchmark for business news|^Have \$1M\+ saved for retirement|^Not sure which real estate deals you[’']re eligible|^A newsletter built for market enthusiasts|^Congress Just Filed Dozens of Trades|^Want to know who is raising, investing, and exiting|^FREE Breaking News Alerts from|^Receive full access to all new and archived articles|^Close \(X\) Set up related e-mail alerts/i,
+    /^This (?:super|composite|super composite) rating is the result of|^The MSCI ESG score assesses/i,
+    // 화면 코드 조각
+    /data-\[state=|\bcursor-pointer\b.*\bpx-\d/,
     // 표 형태로 흩어진 종목 코드 줄 ("en | US0925… | BLACKSTONE INC. | …")
     /^[^|]{0,40}(?:\s\|\s[^|]{1,40}){3,}$/,
   ];
@@ -120,6 +143,20 @@
     const ell = (t.match(/…|\.\.\./g) || []).length;
     return ell >= 2 && !/(?:다|요)\.|[.!?]\s/.test(t.replace(/\.\.\./g, ''));
   }
+  // 한 단락 안에 다른 기사 제목을 번호·소제목으로 줄줄이 늘어놓은 목록
+  // ("1. News • 4 hours ago … 2. News • …", "National ## Artemis … South Florida ## …") — 본문 요약 목록은 보통 7개를 넘지 않는다
+  function isStoryList(t) {
+    if ((t.match(/\S #{2,4} (?=\S)/g) || []).length >= 3) return true;
+    // "… 11 hours ago … 2h ago …", "… 3시간 전 …" — 게시 시각이 여럿이면 기사 목록이다
+    if ((t.match(/\b\d{1,2}\s?(?:h|hours?|m|min(?:ute)?s?|d|days?) ago\b|\d{1,2}\s?(?:분|시간)\s?전(?=\s|$)/g) || []).length >= 3) return true;
+    let n = 0;
+    for (const m of t.matchAll(/(?:^|\s)(\d{1,2})\. (?=\S)/g)) if (+m[1] <= 60) n++;
+    if (n >= 8 && /^\s*\d{1,2}\. /.test(t)) return true;
+    // 영문 제목 나열 — 낱말이 거의 다 대문자로 시작하고 문장 끝이 거의 없다
+    const w = t.match(/[A-Za-z][A-Za-z’'-]{3,}/g) || [];
+    return w.length >= 20 && w.filter((x) => /^[A-Z]/.test(x)).length >= w.length * 0.8
+      && (t.match(/[a-z0-9)][.!?](?:\s|$)/g) || []).length <= 1 && (t.match(/[,;]/g) || []).length < w.length * 0.15;
+  }
   // 문장형 단락인지(종결 표현 존재) — 짧은 조각이 문장이 아니면 위젯 잔재로 본다
   function isSentencey(t) {
     if (/(?:다|요|음|함|임)\.?["'”’)]?\s*$|[.!?。]["'”’)]?\s*$/.test(t)) return true;
@@ -138,10 +175,11 @@
     paras = paras.flatMap((p) => String(p || '').split(/(?<=[가-힣A-Za-z0-9]\.\.|…)[ \t ]{2,}(?=\S)/));
     paras = paras.map((p) => String(p || '').replace(/\r/g, '').replace(/[ \t ]+/g, ' ').trim()).filter(Boolean);
     // 잘린 요약 단락(끝이 '..'·'…')은 뒤에 본문이 이어지면 버린다 — 본문과 중복이거나 다른 기사로 넘어가는 경계다
-    paras = paras.filter((p, i) => !(i < paras.length - 1 && /(?:[가-힣A-Za-z0-9]\.\.|…)$/.test(p)));
+    paras = paras.filter((p, i) => !(i < paras.length - 1 && (/(?:[가-힣A-Za-z0-9]\.\.|…)$/.test(p) || (p.length <= 90 && /[A-Za-z]\.\.\.$/.test(p)))));
 
     const out = [];
     const seen = [];
+    const openers = new Set();   // 통신사 바이라인으로 시작한 단락(뒤쪽에 있으면 다른 기사의 첫 문단일 수 있다)
     let paywalled = false;
     for (let i = 0; i < paras.length; i++) {
       let p = paras[i];
@@ -150,9 +188,10 @@
       if (/유료\s*(?:회원|기사|콘텐츠|서비스)|구독자\s*전용|로그인\s*후\s*(?:이용|열람)|전문은\s*.{0,20}(?:유료|구독|로그인)|(?:PLUS|프리미엄)\s*(?:회원|기사)/.test(p) && p.length < 200) { paywalled = true; continue; }
       if (DROP.some((re) => re.test(p))) continue;
       if (DROP_IF_SHORT.some(([re, max]) => p.length <= max && re.test(p))) continue;
-      if (isLangList(p) || isNavBlob(p) || isHeadlineRun(p)) continue;
+      if (isLangList(p) || isNavBlob(p) || isHeadlineRun(p) || isStoryList(p)) continue;
       // 인코딩이 깨진 단락(대체 문자 다수) — 다시 받아야 하므로 버린다
       if ((p.match(/\uFFFD/g) || []).length > 3) continue;
+      const opener = DATELINE_AT_START.test(p);
       // 첫 본문 단락의 바이라인 접두어 제거
       // (포털이 리드 뒤에 기사 전체를 다시 붙이면 가운데 단락에도 바이라인이 나온다)
       for (const re of (out.length ? BYLINE_PREFIXES.slice(0, 3) : BYLINE_PREFIXES)) p = p.replace(re, '');
@@ -172,9 +211,64 @@
         continue;
       }
       seen.push(full.slice(0, 400));
+      if (opener) openers.add(out.length);
       out.push(p);
     }
-    return { paragraphs: dropHeadlineRuns(out), paywalled };
+    return { paragraphs: dropHeadlineRuns(cutForeign(out, title, openers)), paywalled };
+  }
+
+  // ── 이어 붙은 다른 기사 잘라내기 ──
+  // 국내 매체 일부는 기사 아래에 '다음 기사'·속보의 전문을 같은 페이지에 붙여 둔다(무한 스크롤). 본문 추출기는 이를
+  // 한 기사로 보고 뒤에 이어 붙이므로, 제목과 상관없는 글이 본문처럼 나온다(예: 연금 기사 뒤에 AI 채용 소송 기사).
+  // 다음 신호가 나오면 그 단락부터 끝까지 버린다. 앞에 본문이 충분히 있을 때만 판단한다.
+  //   1) 단락 가운데에 새 기사의 머리("제목 [서울=○○] 홍길동 기자 =")가 있고, 그 제목이 이 기사 제목과 다르다
+  //   2) 뒤쪽 단락이 통신사 바이라인으로 시작하고, 이 기사 제목의 낱말이 하나도 없다
+  //   3) 앞 단락들보다 훨씬 긴 한 덩어리(기사 한 편이 통째로)인데 제목·앞 본문과 겹치는 낱말이 거의 없다
+  //   4) (국문) 마지막 세 단락 이상에 제목의 낱말이 하나도 없고 앞 본문과도 거의 겹치지 않는다 — 여러 소식을 모은 기사는 제외
+  const DATELINE = '[\\[(【〔]\\s*[가-힣A-Za-z·,\\s]{1,14}=\\s*[가-힣A-Za-z0-9]{2,14}\\s*[\\])】〕]\\s*[가-힣]{2,4}(?:[·,]\\s*[가-힣]{2,4}){0,3}\\s?(?:선임|수석|객원|인턴)?\\s?(?:기자|특파원|통신원)\\s*=';
+  const DATELINE_AT_START = new RegExp('^\\s*' + DATELINE);
+  const DATELINE_IN = new RegExp(DATELINE);
+  const words = (s) => new Set(titleTokens(enNames(String(s || ''))).filter((w) => !/^\d/.test(w)));
+  const shared = (a, b) => { let n = 0; for (const w of a) if (b.has(w)) n++; return n; };
+  function cutForeign(list, title, openers) {
+    if (list.length < 3) return list;
+    const tw = words(title);
+    const sizes = [];
+    let preLen = 0;
+    for (let k = 0; k < list.length; k++) {
+      const p = list[k];
+      if (k >= 2 && preLen >= 250) {
+        const m = p.match(DATELINE_IN);
+        if (m && m.index >= 6 && m.index <= 90) {
+          const hw = words(p.slice(0, m.index));
+          if (shared(hw, tw) < Math.max(1, hw.size * 0.5)) return list.slice(0, k);
+        }
+        if (tw.size >= 3 && openers && openers.has(k) && !shared(words(p), tw)) {
+          // 바로 앞의 짧은 줄은 그 기사의 제목이다
+          const h = list[k - 1];
+          return list.slice(0, h.length <= 60 && !isSentencey(h) && k > 2 ? k - 1 : k);
+        }
+        const sorted = sizes.slice().sort((a, b) => a - b), mid = Math.max(sorted[sorted.length >> 1], 60);
+        if (preLen >= 300 && p.length >= 900 && p.length >= mid * 6) {
+          const pw = words(p), pre = list.slice(0, k).join(' '), hw = words(title + ' ' + pre);
+          const t = shared(pw, tw);
+          if (shared(pw, hw) <= pw.size * 0.12 && t <= Math.min(2, tw.size * 0.34) && (!tw.size || t < shared(words(pre), tw))) return list.slice(0, k);
+        }
+      }
+      sizes.push(p.length); preLen += p.length;
+    }
+    return cutOffTopicTail(list, title, tw);
+  }
+  const ROUNDUP = /(?:\s|…)(?:外|외)\s*$|\[[^\]]*(?:단신|브리핑|풍향계|이모저모|NOW|주간|위클리|소식|동향|종합|리포트)[^\]]*\]|이모저모|단신|풍향계/i;
+  function cutOffTopicTail(list, title, tw) {
+    if (tw.size < 4 || !/[가-힣]/.test(title) || ROUNDUP.test(title)) return list;
+    let k = list.length;
+    while (k > 0 && !shared(words(list[k - 1]), tw)) k--;
+    if (k < 4 || list.length - k < 3) return list;
+    const tail = list.slice(k), text = tail.join(' ');
+    if (text.length < 450 || (text.match(/[가-힣]/g) || []).length < text.length * 0.3) return list;
+    const pw = words(text), hw = words(title + ' ' + list.slice(0, k).join(' '));
+    return shared(pw, hw) <= pw.size * 0.09 ? list.slice(0, k) : list;
   }
 
   // 문장이 아닌 짧은 줄이 3개 이상 연달아 나오면 다른 기사 제목 목록·인물 명단 같은

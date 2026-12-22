@@ -3111,6 +3111,9 @@ async function selftest() {
     opener: same(cut([...real, '구청장 새 업무 시작', '[서울=가나통신] 김가나 기자 = 구청장이 15일 현충원을 참배하고 업무를 시작했다. 그는 안전을 약속했다.']), real),
     list: same(cut(['1. News • 4 hours ago His will leaves millions 2. News • 5 hours ago Fed chairman under fire 3. News • 7 hours ago Outages spread', ...real]), real),
     risk: same(cut([...real, '리스크 고지: 금융 상품 거래는 투자액의 전부를 상실할 수 있는 높은 리스크를 동반합니다.']), real),
+    // 본문 중간의 추천 기사 상자는 상자만 빼고 이어지는 본문은 살린다. 상자 뒤가 다른 기사뿐이면 거기서 끝난다
+    midBox: same(cut([...real.slice(0, 3), '추천기사', '구청장 "선 넘었다"', real[3], '많이 본 기사', '1']), real),
+    endBox: same(cut([...real, '추천기사', other.slice(0, 160), '구청장 "선 넘었다"']), real),
     // 남겨야 하는 것: 제목과 이어지는 긴 단락, 짧은 도입 뒤의 통 본문, 같은 기사를 다시 붙인 포털 본문의 머리, 여러 소식을 모은 기사
     keepLong: cut([...real, '한빛연금 이사장은 기금 수익률과 지방 이전 논리를 두고 길게 설명했다. '.repeat(30).trim()]).length === real.length + 1,
     keepLead: cut(['한빛연금 이사장이 지방 이전 논란에 답했다.', other]).length === 2,

@@ -184,7 +184,13 @@
     for (let i = 0; i < paras.length; i++) {
       let p = paras[i];
       // 본문 뒤 위젯·꼬리 시작 표지 → 이후 전부 버림(본문이 어느 정도 모였을 때만)
-      if (END_MARKERS.some((re) => re.test(p)) && out.join('').length > 120) break;
+      if (END_MARKERS.some((re) => re.test(p)) && out.join('').length > 120) {
+        // 추천·관련 기사 상자는 본문 중간에 끼워 넣는 매체도 있다 — 뒤에 이 기사 본문이 이어지면 상자만 건너뛴다
+        const next = END_MARKERS.slice(0, 2).some((re) => re.test(p)) ? resumeAt(paras, i + 1, title) : -1;
+        if (next < 0) break;
+        i = next - 1;
+        continue;
+      }
       if (/유료\s*(?:회원|기사|콘텐츠|서비스)|구독자\s*전용|로그인\s*후\s*(?:이용|열람)|전문은\s*.{0,20}(?:유료|구독|로그인)|(?:PLUS|프리미엄)\s*(?:회원|기사)/.test(p) && p.length < 200) { paywalled = true; continue; }
       if (DROP.some((re) => re.test(p))) continue;
       if (DROP_IF_SHORT.some(([re, max]) => p.length <= max && re.test(p))) continue;
@@ -215,6 +221,19 @@
       out.push(p);
     }
     return { paragraphs: dropHeadlineRuns(cutForeign(out, title, openers)), paywalled };
+  }
+
+  // 추천 기사 상자 뒤에서 이 기사 본문이 다시 시작하는 자리(없으면 -1): 다음 꼬리 표지·저작권 줄이 나오기 전에,
+  // 제목의 낱말이 둘 이상 들어간 온전한 문장 단락. 추천 기사의 한 줄 제목은 짧거나 문장이 아니라 걸리지 않는다.
+  function resumeAt(paras, from, title) {
+    const tw = words(title);
+    if (tw.size < 3) return -1;
+    for (let i = from; i < paras.length && i < from + 12; i++) {
+      const p = paras[i];
+      if (END_MARKERS.some((re) => re.test(p)) || DROP[0].test(p)) return -1;
+      if (p.length >= 80 && p.length < 900 && /(?:다|요)\.["'”’)]?$|[.!?]["'”’)]?$/.test(p) && shared(words(p), tw) >= 2) return i;
+    }
+    return -1;
   }
 
   // ── 이어 붙은 다른 기사 잘라내기 ──

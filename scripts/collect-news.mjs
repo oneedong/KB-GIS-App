@@ -208,7 +208,7 @@ for (const n of ['Blackstone', 'KKR', '"Apollo Global"', 'Carlyle', '"Ares Manag
   QUERIES.push(`${n} (partnership OR platform OR acquire OR acquisition OR stake OR financing OR "joint venture" OR invests) when:10d`);
 }
 // (23-3) 중견 운용사 딜·인사 — (23)은 펀드 결성만, (23-2)는 대형사 20곳만 찾아서 나머지 운용사의 인수·매각·인사가 비었다
-//        (2026-12 확인: 30일 0건인 운용사 25곳). 데일리 스크리닝 메일 대상 운용사를 3곳씩 묶어 최근 5일만 찾는다.
+//        (2026-12 확인: 30일 0건인 운용사 25곳). 데일리 스크리닝 메일 대상 운용사를 3곳씩 묶어 최근 7일(메일의 워치 구간)만 찾는다.
 for (const g of [['"Oak Hill Advisors"', 'Apax', '"Jefferies Credit Partners"'], ['"Allianz Global Investors"', '"Neuberger Berman"', '"Wellington Management"'],
   ['"BC Partners"', 'DigitalBridge', 'BBAM'], ['"Crescent Capital"', '"I Squared Capital"', '"TD Asset Management"'], ['"CVC DIF"', '"Advent International"', 'Permira'],
   ['"Warburg Pincus"', '"Vista Equity"', '"Silver Lake"'], ['"Thoma Bravo"', '"General Atlantic"', '"Hellman & Friedman"'], ['Cinven', '"Clayton Dubilier"', 'CD&R'],
@@ -216,7 +216,7 @@ for (const g of [['"Oak Hill Advisors"', 'Apax', '"Jefferies Credit Partners"'],
   ['PIMCO', 'PGIM', 'Nuveen'], ['"Fortress Investment"', 'Cerberus', 'Centerbridge'], ['"Lone Star Funds"', '"Angelo Gordon"', '"Davidson Kempner"'],
   ['Vontobel', '"TwentyFour Asset Management"', 'Actis'], ['"Starwood Capital"', 'Hines', 'Greystar'], ['PATRIZIA', '"Hamilton Lane"', 'StepStone'],
   ['"Coller Capital"', '"Lexington Partners"', 'Pantheon']])
-  QUERIES.push(`(${g.join(' OR ')}) (acquires OR acquisition OR "agreed to" OR sells OR invests OR stake OR fund OR appoints OR names OR lawsuit) when:5d`);
+  QUERIES.push(`(${g.join(' OR ')}) (acquires OR acquisition OR "agreed to" OR sells OR invests OR stake OR fund OR appoints OR names OR lawsuit) when:7d`);
 QUERIES.push('(MBK파트너스 OR 힐하우스 OR 어피니티 OR PAG OR 론스타) (인수 OR 매각 OR 펀드 OR 투자 OR 출자 OR 소송) when:7d');
 for (const n of ['블랙스톤', 'KKR', '아폴로', '칼라일', '브룩필드', '블랙록', '아레스', '맥쿼리', 'EQT', '골드만삭스 PE'])
   QUERIES.push(`${n} (펀드 OR 인수 OR 매각 OR 투자 OR 출자 OR 협력 OR 플랫폼) when:14d`);
@@ -714,7 +714,14 @@ const FOREIGN_GPS = [
   [/\bTPG\b/i, 'TPG', '해외 GP'],
   [/\bCVC\b|cvc capital/i, 'CVC', '해외 GP'],
   [/\bEQT\b/i, 'EQT', '해외 GP'],
-  [/advent international|어드벤트/i, 'Advent', '해외 GP'],
+  [/advent international|어드벤트|\badvent (?=closes|raises|acquires|buys|sells|agrees|exits|invests|to (?:acquire|buy|sell|invest|raise))/i, 'Advent', '해외 GP'],
+  // 데일리 스크리닝 메일의 주요 GP 인데 목록에 없던 곳(2026-12-22). 상장 BDC·펀드 시세 기사는 이름에서 거른다.
+  [/\bBC Partners\b/i, 'BC Partners', '해외 GP'],
+  [/oak hill advisors|\bT\. Rowe Price OHA\b/i, 'Oak Hill Advisors', '해외 GP'],
+  [/crescent capital(?! BDC)|크레센트\s?캐피/i, 'Crescent Capital', '해외 GP'],
+  [/wellington management/i, 'Wellington Management', '해외 GP'],
+  [/jefferies credit partners|leucadia asset management/i, 'Jefferies Credit Partners', '해외 GP'],
+  [/\bTD asset management|\bTDAM\b/i, 'TD Asset Management', '해외 GP'],
   [/permira|퍼미라/i, 'Permira', '해외 GP'],
   [/warburg pincus|워버그 ?핀커스/i, 'Warburg Pincus', '해외 GP'],
   [/vista equity|비스타 ?에쿼티/i, 'Vista Equity', '해외 GP'],
@@ -2277,7 +2284,7 @@ const RETAIL_KEEP_RE = /매입|인수|매각|출자|약정|대체투자|사모�
 // "Cinven agrees to sell …", "Starwood Capital acquires hotel portfolio" 가 버려졌다(2026-12-22: Thoma Bravo·Vista·Cinven 30일 0건).
 // 추적 운용사가 제목에 직접 나올 때만 인정하고, 포트폴리오 회사 소식(…-backed)·주식 매매 공시는 계속 뺀다.
 const EN_DEAL_VERB_RE = /\b(?:acquir(?:e|es|ed|ing)|buys?|buying|bought|sells?|selling|sold|sale of|divest\w*|invests?|invested|investment in|stake|merg(?:e|es|er)|take[- ]private|joint venture|sues?|sued|lawsuit|fined|probe)\b/i;
-const EN_DEAL_SKIP_RE = /[-‑–](?:backed|owned|led|sponsored|controlled)\b|portfolio company|\bshares? (?:of|in)\b|\b(?:position|holdings?) in\b|\b(?:stock|NYSE|NASDAQ|insider|form (?:8\.3|4|13[FDG]))\b/i;
+const EN_DEAL_SKIP_RE = /[-‑–](?:backed|owned|led|sponsored|controlled)\b|portfolio company|\bshares\b|\bdisclos\w+|voting rights|reports [\d.]+% stake|\d[\d.]*% [\w .&]*stake on\b|\b(?:position|holdings?) in\b|\b(?:stock|NYSE|NASDAQ|insider|form (?:8\.3|4|13[FDG]))\b/i;
 export const enGpDeal = (title = '') => !hasHangul(title) && EN_DEAL_VERB_RE.test(title) && !EN_DEAL_SKIP_RE.test(title) && isForeignGP(title);
 export function isRelevant(raw) {
   if (raw.source && SOURCE_BLOCK_RE.test(raw.source)) return false;   // 깨진 링크 매체 제외
@@ -2943,8 +2950,8 @@ async function selftest() {
   // 관련성 필터: 마켓 뉴스 포함 + 잡음 배제
   const mkt = isRelevant({ title: '미국 사모대출 시장, 올해 1조 달러 돌파 전망', desc: '글로벌 사모대출 시장이 빠르게 성장하고 있다' }); // 펀드 결성 아님 → 마켓 뉴스로 통과
   const gpDeal = isRelevant({ title: 'Blackstone explores $5B infrastructure deal', desc: 'private markets dealmaking rebounds' }); // GP 마켓/딜 뉴스 통과
-  const enDealOk = ['Cinven agrees to sell Synlab stake', 'Starwood Capital acquires hotel portfolio', 'Thoma Bravo to buy software maker', 'Vista Equity Partners invests in AI software firm'].every((title) => isRelevant({ title, desc: '' }))
-    && !['Thoma Bravo-backed vendor buys rival', 'Blackstone Inc. sells 5,000 shares of Acme', 'Local hotel owner acquires second site'].some((title) => isRelevant({ title, desc: '' }));
+  const enDealOk = ['Cinven agrees to sell Synlab stake', 'Starwood Capital acquires hotel portfolio', 'Thoma Bravo to buy software maker', 'Vista Equity Partners invests in AI software firm', 'Advent closes debut middle-market fund at $3.5bn', 'BC Partners explores sale of software group'].every((title) => isRelevant({ title, desc: '' }))
+    && !['Thoma Bravo-backed vendor buys rival', 'Blackstone Inc. sells 5,000 shares of Acme', 'Local hotel owner acquires second site', 'Silver Lake Just Sold 4 Million Shares; Buy?', 'TIAA and Nuveen Disclose 1.08% Prologis Stake', 'The advent of AI in retail stores'].some((title) => isRelevant({ title, desc: '' }));
   if (!enDealOk) { console.error('SELFTEST FAIL: 영문 운용사 딜 제목'); process.exit(1); }
   const noise1 = isRelevant({ title: '코스피 2700 돌파…증시 강세', desc: '주가 상승' });          // 시황 잡음 → 배제
   const noise2 = isRelevant({ title: '서울 아파트 분양 청약 시작', desc: '부동산 청약' });        // 국내 분양 잡음 → 배제

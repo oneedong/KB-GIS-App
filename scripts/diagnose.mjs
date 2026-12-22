@@ -14,7 +14,7 @@ const host = (u) => (String(u).match(/https?:\/\/([^/]+)/) || [])[1] || '?';
 
 // 운용사 묶음 검색(23-3)이 무엇을 받아 오고 무엇을 버리는지 — 저장하지 않고 화면에만 찍는다
 async function gpQueries() {
-  const qs = QUERIES.filter((q) => /when:5d$/.test(q)), seen = new Set(), by = new Map();
+  const qs = QUERIES.filter((q) => /OR lawsuit\) when:7d$/.test(q)), seen = new Set(), by = new Map();
   let got = 0, pass = 0, byDeal = 0; const newly = [], dropped = [];
   for (const q of qs) {
     let items = []; try { items = await fetchQuery(q); } catch (e) { console.log('실패', q.slice(0, 60), e.message); continue; }

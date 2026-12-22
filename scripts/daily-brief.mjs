@@ -517,21 +517,32 @@ export function parseRss(xml) {
   }
   return items;
 }
-async function issues() {
+// 제목이 같은 기사만 중복으로 본다. \W 로 지우면 한글이 모두 사라져 '261'·'' 같은 숫자만 비교하게 되고,
+// 서로 다른 한글 기사가 중복으로 빠졌다(2026-12-22). 글자·숫자는 모두 남긴다.
+export const issueKey = (t) => String(t || '').replace(/[^\p{L}\p{N}]/gu, '').slice(0, 20);
+// 검색어별 결과에서 1순위부터 돌아가며 뽑는다 — 최신순으로만 자르면 밤사이 미국 증시 기사가 국내 마감 기사를 밀어낸다.
+export function pickIssues(groups, cap = 14) {
   const out = [], seen = new Set();
+  for (let r = 0; r < 3; r++) for (const g of groups) {
+    const it = g[r];
+    if (!it || out.length >= cap) continue;
+    const key = issueKey(it.title);
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push(it);
+  }
+  return out.sort((a, b) => (a.ts < b.ts ? 1 : -1));
+}
+async function issues() {
+  const groups = [];
   for (const q of ISSUE_QUERIES) {
     try {
       const items = parseRss(await getText(`https://news.google.com/rss/search?q=${encodeURIComponent(q)}&hl=ko&gl=KR&ceid=KR:ko`));
-      for (const it of items.slice(0, 3)) {
-        const key = it.title.replace(/[\s\W]/g, '').slice(0, 20);
-        if (seen.has(key)) continue;
-        seen.add(key);
-        out.push(it);
-      }
+      groups.push(items.slice(0, 3));
     } catch (e) { errors.push(`이슈(${q}): ${e.message}`); }
     await sleep(700);                       // 연속 호출 간 간격 — RSS 레이트리밋 회피
   }
-  return out.sort((a, b) => (a.ts < b.ts ? 1 : -1)).slice(0, 14);
+  return pickIssues(groups);
 }
 
 // ── 문장 생성 (음슴체) ────────────────────────────────────
@@ -988,7 +999,14 @@ function selftest() {
     && summaryDirOk('외국인 매도에 코스피는 −0.81%로 하락 마감했음. 유가 급락에 S&P 500은 +2.35%로 상승했음.', KRDN, GLUP);
   const okDir = okDir1 && okDir2 && okDir3;
   if (!okDir) console.log(`direction FAIL (${okDir1} ${okDir2} ${okDir3}) → ${hsDir}`);
-  const all = okDir && okSession && ok16 && ok17 && ok18 && ok1 && ok2 && ok3 && ok4 && ok5 && ok6 && ok7 && ok8 && ok9 && ok10 && ok11 && ok12 && ok13 && ok14 && ok15;
+  // 헤드라인 고르기: 숫자가 없는 서로 다른 한글 제목은 모두 남고, 같은 제목만 한 번. 최신 기사가 많아도 검색어별 1순위는 남는다
+  const I = (title, h) => ({ title, ts: `2026-01-02T${String(h).padStart(2, '0')}:00:00.000Z` });
+  const okIss1 = pickIssues([[I('코스피, 외국인 매수에 상승 마감', 7), I('코스닥, 바이오 강세에 반등', 7)], [I('뉴욕증시, 기술주 반등에 상승 마감', 21), I('코스피, 외국인 매수에 상승 마감', 8)]]).length === 3;
+  const many = Array.from({ length: 7 }, (_, q) => ['가', '나', '다'].map((c, r) => I(`뉴욕증시 ${c} 소식 ${'갑을병정무기경'[q]}`, 20 + r)));
+  const pk = pickIssues([[I('코스피 마감, 기관 매수에 상승', 7)], ...many]);
+  const okIss = okIss1 && pk.length === 14 && pk.some((x) => x.title.startsWith('코스피 마감'));
+  if (!okIss) console.log(`headline pick FAIL (${okIss1} ${pk.length})`);
+  const all = okIss && okDir && okSession && ok16 && ok17 && ok18 && ok1 && ok2 && ok3 && ok4 && ok5 && ok6 && ok7 && ok8 && ok9 && ok10 && ok11 && ok12 && ok13 && ok14 && ok15;
   console.log(all ? '\nSELFTEST PASS' : `\nSELFTEST FAIL (session=${okSession} ${[ok1, ok2, ok3, ok4, ok5, ok6, ok7, ok8, ok9, ok10, ok11, ok12, ok13, ok14, ok15, ok16, ok17, ok18].join(',')})`);
   if (!all) process.exit(1);
 }

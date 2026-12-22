@@ -5,14 +5,14 @@
  * (GitHub Actions 의 fetch-url 워크플로에서 사용 — "이 기사가 왜 앱에 없지?"
  *  를 로그로 확인하는 용도)
  */
-import { extractReadable, isRelevant, enrich } from './collect-news.mjs';
+import { extractReadable, extractArticle, decodeHtml, isRelevant, enrich } from './collect-news.mjs';
 
 const url = process.argv[2];
 if (!url) { console.error('usage: node scripts/fetch-article.mjs <url>'); process.exit(1); }
 
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36';
 const res = await fetch(url, { headers: { 'User-Agent': UA, 'Accept-Language': 'ko,en;q=0.8' }, redirect: 'follow', signal: AbortSignal.timeout(15000) });
-const html = await res.text();
+const html = decodeHtml(new Uint8Array(await res.arrayBuffer()), res.headers.get('content-type') || '');
 const og = (k) => (html.match(new RegExp(`<meta[^>]+property=["']og:${k}["'][^>]*content=["']([^"']+)`, 'i')) || [])[1] || '';
 const title = og('title') || (html.match(/<title>([^<]+)/i) || [])[1] || '';
 const body = extractReadable(html);
@@ -22,6 +22,11 @@ console.log('status:', res.status, '| finalUrl:', res.url);
 console.log('title:', title);
 console.log('body length:', body.length);
 console.log('body head:', JSON.stringify(body.slice(0, 400)));
+
+// 수집기가 실제로 저장하는 본문 — 문단별 길이와 앞머리(다른 기사가 뒤에 붙었는지 확인)
+const art = extractArticle(html, title);
+console.log(`\n=== STORED BODY (via ${art.via || '-'}) ===`);
+String(art.text || '').split('\n\n').forEach((p, i) => console.log(`${i} [${p.length}] ${p.slice(0, 80)}`));
 
 const raw = { title, desc: body.slice(0, 300), source: og('site_name') || 'daum' };
 console.log('\n=== RELEVANCE ===');

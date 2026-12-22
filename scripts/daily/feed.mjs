@@ -37,6 +37,9 @@ const LP_KEEP = /해외|글로벌|[美英獨佛濠日]|미국|유럽|영국|독�
 const LP_SKIP = /지방\s*이전|부산\s*이전|전북\s*이전|노조|봉사|브랜드평판|주식\s*리밸런싱/;
 const RULE_KR = /(?:금융위|금감원|금융당국|공정위|국회|정부).{0,30}(?:사모펀드|PEF|대체투자|사모대출|퇴직연금|자본시장법)|(?:사모펀드|PEF|대체투자|사모대출|퇴직연금|자본시장법).{0,30}(?:규제|개정|개편|감독|검사|제재|금융위|금감원|당국)/;
 
+// 국내 LP 보강용 지면 — 이데일리는 프롬프트의 /news/Section/finance 가 오류로 첫 화면에 돌아가 현재 주소로 바꿨다(2026-12-22)
+const PRESS = [['파이낸셜뉴스 증권', 'https://www.fnnews.com/section/002000000'], ['파이낸셜뉴스 시사', 'https://www.fnnews.com/section/001000000'], ['인베스트조선', 'https://www.investchosun.com/'], ['이데일리 경제·금융', 'https://www.edaily.co.kr/article/finance']];
+
 const DAY = 864e5, KST = 9 * 36e5;
 const kst = (ms) => { const s = new Date(ms + KST).toISOString(); return `${+s.slice(5, 7)}/${+s.slice(8, 10)} ${s.slice(11, 16)}`; };
 // 직전 영업일 07:00 ~ 오늘 07:00 KST(토·일은 건너뛴다. 월요일은 금요일 07:00 부터), LP 는 5영업일
@@ -107,7 +110,8 @@ export function report(r, date) {
   L.push('', '## 국내 규제 (5영업일)', ...(r.rule.length ? by(r.rule).map((c) => row(c, 160)) : ['(없음)']));
   L.push('', '## 한국 LP — 제목만(해외·대체투자 신호 없음)', ...insts.flatMap((n) => by(r.lp.filter((a) => a.inst === n && !keep(a))).slice(0, 5).map((c) => row(c, 0))), '');
   block('워치 후보(7일, 구간 이전, 제목만) — 주요', MAJOR, r.week, 0, 6); block('워치 후보(7일, 구간 이전, 제목만) — 일반', GENERAL, r.week, 0, 3);
-  L.push('## 앱에 기사가 없는 대상 → 웹 검색으로 확인', `- 주요 GP(7일): ${r.none.major.join(', ') || '없음'}`, `- 일반 GP(7일): ${r.none.general.join(', ') || '없음'}`, `- 핵심 LP(5영업일, 투자·인사 기사 기준): ${r.none.core.join(', ') || '없음'}`);
+  L.push('## 앱에 기사가 없는 대상 → 웹 검색으로 확인', `- 주요 GP(7일): ${r.none.major.join(', ') || '없음'}`, `- 일반 GP(7일): ${r.none.general.join(', ') || '없음'}`, `- 핵심 LP(5영업일, 투자·인사 기사 기준): ${r.none.core.join(', ') || '없음'}`,
+    '', '## 언론사 지면 직접 확인(이 환경에서 접속 허용됨, 2026-12-22)', ...PRESS.map(([n, u]) => `- ${n} ${u}`));
   return L.join('\n') + '\n';
 }
 

@@ -1,7 +1,9 @@
 // KB GIS — Claude API 공통 모듈: 하루 예산 장부(부서 키, 하루 $3 미만) + 호출 도우미
 //
 // 예산 규칙 — 어떤 경우에도 하루 합계가 $3를 넘지 않게 두 겹으로 막는다.
-//  1) 작업별 하루 한도 JOB_CAP(합계 $2.95). 여러 워크플로가 동시에 돌아도 각자 자기 한도까지만 쓰므로 합계를 넘을 수 없다.
+//  1) 작업별 하루 한도 capOf(job, 날짜) — 월요일은 JOB_CAP(합계 $2.95). 화~일은 월요일에만 도는 작업(weekly·gp·lp)의 몫을
+//     수집·형광펜에 돌리고(DAILY_JOBS_CAP), 그날 weekly·gp·lp 를 따로 돌리면 다른 작업 몫을 뺀 나머지만 쓰게 한다(weeklyRoom).
+//  1-2) 수집·형광펜은 시간대별 누적 한도(PACE)를 둔다 — 새벽 회차가 다 써서 낮·저녁 기사가 번역되지 않던 것(2026-12 매일)을 막는다.
 //  2) 전체 하루 한도 DAILY_CAP($2.70) — 작업 시작 시 장부에 적힌 오늘(KST) 사용액 기준.
 //  · 호출 전에 '최대 비용'(입력 추정 + max_tokens 를 모두 쓴다고 가정)을 계산해 남은 한도를 넘으면 부르지 않는다
 //    → 호출한 쪽이 무료 엔진(Gemini·구글 번역)으로 넘어간다.
@@ -24,11 +26,33 @@ const HAIKU_LONG = { in: 0.50, out: 2.50, cr: 0.05, cw: 0.625 };  // Haiku 5.5 �
 // 작업별 하루 한도(USD). 합계 2.95 < 3.
 export const JOB_CAP = { collect: 1.70, weekly: 0.45, gp: 0.25, people: 0.15, hl: 0.20, brief: 0.12, lp: 0.04, test: 0.04 };
 export const DAILY_CAP = Math.min(2.7, Number(process.env.LLM_DAILY_CAP) || 2.7);
+export const HARD_CAP = 2.95;
+export const COLLECT_RUN_CAP = 0.6;                                  // 수집 회차당 상한(하루에 여러 번 돈다)
+const DAILY_JOBS_CAP = { collect: 2.10, hl: 0.30 };                  // 화~일: 2.10+0.30+people 0.15+brief 0.12+test 0.04 = 2.71
+const WEEKLY_JOBS = ['weekly', 'gp', 'lp'];
+const isMonday = (day) => new Date(`${day}T00:00:00Z`).getUTCDay() === 1;
+export const capOf = (job, day) => (!isMonday(day) && DAILY_JOBS_CAP[job]) || JOB_CAP[job] || 0;
+// 화~일에 weekly·gp·lp 를 돌릴 때(실패 뒤 따라잡기·수동 실행) 쓸 수 있는 금액 — 동시에 돌 수 있는 다른 작업의 남은 몫을 먼저 뺀다
+export function weeklyRoom(job, day, spent = {}) {
+  const own = Math.max(0, (JOB_CAP[job] || 0) - (spent[job] || 0));
+  if (isMonday(day)) return own;
+  let total = 0, reserve = 0;
+  for (const j of new Set([...Object.keys(JOB_CAP), ...Object.keys(spent)])) {
+    const used = spent[j] || 0, left = Math.max(0, capOf(j, day) - used);
+    total += used;
+    if (j !== job) reserve += j === 'collect' ? Math.min(COLLECT_RUN_CAP, left) : left;
+  }
+  return Math.max(0, Math.min(own, HARD_CAP - total - reserve));
+}
+// KST 시각까지 써도 되는 비율(누적). 영문 기사의 40%가 09시 전에, 절반 가까이가 17시 이후에 들어온다(2026-12 최근 14일).
+const PACE = { collect: [[9, 0.55], [17, 0.78], [24, 1]], hl: [[9, 0.55], [17, 0.78], [24, 1]] };
+export const paceOf = (job, hour) => { const t = PACE[job]; return t ? t.find(([h]) => hour < h)[1] : 1; };
 // 작업별 모델 — 번역·기사 분석·펀드 정보 추출·국내 LP 인사 추출(people)은 Sonnet 5.5, 주간 분석은 Opus 5.5, 대량·단순 판독(기관 판독 lp·기사 형광펜 hl)은 Haiku 5.5
 export const MODELS = { tr: 'claude-sonnet-5-5', fund: 'claude-sonnet-5-5', analyze: 'claude-sonnet-5-5', weekly: 'claude-sonnet-5-5', brief: 'claude-sonnet-5-5', gp: 'claude-sonnet-5-5', people: 'claude-sonnet-5-5', lp: 'claude-haiku-5-5', hl: 'claude-haiku-5-5' };
 
 const DIR = new URL('../usage/', import.meta.url);
 export const kstDay = (ms = Date.now()) => new Date(ms + 9 * 3600e3).toISOString().slice(0, 10);
+const kstHour = (ms = Date.now()) => new Date(ms + 9 * 3600e3).getUTCHours();
 
 export function costOf(model, u = {}, batch = false) {
   const inTok = (u.input_tokens || 0) + (u.cache_read_input_tokens || 0) + (u.cache_creation_input_tokens || 0);
@@ -51,12 +75,13 @@ export async function openBudget(job, { runCap = Infinity } = {}) {
   const day = kstDay();
   let files = [];
   try { files = await readdir(DIR); } catch {}
-  let spentToday = 0, mine = null;
+  let spentToday = 0, mine = null; const spent = {};
   for (const f of files.filter((x) => x.startsWith(day + '.') && x.endsWith('.json'))) {
-    try { const j = JSON.parse(await readFile(new URL(f, DIR), 'utf8')); spentToday += j.cost || 0; if (j.job === job) mine = j; } catch {}
+    try { const j = JSON.parse(await readFile(new URL(f, DIR), 'utf8')); spentToday += j.cost || 0; spent[j.job] = j.cost || 0; if (j.job === job) mine = j; } catch {}
   }
   const rec = mine || { day, job, cost: 0, calls: 0, skipped: 0, tokens: { in: 0, out: 0, cacheRead: 0, cacheWrite: 0 }, byModel: {} };
-  const startJob = rec.cost, cap = JOB_CAP[job] || 0;
+  const startJob = rec.cost, dayCap = capOf(job, day);
+  const cap = WEEKLY_JOBS.includes(job) ? startJob + weeklyRoom(job, day, spent) : dayCap * paceOf(job, kstHour());
   let run = 0;
   return {
     day, job, cap,
@@ -78,7 +103,7 @@ export async function openBudget(job, { runCap = Infinity } = {}) {
       await writeFile(new URL(`${day}.${job}.json`, DIR), JSON.stringify(rec, null, 1) + '\n');
     },
     summary() {
-      return `claude[${job}] 이번 회차 $${run.toFixed(4)} · 오늘 ${job} $${rec.cost.toFixed(4)}/$${cap} · 오늘 전체 $${(spentToday - startJob + rec.cost).toFixed(4)}/$${DAILY_CAP}`
+      return `claude[${job}] 이번 회차 $${run.toFixed(4)} · 오늘 ${job} $${rec.cost.toFixed(4)}/$${cap.toFixed(2)}${cap < dayCap ? `(하루 $${dayCap.toFixed(2)} 중 지금까지 쓸 수 있는 몫)` : ''} · 오늘 전체 $${(spentToday - startJob + rec.cost).toFixed(4)}/$${DAILY_CAP}`
         + `${rec.skipped ? ` · 한도로 건너뜀 ${rec.skipped}회` : ''}`;
     },
   };
@@ -183,4 +208,20 @@ export async function askBatch(budget, items, { model, effort, thinking, waitMin
     console.warn(`claude batch 오류: ${e.status || ''} ${String(e.message || e).slice(0, 160)}`);
   }
   return out;
+}
+
+if (process.argv[1] && process.argv[1].endsWith('claude.mjs') && process.argv.includes('--selftest')) {
+  const ok = (c, m) => { if (!c) { console.error('FAIL', m); process.exit(1); } };
+  const mon = '2026-12-21', tue = '2026-12-22', sum = (day, jobs) => jobs.reduce((t, j) => t + capOf(j, day), 0);
+  ok(sum(mon, Object.keys(JOB_CAP)) <= HARD_CAP + 1e-9, '월요일 합계');
+  ok(sum(tue, Object.keys(JOB_CAP).filter((j) => !WEEKLY_JOBS.includes(j))) <= HARD_CAP, '화~일 합계');
+  ok(capOf('collect', tue) === 2.10 && capOf('collect', mon) === 1.70, '요일별 수집 한도');
+  ok(weeklyRoom('weekly', mon, {}) === 0.45 && weeklyRoom('weekly', tue, { collect: 0.6 }) === 0.45, '화요일 아침 따라잡기는 그대로');
+  ok(weeklyRoom('weekly', tue, { collect: 2.1, hl: 0.3, people: 0.15 }) < 0.45, '늦은 시각에는 줄어듦');
+  for (const c of [0, 0.5, 1, 1.5, 2.1]) for (const h of [0, 0.3]) {
+    const w = weeklyRoom('weekly', tue, { collect: c, hl: h }), rest = Math.min(COLLECT_RUN_CAP, 2.1 - c) + (0.3 - h) + 0.15 + 0.12 + 0.04;
+    ok(w === 0 || c + h + w + rest <= HARD_CAP + 1e-9, `동시 실행 합계 ${c}/${h}`);
+  }
+  ok(paceOf('collect', 8) === 0.55 && paceOf('collect', 9) === 0.78 && paceOf('collect', 23) === 1 && paceOf('brief', 3) === 1, '시간대 누적 한도');
+  console.log('claude budget selftest: ok');
 }

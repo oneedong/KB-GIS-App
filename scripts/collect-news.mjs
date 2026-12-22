@@ -11,7 +11,7 @@
 import { readFile, writeFile, mkdir, readdir, unlink, appendFile } from 'fs/promises';
 import { createRequire } from 'module';
 import { fmtSize } from './money.mjs';
-import { openBudget, ask, claudeReady, MODELS } from './claude.mjs';
+import { openBudget, ask, claudeReady, MODELS, COLLECT_RUN_CAP } from './claude.mjs';
 const require = createRequire(import.meta.url);
 // 본문 정제 규칙은 앱과 같은 파일을 쓴다(article-clean.js) — 기준이 어긋나지 않게.
 const AC = require('../article-clean.js');
@@ -255,7 +255,7 @@ const claudeOn = () => claudeReady() && !!BUDGET && BUDGET.remaining() > 0.02;  
 const llmDone = () => !claudeOn() && (LLM_BLOCKED || !GEMINI_API_KEY);                         // 429(한도 초과)를 받으면 이번 회차는 번역 중단
 
 // ── Claude(Anthropic API) — 저장소 Secrets 에 ANTHROPIC_API_KEY 가 있으면 번역·펀드 정보 추출·기사 분석에 먼저 쓴다 ──
-// 모델·하루 예산은 scripts/claude.mjs(작업 'collect' 하루 $1.70, 회차당 $0.60). 한도를 넘거나 실패하면 Gemini → 구글 번역으로 넘어간다.
+// 모델·하루 예산은 scripts/claude.mjs(작업 'collect' 월 $1.70·화~일 $2.10, 시간대별 누적, 회차당 $0.60). 한도를 넘거나 실패하면 Gemini → 구글 번역으로 넘어간다.
 const ANTHROPIC_API_KEY = process.env.ANTHROPIC_API_KEY || '';
 let BUDGET = null;
 const ARR_SCHEMA = { type: 'object', properties: { items: { type: 'array', items: { type: 'string' } } }, required: ['items'], additionalProperties: false };
@@ -519,12 +519,13 @@ async function translatePass(list) {
   const cut = new Date(Date.now() - TR_DAYS * 86400000).toISOString();
   const en = list.filter((a) => a.lang === 'en' && (a.ts || '') >= cut).sort((x, y) => (x.ts < y.ts ? 1 : -1));
   let titles = 0, bodies = 0, calls = 0;
-  const needT = en.filter((a) => !a.tko || a.tv !== TV);
+  const redo = (a) => claudeOn() && Date.now() - Date.parse(a.ts) < 2 * 864e5;   // 구글 무료 번역으로 채운 이틀 안 기사는 Claude 한도가 있을 때 다시
+  const needT = en.filter((a) => !a.tko || a.tv !== TV || (a.tsrc === 'gt' && redo(a)));
   for (let i = 0; i < needT.length && calls < TITLE_CALLS * (claudeOn() ? 4 : 1) && !llmDone(); i += TITLE_BATCH) {
     const chunk = needT.slice(i, i + TITLE_BATCH);
     const out = await translateTitles(chunk.map((a) => a.ko));
     calls++;
-    if (out) chunk.forEach((a, k) => { if (out[k] && /[가-힣]/.test(out[k])) { a.tko = AC.enNames(out[k]); a.tv = TV; titles++; } });
+    if (out) chunk.forEach((a, k) => { if (out[k] && /[가-힣]/.test(out[k])) { a.tko = AC.enNames(out[k]); a.tv = TV; a.tsrc = undefined; titles++; } });
     await pause(claudeOn() ? 300 : LLM_GAP_MS);
   }
   // LLM 이 못 한 제목은 무료 번역으로 채운다
@@ -536,7 +537,8 @@ async function translatePass(list) {
     if (out) chunk.forEach((a, k) => { if (out[k] && /[가-힣]/.test(out[k])) { a.tko = out[k]; a.tv = TV; a.tsrc = 'gt'; titles++; gtTitles++; } });
   }
   let bcalls = 0;
-  for (const a of en) {
+  const isGt = (x) => !!(x.bodyKo && x.bodyKo.src === 'gt');
+  for (const a of [...en.filter((x) => !isGt(x)), ...en.filter((x) => isGt(x) && redo(x))]) {   // 번역이 없는 기사 먼저, 무료 번역을 다시 할 기사는 그다음
     if (bcalls >= BODY_CALLS * (claudeOn() ? 3 : 1) || llmDone()) break;
     if (!a.body || String(a.body).length < 300) continue;
     let paras = enParas(a.body);
@@ -544,7 +546,7 @@ async function translatePass(list) {
     let acc = 0; paras = paras.filter((p) => (acc += p.length) <= 9000);
     if (!paras.length) continue;
     const h = parasHash(paras);
-    if (a.bodyKo && a.bodyKo.h === h) continue;
+    if (a.bodyKo && a.bodyKo.h === h && !isGt(a)) continue;
     const out = await translateParas(a.tko || a.ko, paras);
     bcalls++;
     if (out) { a.bodyKo = { h, n: paras.length, p: out.map((x) => AC.enNames(x.replace(/[\u4e00-\u9fff]+\(([^()]{1,30})\)/g, '$1'))) }; bodies++; }   // "伦敦(런던)" 같은 한자 섞임 정리
@@ -752,7 +754,7 @@ const FOREIGN_GPS = [
   [/patrizia/i, 'PATRIZIA', '해외 GP'],
   [/nuveen|누빈/i, 'Nuveen', '해외 GP'],
   [/\bardian\b|아르?디안/i, 'Ardian', '해외 GP'],
-  [/partners group|파트너스 ?그룹/i, 'Partners Group', '해외 GP'],
+  [/(?<!financial )partners group|파트너스 ?그룹/i, 'Partners Group', '해외 GP'],   // Financial Partners Group 은 일본 리스사
   [/hamilton lane|해밀턴 ?레인/i, 'Hamilton Lane', '해외 GP'],
   [/stepstone|스텝스톤/i, 'StepStone', '해외 GP'],
   [/coller capital|콜러/i, 'Coller Capital', '해외 GP'],
@@ -2192,6 +2194,15 @@ function extractiveSummary(text) {
 // 물음표는 앞 단어에 붙여 쓰므로, 영문 단어 사이에 띄어 쓴 ' ? '는 깨진 줄표로 본다.
 export const fixDash = (t) => String(t || '').replace(/([A-Za-z0-9)]) \? (?=[A-Z])/g, '$1 – ');
 export const cleanTitle = (t) => fixDash(t).replace(/\s*[|｜]\s*$/, '').replace(/\s+>\s*(?:뉴스|기사|News|경제|사회|정치|국제|산업|금융|증권|IT)\s*$/i, '').trim();
+// 구글 뉴스가 매체명 대신 사이트 주소를 준 경우("https://www.connectmoney.com/") — 아는 곳은 이름으로, 나머지는 주소 앞뒤만 떼어 보여 준다
+const SITE_NAMES = { 'connectmoney.com': 'Connect Money', 'marketscreener.com': 'MarketScreener', 'ppss.kr': 'ㅍㅍㅅㅅ', 'tokenpost.com': '토큰포스트', 'tokenpost.kr': '토큰포스트',
+  'ebn.co.kr': 'EBN', 'edaily.co.kr': '이데일리', 'sharewise.com': 'Sharewise', 'bloomberg.com': 'Bloomberg' };
+export function sourceName(src) {
+  const t = String(src || '').trim(), m = t.match(/^(?:https?:\/\/)?(?:www\.)?([a-z0-9-]+(?:\.[a-z0-9-]+)+)\/?$/i);
+  if (!m) return t;
+  const host = m[1].toLowerCase();
+  return SITE_NAMES[host] || (/^https?:|^www\./i.test(t) ? host : t);
+}
 export function parseFeed(xml) {
   const items = [];
   const blocks = xml.match(/<item>[\s\S]*?<\/item>/gi) || [];
@@ -2207,7 +2218,7 @@ export function parseFeed(xml) {
     if (dash > 0) title = title.slice(0, dash).trim();
     title = cleanTitle(title);
     if (!title || !link) continue;
-    items.push({ title, link, pub, desc, source: source || '출처 미상' });
+    items.push({ title, link, pub, desc, source: sourceName(source) || '출처 미상' });
   }
   return items;
 }
@@ -2251,6 +2262,11 @@ const HARD_NOISE_RE = new RegExp([
   // 상장 REIT·BDC 분기 실적(주당 손익·EPS·실적 콜 녹취) — 상장 운용사(TPG·Ares 등) 실적 콜은 펀드레이징 정보가 있어 남긴다
   '\\b(?:trust|reit|bdc)\\b.{0,60}\\b(?:eps (?:beat|miss)|distributable (?:earnings|loss)|posts? \\$[\\d.]+ per-share)|earnings call transcript:.{0,60}\\b(?:trust|reit)\\b',
   // 국문: 종목 시세 기사("…계약 소식에 5%대 강세"), 스테이블코인
+  // 2026-12 점검: 이름만 같은 호주 상장사(Macquarie Technology), 임원 주식 매매·공시 서식·개인투자자용 종목 해설
+  '\\bmacquarie (?:technology|telecom|data cent(?:er|re)s?)\\b',
+  '\\b(?:buys?|bought|sells?|sold) \\$[\\d,.]+ (?:in|of|worth of) .{0,40}\\b(?:stock|shares)\\b|insider ownership|stock forum|nav per share as of|sold unregistered units|purchase price for tendered shares|index fund fee class',
+  '\\b(?:files?|filed) (?:an? )?(?:sec )?form\\b|\\bsec form\\b|\\bform sc to\\b|\\bform 8\\.3\\b|announces (?:\\w+ ){0,3}distributions?\\s*$|\\bpreferred share issuance\\b',
+  'passive income\\?|\\bthese \\d+ .{0,30}\\bstocks\\b|\\((?:nyse|nasdaq):[a-z.]{1,6}\\)\\s*$|^pre-market\\b.{0,30}\\bstocks?\\b',
   '소식에\\s*(?:장중\\s*)?\\d+(?:\\.\\d+)?%\\s*(?:대\\s*)?(?:강세|약세|급등|급락|상승|하락)|스테이블\\s*코인|\\bstablecoin',
 ].join('|'), 'i');
 // 국민연금 연금제도·복지 기사(수급자·보험료·연금개혁 등) — 기금 운용·투자 내용이 없으면 대체투자와 무관
@@ -2561,7 +2577,7 @@ async function main() {
   // extra-urls.json — 검색에 안 걸린 기사를 주소로 직접 넣는다(관련성 거름 없이, 보관 기간은 일반 기사와 같다)
   const extra = await extraItems();
   let all = dedupe([...got.all.filter(isRelevant), ...extra].map(enrich));
-  BUDGET = await openBudget('collect', { runCap: 0.6 });
+  BUDGET = await openBudget('collect', { runCap: COLLECT_RUN_CAP });
   const rejected = await loadRejected();
   { const n = all.length; all = all.filter((a) => !rejected[a.id]); if (n !== all.length) console.log(`ai-rejected: ${n - all.length} fresh articles skipped`); }
 
@@ -2570,6 +2586,10 @@ async function main() {
   // news.json 에는 리드만 두고 전문은 bodies/<id>.json 에 따로 둔다(목록 로딩을 가볍게).
   // 수집기 안에서는 예전처럼 전문을 들고 다니도록 파일에서 복원한다.
   await restoreBodies(prev);
+  for (const p of prev) {                                         // 주소로 저장된 매체명 정리(기관을 못 찾은 기사는 inst 도 매체명이다)
+    const name = sourceName(p.source);
+    if (name !== p.source) { if (p.inst === p.source) p.inst = name; p.source = name; }
+  }
   for (const p of prev) { if (p.en) p.en = fixDash(p.en); if (p.lang !== 'ko' && p.ko) p.ko = fixDash(p.ko); }
   for (const p of prev) if (p.lang === 'ko' && p.ko) p.ko = cleanTitle(p.ko);   // 예전에 저장된 제목 꼬리('… |', '> 뉴스')도 정리
   // 보관된 과거 기사도 강화된 관련성 기준으로 다시 거릅니다(상장주식·국내 잡음 제거).
@@ -2627,7 +2647,9 @@ async function main() {
     if (old && old.tko) { a.tko = old.tko; if (old.tv) a.tv = old.tv; }   // 번역은 재수집돼도 유지
     if (old && old.bodyKo) a.bodyKo = old.bodyKo;
     if (old && old.bodyHl) a.bodyHl = old.bodyHl;      // 형광펜도 유지(본문이 바뀌면 해시로 다시 고름)
+    if (old && old.tsrc) a.tsrc = old.tsrc;
     if (old && old.frx) a.frx = old.frx;
+    if (old && old.ax) a.ax = old.ax;                  // 분석 결과도 유지 — 빠져 있어서 회차마다 같은 기사 110여 건을 다시 분석했다(2026-12-22)
     if (old && old.rg) a.rg = old.rg;                  // 국내 기사 본문 다시 받기 완료 표시(아래 '문단 복구')
     if (old && old.rgTries) a.rgTries = old.rgTries;
     const oldReal = old && old.url && !/news\.google\.com/.test(old.url) && !truncatedUrl(old.url);
@@ -2824,9 +2846,7 @@ async function main() {
     }
     delete a.aiSource;
   }
-  const tr = await translatePass(merged);
-  const frxN = await fundPass(merged);
-  console.log(`fund details (본문 추출): ${frxN} articles`);
+  // 분석(잡음 빼기)을 번역보다 먼저 한다 — 싸고, 빠질 기사를 번역하는 낭비가 없고, 한도가 바닥나도 잡음은 걸러진다
   const axN = await analyzePass(merged);
   { const out = merged.filter((a) => a.ax && a.ax.rel === false);
     if (out.length) {
@@ -2838,6 +2858,9 @@ async function main() {
     const by = out.reduce((m, a) => ((m[a.ax.nt] = (m[a.ax.nt] || 0) + 1), m), {});
     console.log(`analysis(Claude): ${axN} articles checked, ${out.length} removed ${JSON.stringify(by)}`);
     for (const a of out.slice(0, 12)) console.log(`   - [${a.ax.nt}] ${String(a.ko || '').slice(0, 90)}`); }
+  const tr = await translatePass(merged);
+  const frxN = await fundPass(merged);
+  console.log(`fund details (본문 추출): ${frxN} articles`);
   await BUDGET.save();
   console.log(BUDGET.summary());
   console.log(`translation: ${tr.titles} titles, ${tr.bodies} bodies (${BUDGET.spentRun() > 0 ? 'Claude Sonnet 5.5' : 'Gemini'}${tr.gtTitles || tr.gtBodies ? ` + 무료 번역 ${tr.gtTitles || 0}/${tr.gtBodies || 0}` : ''})${llmDone() ? ' — LLM 한도·과부하로 중단' : ''}${GTX_BLOCKED ? ' — 구글 번역 제한' : ''}`);
@@ -2970,6 +2993,10 @@ async function selftest() {
   // 관련성 필터: 마켓 뉴스 포함 + 잡음 배제
   const mkt = isRelevant({ title: '미국 사모대출 시장, 올해 1조 달러 돌파 전망', desc: '글로벌 사모대출 시장이 빠르게 성장하고 있다' }); // 펀드 결성 아님 → 마켓 뉴스로 통과
   const gpDeal = isRelevant({ title: 'Blackstone explores $5B infrastructure deal', desc: 'private markets dealmaking rebounds' }); // GP 마켓/딜 뉴스 통과
+  const nz = ['Macquarie Technology Shares Rise 3.6% in Sydney', 'BlackRock MuniAssets director sells $1,708 in fund shares', 'BXDC: Blackstone Digital Infrastructure Trust Inc. filed SEC Form...', 'Blue Owl Capital: Huge 10% Yield, Crazy Valuation (NYSE:OWL)'];
+  const keep = ['Silver Lake sold $207 million of Unity shares', 'EQT XI Raises $12.2B (Reg D 506(b))', 'HPS Corporate Lending Fund Received Repurchase Requests Totaling 9.4% Shares', 'Macquarie Asset Management closes infrastructure fund', 'Ares shares rise as firm nears $450 million private credit deal with Marcura'];
+  if (!nz.every((t) => obviousNoise(t)) || keep.some((t) => obviousNoise(t))) { console.error('SELFTEST FAIL: 2026-12 잡음 규칙'); process.exit(1); }
+  if (sourceName('https://www.connectmoney.com/') !== 'Connect Money' || sourceName('www.sisaworld.kr') !== 'sisaworld.kr' || sourceName('Investing.com') !== 'Investing.com' || sourceName('더벨') !== '더벨') { console.error('SELFTEST FAIL: 매체명'); process.exit(1); }
   const enDealOk = ['Cinven agrees to sell Synlab stake', 'Starwood Capital acquires hotel portfolio', 'Thoma Bravo to buy software maker', 'Vista Equity Partners invests in AI software firm', 'Advent closes debut middle-market fund at $3.5bn', 'BC Partners explores sale of software group'].every((title) => isRelevant({ title, desc: '' }))
     && !['Thoma Bravo-backed vendor buys rival', 'Blackstone Inc. sells 5,000 shares of Acme', 'Local hotel owner acquires second site', 'Silver Lake Just Sold 4 Million Shares; Buy?', 'TIAA and Nuveen Disclose 1.08% Prologis Stake', 'The advent of AI in retail stores'].some((title) => isRelevant({ title, desc: '' }));
   if (!enDealOk) { console.error('SELFTEST FAIL: 영문 운용사 딜 제목'); process.exit(1); }

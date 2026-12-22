@@ -135,9 +135,13 @@ jobs:
               # 데이터 파일 충돌은 이번 회차 결과(전체 스냅샷)로 해결. -X theirs 로 안 풀리는 '수정/삭제' 충돌(bodies/*.json)은
               # 이번 회차에 지운 파일이면 지우고, 이번 회차에 남긴 파일이면 이번 회차 것으로 둔다.
               if ! git pull --rebase -X theirs origin main; then
-                git diff --name-only --diff-filter=U | while read -r f; do
+                # 목록을 먼저 다 받은 뒤에 고친다 — 파이프로 이으면 git diff 가 색인을 잠근 사이 git rm 이 돌아
+                # 'index.lock: File exists' 로 회차 전체가 버려졌다(2026-12-22).
+                conflicts=$(git diff --name-only --diff-filter=U)
+                while IFS= read -r f; do
+                  [ -n "$f" ] || continue
                   if git cat-file -e ":3:$f" 2>/dev/null; then git checkout --theirs -- "$f" && git add -- "$f"; else git rm -q -- "$f"; fi
-                done
+                done <<< "$conflicts"
                 GIT_EDITOR=true git rebase --continue || { git rebase --abort; exit 1; }
               fi
               [ "$i" = "3" ] && exit 1
@@ -154,13 +158,16 @@ jobs:
           rm -rf /tmp/usage-keep && cp -r usage /tmp/usage-keep
           git config user.name  "kbgis-bot"
           git config user.email "actions@users.noreply.github.com"
+          rm -f .git/index.lock
+          git rebase --abort 2>/dev/null || true   # 저장 단계가 리베이스 도중 끊겼으면 브랜치 밖(detached)이라 push 가 안 된다
           for i in 1 2 3; do
-            git fetch -q origin main && git reset -q --hard origin/main
-            mkdir -p usage && cp /tmp/usage-keep/*.collect.json /tmp/usage-keep/*.people.json /tmp/usage-keep/*.hl.json usage/ 2>/dev/null; ls usage/*.json >/dev/null 2>&1 || exit 0
+            git fetch -q origin main && git checkout -q -f -B main origin/main
+            mkdir -p usage; cp /tmp/usage-keep/*.collect.json /tmp/usage-keep/*.people.json /tmp/usage-keep/*.hl.json usage/ 2>/dev/null || true   # 셋 중 없는 장부가 있어도 계속
+            ls usage/*.json >/dev/null 2>&1 || exit 0
             git add -A usage
             git diff --cached --quiet && exit 0
             git commit -q -m "chore: Claude 사용액 기록(수집 실패 회차) [skip ci]"
-            git push && exit 0
+            git push origin HEAD:main && exit 0
           done
           exit 1
       # GitHub 예약 실행은 몇 시간씩 밀리거나 빠진다(2026-11 실측: 데일리 시황 06:23 예약이 10:30 에 한 번만 돔).

@@ -33,6 +33,7 @@
     /^(?:By using this site, you agree with our use of cookies|When you visit (?:our|any) website, (?:we|it may) store)/i,
     /^(?:No comments yet\b|Be the first to (?:share your thoughts|comment)|You must be logged in to post a comment|Your voice matters\. Discussions are moderated)/i,
     /^["“]?본지에\s*게재된\s*외부\s*기고\s*및\s*칼럼은/,
+    /^.{0,8}(?:이\s*)?기사는?\s*어떠셨나요\s*\??\s*$/,
     /이\s*포스트는\s*네이버\s*블로그에서\s*작성된\s*게시글입니다/,
   ];
 

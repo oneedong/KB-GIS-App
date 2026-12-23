@@ -45,7 +45,9 @@ export function weeklyRoom(job, day, spent = {}) {
   return Math.max(0, Math.min(own, HARD_CAP - total - reserve));
 }
 // KST 시각까지 써도 되는 비율(누적). 영문 기사의 40%가 09시 전에, 절반 가까이가 17시 이후에 들어온다(2026-12 최근 14일).
-const PACE = { collect: [[9, 0.55], [17, 0.78], [24, 1]], hl: [[9, 0.55], [17, 0.78], [24, 1]] };
+// 20시 전 12% 는 저녁 회차 몫 — 17시대 회차 하나가 남은 몫을 다 써서 밤 기사가 Claude 번역을 못 받던 것(2026-12-23).
+const PACE_STEPS = [[9, 0.55], [17, 0.78], [20, 0.88], [24, 1]];
+const PACE = { collect: PACE_STEPS, hl: PACE_STEPS };
 export const paceOf = (job, hour) => { const t = PACE[job]; return t ? t.find(([h]) => hour < h)[1] : 1; };
 // 작업별 모델 — 번역·기사 분석·펀드 정보 추출·국내 LP 인사 추출(people)은 Sonnet 5.5, 주간 분석은 Opus 5.5, 대량·단순 판독(기관 판독 lp·기사 형광펜 hl)은 Haiku 5.5
 export const MODELS = { tr: 'claude-sonnet-5-5', fund: 'claude-sonnet-5-5', analyze: 'claude-sonnet-5-5', weekly: 'claude-sonnet-5-5', brief: 'claude-sonnet-5-5', gp: 'claude-sonnet-5-5', people: 'claude-sonnet-5-5', lp: 'claude-haiku-5-5', hl: 'claude-haiku-5-5' };
@@ -222,6 +224,6 @@ if (process.argv[1] && process.argv[1].endsWith('claude.mjs') && process.argv.in
     const w = weeklyRoom('weekly', tue, { collect: c, hl: h }), rest = Math.min(COLLECT_RUN_CAP, 2.1 - c) + (0.3 - h) + 0.15 + 0.12 + 0.04;
     ok(w === 0 || c + h + w + rest <= HARD_CAP + 1e-9, `동시 실행 합계 ${c}/${h}`);
   }
-  ok(paceOf('collect', 8) === 0.55 && paceOf('collect', 9) === 0.78 && paceOf('collect', 23) === 1 && paceOf('brief', 3) === 1, '시간대 누적 한도');
+  ok(paceOf('collect', 8) === 0.55 && paceOf('collect', 9) === 0.78 && paceOf('hl', 17) === 0.88 && paceOf('collect', 19) === 0.88 && paceOf('collect', 20) === 1 && paceOf('collect', 23) === 1 && paceOf('brief', 3) === 1, '시간대 누적 한도');
   console.log('claude budget selftest: ok');
 }

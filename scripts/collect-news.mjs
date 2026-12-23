@@ -2563,6 +2563,29 @@ async function extraItems() {
   return out;
 }
 
+// 보관 기사 거르기 — { byId: 이전 결과(번역·분석·본문)를 찾는 표, kept: 이번 회차에 그대로 남길 기사 }
+// byId 는 거르기 '전' 전체로 만든다: 제목만 보면 관련성이 안 드러나 kept 에서 빠지는 기사(PEI 등 전문지 30여 건)도 검색에는 다시 걸려 들어오는데,
+// 거른 뒤에 만들면 이전 결과를 못 찾아 회차마다 처음부터 다시 번역·분석했다(2026-12-23 하루 26건 152번, 제목도 몇 시간마다 바뀜).
+export function splitArchive(prev) {
+  const byId = new Map(prev.map((p) => [p.id, p]));
+  const kept = prev.filter(p => {
+    const txt = `${p.ko || ''} ${p.body || ''}`;
+    if (p.pinned) return true;
+    if (obviousNoise(p.ko || '', p.source || '')) return false;   // 명백한 잡음(차단 매체·제목 패턴)은 인사·조직 예외보다 먼저
+    if ((PEOPLE_RE.test(txt) || ORG_RE.test(txt) || MOVE_RE.test(txt)) && p.instType && p.instType !== '기타' && p.inst && p.inst !== '출처 미상') return true;
+    // 이미 수집된 기사는 '잡음' 규칙(리테일 상품·상장주식·국내 잡음)에 새로 걸릴 때만 뺀다.
+    // 수집 시점엔 RSS 요약까지 보고 통과했으므로, 제목+리드만으로 관련성을 다시 요구하면
+    // 멀쩡한 기사가 다음 회차에 빠졌다가 다시 수집되기를 반복한다(목록 깜빡임).
+    const title = p.ko || '';
+    const raw = { title, desc: (p.body || '').slice(0, 200), source: p.source };
+    if (isNoise(raw)) return false;
+    if (isRelevant(raw)) return true;
+    if (isForeignGP(title) || isKoreanLP(title)) return true;     // 추적 기관이 제목에 있으면 유지
+    return FUND_RE.test(title);                                    // 기관 미식별 기사는 펀드 맥락이 제목에 있을 때만
+  });
+  return { byId, kept };
+}
+
 async function main() {
   if (process.argv.includes('--selftest')) return selftest();
   if (process.argv.includes('--feeds')) return writeFeeds();      // 수집 없이 앱용 피드만 다시 만들기
@@ -2616,23 +2639,9 @@ async function main() {
   }
   if (reclassed) console.log(`archive reclassified: ${reclassed} articles`);
   const before = prev.length;
-  prev = prev.filter(p => {
-    const txt = `${p.ko || ''} ${p.body || ''}`;
-    if (p.pinned) return true;
-    if (obviousNoise(p.ko || '', p.source || '')) return false;   // 명백한 잡음(차단 매체·제목 패턴)은 인사·조직 예외보다 먼저
-    if ((PEOPLE_RE.test(txt) || ORG_RE.test(txt) || MOVE_RE.test(txt)) && p.instType && p.instType !== '기타' && p.inst && p.inst !== '출처 미상') return true;
-    // 이미 수집된 기사는 '잡음' 규칙(리테일 상품·상장주식·국내 잡음)에 새로 걸릴 때만 뺀다.
-    // 수집 시점엔 RSS 요약까지 보고 통과했으므로, 제목+리드만으로 관련성을 다시 요구하면
-    // 멀쩡한 기사가 다음 회차에 빠졌다가 다시 수집되기를 반복한다(목록 깜빡임).
-    const title = p.ko || '';
-    const raw = { title, desc: (p.body || '').slice(0, 200), source: p.source };
-    if (isNoise(raw)) return false;
-    if (isRelevant(raw)) return true;
-    if (isForeignGP(title) || isKoreanLP(title)) return true;     // 추적 기관이 제목에 있으면 유지
-    return FUND_RE.test(title);                                    // 기관 미식별 기사는 펀드 맥락이 제목에 있을 때만
-  });
+  const { byId: prevById, kept } = splitArchive(prev);
+  prev = kept;
   if (before !== prev.length) console.log(`archive re-filtered: ${before} -> ${prev.length}`);
-  const prevById = new Map(prev.map(p => [p.id, p]));
 
   // 본문 크롤링 + 요약 패스. 이전 실행에서 이미 본문/요약을 확보한 기사는
   // 재사용해 매 실행마다 다시 긁지 않습니다(Actions 시간 절약).
@@ -2954,6 +2963,12 @@ async function main() {
 }
 
 async function selftest() {
+  { // 보관분에서 걸러져도 다시 들어온 기사가 이전 번역·분석을 찾을 수 있어야 한다(splitArchive)
+    const a = { id: 'x1', ko: 'LDR Partners acquires boiler tubing maker TEKtube as fifth platform investment', source: 'PEI Private Equity', lang: 'en', instType: '기타', inst: 'PEI Private Equity', body: '', tko: '번역', ax: { v: 1 } };
+    const b = { ...a, id: 'x2', ko: 'Advent closes first mid-market private equity fund at $3.5bn', inst: 'Advent International', instType: '해외 GP' };
+    const { byId, kept } = splitArchive([a, b]);
+    if (kept.some((x) => x.id === 'x1') || !kept.some((x) => x.id === 'x2') || !byId.get('x1') || byId.get('x1').tko !== '번역') { console.error('FAIL splitArchive', kept.map((x) => x.id)); process.exit(1); }
+  }
   const sample = `<rss><channel>
     <item><title>국민연금, 미국 멀티패밀리 메자닌 대출에 5억 달러($500M) 추가 배정 - 한국경제</title>
       <link>https://example.com/a1</link><pubDate>Fri, 26 Jun 2026 08:12:00 GMT</pubDate>

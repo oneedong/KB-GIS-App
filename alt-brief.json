@@ -1,106 +1,113 @@
 {
- "date": "2026-12-23",
- "generatedAt": "2026-12-22T21:01:57.251Z",
+ "date": "2026-12-24",
+ "generatedAt": "2026-12-23T21:14:43.007Z",
  "via": "claude:claude-sonnet-5-5",
  "hours": 30,
- "headline": "사모대출 환매 압력 속 대형 PEF 딜·펀드 결성 지속, 국내는 MBK·국민연금 이슈 부각",
+ "headline": "Brookfield 대형 자산 매각 잇따르고 사모펀드 펀드레이징 마감 이어짐",
  "points": [
   {
-   "text": "Apollo 운용 펀드가 Shell New Energies US LLC 보유 Silicon Ranch 지분 32.35%를 15억 달러에 인수하기로 계약함(Reuters는 14억6천만 달러로 보도).",
+   "text": "Brookfield가 펜실베이니아 714MW 수력발전 포트폴리오(가치 약 34억 달러) 지분 65%를 ArcLight Capital Partners 운용 차량(North Carolina Investment Authority 대행)에 매각함. Brookfield Renewable을 통해 10%를 보유하며 운영은 지속함.",
    "ids": [
-    "g1kvzay6",
-    "gfcaauk"
+    "g1b6hdh4",
+    "g1pqhx3g",
+    "gcwk5ex"
    ]
   },
   {
-   "text": "Apollo는 프라이빗 크레딧 펀드 환매를 5%로 제한했으며, Oaktree는 Strategic Credit Fund의 4분기 환매 요청을 모두 이행했으나 인출 수요는 늘었음.",
+   "text": "Brookfield Infrastructure Partners가 호주 철도사업 Arc Infrastructure를 서호주 주정부에 A31억 달러(부채 포함 약 20억 달러)에 매각하기로 합의함. Brookfield의 지분 회수액은 약 9억 5000만 달러로 예상됨.",
    "ids": [
-    "gb0zyf6",
-    "g5yj39j"
+    "ge3phel",
+    "gdvfh7e"
    ]
   },
   {
-   "text": "Ares 주도로 Butterfly가 Actus Nutrition 대상 21억 달러 규모 단일자산 컨티뉴에이션 펀드를 클로징함.",
+   "text": "Arctos American Football Fund가 34억 달러로 최종 마감함. Artemis Healthcare Fund III도 25억 달러 최종 마감, 연계 차량 포함 총 34억 달러를 확보함.",
    "ids": [
-    "g17vsajl",
-    "g1f0101k"
+    "g100ile6",
+    "g15jevmc"
    ]
   },
   {
-   "text": "KKR의 Arctos가 NFL 특화 펀드를 34억 달러로 마감해 목표를 36% 초과했고, Banner Ridge는 크레딧 공동투자 펀드를 12억6천만 달러로 클로징함.",
+   "text": "Butterfly가 Ares 주도로 Actus Nutrition 단일자산 컨티뉴에이션 펀드 21억 달러를 결성함. Advent는 첫 미드마켓 전용 펀드를 35억 달러로 클로징함.",
    "ids": [
-    "g1yy4iv9",
-    "g1yqocaj"
+    "ge3g66e",
+    "g1iuv9c2"
    ]
   },
   {
-   "text": "I Squared Capital이 Brookfield가 지배해온 콜롬비아 가스 배급사 Vanti 지분 74.95%를 인수하기로 합의함.",
+   "text": "Sixth Street가 Monument Re 경영권 지분 인수를 완료함. Apollo 운용 펀드들은 Shell이 보유한 Silicon Ranch 지분을 14억 6000만 달러에 인수하기로 합의했으며 종결은 2027년 상반기 예상임.",
    "ids": [
-    "g1fiythh",
-    "gl15qof"
+    "g15e3bd4",
+    "g1penmpw"
    ]
   }
  ],
- "korea": "미래에셋운용이 국내 기관투자자 자금 약 3600억원으로 BlackRock과 글로벌 인프라 대출에 나서 인프라 대출 수요를 확인함. 국민연금 출자펀드 SSF 2호는 순손실에도 공시 투자잔액이 늘어 평가·공시 투명성 이슈가 있고, 홈플러스 매각 난항으로 MBK 관련 리스크도 재부각됨.",
+ "korea": "정부가 23일 2차 공공기관 지방이전 계획을 발표해 KIC와 9대 공제회 등 국내 기관투자자가 전북 이전 대상에 포함됐고, 노조가 원점 재검토를 촉구하며 반발 중이라 향후 조직·운용 환경 변화를 점검할 필요가 있음. 미래에셋자산운용이 BlackRock Infrastructure Lending Fund에 3,600억 원을 출자해 국내 자금의 해외 인프라 대출 펀드 참여가 확인됨.",
  "refs": {
-  "g1f0101k": {
-   "t": "Ares, 21억 달러 규모 Actus Nutrition 컨티뉴에이션 펀드 주도",
-   "s": "MarketScreener",
-   "u": "https://www.marketscreener.com/news/ares-leads-2-1-billion-actus-nutrition-continuation-fund-ce7959dad980fe27",
-   "d": "2026-12-22"
-  },
-  "gfcaauk": {
-   "t": "Shell, Silicon Ranch 지분을 14억6천만 달러에 Apollo Global에 매각",
-   "s": "Reuters",
-   "u": "https://www.reuters.com/business/energy/shell-sell-silicon-ranch-stake-apollo-global-146-billion-2026-12-22/",
-   "d": "2026-12-22"
-  },
-  "g1kvzay6": {
-   "t": "Apollo Global Management 운용 펀드, Shell New Energies US LLC가 보유한 Silicon Ranch Corporation 지분 32.35%를 15억 달러에 인수키로 계약",
-   "s": "MarketScreener",
-   "u": "https://www.marketscreener.com/news/funds-managed-by-apollo-global-management-inc-signed-an-agreement-to-acquire-32-35-stake-in-silic-ce7959dad98df125",
-   "d": "2026-12-22"
-  },
-  "g17vsajl": {
-   "t": "Butterfly, Ares 주도로 Actus Nutrition 대상 21억 달러 규모 단일자산 컨티뉴에이션 펀드 클로징",
-   "s": "PEI Private Equity",
-   "u": "https://www.privateequityinternational.com/butterfly-closes-2-1bn-single-asset-continuation-fund-for-actus-nutrition-led-by-ares/",
-   "d": "2026-12-22"
-  },
-  "g1yy4iv9": {
-   "t": "KKR의 Arctos, NFL 특화 펀드로 34억 달러 조성",
+  "g1iuv9c2": {
+   "t": "Advent, 첫 미드마켓 펀드 35억 달러로 클로징",
    "s": "Connect Money",
-   "u": "https://www.connectmoney.com/stories/kkrs-arctos-raises-3-4b-for-nfl-focused-fund/",
-   "d": "2026-12-22"
+   "u": "https://www.connectmoney.com/stories/advent-closes-first-mid-market-fund-at-3-5b/",
+   "d": "2026-12-23"
   },
-  "g1fiythh": {
-   "t": "I Squared Capital, Vanti 경영권 인수 합의하며 콜롬비아 가스 시장 진입",
-   "s": "International Business Times",
-   "u": "https://mx.ibtimes.com/i-squared-capital-vanti-acquisition-8190",
-   "d": "2026-12-22"
+  "g15e3bd4": {
+   "t": "Sixth Street, Monument Re 경영권 지분 인수 성사",
+   "s": "Alternative Credit Investor",
+   "u": "https://alternativecreditinvestor.com/2026/12/23/sixth-street-seals-majority-stake-in-monument-re/",
+   "d": "2026-12-23"
   },
-  "gl15qof": {
-   "t": "I Squared Capital, 콜롬비아 가스 배급사 Vanti 지분 75% 인수",
-   "s": "IPE Real Assets",
-   "u": "https://realassets.ipe.com/news/i-squared-capital-acquires-75-stake-in-colombian-gas-distributor-vanti/10139858.article",
-   "d": "2026-12-22"
-  },
-  "g1yqocaj": {
-   "t": "Banner Ridge Partners, 12억6천만 달러 규모로 크레딧 공동투자 펀드 클로징",
-   "s": "citybiz",
-   "u": "https://www.citybiz.co/article/949765/banner-ridge-partners-closes-credit-co-investment-fund-at-1-26-billion/",
-   "d": "2026-12-21"
-  },
-  "g5yj39j": {
-   "t": "Oaktree, 모든 사모대출 펀드 환매 요청 대응 완료",
+  "g1b6hdh4": {
+   "t": "Brookfield, 34억 달러 규모 수력발전 포트폴리오 지분 매각",
    "s": "Private Equity Wire",
-   "u": "https://privateequitywire.com/news/oaktree-meets-all-private-credit-fund-redemption-requests",
+   "u": "https://privateequitywire.com/news/brookfield-sells-stake-in-3-4bn-hydropower-portfolio",
+   "d": "2026-12-23"
+  },
+  "g1penmpw": {
+   "t": "[ESG특집] 아폴로, 셸의 실리콘랜치 지분 인수 합의…한국 기업이 볼 것은 ‘전력 계약’",
+   "s": "데일리연합",
+   "u": "https://dailyan.com/news/article.html?no=788365",
+   "d": "2026-12-23"
+  },
+  "gdvfh7e": {
+   "t": "브룩필드, 아크 인프라를 서호주에 20억 달러에 매각키로",
+   "s": "TradingView",
+   "u": "https://www.tradingview.com/news/reuters.com,2026:newsml_L4N47Y07N:0/",
+   "d": "2026-12-23"
+  },
+  "ge3phel": {
+   "t": "Brookfield Infrastructure Partners, 호주 철도 사업부문 Arc를 웨스턴호주주 정부에 매각하는 계약 체결 발표",
+   "s": "Quiver Quantitative",
+   "u": "https://www.quiverquant.com/news/Brookfield+Infrastructure+Partners+Announces+Agreement+to+Sell+Australian+Rail+Business+Arc+to+State+of+Western+Australia",
+   "d": "2026-12-23"
+  },
+  "gcwk5ex": {
+   "t": "Brookfield, 펜실베이니아 수력발전 포트폴리오 지분 65% 매각",
+   "s": "TOKENPOST",
+   "u": "https://www.tokenpost.com/news/business/80888",
+   "d": "2026-12-23"
+  },
+  "g1pqhx3g": {
+   "t": "브룩필드 에셋 매니지먼트, 기업가치 34억 달러 미국 수력발전 포트폴리오 지분 65% 매각",
+   "s": "데이터투자",
+   "u": "https://www.datatooza.com/article/20261223070254778152ef30cfd6_80",
    "d": "2026-12-22"
   },
-  "gb0zyf6": {
-   "t": "아폴로, 프라이빗 크레딧 펀드 환매 5%로 제한",
-   "s": "데일리바이트",
-   "u": "https://www.mydailybyte.com/littlebit/news/729e8551-96d2-43a8-a8e7-157d40ffd74a?iscd=APO",
+  "ge3g66e": {
+   "t": "Butterfly, Ares 주도 21억 달러 규모 Actus Nutrition 컨티뉴에이션 펀드 결성",
+   "s": "Pulse 2.0",
+   "u": "https://pulse2.com/butterfly-closes-2-1-billion-actus-nutrition-continuation-fund-led-by-ares/",
+   "d": "2026-12-22"
+  },
+  "g100ile6": {
+   "t": "Arctos, 미식축구 펀드 34억 달러 규모로 마감",
+   "s": "Private Equity Professional",
+   "u": "https://peprofessional.com/2026/12/arctos-closes-american-football-fund-at-3-4-billion/",
+   "d": "2026-12-22"
+  },
+  "g15jevmc": {
+   "t": "Artemis Real Estate Partners, 연계 차량을 포함해 총 34억 달러 규모의 Healthcare Fund III 마감",
+   "s": "Institutional Real Estate, Inc.",
+   "u": "https://irei.com/publications/article/artemis-real-estate-partners-closes-healthcare-fund-iii-totaling-3-4b-with-associated-vehicles/",
    "d": "2026-12-22"
   }
  },

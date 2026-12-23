@@ -20,6 +20,7 @@ const API = {
   gpProfiles: './gp-profiles.json',
   fundraising: './feed/fundraising.json',
   relocation: './relocation.json',          // 2차 공공기관 지방이전 명단(사람이 정리, KB GIS 앱도 읽는다)
+  gpKorea: './gp-korea.json',               // 해외 GP 한국 오피스 위계·인사(사람이 정리, KB GIS 앱도 읽는다)
   investments: './feed/investments.json',   // 투자내역 누적 DB(앱용 경량본)
 };
 // 매번 새 주소(?t=…)로 받으면 바뀌지 않은 파일도 통째로 다시 내려받고 서비스워커 캐시에 사본이 쌓인다.

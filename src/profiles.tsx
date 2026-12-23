@@ -571,7 +571,7 @@ function LpProfile({ name, group, profile, alloc, cio, execs, aumNews, move, ret
 }
 
 // ─── 해외 GP 프로필 ──────────────────────────────────────────
-function GpProfile({ name, profile, articles, deals, lpLinks, frEvents, aumNews, invUpdatedAt, brief, briefRefs, onBack, onOpenArticle, onOpenDeal, onOpenInst }) {
+function GpProfile({ name, profile, articles, deals, lpLinks, frEvents, aumNews, invUpdatedAt, brief, briefRefs, korea, onKorea, onBack, onOpenArticle, onOpenDeal, onOpenInst }) {
   const desktop = useDesktop();
   const p = profile || {};
   const latest = articles[0];
@@ -640,6 +640,12 @@ function GpProfile({ name, profile, articles, deals, lpLinks, frEvents, aumNews,
               <div style={{ font: F(500, 14.5, 1.5), color: KB.ink, marginTop: 6 }}>{nm(f.title)}</div>
             </div>
           ))}
+        </Section>
+      )}
+
+      {korea && (
+        <Section title="한국 오피스" sub="기사로 확인한 위계" right={<More onClick={onKorea}>전체 운용사</More>}>
+          <GpKorea data={korea} only={name} />
         </Section>
       )}
 

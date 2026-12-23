@@ -4,7 +4,7 @@
  *
  * TSX 를 tsc(--jsx react)로 js/ 에 컴파일한 일반 스크립트들로 동작한다(빌드 도구 없음).
  * 로드 순서(index.html): article-clean.js → vendor/readability.js → js/ui.js → js/data.js
- *   → js/glossary.js → js/reader.js → js/brief.js → js/profiles.js → js/article.js → js/move.js → js/app.js  (지방이전 지도 relo.js 는 js/ui.js 앞)
+ *   → js/glossary.js → js/reader.js → js/brief.js → js/profiles.js → js/article.js → js/move.js → js/gpkorea.js → js/app.js  (지방이전 지도 relo.js·GP 한국 오피스 gpk.js 는 js/ui.js 앞)
  */
 const { useState, useRef, useEffect, useMemo } = React;
 
@@ -133,6 +133,7 @@ function App() {
   const [fundraising, setFundraising] = useState(null);
   const [investments, setInvestments] = useState(null);
   const [relocation, setRelocation] = useState(null);
+  const [gpKorea, setGpKorea] = useState(null);
   const [moveTarget, setMoveTarget] = useState(null);   // 지방이전 지도에서 열 기관·지역
   const [lpBack, setLpBack] = useState(null);           // 지방이전에서 연 기관 프로필은 뒤로 가면 지도로
 
@@ -143,6 +144,7 @@ function App() {
   const [lpQuery, setLpQuery] = useState('');
   const [gpSel, setGpSel] = useState(null);
   const [gpTab, setGpTab] = useState('list');
+  const [gpkTarget, setGpkTarget] = useState(null);
   const [gpQuery, setGpQuery] = useState('');
   const [dealRole, setDealRole] = useState('all');
   const [dealView, setDealView] = useState('table');
@@ -188,6 +190,7 @@ function App() {
     [API.investments]: (d) => { if (Array.isArray(d.items)) setInvestments(d); },
     [API.fundraising]: (d) => { if (Array.isArray(d.items)) setFundraising(d); },
     [API.relocation]: (d) => { if (Array.isArray(d.regions)) setRelocation(d); },
+    [API.gpKorea]: (d) => { if (Array.isArray(d.firms)) setGpKorea(d); },
     [API.alloc]: (d) => { if (Array.isArray(d.institutions)) { d.institutions = d.institutions.slice().sort((a, b) => b.altPct - a.altPct); setAlloc(d); } },
     [API.gpBriefs]: (d) => { if (d.gps) setGpBriefs(d); },
     [API.briefIndex]: (d) => { if (Array.isArray(d)) setBriefIndex(d); },
@@ -319,6 +322,7 @@ function App() {
     if (isGp) { setGpSel(x.inst); setScreen('gp'); }
     else { setLpBack(null); setLpSel(x.inst); setScreen('korlp'); }
   };
+  const openGpKorea = (t) => { setGpkTarget(t || null); setGpSel(null); setGpTab('korea'); setScreen('gp'); };
   const openMove = (t) => { setMoveTarget(t || null); setScreen('move'); };
   const toggleBm = (id, e) => { if (e && e.stopPropagation) e.stopPropagation(); setBm((b) => ({ ...b, [id]: !b[id] })); };
   const onShare = async (it) => {
@@ -583,7 +587,7 @@ function App() {
         <GpProfile name={gpSel} profile={gpProfiles && gpProfiles[gpSel]} articles={artsByInst[gpSel] || []} deals={dealsByInst[gpSel] || []}
           lpLinks={lpLinks} frEvents={((fundraising && fundraising.items) || []).filter((f) => f.gp === gpSel)}
           aumNews={(ins.aums || []).find((x) => x.inst === gpSel)} invUpdatedAt={investments && investments.updatedAt}
-          brief={gpBriefs && gpBriefs.gps && gpBriefs.gps[gpSel]} briefRefs={gpBriefs && gpBriefs.refs}
+          brief={gpBriefs && gpBriefs.gps && gpBriefs.gps[gpSel]} briefRefs={gpBriefs && gpBriefs.refs} korea={Gpk.of(gpKorea, gpSel) ? gpKorea : null} onKorea={() => openGpKorea()}
           onBack={() => setGpSel(null)} onOpenArticle={openArticle} onOpenDeal={openDeal} onOpenInst={openInst} />
       );
     }
@@ -593,9 +597,12 @@ function App() {
     return (
       <div style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', background: KB.bg }}>
         <TopBar big title="Global GP" sub={`해외 운용사 ${gpNames.length}곳 · 대체투자 AUM 순 · 프로필 ${gpProfilesAt || '-'} 기준`} border={false} />
-        <Tabs items={[['list', '운용사', gpNames.length], ['deals', '딜', gpDeals.length]]} value={gpTab === 'fr' ? 'list' : gpTab} onChange={setGpTab} />
+        <Tabs items={[['list', '운용사', gpNames.length], ['deals', '딜', gpDeals.length], ['korea', '한국 오피스', gpKorea ? gpKorea.firms.length : null]]} value={gpTab === 'fr' ? 'list' : gpTab} onChange={setGpTab} />
         <div style={{ flex: 1, minHeight: 0, overflowY: 'auto' }}>
-          <div style={{ maxWidth: isDesktop ? 880 : 'none', margin: '0 auto', padding: '16px 20px 30px' }}>
+          <div style={{ maxWidth: isDesktop ? (gpTab === 'korea' ? 1240 : 880) : 'none', margin: '0 auto', padding: gpTab === 'korea' && isDesktop ? '16px 28px 40px' : '16px 20px 30px' }}>
+            {gpTab === 'korea' && (gpKorea
+              ? <GpKorea data={gpKorea} target={gpkTarget} onTargetDone={() => setGpkTarget(null)} gpNames={gpNames} onGp={setGpSel} />
+              : <Empty compact title="한국 오피스 자료를 불러오는 중입니다" />)}
             {gpTab === 'list' && (
               <>
                 <SearchField value={gpQuery} onChange={setGpQuery} onClear={() => setGpQuery('')} placeholder="운용사 검색 (예: Blackstone, KKR)" />
@@ -738,6 +745,7 @@ function App() {
     ].slice(0, 8) : [];
     const terms = q ? GLOSSARY.filter((g) => `${g.term} ${g.en}`.toLowerCase().includes(q) || g.aliases.test(query.trim())).slice(0, 6) : [];
     const relo = q && relocation ? Relo.find(relocation, query) : [];
+    const gpk = q && gpKorea ? Gpk.find(gpKorea, query).flatMap((x) => x.p.map((p) => ({ f: x.f, p }))) : [];
     const recent = items.filter((i) => read[i.id]).slice(0, 5);
     return (
       <div style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', background: KB.bg }}>
@@ -771,6 +779,20 @@ function App() {
                     <ListRow key={x.inst} first={i === 0} chevron onClick={() => openInst(x)} pad="12px 0">
                       <span style={{ font: F(600, 15), color: KB.ink }}>{x.inst}</span>
                       <span style={{ font: F(500, 12.5), color: KB.mute, marginLeft: 8 }}>{x.sub}</span>
+                    </ListRow>
+                  ))}
+                </div>
+              )}
+              {gpk.length > 0 && (
+                <div style={{ padding: '14px 20px 4px' }}>
+                  <div style={{ display: 'flex', alignItems: 'baseline', marginBottom: 2 }}>
+                    <span style={{ font: F(700, 13.5), color: KB.sub }}>GP 한국 오피스 {gpk.length}명</span>
+                    <span style={{ marginLeft: 'auto' }}><More onClick={() => openGpKorea({ q: query.trim() })}>위계도에서 보기</More></span>
+                  </div>
+                  {gpk.slice(0, 5).map(({ f, p }, i) => (
+                    <ListRow key={f.n + p.n} first={i === 0} chevron onClick={() => openGpKorea({ firm: f.n })} pad="12px 0">
+                      <span style={{ font: F(600, 15), color: KB.ink }}>{p.n}</span>
+                      <span style={{ font: F(500, 12.5), color: KB.mute, marginLeft: 8 }}>{[f.n, p.u, p.gone ? `전 ${p.t} · ${p.k}` : p.t].filter(Boolean).join(' · ')}</span>
                     </ListRow>
                   ))}
                 </div>

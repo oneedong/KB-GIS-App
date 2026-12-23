@@ -51,6 +51,13 @@ await run('mobile', { width: 390, height: 844 }, [
   ['펀드레이징', async (p) => { await nav('펀드레이징')(p); await p.getByText('캘린더', { exact: true }).first().click(); }],
   ['Korea LP', async (p) => { await nav('Korea LP')(p); await p.getByText('배분·인사', { exact: true }).first().click(); }],
   ['Global GP', nav('Global GP')],
+  ['GP 한국 오피스', async (p) => {
+    await p.getByText(/^한국 오피스/).first().click(); await p.locator('.gk-r').first().waitFor();
+    if (await p.evaluate(() => [...document.querySelectorAll('.gk *')].some((e) => e.getBoundingClientRect().right > innerWidth + 1))) throw new Error('위계도가 화면 밖으로 나감');
+    await p.locator('.gk-seg button').nth(1).click(); await p.locator('.gk-mv li').first().waitFor();
+    await p.locator('.gk-seg button').first().click(); await p.locator('.gk-f.go').first().click(); await p.locator('.gk.one .gk-r').waitFor();   // 운용사 → GP 프로필 안 위계
+    await p.locator('[aria-label="뒤로"]').click(); await p.locator('.gk-chart').waitFor();                                                   // 뒤로 → 보던 위계도
+  }],
   ['전체', nav('전체')],
   ['투자내역', async (p) => { await p.getByText('투자내역', { exact: true }).first().click(); }],
   ['용어', async (p) => { await nav('전체')(p); await p.getByText('용어·개념', { exact: true }).first().click(); }],
@@ -77,6 +84,18 @@ await run('desktop', { width: 1440, height: 900 }, [
   }],
   ['검색', async (p) => { await side('검색')(p); await p.locator('input').first().fill('KKR'); }],
   ['검색 → 지방이전 지도', async (p) => { await p.locator('input').first().fill('공제회'); await p.getByText('지도에서 보기').click(); await p.locator('.rl-map svg.find .rl-s.hit').first().waitFor(); }],
+  ['GP 한국 오피스 위계도', async (p) => {
+    await side('Global GP')(p); await p.getByText(/^한국 오피스/).first().click(); await p.locator('.gk-chart').waitFor();
+    const n = await p.evaluate(async () => {
+      const D = await (await fetch('./gp-korea.json')).json(), P = D.firms.flatMap((f) => f.p), all = D.firms.concat(D.open).flatMap((f) => [...(f.p || []).flatMap((x) => [x, x.c]), ...(f.left || []), f.vs && { s: f.vs }, f.s && f]).filter(Boolean);
+      const x = [1, 2, 3].map((l) => document.querySelector(`.gk-t[data-l="${l}"] .gk-n`).getBoundingClientRect().left);
+      return { shown: document.querySelectorAll('.gk-chart .gk-n').length, people: P.length, noSrc: all.filter((y) => y.s && !D.src[y.s]).length + P.filter((y) => !y.s || ![1, 2, 3].includes(y.l)).length, order: x[0] < x[1] && x[1] < x[2], moves: Gpk.moves(D).length };
+    });
+    if (n.shown !== n.people || n.noSrc || !n.order) throw new Error(JSON.stringify(n));
+    await p.locator('.gk-seg button').nth(1).click(); if (await p.locator('.gk-mv li').count() !== n.moves) throw new Error('인사 변동 수가 다름');
+    await p.locator('.gk-find input').fill('없는사람'); await p.locator('.gk-no').waitFor(); await p.locator('.gk-x').click();
+  }],
+  ['검색 → GP 한국 오피스', async (p) => { await side('검색')(p); await p.locator('input').first().fill('베인'); await p.getByText('위계도에서 보기').click(); await p.locator('.gk-r').waitFor(); }],
   ['북마크', side('북마크')],
 ]);
 await browser.close();

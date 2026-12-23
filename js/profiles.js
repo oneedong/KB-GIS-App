@@ -463,7 +463,7 @@ function LpProfile({ name, group, profile, alloc, cio, execs, aumNews, move, ret
                 "\uD22C\uC790\uB0B4\uC5ED\u00B7\uC778\uC0AC\u00B7AUM\u00B7\uAD00\uB828 \uAE30\uC0AC\uB294 3\uC2DC\uAC04\uB9C8\uB2E4 \uAE30\uC0AC\uC5D0\uC11C \uC790\uB3D9 \uAC31\uC2E0\uB418\uBA70, \uAC01 \uD56D\uBAA9\uC740 \uADFC\uAC70 \uAE30\uC0AC\uB85C \uC5F0\uACB0\uB429\uB2C8\uB2E4."))));
 }
 // ─── 해외 GP 프로필 ──────────────────────────────────────────
-function GpProfile({ name, profile, articles, deals, lpLinks, frEvents, aumNews, invUpdatedAt, brief, briefRefs, onBack, onOpenArticle, onOpenDeal, onOpenInst }) {
+function GpProfile({ name, profile, articles, deals, lpLinks, frEvents, aumNews, invUpdatedAt, brief, briefRefs, korea, onKorea, onBack, onOpenArticle, onOpenDeal, onOpenInst }) {
     const desktop = useDesktop();
     const p = profile || {};
     const latest = articles[0];
@@ -496,6 +496,8 @@ function GpProfile({ name, profile, articles, deals, lpLinks, frEvents, aumNews,
                 f.size && React.createElement("span", { style: { font: F(700, 14), color: KB.gray } }, f.size),
                 React.createElement("span", { style: { marginLeft: 'auto', font: F(500, 12), color: KB.mute } }, f.date)),
             React.createElement("div", { style: { font: F(500, 14.5, 1.5), color: KB.ink, marginTop: 6 } }, nm(f.title))))))),
+        korea && (React.createElement(Section, { title: "\uD55C\uAD6D \uC624\uD53C\uC2A4", sub: "\uAE30\uC0AC\uB85C \uD655\uC778\uD55C \uC704\uACC4", right: React.createElement(More, { onClick: onKorea }, "\uC804\uCCB4 \uC6B4\uC6A9\uC0AC") },
+            React.createElement(GpKorea, { data: korea, only: name }))),
         ((p.people && p.people.length) || p.note) && (React.createElement(Section, { title: "\uD575\uC2EC \uC778\uBB3C \u00B7 \uCEE4\uBC84\uB9AC\uC9C0" },
             (p.people || []).map((pp, i) => (React.createElement("div", { key: pp.name + i, style: { padding: '13px 0', borderTop: i ? `1px solid ${KB.line2}` : 'none' } },
                 React.createElement("div", { style: { display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' } },

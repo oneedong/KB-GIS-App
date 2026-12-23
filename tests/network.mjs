@@ -44,7 +44,10 @@ try {
   // 앱 마크: 다 열리면 사라지고, 새로고침 단추를 누르면 옅게 보였다가 사라진다
   const vis = () => a.p.evaluate(() => { const m = document.getElementById('mark'); return [m.className, getComputedStyle(m).visibility, +getComputedStyle(m.firstElementChild).opacity]; });
   await a.p.waitForFunction(() => getComputedStyle(document.getElementById('mark')).visibility === 'hidden', null, { timeout: 5000 });
-  const m0 = await vis(); await a.p.getByLabel('새로고침').click(); await a.p.waitForTimeout(250); const m1 = await vis();
+  const m0 = await vis();
+  // 보이는 순간을 누르기 전부터 기다린다 — 누른 뒤 정해진 시간에 한 번만 보면, 느린 점검 서버에서는 이미 걷히는 중일 수 있다
+  const seen = a.p.waitForFunction(() => { const m = document.getElementById('mark'), o = +getComputedStyle(m.firstElementChild).opacity; return m.className === 'veil' && o > .5 && [m.className, getComputedStyle(m).visibility, o]; }, null, { timeout: 5000, polling: 'raf' }).then((h) => h.jsonValue(), () => ['', '', 0]);
+  await a.p.getByLabel('새로고침').click(); const m1 = await seen;
   await a.p.waitForFunction(() => document.getElementById('mark').className === 'out', null, { timeout: 3000 }); await a.p.waitForTimeout(300); const m2 = await vis(); await a.p.waitForTimeout(1000); const m3 = await vis();
   ok(m0[1] === 'hidden' && m1[0] === 'veil' && m1[2] > .5 && m2[2] > 0 && m2[2] < m1[2] && m3[1] === 'hidden' && m3[2] === 0, `앱 마크 — 새로고침하면 보였다가 옅어지며 사라짐 ${JSON.stringify([m0, m1, m2, m3])}`);
   await a.p.close();

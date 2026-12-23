@@ -7,7 +7,7 @@
 
 // 이전 명단의 기관 이름 → 국내 LP 목록의 이름(정식 이름·줄임말·다른 이름 순서로 찾는다)
 const reloLp = (x, names) => [x.n, x.s, ...(x.al || [])].find((n) => n && names.has(n)) || null;
-const reloTo = (x) => (x.stay ? '서울 잔류' : `${x.rn} 이전 · ${x.c}`);
+const reloTo = (x) => (x.stay ? '서울 잔류' : `${x.rn}${x.at ? ` ${x.at}` : ''} 이전 · ${x.c}`);
 
 let reloKeep = null;   // 기관 프로필·기사에 다녀와도 보던 지역·검색어를 그대로 둔다
 

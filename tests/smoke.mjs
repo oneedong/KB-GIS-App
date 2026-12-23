@@ -54,12 +54,30 @@ await run('mobile', { width: 390, height: 844 }, [
   ['전체', nav('전체')],
   ['투자내역', async (p) => { await p.getByText('투자내역', { exact: true }).first().click(); }],
   ['용어', async (p) => { await nav('전체')(p); await p.getByText('용어·개념', { exact: true }).first().click(); }],
+  ['지방이전 지도', async (p) => {
+    await nav('전체')(p); await p.getByText('지방이전', { exact: true }).first().click();
+    await p.locator('.rl-m[data-r="jeonbuk"] .rl-t').click(); await p.locator('.rl-dh h3').waitFor();
+    if (await p.evaluate(() => { const b = document.querySelector('.rl'); return [...b.querySelectorAll('.rl-side *')].some((e) => e.getBoundingClientRect().right > innerWidth + 1); })) throw new Error('명단이 화면 밖으로 나감');
+    await p.locator('.rl-go').first().click(); await see('투자내역')(p);                      // 기관 이름 → Korea LP 프로필
+    await p.locator('[aria-label="뒤로"]').click(); await p.locator('.rl-dh h3').waitFor();   // 뒤로 → 보던 지역 그대로
+  }],
   ['기사 열기', async (p) => { await nav('홈')(p); const it = p.locator('text=/전문|EN/'); if (await it.count()) await it.first().click(); await p.waitForTimeout(1200); }],
 ]);
 await run('desktop', { width: 1440, height: 900 }, [
   ['홈', side('홈')], ['데일리 시황', side('데일리 시황')], ['시장현황', side('시장현황')], ['Korea LP', side('Korea LP')],
   ['Global GP', side('Global GP')], ['펀드레이징', side('펀드레이징')], ['투자내역', side('투자내역')], ['용어·개념', side('용어·개념')],
-  ['검색', async (p) => { await side('검색')(p); await p.locator('input').first().fill('KKR'); }], ['북마크', side('북마크')],
+  ['지방이전 지도', async (p) => {
+    await side('지방이전')(p);
+    const n = await p.evaluate(async () => { const D = await (await fetch('./relocation.json')).json(); return { cells: document.querySelectorAll('.rl-s').length, all: Relo.flat(D).length, sum: Relo.flat(D).filter((x) => !x.stay && !x.frm).length, total: D.total }; });
+    if (n.cells !== n.all || n.sum !== n.total) throw new Error(`칸 ${n.cells}/${n.all}, 수도권에서 옮기는 기관 ${n.sum}/${n.total}`);
+    await p.locator('.rl-m[data-r="busan"] .rl-t').hover(); await p.locator('.rl-tip dl').waitFor();
+    await p.locator('.rl-m[data-r="busan"] .rl-s').first().hover(); await p.locator('.rl-tip.one').waitFor();
+    await p.locator('.rl-find input').fill('공제회'); await p.locator('.rl-map svg.find .rl-s.hit').first().waitFor();
+    await p.locator('.rl-x').click(); await p.locator('.rl-seg button').nth(1).click();
+  }],
+  ['검색', async (p) => { await side('검색')(p); await p.locator('input').first().fill('KKR'); }],
+  ['검색 → 지방이전 지도', async (p) => { await p.locator('input').first().fill('공제회'); await p.getByText('지도에서 보기').click(); await p.locator('.rl-map svg.find .rl-s.hit').first().waitFor(); }],
+  ['북마크', side('북마크')],
 ]);
 await browser.close();
 server.close();

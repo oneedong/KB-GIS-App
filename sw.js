@@ -6,7 +6,7 @@
  *  자료(*.json): 서버 답이 WAIT 안에 오면 새 자료, 늦으면 저장본을 먼저 주고 새 자료가 오면 창에 알린다({t:'kb-data', path} → app.tsx).
  *    ?fresh = 새로고침 단추 — 저장본으로 대신하지 않는다(못 받으면 실패로 알려야 하므로).
  */
-const CACHE = 'kbgis-eba39016ff';
+const CACHE = 'kbgis-f7aa826320';
 const DCACHE = 'kbgis-data', BCACHE = 'kbgis-bodies';
 const WAIT = 1200, RECENT = 60e3, NET_LIMIT = 25e3, SEED_LIMIT = 6e3, BODY_MAX = 300;
 
@@ -17,6 +17,8 @@ const SHELL = [
   './vendor/readability.js',
   './vendor/react.production.min.js',
   './vendor/react-dom.production.min.js',
+  './relo.css',
+  './relo.js',
   './js/ui.js',
   './js/data.js',
   './js/glossary.js',
@@ -25,6 +27,7 @@ const SHELL = [
   './js/profiles.js',
   './js/weekly.js',
   './js/article.js',
+  './js/move.js',
   './js/app.js',
   './manifest.webmanifest',
   './icons/icon-192.png',
@@ -35,7 +38,7 @@ const SHELL = [
 ];
 // 처음 설치 때 기기에 받아 두는 자료 — 다음에 열 때 연결이 없어도 내용이 보이게
 const DATA = ['./feed/news.json', './market.json', './alt-brief.json', './insights.json', './feed/investments.json', './feed/fundraising.json',
-  './allocations.json', './institutions.json', './lp-profiles.json', './gp-profiles.json', './gp-briefs.json', './briefs/index.json'];
+  './allocations.json', './relocation.json', './institutions.json', './lp-profiles.json', './gp-profiles.json', './gp-briefs.json', './briefs/index.json'];
 
 const here = (u) => new URL(u, self.location).href;
 const SHELLP = new Set(SHELL.map((u) => new URL(u, self.location).pathname));

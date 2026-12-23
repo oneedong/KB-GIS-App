@@ -4,7 +4,7 @@
  *
  * TSX 를 tsc(--jsx react)로 js/ 에 컴파일한 일반 스크립트들로 동작한다(빌드 도구 없음).
  * 로드 순서(index.html): article-clean.js → vendor/readability.js → js/ui.js → js/data.js
- *   → js/glossary.js → js/reader.js → js/brief.js → js/profiles.js → js/article.js → js/app.js
+ *   → js/glossary.js → js/reader.js → js/brief.js → js/profiles.js → js/article.js → js/move.js → js/app.js  (지방이전 지도 relo.js 는 js/ui.js 앞)
  */
 const { useState, useRef, useEffect, useMemo } = React;
 
@@ -17,7 +17,7 @@ const store = {
 
 // ─── 내비게이션 ──────────────────────────────────────────────
 const NAV = [['home', 'home', '홈'], ['brief', 'market', '시황'], ['weekly', 'report', '시장현황'], ['fund', 'layers', '펀드레이징'], ['korlp', 'bank', 'Korea LP'], ['gp', 'globe', 'Global GP'], ['menu', 'grid', '전체']];
-const SIDE = [['home', 'home', '홈'], ['brief', 'market', '데일리 시황'], ['weekly', 'report', '시장현황'], ['korlp', 'bank', 'Korea LP'], ['gp', 'globe', 'Global GP'], ['fund', 'layers', '펀드레이징'], ['deals', 'briefcase', '투자내역'], ['learn', 'book', '용어·개념'], ['search', 'search', '검색'], ['bookmarks', 'bookmark', '북마크']];
+const SIDE = [['home', 'home', '홈'], ['brief', 'market', '데일리 시황'], ['weekly', 'report', '시장현황'], ['korlp', 'bank', 'Korea LP'], ['gp', 'globe', 'Global GP'], ['fund', 'layers', '펀드레이징'], ['deals', 'briefcase', '투자내역'], ['move', 'pin', '지방이전'], ['learn', 'book', '용어·개념'], ['search', 'search', '검색'], ['bookmarks', 'bookmark', '북마크']];
 const HOME_TABS = [['전체', '전체'], ['GP', 'Global GP'], ['연기금', '연기금'], ['공제회', '공제회'], ['중앙회', '중앙회'], ['은행', '은행'], ['보험·캐피탈', '보험·캐피탈'], ['운용·증권', '운용·증권'], ['인사', '인사'], ['이전', '지방이전']];
 const LIST_SCREENS = ['home', 'search', 'bookmarks'];
 const PAGE = 120;
@@ -132,6 +132,9 @@ function App() {
   const [gpProfilesAt, setGpProfilesAt] = useState('');
   const [fundraising, setFundraising] = useState(null);
   const [investments, setInvestments] = useState(null);
+  const [relocation, setRelocation] = useState(null);
+  const [moveTarget, setMoveTarget] = useState(null);   // 지방이전 지도에서 열 기관·지역
+  const [lpBack, setLpBack] = useState(null);           // 지방이전에서 연 기관 프로필은 뒤로 가면 지도로
 
   const [lpSel, setLpSel] = useState(null);
   const [lpTab, setLpTab] = useState('inst');
@@ -184,6 +187,7 @@ function App() {
     [API.insights]: (d) => { if (d.cios || d.aums) setInsights(d); },
     [API.investments]: (d) => { if (Array.isArray(d.items)) setInvestments(d); },
     [API.fundraising]: (d) => { if (Array.isArray(d.items)) setFundraising(d); },
+    [API.relocation]: (d) => { if (Array.isArray(d.regions)) setRelocation(d); },
     [API.alloc]: (d) => { if (Array.isArray(d.institutions)) { d.institutions = d.institutions.slice().sort((a, b) => b.altPct - a.altPct); setAlloc(d); } },
     [API.gpBriefs]: (d) => { if (d.gps) setGpBriefs(d); },
     [API.briefIndex]: (d) => { if (Array.isArray(d)) setBriefIndex(d); },
@@ -289,6 +293,7 @@ function App() {
 
   // ─── 동작 ────────────────────────────────────────────────
   const go = (k) => {
+    setLpBack(null);
     if (k === 'korlp' && (screen === 'korlp' || screen !== 'detail')) setLpSel(null);
     if (k === 'gp' && (screen === 'gp' || screen !== 'detail')) setGpSel(null);
     if (k === 'home' && screen === 'home') { setFilter('전체'); if (homeScroll.current) homeScroll.current.scrollTop = 0; }
@@ -312,8 +317,9 @@ function App() {
     if (!x || !x.inst) return;
     const isGp = x.role === 'GP' || x.instType === '해외 GP';
     if (isGp) { setGpSel(x.inst); setScreen('gp'); }
-    else { setLpSel(x.inst); setScreen('korlp'); }
+    else { setLpBack(null); setLpSel(x.inst); setScreen('korlp'); }
   };
+  const openMove = (t) => { setMoveTarget(t || null); setScreen('move'); };
   const toggleBm = (id, e) => { if (e && e.stopPropagation) e.stopPropagation(); setBm((b) => ({ ...b, [id]: !b[id] })); };
   const onShare = async (it) => {
     if (!it) return;
@@ -415,6 +421,7 @@ function App() {
             <span onClick={() => setFilter('전체')} style={{ marginLeft: 'auto', font: F(600, 13), color: KB.gray, cursor: 'pointer' }}>필터 해제</span>
           </div>
         )}
+        {filter === '이전' && <MoveLink data={relocation} onClick={() => openMove()} />}
         {filter === '전체' && !homeQuery.trim() && (
           <div style={{ paddingBottom: 6 }}>
             <BriefDigest market={market} live={liveQuotes} liveAt={liveAt} onOpen={() => setScreen('brief')} />
@@ -452,6 +459,7 @@ function App() {
     const pr = profiles && profiles[r.name];
     return { name: r.name, group: r.group, arts: (artsByInst[r.name] || []).length, deals: d.length, ov: d.filter((x) => x.overseas).length, aum: al ? al.aum : (pr && pr.aum), curated: !!(pr && pr.curated) };
   }).sort((a, b) => (b.deals * 3 + b.arts) - (a.deals * 3 + a.arts) || a.name.localeCompare(b.name)), [roster, dealsByInst, artsByInst, alloc, profiles]);
+  const lpNames = useMemo(() => new Set((roster || []).map((r) => r.name)), [roster]);
   const lpDeals = invItems.filter((e) => e.role === 'LP');
   // 지방이전 — 기관별 최신 상황(insights.relocations) + 관련 기사 전체(분류 '이전')
   const moveNews = items.filter((i) => i.cat === '이전');
@@ -470,7 +478,7 @@ function App() {
           returns={(ins.assetReturns || []).filter((x) => x.inst === lpSel)}
           articles={artsByInst[lpSel] || []} deals={dealsByInst[lpSel] || []}
           invUpdatedAt={investments && investments.updatedAt} insUpdatedAt={ins.updatedAt}
-          onBack={() => setLpSel(null)} onOpenArticle={openArticle} onOpenDeal={openDeal} onOpenInst={openInst} />
+          onBack={() => { setLpSel(null); if (lpBack) { setScreen(lpBack); setLpBack(null); } }} onOpenArticle={openArticle} onOpenDeal={openDeal} onOpenInst={openInst} />
       );
     }
     const ql = lpQuery.trim();
@@ -510,6 +518,7 @@ function App() {
             {lpTab === 'alloc' && <AllocView alloc={alloc} insights={insights} onOpenLp={(n) => setLpSel(n)} />}
             {lpTab === 'move' && (
               <div style={{ paddingBottom: 30 }}>
+                <MoveLink data={relocation} onClick={() => openMove()} />
                 <div style={{ padding: '18px 20px 2px' }}>
                   <div style={{ font: F(700, 16), color: KB.ink }}>기관별 현황</div>
                   <div style={{ font: F(500, 12.5), color: KB.mute, marginTop: 3 }}>기관마다 가장 최근 기사 기준 · 누르면 기관 프로필</div>
@@ -666,7 +675,7 @@ function App() {
           <Shortcut icon="bookmark" label="북마크" note={Object.values(bm).filter(Boolean).length} onClick={() => setScreen('bookmarks')} />
           <Shortcut icon="layers" label="펀드레이징" note={((fundraising && fundraising.items) || []).length} onClick={() => setScreen('fund')} />
           <Shortcut icon="user" label="인사 동향" onClick={() => applyFilter('인사')} />
-          <Shortcut icon="flag" label="지방이전" onClick={() => applyFilter('이전')} />
+          <Shortcut icon="pin" label="지방이전" note={relocation && relocation.total} onClick={() => openMove()} />
           <Shortcut icon="globe" label="영문 기사" onClick={() => applyFilter('EN')} />
           <Shortcut icon="market" label="데일리 시황" onClick={() => setScreen('brief')} />
           <Shortcut icon="report" label="시장현황" onClick={() => setScreen('weekly')} />
@@ -728,6 +737,7 @@ function App() {
       ...gpNames.filter((n) => hitQ(n)).map((n) => ({ inst: n, role: 'GP', sub: 'Global GP' })),
     ].slice(0, 8) : [];
     const terms = q ? GLOSSARY.filter((g) => `${g.term} ${g.en}`.toLowerCase().includes(q) || g.aliases.test(query.trim())).slice(0, 6) : [];
+    const relo = q && relocation ? Relo.find(relocation, query) : [];
     const recent = items.filter((i) => read[i.id]).slice(0, 5);
     return (
       <div style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', background: KB.bg }}>
@@ -761,6 +771,20 @@ function App() {
                     <ListRow key={x.inst} first={i === 0} chevron onClick={() => openInst(x)} pad="12px 0">
                       <span style={{ font: F(600, 15), color: KB.ink }}>{x.inst}</span>
                       <span style={{ font: F(500, 12.5), color: KB.mute, marginLeft: 8 }}>{x.sub}</span>
+                    </ListRow>
+                  ))}
+                </div>
+              )}
+              {(relo.length > 0 || (relocation && /지방\s*이전|이전\s*기관|공공기관/.test(query))) && (
+                <div style={{ padding: '14px 20px 4px' }}>
+                  <div style={{ display: 'flex', alignItems: 'baseline', marginBottom: 2 }}>
+                    <span style={{ font: F(700, 13.5), color: KB.sub }}>지방이전{relo.length ? ` ${relo.length}곳` : ''}</span>
+                    <span style={{ marginLeft: 'auto' }}><More onClick={() => openMove(relo.length ? { q: query.trim() } : null)}>지도에서 보기</More></span>
+                  </div>
+                  {relo.slice(0, 5).map((x, i) => (
+                    <ListRow key={x.id} first={i === 0} chevron onClick={() => openMove({ name: x.n })} pad="12px 0">
+                      <span style={{ font: F(600, 15), color: KB.ink }}>{x.n}</span>
+                      <span style={{ font: F(500, 12.5), color: KB.mute, marginLeft: 8 }}>{reloTo(x)}</span>
                     </ListRow>
                   ))}
                 </div>
@@ -806,6 +830,8 @@ function App() {
     fund: <FundraisingView data={fundraising} onOpen={openArticle} onGp={(g) => openInst({ inst: g, role: 'GP' })} />,
     learn: <LearnScreen focus={learnFocus} onFocusDone={() => setLearnFocus(null)} />,
     weekly: <WeeklyScreen onOpen={openArticle} />,
+    move: <MoveScreen data={relocation} news={moveNews} lpNames={lpNames} target={moveTarget} onTargetDone={() => setMoveTarget(null)}
+      onLp={(n) => { setLpSel(n); setLpBack('move'); setScreen('korlp'); }} onOpen={openArticle} onAllNews={() => applyFilter('이전')} />,
   };
   const navActive = screen === 'detail' ? prevScreen : screen;
   const bottomActive = ['home', 'brief', 'weekly', 'fund', 'korlp', 'gp'].includes(navActive) ? navActive : 'menu';

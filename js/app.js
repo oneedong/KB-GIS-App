@@ -25,58 +25,43 @@ const store = {
 };
 // ─── 내비게이션 ──────────────────────────────────────────────
 const NAV = [['home', 'home', '홈'], ['brief', 'market', '시황'], ['weekly', 'report', '시장현황'], ['fund', 'layers', '펀드레이징'], ['korlp', 'bank', 'Korea LP'], ['gp', 'globe', 'Global GP'], ['menu', 'grid', '전체']];
-const SIDE = [['home', 'home', '홈'], ['brief', 'market', '데일리 시황'], ['weekly', 'report', '시장현황'], ['korlp', 'bank', 'Korea LP'], ['gp', 'globe', 'Global GP'], ['fund', 'layers', '펀드레이징'], ['deals', 'briefcase', '투자내역'], ['move', 'pin', '지방이전'], ['learn', 'book', '용어·개념'], ['search', 'search', '검색'], ['bookmarks', 'bookmark', '북마크']];
+// 넓은 화면 왼쪽 메뉴 — 검색은 위 머리줄에 늘 있다. gap = 성격이 다른 묶음 사이
+const SIDE = [['home', 'home', '홈'], ['brief', 'market', '데일리 시황'], ['weekly', 'report', '시장현황'], ['korlp', 'bank', 'Korea LP', 'gap'], ['gp', 'globe', 'Global GP'], ['fund', 'layers', '펀드레이징'], ['deals', 'briefcase', '투자내역'], ['move', 'pin', '지방이전', 'gap'], ['learn', 'book', '용어·개념'], ['bookmarks', 'bookmark', '북마크']];
 const HOME_TABS = [['전체', '전체'], ['GP', 'Global GP'], ['연기금', '연기금'], ['공제회', '공제회'], ['중앙회', '중앙회'], ['은행', '은행'], ['보험·캐피탈', '보험·캐피탈'], ['운용·증권', '운용·증권'], ['인사', '인사'], ['이전', '지방이전']];
 const LIST_SCREENS = ['home', 'search', 'bookmarks'];
 const PAGE = 120;
-const badgeStyle = { minWidth: 17, height: 17, padding: '0 5px', borderRadius: 2, background: KB.up, color: '#fff', font: F(700, 10.5), display: 'inline-flex', alignItems: 'center', justifyContent: 'center', boxSizing: 'border-box' };
+const newN = (n) => n > 0 && React.createElement("span", { className: "k-n", title: "\uC0C8 \uAE30\uC0AC" }, n > 99 ? '99+' : n);
 function BottomNav({ active, onGo, badge }) {
-    return (React.createElement("nav", { style: { flexShrink: 0, display: 'flex', background: KB.bg, borderTop: `1px solid ${KB.line}`, paddingBottom: 'env(safe-area-inset-bottom)' } }, NAV.map(([k, ic, label]) => {
-        const on = active === k;
-        return (React.createElement("div", { key: k, onClick: () => onGo(k), role: "button", "aria-label": label, style: { flex: 1, height: 58, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 3, cursor: 'pointer', color: on ? KB.ink : KB.mute, position: 'relative' } },
-            React.createElement(Ico, { n: ic, size: 23, sw: on ? 2.1 : 1.6 }),
-            React.createElement("span", { style: { font: on ? F(700, 10.5) : F(500, 10.5), whiteSpace: 'nowrap', letterSpacing: '-.02em' } }, label),
-            k === 'home' && badge > 0 && React.createElement("span", { style: { ...badgeStyle, position: 'absolute', top: 6, left: '50%', marginLeft: 5 } }, badge > 99 ? '99+' : badge)));
-    })));
+    return (React.createElement("nav", { className: "k-bn" }, NAV.map(([k, ic, label]) => (React.createElement("div", { key: k, onClick: () => onGo(k), role: "button", "aria-label": label, className: active === k ? 'on' : '' },
+        React.createElement(Ico, { n: ic, size: 23, sw: active === k ? 2.1 : 1.6 }),
+        label,
+        k === 'home' && newN(badge))))));
 }
-function Sidebar({ active, onGo, badge, onRefresh, updated }) {
-    return (React.createElement("aside", { style: { width: 236, flexShrink: 0, background: KB.bg, borderRight: `1px solid ${KB.line}`, display: 'flex', flexDirection: 'column', padding: '22px 12px 18px' } },
-        React.createElement("div", { style: { padding: '0 10px 24px' } },
-            React.createElement(Logo, { size: 19, onClick: () => onGo('home') })),
-        SIDE.map(([k, ic, label]) => {
-            const on = active === k;
-            return (React.createElement("div", { key: k, onClick: () => onGo(k), style: { display: 'flex', alignItems: 'center', gap: 12, height: 44, padding: '0 12px', marginBottom: 2, borderRadius: 2, cursor: 'pointer', position: 'relative', background: on ? KB.yellowTint : 'transparent', color: on ? KB.ink : KB.ink2, font: on ? F(700, 14.5) : F(500, 14.5) } },
-                on && React.createElement("span", { style: { position: 'absolute', left: 0, top: 11, bottom: 11, width: 3, borderRadius: 2, background: KB.yellow } }),
-                React.createElement(Ico, { n: ic, size: 20, sw: on ? 2 : 1.7, color: on ? KB.gray : KB.sub }),
-                React.createElement("span", null, label),
-                k === 'home' && badge > 0 && React.createElement("span", { style: { ...badgeStyle, marginLeft: 'auto' } }, badge > 99 ? '99+' : badge)));
-        }),
-        React.createElement("div", { style: { marginTop: 'auto', padding: '16px 10px 0', borderTop: `1px solid ${KB.line}` } },
-            React.createElement("div", { onClick: onRefresh, style: { display: 'inline-flex', alignItems: 'center', gap: 7, cursor: 'pointer', font: F(600, 13.5), color: KB.ink2 } },
-                React.createElement(Ico, { n: "refresh", size: 17 }),
-                "\uC0C8\uB85C\uACE0\uCE68"),
-            React.createElement("div", { style: { font: F(500, 12, 1.6), color: KB.mute, marginTop: 8 } },
-                updated ? `최근 기사 ${updated}` : '',
-                React.createElement("br", null),
-                "\uAE30\uC0AC 3\uC2DC\uAC04 \u00B7 \uC2DC\uD669 \uB9E4\uC77C \u00B7 \uC2DC\uC7A5\uD604\uD669 \uB9E4\uC8FC"))));
+function Sidebar({ active, onGo, badge, onRefresh }) {
+    return (React.createElement("aside", { className: "k-side" },
+        React.createElement(Logo, { onClick: onRefresh }),
+        SIDE.map(([k, ic, label, gap]) => (React.createElement("button", { key: k, type: "button", onClick: () => onGo(k), className: [active === k && 'on', gap].filter(Boolean).join(' ') },
+            React.createElement(Ico, { n: ic, size: 20, sw: active === k ? 2 : 1.7 }),
+            React.createElement("b", { className: "k-tw", "data-b": label }, label),
+            k === 'home' && newN(badge))))));
 }
-// 검색창 모양(누르면 검색 화면)
-function SearchField({ value, onChange, onFocus, placeholder, autoFocus, onClear }) {
-    return (React.createElement("div", { style: { display: 'flex', alignItems: 'center', gap: 8, height: 46, padding: '0 14px', background: KB.band, borderRadius: 2 }, onClick: onFocus },
-        React.createElement(Ico, { n: "search", size: 19, color: KB.mute }),
-        onChange
-            ? React.createElement("input", { value: value, autoFocus: autoFocus, onChange: (e) => onChange(e.target.value), placeholder: placeholder, style: { flex: 1, minWidth: 0, border: 'none', outline: 'none', background: 'transparent', font: F(500, 15), color: KB.ink } })
-            : React.createElement("span", { style: { flex: 1, font: F(500, 15), color: KB.mute } }, placeholder),
-        value && onClear && React.createElement("span", { onClick: onClear, style: { color: KB.mute, cursor: 'pointer' } },
-            React.createElement(Ico, { n: "close", size: 18 }))));
-}
-// 바로가기 타일(전체 메뉴)
-function Shortcut({ icon, label, onClick, note }) {
-    return (React.createElement("div", { onClick: onClick, style: { display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8, padding: '14px 4px 12px', cursor: 'pointer', borderRadius: 2 } },
-        React.createElement("span", { style: { width: 46, height: 46, borderRadius: 2, background: KB.band, display: 'flex', alignItems: 'center', justifyContent: 'center', color: KB.gray } },
-            React.createElement(Ico, { n: icon, size: 23, sw: 1.8 })),
-        React.createElement("span", { style: { font: F(600, 12.5), color: KB.ink2, textAlign: 'center', whiteSpace: 'nowrap' } }, label),
-        note != null && React.createElement("span", { style: { font: F(500, 11), color: KB.mute, marginTop: -5 } }, note)));
+// 머리줄 — 넓은 화면: 검색 + 최근 기사 시각·새로고침 / 휴대폰: 로고 + 검색·새로고침
+function AppBar({ desktop, query, onQuery, onSearch, onRefresh, updated }) {
+    if (desktop) {
+        return (React.createElement("div", { className: "k-top" },
+            React.createElement(SearchField, { value: query, onChange: onQuery, onFocus: onSearch, onClear: () => onQuery(''), placeholder: "\uC804\uCCB4 \uAC80\uC0C9 \u2014 \uAE30\uC0AC\u00B7\uAE30\uAD00\u00B7\uC6B4\uC6A9\uC0AC\u00B7\uC778\uBB3C\u00B7\uC6A9\uC5B4" }),
+            updated && React.createElement("span", { className: "k-meta" },
+                "\uCD5C\uADFC \uAE30\uC0AC ",
+                updated),
+            React.createElement(IconBtn, { n: "refresh", label: "\uC0C8\uB85C\uACE0\uCE68", onClick: onRefresh })));
+    }
+    return (React.createElement("div", { style: { flexShrink: 0, borderBottom: `1px solid ${KB.line}` } },
+        React.createElement("div", { style: { height: 'env(safe-area-inset-top)' } }),
+        React.createElement("div", { style: { height: 54, display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 6px 0 16px' } },
+            React.createElement(Logo, { onClick: onRefresh }),
+            React.createElement("div", { style: { display: 'flex' } },
+                React.createElement(IconBtn, { n: "search", label: "\uAC80\uC0C9", onClick: onSearch }),
+                React.createElement(IconBtn, { n: "refresh", label: "\uC0C8\uB85C\uACE0\uCE68", onClick: onRefresh })))));
 }
 // ─── App ────────────────────────────────────────────────────
 const pause = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -327,6 +312,7 @@ function App() {
     // ─── 동작 ────────────────────────────────────────────────
     const go = (k) => {
         setLpBack(null);
+        setQuery('');
         if (k === 'korlp' && (screen === 'korlp' || screen !== 'detail'))
             setLpSel(null);
         if (k === 'gp' && (screen === 'gp' || screen !== 'detail'))
@@ -432,7 +418,7 @@ function App() {
     // 투자내역 공통 머리: 검색 + 보기 방식(최신순 / 기관별 / 기관별 표)
     const dealBar = (lbl, ph) => (React.createElement(React.Fragment, null,
         React.createElement(SearchField, { value: dealQuery, onChange: setDealQuery, onClear: () => setDealQuery(''), placeholder: ph }),
-        React.createElement("div", { style: { display: 'flex', gap: 6, margin: '12px 0', flexWrap: 'wrap' } },
+        React.createElement(Opts, { style: { margin: '12px 0 2px' } },
             React.createElement(Chip, { active: dealView === 'table', onClick: () => setDealView('table') },
                 lbl,
                 "\uBCC4 \uD45C"),
@@ -458,56 +444,47 @@ function App() {
             out.push(React.createElement(FeedItem, { key: item.id, item: item, more: more, isNew: !!(seen && !seen[item.id]), selected: isDesktop && sel && (sel.id === item.id || more.some((m) => m.id === sel.id)), onOpen: () => openArticle(item.id), onOpenOther: (id) => openArticle(id), onPress: () => fetchArchiveBody(item), onBookmark: (e) => toggleBm(item.id, e) }));
         });
         if (!opts.all && stories.length > shown.length) {
-            out.push(React.createElement("div", { key: "more", onClick: () => setLimit((n) => n + PAGE), style: { textAlign: 'center', padding: '18px 0 22px', font: F(600, 14), color: KB.sub, cursor: 'pointer' } },
-                "\uAE30\uC0AC ",
-                Math.min(PAGE, stories.length - shown.length),
-                "\uAC74 \uB354 \uBCF4\uAE30"));
+            out.push(React.createElement("div", { key: "more", onClick: () => setLimit((n) => n + PAGE), style: { padding: '14px 16px 22px' } },
+                React.createElement("span", { className: "k-btn", role: "button" },
+                    "\uAE30\uC0AC ",
+                    Math.min(PAGE, stories.length - shown.length),
+                    "\uAC74 \uB354 \uBCF4\uAE30")));
         }
         return out;
     };
+    const pad = isDesktop ? 24 : 16;
     const homeScreen = (React.createElement("div", { style: { flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', background: KB.bg } },
-        React.createElement("div", { style: { flexShrink: 0, background: KB.bg } },
-            React.createElement("div", { style: { height: 'env(safe-area-inset-top)' } }),
-            React.createElement("div", { style: { height: 58, display: 'flex', alignItems: 'center', padding: '0 8px 0 20px' } },
-                isDesktop
-                    ? React.createElement("div", null,
-                        React.createElement("div", { style: { font: F(700, 20), color: KB.ink, letterSpacing: '-.02em' } }, "\uCD5C\uC2E0 \uAE30\uC0AC"))
-                    : React.createElement(Logo, { size: 18, onClick: () => syncAll(true) }),
-                React.createElement("div", { style: { marginLeft: 'auto', display: 'flex' } },
-                    !isDesktop && React.createElement(IconBtn, { n: "search", label: "\uAC80\uC0C9", onClick: () => setScreen('search') }),
-                    React.createElement(IconBtn, { n: "refresh", label: "\uC0C8\uB85C\uACE0\uCE68", onClick: () => syncAll(true) }))),
-            React.createElement(Tabs, { grid: 5, pad: 20, items: HOME_TABS.map(([k, l]) => [k, l]), value: isHomeTab ? filter : '', onChange: (k) => { setFilter(k); setLimit(PAGE); if (homeScroll.current)
+        React.createElement("div", { style: { flexShrink: 0, paddingTop: isDesktop ? 14 : 4 } },
+            React.createElement(Tabs, { grid: 5, items: HOME_TABS.map(([k, l]) => [k, l]), value: isHomeTab ? filter : '', onChange: (k) => { setFilter(k); setLimit(PAGE); if (homeScroll.current)
                     homeScroll.current.scrollTop = 0; } })),
         React.createElement("div", { ref: homeScroll, style: { flex: 1, minHeight: 0, overflowY: 'auto' } },
-            React.createElement("div", { style: { padding: '12px 20px 4px' } },
+            React.createElement("div", { style: { padding: `8px ${pad}px 4px` } },
                 React.createElement(SearchField, { value: homeQuery, onChange: (v) => { setHomeQuery(v); setLimit(PAGE); }, onClear: () => setHomeQuery(''), placeholder: `${isHomeTab && filter !== '전체' ? (HOME_TABS.find(([k]) => k === filter) || [, ''])[1] + ' ' : ''}기사 안에서 검색` }),
                 homeQuery.trim() && React.createElement("div", { style: { font: F(500, 12.5), color: KB.sub, marginTop: 8 } },
                     "\uAC80\uC0C9 \uACB0\uACFC ",
                     feedItems.length,
                     "\uAC74")),
-            !isHomeTab && (React.createElement("div", { style: { display: 'flex', alignItems: 'center', gap: 8, padding: '12px 20px', background: KB.yellowTint, borderBottom: `1px solid ${KB.yellowLine}` } },
-                React.createElement(Ico, { n: "filter", size: 16, color: KB.gray }),
-                React.createElement("span", { style: { font: F(600, 13.5), color: KB.ink } }, filterLabel),
-                React.createElement("span", { style: { font: F(500, 13), color: KB.sub } },
+            !isHomeTab && (React.createElement("div", { style: { display: 'flex', alignItems: 'center', gap: 8, padding: `6px ${pad}px 4px` } },
+                React.createElement("span", { style: { font: F(700, 16) } }, filterLabel),
+                React.createElement("span", { className: "k-meta" },
                     feedItems.length,
                     "\uAC74"),
-                React.createElement("span", { onClick: () => setFilter('전체'), style: { marginLeft: 'auto', font: F(600, 13), color: KB.gray, cursor: 'pointer' } }, "\uD544\uD130 \uD574\uC81C"))),
+                React.createElement("span", { style: { marginLeft: 'auto' } },
+                    React.createElement(Btn, { kind: "text", onClick: () => setFilter('전체') }, "\uC804\uCCB4 \uAE30\uC0AC\uB85C")))),
             filter === '이전' && React.createElement(MoveLink, { data: relocation, onClick: () => openMove() }),
             filter === '전체' && !homeQuery.trim() && (React.createElement("div", { style: { paddingBottom: 6 } },
                 React.createElement(BriefDigest, { market: market, live: liveQuotes, liveAt: liveAt, onOpen: () => setScreen('brief') }),
-                React.createElement(AltDigest, { alt: altBrief, onOpenArticle: (id, fb) => openArticle(id, fb) }),
-                React.createElement("div", { style: { height: 14 } }))),
-            newCount > 0 && filter === '전체' && (React.createElement("div", { style: { display: 'flex', alignItems: 'center', padding: '12px 20px', borderTop: `1px solid ${KB.line}` } },
-                React.createElement("span", { style: { width: 6, height: 6, borderRadius: 3, background: KB.yellow, marginRight: 8 } }),
-                React.createElement("span", { style: { font: F(600, 13.5), color: KB.ink } },
+                React.createElement(AltDigest, { alt: altBrief, onOpenArticle: (id, fb) => openArticle(id, fb) }))),
+            newCount > 0 && filter === '전체' && (React.createElement("div", { style: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: `10px ${pad}px 0` } },
+                React.createElement(Tag, { tone: "yellow" },
                     "\uC0C8 \uAE30\uC0AC ",
                     newCount,
                     "\uAC74"),
-                React.createElement("span", { onClick: () => markSeen(items.map((i) => i.id)), style: { marginLeft: 'auto', font: F(600, 13), color: KB.sub, cursor: 'pointer' } }, "\uBAA8\uB450 \uD655\uC778"))),
+                React.createElement(Btn, { kind: "text", onClick: () => markSeen(items.map((i) => i.id)) }, "\uBAA8\uB450 \uD655\uC778"))),
             feedItems.length === 0
                 ? (homeQuery.trim() ? React.createElement(Empty, { compact: true, title: "\uAC80\uC0C9 \uACB0\uACFC\uAC00 \uC5C6\uC2B5\uB2C8\uB2E4", desc: "\uB2E4\uB978 \uB2E8\uC5B4\uB85C \uAC80\uC0C9\uD558\uAC70\uB098 \uC0C1\uB2E8 \uAC80\uC0C9\uC5D0\uC11C \uC804\uCCB4 \uAE30\uC0AC\uB97C \uCC3E\uC544\uBCF4\uC138\uC694." }) : React.createElement(Empty, { title: `${filterLabel} 관련 최근 기사가 없습니다`, desc: "\uC0C8 \uAE30\uC0AC\uAC00 \uC218\uC9D1\uB418\uBA74 \uC790\uB3D9\uC73C\uB85C \uD45C\uC2DC\uB429\uB2C8\uB2E4." }))
                 : feedList(feedItems),
-            React.createElement("div", { style: { padding: '14px 20px 26px', font: F(400, 12, 1.7), color: KB.mute, textAlign: 'center' } },
+            React.createElement("div", { style: { padding: `14px ${pad}px 26px`, font: F(400, 12.5, 1.7), color: KB.mute } },
                 "\uAE30\uC0AC ",
                 items.length.toLocaleString('ko-KR'),
                 "\uAC74 \u00B7 \uAD6D\uBB38\u00B7\uC601\uBB38 \uB274\uC2A4 \uAC80\uC0C9\uC73C\uB85C 3\uC2DC\uAC04\uB9C8\uB2E4 \uC218\uC9D1",
@@ -540,42 +517,30 @@ function App() {
         const ql = lpQuery.trim();
         const rows = lpRows.filter((r) => (lpGroup === '전체' || r.group === lpGroup) && (!ql || r.name.includes(ql)));
         return (React.createElement("div", { style: { flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', background: KB.bg } },
-            React.createElement(TopBar, { big: true, title: "Korea LP", sub: `국내 기관 ${(roster || []).length}곳 · 기관 개요 ${profilesAt || '-'} 검증 · 배분·운용자산 매주, CIO·투자내역 수시 자동 갱신`, border: false }),
+            React.createElement(TopBar, { big: true, title: "Korea LP", sub: `국내 기관 ${(roster || []).length}곳 · 기관 개요 ${profilesAt || '-'} 검증` }),
             React.createElement(Tabs, { items: [['inst', '기관', (roster || []).length], ['deals', '투자내역', lpDeals.length], ['alloc', '배분·인사'], ['move', '지방이전', moveNews.length]], value: lpTab, onChange: setLpTab }),
-            React.createElement("div", { style: { flex: 1, minHeight: 0, overflowY: 'auto', background: isDesktop && lpTab === 'alloc' ? KB.band : KB.bg } },
-                React.createElement("div", { style: { maxWidth: isDesktop ? 880 : 'none', margin: '0 auto', padding: isDesktop && lpTab === 'alloc' ? '20px 24px 40px' : 0 } },
-                    lpTab === 'inst' && (React.createElement("div", { style: { padding: '16px 20px 30px' } },
-                        React.createElement(SearchField, { value: lpQuery, onChange: setLpQuery, onClear: () => setLpQuery(''), placeholder: "\uAE30\uAD00\uBA85 \uAC80\uC0C9" }),
-                        React.createElement("div", { style: { display: 'flex', gap: 6, flexWrap: 'wrap', margin: '14px 0 4px' } }, ['전체', ...GROUPS].map((g) => React.createElement(Chip, { key: g, active: lpGroup === g, onClick: () => setLpGroup(g), count: g === '전체' ? lpRows.length : lpRows.filter((r) => r.group === g).length }, g))),
-                        !roster ? React.createElement(Empty, { compact: true, title: "\uAE30\uAD00 \uBAA9\uB85D\uC744 \uBD88\uB7EC\uC624\uB294 \uC911\uC785\uB2C8\uB2E4" }) : rows.length === 0 ? React.createElement(Empty, { compact: true, title: "\uCC3E\uB294 \uAE30\uAD00\uC774 \uC5C6\uC2B5\uB2C8\uB2E4" }) : rows.map((r, i) => (React.createElement(ListRow, { key: r.name, first: i === 0, chevron: true, onClick: () => setLpSel(r.name) },
-                            React.createElement("div", { style: { display: 'flex', alignItems: 'center', gap: 6 } },
-                                React.createElement("span", { style: { font: F(600, 15.5), color: KB.ink } }, r.name),
-                                r.curated && React.createElement(Tag, { tone: "yellow" }, "\uAC80\uC99D")),
-                            React.createElement("div", { style: { font: F(500, 12.5), color: KB.mute, marginTop: 4 } }, [r.group, r.aum ? `AUM ${fmtJo(r.aum)}` : '', r.arts ? `기사 ${r.arts}` : '', r.deals ? `투자내역 ${r.deals}${r.ov ? `(해외 ${r.ov})` : ''}` : ''].filter(Boolean).join(' · '))))))),
-                    lpTab === 'deals' && (React.createElement("div", { style: { padding: '16px 20px 30px' } },
-                        dealBar('기관', '기관·상대방·거래 검색 (예: 국민연금, 인수)'),
-                        React.createElement(DealList, { events: lpDeals, query: dealQuery, onOpen: openDeal, onInst: openInst, showInst: true, grouped: dealView, limit: dealView === 'date' ? 40 : null, emptyTitle: "\uC544\uC9C1 \uC218\uC9D1\uB41C \uAD6D\uB0B4 LP \uD22C\uC790\uB0B4\uC5ED\uC774 \uC5C6\uC2B5\uB2C8\uB2E4", emptyDesc: "\uAE30\uAD00\uC758 \uCD9C\uC790\u00B7\uC778\uC218\u00B7\uC704\uD0C1\uC6B4\uC6A9\uC0AC \uC120\uC815 \uAE30\uC0AC\uAC00 \uB098\uC624\uBA74 \uC790\uB3D9\uC73C\uB85C \uC313\uC785\uB2C8\uB2E4." }))),
-                    lpTab === 'alloc' && React.createElement(AllocView, { alloc: alloc, insights: insights, onOpenLp: (n) => setLpSel(n) }),
-                    lpTab === 'move' && (React.createElement("div", { style: { paddingBottom: 30 } },
-                        React.createElement(MoveLink, { data: relocation, onClick: () => openMove() }),
-                        React.createElement("div", { style: { padding: '18px 20px 2px' } },
-                            React.createElement("div", { style: { font: F(700, 16), color: KB.ink } }, "\uAE30\uAD00\uBCC4 \uD604\uD669"),
-                            React.createElement("div", { style: { font: F(500, 12.5), color: KB.mute, marginTop: 3 } }, "\uAE30\uAD00\uB9C8\uB2E4 \uAC00\uC7A5 \uCD5C\uADFC \uAE30\uC0AC \uAE30\uC900 \u00B7 \uB204\uB974\uBA74 \uAE30\uAD00 \uD504\uB85C\uD544")),
-                        React.createElement("div", { style: { padding: '6px 20px 0' } },
-                            moves.length ? (moveAll ? moves : moves.slice(0, 5)).map((m, i) => (React.createElement("div", { key: m.inst + i, onClick: () => setLpSel(m.inst), style: { padding: '11px 0', borderTop: i ? `1px solid ${KB.line2}` : 'none', cursor: 'pointer', minWidth: 0 } },
-                                React.createElement("div", { style: { display: 'flex', alignItems: 'center', gap: 6, minWidth: 0 } },
-                                    React.createElement("span", { style: { font: F(700, 14.5), color: KB.ink, whiteSpace: 'nowrap' } }, m.inst),
-                                    React.createElement(Tag, { tone: MOVE_TONE[m.stage] || 'outline' }, m.stage),
-                                    React.createElement("span", { style: { marginLeft: 'auto', font: F(500, 12), color: KB.mute, whiteSpace: 'nowrap' } }, m.date)),
-                                React.createElement("div", { style: { font: F(500, 13, 1.45), color: KB.sub, marginTop: 4, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' } }, nm(m.title))))) : React.createElement(Empty, { compact: true, title: "\uC218\uC9D1\uB41C \uC9C0\uBC29\uC774\uC804 \uC774\uC288\uAC00 \uC5C6\uC2B5\uB2C8\uB2E4" }),
-                            moves.length > 5 && (React.createElement("div", { onClick: () => setMoveAll((v) => !v), style: { textAlign: 'center', padding: '10px 0 2px', font: F(600, 13.5), color: KB.sub, cursor: 'pointer', borderTop: `1px solid ${KB.line2}` } }, moveAll ? '접기' : `기관 ${moves.length - 5}곳 더 보기`))),
-                        React.createElement("div", { style: { height: 8, background: KB.band, margin: '18px 0 0' } }),
-                        React.createElement("div", { style: { padding: '18px 20px 2px' } },
-                            React.createElement("div", { style: { font: F(700, 16), color: KB.ink } },
-                                "\uAD00\uB828 \uAE30\uC0AC ",
-                                React.createElement("span", { style: { font: F(600, 14), color: KB.mute } }, moveNews.length)),
-                            React.createElement("div", { style: { font: F(500, 12.5), color: KB.mute, marginTop: 3 } }, "\uACF5\uC81C\uD68C\u00B7\uC5F0\uAE30\uAE08\u00B7\uAD6D\uCC45\uC740\uD589 \uBCF8\uC0AC\u00B7\uC6B4\uC6A9\uC870\uC9C1 \uC774\uC804, \uB178\uC870 \uBC18\uBC1C, 2\uCC28 \uACF5\uACF5\uAE30\uAD00 \uC774\uC804 \u00B7 \uCD5C\uC2E0\uC21C")),
-                        moveNews.length ? feedList(moveNews, { all: true }) : React.createElement(Empty, { compact: true, title: "\uCD5C\uADFC \uC218\uC9D1\uB41C \uC9C0\uBC29\uC774\uC804 \uAE30\uC0AC\uAC00 \uC5C6\uC2B5\uB2C8\uB2E4" })))))));
+            React.createElement(Page, { flush: lpTab === 'alloc' || lpTab === 'move' },
+                lpTab === 'inst' && (React.createElement(React.Fragment, null,
+                    React.createElement(SearchField, { value: lpQuery, onChange: setLpQuery, onClear: () => setLpQuery(''), placeholder: "\uAE30\uAD00\uBA85 \uAC80\uC0C9" }),
+                    React.createElement(Opts, { style: { margin: '12px 0 4px' } }, ['전체', ...GROUPS].map((g) => React.createElement(Chip, { key: g, active: lpGroup === g, onClick: () => setLpGroup(g), count: g === '전체' ? lpRows.length : lpRows.filter((r) => r.group === g).length }, g))),
+                    !roster ? React.createElement(Empty, { compact: true, title: "\uAE30\uAD00 \uBAA9\uB85D\uC744 \uBD88\uB7EC\uC624\uB294 \uC911\uC785\uB2C8\uB2E4" }) : rows.length === 0 ? React.createElement(Empty, { compact: true, title: "\uCC3E\uB294 \uAE30\uAD00\uC774 \uC5C6\uC2B5\uB2C8\uB2E4" }) : React.createElement(TwoCol, null, rows.map((r, i) => (React.createElement(ListRow, { key: r.name, first: i < (isDesktop ? 2 : 1), onClick: () => setLpSel(r.name) },
+                        React.createElement("div", { style: { font: F(600, 15.5), color: KB.ink } }, r.name),
+                        React.createElement("div", { style: { font: F(400, 13), color: KB.mute, marginTop: 3 } }, [r.group, r.curated ? '검증 프로필' : '', r.aum ? `AUM ${fmtJo(r.aum)}` : '', r.arts ? `기사 ${r.arts}` : '', r.deals ? `투자내역 ${r.deals}${r.ov ? `(해외 ${r.ov})` : ''}` : ''].filter(Boolean).join(' · ')))))))),
+                lpTab === 'deals' && (React.createElement(React.Fragment, null,
+                    dealBar('기관', '기관·상대방·거래 검색 (예: 국민연금, 인수)'),
+                    React.createElement(DealList, { events: lpDeals, query: dealQuery, onOpen: openDeal, onInst: openInst, showInst: true, grouped: dealView, limit: dealView === 'date' ? 40 : null, emptyTitle: "\uC544\uC9C1 \uC218\uC9D1\uB41C \uAD6D\uB0B4 LP \uD22C\uC790\uB0B4\uC5ED\uC774 \uC5C6\uC2B5\uB2C8\uB2E4", emptyDesc: "\uAE30\uAD00\uC758 \uCD9C\uC790\u00B7\uC778\uC218\u00B7\uC704\uD0C1\uC6B4\uC6A9\uC0AC \uC120\uC815 \uAE30\uC0AC\uAC00 \uB098\uC624\uBA74 \uC790\uB3D9\uC73C\uB85C \uC313\uC785\uB2C8\uB2E4." }))),
+                lpTab === 'alloc' && React.createElement(AllocView, { alloc: alloc, insights: insights, onOpenLp: (n) => setLpSel(n) }),
+                lpTab === 'move' && (React.createElement(React.Fragment, null,
+                    React.createElement(MoveLink, { flush: true, data: relocation, onClick: () => openMove() }),
+                    React.createElement(Section, { title: "\uAE30\uAD00\uBCC4 \uD604\uD669", sub: "\uAE30\uAD00\uB9C8\uB2E4 \uAC00\uC7A5 \uCD5C\uADFC \uAE30\uC0AC \uAE30\uC900" },
+                        moves.length ? React.createElement(TwoCol, null, (moveAll ? moves : moves.slice(0, 6)).map((m, i) => (React.createElement(ListRow, { key: m.inst + i, first: i === 0, onClick: () => setLpSel(m.inst) },
+                            React.createElement("div", { style: { display: 'flex', alignItems: 'baseline', gap: 10, minWidth: 0 } },
+                                React.createElement("span", { style: { font: F(700, 14.5), color: KB.ink, whiteSpace: 'nowrap' } }, m.inst),
+                                React.createElement(Tag, { tone: MOVE_TONE[m.stage] || 'outline' }, m.stage),
+                                React.createElement("span", { className: "k-meta", style: { marginLeft: 'auto', whiteSpace: 'nowrap' } }, m.date)),
+                            React.createElement("div", { style: { font: F(400, 13.5, 1.5), color: KB.sub, marginTop: 3, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' } }, nm(m.title)))))) : React.createElement(Empty, { compact: true, title: "\uC218\uC9D1\uB41C \uC9C0\uBC29\uC774\uC804 \uC774\uC288\uAC00 \uC5C6\uC2B5\uB2C8\uB2E4" }),
+                        moves.length > 6 && React.createElement(Btn, { kind: "text", onClick: () => setMoveAll((v) => !v), style: { marginTop: 8 } }, moveAll ? '접기' : `기관 ${moves.length - 6}곳 더 보기`)),
+                    React.createElement(Section, { title: "\uAD00\uB828 \uAE30\uC0AC", sub: `${moveNews.length}건 · 최신순`, pad: false }, moveNews.length ? React.createElement("div", { style: { margin: isDesktop ? '0 -24px' : 0 } }, feedList(moveNews, { all: true, flat: isDesktop })) : React.createElement(Empty, { compact: true, title: "\uCD5C\uADFC \uC218\uC9D1\uB41C \uC9C0\uBC29\uC774\uC804 \uAE30\uC0AC\uAC00 \uC5C6\uC2B5\uB2C8\uB2E4" })))))));
     })();
     // Global GP
     const gpNames = gpProfiles ? Object.keys(gpProfiles) : [];
@@ -609,81 +574,63 @@ function App() {
         const rows = gpRows.filter((r) => !ql || r.name.toLowerCase().includes(ql));
         const frItems = (fundraising && fundraising.items) || [];
         return (React.createElement("div", { style: { flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', background: KB.bg } },
-            React.createElement(TopBar, { big: true, title: "Global GP", sub: `해외 운용사 ${gpNames.length}곳 · 대체투자 AUM 순 · 프로필 ${gpProfilesAt || '-'} 기준`, border: false }),
+            React.createElement(TopBar, { big: true, title: "Global GP", sub: `해외 운용사 ${gpNames.length}곳 · 대체투자 AUM 순 · ${gpProfilesAt || '-'} 기준` }),
             React.createElement(Tabs, { items: [['list', '운용사', gpNames.length], ['deals', '딜', gpDeals.length], ['korea', '한국 오피스', gpKorea ? gpKorea.firms.length : null]], value: gpTab === 'fr' ? 'list' : gpTab, onChange: setGpTab }),
-            React.createElement("div", { style: { flex: 1, minHeight: 0, overflowY: 'auto' } },
-                React.createElement("div", { style: { maxWidth: isDesktop ? (gpTab === 'korea' ? 1240 : 880) : 'none', margin: '0 auto', padding: gpTab === 'korea' && isDesktop ? '16px 28px 40px' : '16px 20px 30px' } },
-                    gpTab === 'korea' && (gpKorea
-                        ? React.createElement(GpKorea, { data: gpKorea, target: gpkTarget, onTargetDone: () => setGpkTarget(null), gpNames: gpNames, onGp: setGpSel })
-                        : React.createElement(Empty, { compact: true, title: "\uD55C\uAD6D \uC624\uD53C\uC2A4 \uC790\uB8CC\uB97C \uBD88\uB7EC\uC624\uB294 \uC911\uC785\uB2C8\uB2E4" })),
-                    gpTab === 'list' && (React.createElement(React.Fragment, null,
-                        React.createElement(SearchField, { value: gpQuery, onChange: setGpQuery, onClear: () => setGpQuery(''), placeholder: "\uC6B4\uC6A9\uC0AC \uAC80\uC0C9 (\uC608: Blackstone, KKR)" }),
-                        React.createElement("div", { style: { height: 6 } }),
-                        !gpProfiles ? React.createElement(Empty, { compact: true, title: "\uC6B4\uC6A9\uC0AC \uBAA9\uB85D\uC744 \uBD88\uB7EC\uC624\uB294 \uC911\uC785\uB2C8\uB2E4" }) : rows.map((r, i) => (React.createElement(ListRow, { key: r.name, first: i === 0, chevron: true, onClick: () => setGpSel(r.name) },
-                            React.createElement("div", { style: { display: 'flex', alignItems: 'baseline', gap: 8 } },
-                                React.createElement("span", { style: { font: F(700, 13), color: r.aum != null ? KB.gray : KB.faint, width: 22 } }, r.aum != null ? gpRows.indexOf(r) + 1 : '–'),
-                                React.createElement("span", { style: { font: F(600, 15.5), color: KB.ink, flex: 1, minWidth: 0 } }, r.name),
-                                React.createElement("span", { style: { font: F(700, 14), color: KB.ink } }, r.p.aum || '–')),
-                            React.createElement("div", { style: { font: F(500, 12.5), color: KB.mute, marginTop: 4, paddingLeft: 30 } }, [(r.p.strengths || []).slice(0, 3).map((s) => (s.k && ASSET[s.k] ? ASSET[s.k].label : s.label)).filter(Boolean).join('·'), r.arts ? `기사 ${r.arts}` : '', r.deals ? `딜 ${r.deals}` : ''].filter(Boolean).join(' · '))))))),
-                    gpTab === 'deals' && (React.createElement(React.Fragment, null,
-                        dealBar('운용사', '운용사·자산·거래 검색 (예: Blackstone, 매각)'),
-                        React.createElement(DealList, { events: gpDeals, query: dealQuery, onOpen: openDeal, onInst: openInst, showInst: true, grouped: dealView, limit: dealView === 'date' ? 40 : null }))),
-                    gpTab === 'fr' && (frItems.length === 0 ? React.createElement(Empty, { compact: true, title: "\uC218\uC9D1\uB41C \uBAA8\uC9D1\u00B7\uD074\uB85C\uC9D5 \uC18C\uC2DD\uC774 \uC5C6\uC2B5\uB2C8\uB2E4" }) : (React.createElement(React.Fragment, null,
-                        frItems.map((f, i) => (React.createElement("div", { key: f.id + i, onClick: () => openArticle(f.id, f), style: { padding: '14px 0', borderTop: i ? `1px solid ${KB.line2}` : 'none', cursor: 'pointer' } },
-                            React.createElement("div", { style: { display: 'flex', alignItems: 'center', gap: 6 } },
-                                React.createElement(Tag, { tone: /파이널|클로즈/.test(f.stage) ? 'yellow' : 'outline' }, f.stage),
-                                f.gp && React.createElement("span", { style: { font: F(700, 14), color: KB.ink } }, f.gp),
-                                f.size && React.createElement("span", { style: { font: F(700, 14), color: KB.gray } }, f.size),
-                                React.createElement("span", { style: { marginLeft: 'auto', font: F(500, 12), color: KB.mute } }, f.date)),
-                            React.createElement("div", { style: { font: F(500, 14.5, 1.5), color: KB.ink2, marginTop: 6 } }, nm(f.title)),
-                            React.createElement("div", { style: { font: F(500, 12), color: KB.mute, marginTop: 4 } }, f.source)))),
-                        React.createElement("div", { style: { font: F(400, 12, 1.7), color: KB.mute, marginTop: 14 } }, "\uBAA8\uC9D1 \uB2E8\uACC4\u00B7\uADDC\uBAA8\uB294 \uAE30\uC0AC \uD45C\uD604\uC744 \uADF8\uB300\uB85C \uC62E\uAE34 \uAC83\uC774\uBA70 3\uC2DC\uAC04\uB9C8\uB2E4 \uAC31\uC2E0\uB429\uB2C8\uB2E4."))))))));
+            React.createElement(Page, null,
+                gpTab === 'korea' && (gpKorea
+                    ? React.createElement(GpKorea, { data: gpKorea, target: gpkTarget, onTargetDone: () => setGpkTarget(null), gpNames: gpNames, onGp: setGpSel })
+                    : React.createElement(Empty, { compact: true, title: "\uD55C\uAD6D \uC624\uD53C\uC2A4 \uC790\uB8CC\uB97C \uBD88\uB7EC\uC624\uB294 \uC911\uC785\uB2C8\uB2E4" })),
+                gpTab === 'list' && (React.createElement(React.Fragment, null,
+                    React.createElement(SearchField, { value: gpQuery, onChange: setGpQuery, onClear: () => setGpQuery(''), placeholder: "\uC6B4\uC6A9\uC0AC \uAC80\uC0C9 (\uC608: Blackstone, KKR)" }),
+                    !gpProfiles ? React.createElement(Empty, { compact: true, title: "\uC6B4\uC6A9\uC0AC \uBAA9\uB85D\uC744 \uBD88\uB7EC\uC624\uB294 \uC911\uC785\uB2C8\uB2E4" }) : React.createElement(TwoCol, null, rows.map((r, i) => (React.createElement(ListRow, { key: r.name, first: i < (isDesktop ? 2 : 1), onClick: () => setGpSel(r.name) },
+                        React.createElement("div", { style: { display: 'flex', alignItems: 'baseline', gap: 8 } },
+                            React.createElement("span", { style: { font: F(500, 13), color: KB.mute, width: 24 } }, r.aum != null ? gpRows.indexOf(r) + 1 : '–'),
+                            React.createElement("span", { style: { font: F(600, 15.5), color: KB.ink, flex: 1, minWidth: 0 } }, r.name),
+                            React.createElement("span", { style: { font: F(700, 14), color: KB.ink } }, r.p.aum || '–')),
+                        React.createElement("div", { style: { font: F(400, 13), color: KB.mute, marginTop: 3, paddingLeft: 32 } }, [(r.p.strengths || []).slice(0, 3).map((s) => (s.k && ASSET[s.k] ? ASSET[s.k].label : s.label)).filter(Boolean).join('·'), r.arts ? `기사 ${r.arts}` : '', r.deals ? `딜 ${r.deals}` : ''].filter(Boolean).join(' · ')))))))),
+                gpTab === 'deals' && (React.createElement(React.Fragment, null,
+                    dealBar('운용사', '운용사·자산·거래 검색 (예: Blackstone, 매각)'),
+                    React.createElement(DealList, { events: gpDeals, query: dealQuery, onOpen: openDeal, onInst: openInst, showInst: true, grouped: dealView, limit: dealView === 'date' ? 40 : null }))),
+                gpTab === 'fr' && (frItems.length === 0 ? React.createElement(Empty, { compact: true, title: "\uC218\uC9D1\uB41C \uBAA8\uC9D1\u00B7\uD074\uB85C\uC9D5 \uC18C\uC2DD\uC774 \uC5C6\uC2B5\uB2C8\uB2E4" }) : (React.createElement(React.Fragment, null,
+                    frItems.map((f, i) => (React.createElement("div", { key: f.id + i, onClick: () => openArticle(f.id, f), style: { padding: '14px 0', borderTop: i ? `1px solid ${KB.line2}` : 'none', cursor: 'pointer' } },
+                        React.createElement("div", { style: { display: 'flex', alignItems: 'center', gap: 6 } },
+                            React.createElement(Tag, { tone: /파이널|클로즈/.test(f.stage) ? 'yellow' : 'outline' }, f.stage),
+                            f.gp && React.createElement("span", { style: { font: F(700, 14), color: KB.ink } }, f.gp),
+                            f.size && React.createElement("span", { style: { font: F(700, 14), color: KB.ink } }, f.size),
+                            React.createElement("span", { style: { marginLeft: 'auto', font: F(500, 12), color: KB.mute } }, f.date)),
+                        React.createElement("div", { style: { font: F(500, 14.5, 1.5), color: KB.ink2, marginTop: 6 } }, nm(f.title)),
+                        React.createElement("div", { style: { font: F(500, 12), color: KB.mute, marginTop: 4 } }, f.source)))),
+                    React.createElement("div", { style: { font: F(400, 12, 1.7), color: KB.mute, marginTop: 14 } }, "\uBAA8\uC9D1 \uB2E8\uACC4\u00B7\uADDC\uBAA8\uB294 \uAE30\uC0AC \uD45C\uD604\uC744 \uADF8\uB300\uB85C \uC62E\uAE34 \uAC83\uC774\uBA70 3\uC2DC\uAC04\uB9C8\uB2E4 \uAC31\uC2E0\uB429\uB2C8\uB2E4.")))))));
     })();
     // 투자내역(전체)
     const dealsScreen = (React.createElement("div", { style: { flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', background: KB.bg } },
-        React.createElement(TopBar, { big: true, title: "\uD22C\uC790\uB0B4\uC5ED", sub: `국내 LP·해외 GP의 출자·인수·매각 ${invItems.length}건${investments ? ` · ${investments.updatedAt} 갱신` : ''}`, border: false }),
+        React.createElement(TopBar, { big: true, title: "\uD22C\uC790\uB0B4\uC5ED", sub: `국내 LP·해외 GP의 출자·인수·매각 ${invItems.length}건${investments ? ` · ${investments.updatedAt} 갱신` : ''}` }),
         React.createElement(Tabs, { items: [['all', '전체', invItems.length], ['LP', '국내 LP', lpDeals.length], ['GP', '해외 GP', gpDeals.length]], value: dealRole, onChange: setDealRole }),
-        React.createElement("div", { style: { flex: 1, minHeight: 0, overflowY: 'auto' } },
-            React.createElement("div", { style: { maxWidth: isDesktop ? 880 : 'none', margin: '0 auto', padding: '16px 20px 30px' } },
-                dealBar(dealRole === 'GP' ? '운용사' : dealRole === 'LP' ? '기관' : '운용사·기관', '기관·운용사·거래 검색 (예: KKR, 출자, 국민연금)'),
-                React.createElement(DealList, { key: dealRole, query: dealQuery, events: dealRole === 'all' ? invItems : invItems.filter((e) => e.role === dealRole), onOpen: openDeal, onInst: openInst, showInst: true, grouped: dealView, limit: dealView === 'date' ? 50 : null }),
-                React.createElement("div", { style: { font: F(400, 12, 1.7), color: KB.mute, marginTop: 18, paddingTop: 14, borderTop: `1px solid ${KB.line}` } }, "\uAE30\uC0AC \uC81C\uBAA9\uC5D0 \uCD9C\uC790\u00B7\uC778\uC218\u00B7\uB9E4\uAC01\u00B7\uD380\uB4DC \uACB0\uC131 \uAC19\uC740 \uD589\uC704\uAC00 \uBA85\uC2DC\uB41C \uACBD\uC6B0\uC5D0\uB9CC \uAE30\uB85D\uD569\uB2C8\uB2E4. \uAE08\uC561\uC740 \uAE30\uC0AC \uD45C\uAE30 \uADF8\uB300\uB85C\uC774\uBA70, \uAC80\uD1A0\u00B7\uD611\uC0C1 \uB2E8\uACC4\uB294 \u2018\uCD94\uC9C4\u00B7\uAC80\uD1A0\u2019\uB85C \uB530\uB85C \uD45C\uC2DC\uD569\uB2C8\uB2E4. \uAC19\uC740 \uB51C\uC744 \uC5EC\uB7EC \uB9E4\uCCB4\uAC00 \uBCF4\uB3C4\uD558\uBA74 \uD55C \uAC74\uC73C\uB85C \uBB36\uC2B5\uB2C8\uB2E4.")))));
+        React.createElement(Page, null,
+            dealBar(dealRole === 'GP' ? '운용사' : dealRole === 'LP' ? '기관' : '운용사·기관', '기관·운용사·거래 검색 (예: KKR, 출자, 국민연금)'),
+            React.createElement(DealList, { key: dealRole, query: dealQuery, events: dealRole === 'all' ? invItems : invItems.filter((e) => e.role === dealRole), onOpen: openDeal, onInst: openInst, showInst: true, grouped: dealView, limit: dealView === 'date' ? 50 : null }),
+            React.createElement("div", { style: { font: F(400, 12, 1.7), color: KB.mute, marginTop: 18, paddingTop: 14, borderTop: `1px solid ${KB.line}` } }, "\uAE30\uC0AC \uC81C\uBAA9\uC5D0 \uCD9C\uC790\u00B7\uC778\uC218\u00B7\uB9E4\uAC01\u00B7\uD380\uB4DC \uACB0\uC131 \uAC19\uC740 \uD589\uC704\uAC00 \uBA85\uC2DC\uB41C \uACBD\uC6B0\uC5D0\uB9CC \uAE30\uB85D\uD569\uB2C8\uB2E4. \uAE08\uC561\uC740 \uAE30\uC0AC \uD45C\uAE30 \uADF8\uB300\uB85C\uC774\uBA70, \uAC80\uD1A0\u00B7\uD611\uC0C1 \uB2E8\uACC4\uB294 \u2018\uCD94\uC9C4\u00B7\uAC80\uD1A0\u2019\uB85C \uB530\uB85C \uD45C\uC2DC\uD569\uB2C8\uB2E4. \uAC19\uC740 \uB51C\uC744 \uC5EC\uB7EC \uB9E4\uCCB4\uAC00 \uBCF4\uB3C4\uD558\uBA74 \uD55C \uAC74\uC73C\uB85C \uBB36\uC2B5\uB2C8\uB2E4."))));
     // 전체 메뉴
     const groupCount = (g) => items.filter((i) => i.instGroup === g && i.cat !== '인사').length;
     const menuScreen = (React.createElement("div", { style: { flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', background: KB.bg } },
-        React.createElement(TopBar, { big: true, title: "\uC804\uCCB4", border: false }),
-        React.createElement("div", { style: { flex: 1, minHeight: 0, overflowY: 'auto' } },
-            React.createElement("div", { style: { padding: '4px 20px 0' } },
-                React.createElement(SearchField, { placeholder: "\uAE30\uC0AC\u00B7\uAE30\uAD00\u00B7\uC6A9\uC5B4 \uAC80\uC0C9", onFocus: () => setScreen('search') })),
-            React.createElement("div", { style: { display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', padding: '10px 12px 6px' } },
-                React.createElement(Shortcut, { icon: "briefcase", label: "\uD22C\uC790\uB0B4\uC5ED", note: invItems.length, onClick: () => setScreen('deals') }),
-                React.createElement(Shortcut, { icon: "book", label: "\uC6A9\uC5B4\u00B7\uAC1C\uB150", note: GLOSSARY.length, onClick: () => openLearn() }),
-                React.createElement(Shortcut, { icon: "bookmark", label: "\uBD81\uB9C8\uD06C", note: Object.values(bm).filter(Boolean).length, onClick: () => setScreen('bookmarks') }),
-                React.createElement(Shortcut, { icon: "layers", label: "\uD380\uB4DC\uB808\uC774\uC9D5", note: ((fundraising && fundraising.items) || []).length, onClick: () => setScreen('fund') }),
-                React.createElement(Shortcut, { icon: "user", label: "\uC778\uC0AC \uB3D9\uD5A5", onClick: () => applyFilter('인사') }),
-                React.createElement(Shortcut, { icon: "pin", label: "\uC9C0\uBC29\uC774\uC804", note: relocation && relocation.total, onClick: () => openMove() }),
-                React.createElement(Shortcut, { icon: "globe", label: "\uC601\uBB38 \uAE30\uC0AC", onClick: () => applyFilter('EN') }),
-                React.createElement(Shortcut, { icon: "market", label: "\uB370\uC77C\uB9AC \uC2DC\uD669", onClick: () => setScreen('brief') }),
-                React.createElement(Shortcut, { icon: "report", label: "\uC2DC\uC7A5\uD604\uD669", onClick: () => setScreen('weekly') })),
-            React.createElement(Section, { title: "\uAE30\uAD00 \uC720\uD615\uBCC4 \uAE30\uC0AC" },
-                GROUPS.map((g, i) => (React.createElement(ListRow, { key: g, first: i === 0, chevron: true, onClick: () => applyFilter(g), pad: "13px 0" },
-                    React.createElement("div", { style: { display: 'flex', alignItems: 'center' } },
-                        React.createElement("span", { style: { font: F(500, 15), color: KB.ink, flex: 1 } }, g),
-                        React.createElement("span", { style: { font: F(600, 13), color: KB.sub } }, groupCount(g)))))),
-                React.createElement(ListRow, { chevron: true, onClick: () => applyFilter('GP'), pad: "13px 0" },
-                    React.createElement("div", { style: { display: 'flex', alignItems: 'center' } },
-                        React.createElement("span", { style: { font: F(500, 15), color: KB.ink, flex: 1 } }, "Global GP"),
-                        React.createElement("span", { style: { font: F(600, 13), color: KB.sub } }, items.filter((i) => i.instGroup === 'Global GP' && i.cat !== '인사').length))),
-                React.createElement(ListRow, { chevron: true, onClick: () => applyFilter('마켓'), pad: "13px 0" },
-                    React.createElement("div", { style: { display: 'flex', alignItems: 'center' } },
-                        React.createElement("span", { style: { font: F(500, 15), color: KB.ink, flex: 1 } }, "\uC2DC\uC7A5 \uB3D9\uD5A5 (\uAE30\uAD00 \uBBF8\uC9C0\uC815)"),
-                        React.createElement("span", { style: { font: F(600, 13), color: KB.sub } }, items.filter((i) => i.cat === '마켓').length)))),
-            React.createElement(Section, { title: "\uC790\uC0B0\uAD70" },
-                React.createElement("div", { style: { display: 'flex', flexWrap: 'wrap', gap: 6 } }, Object.keys(ASSET).map((k) => React.createElement(Chip, { key: k, onClick: () => applyFilter(k), count: items.filter((i) => i.asset === k).length }, ASSET[k].label)))),
-            React.createElement(Section, { title: "\uC9C0\uC5ED" },
-                React.createElement("div", { style: { display: 'flex', flexWrap: 'wrap', gap: 6 } }, Object.keys(REGION).map((k) => React.createElement(Chip, { key: k, onClick: () => applyFilter(k), count: items.filter((i) => i.region === k).length }, REGION[k])))),
+        React.createElement(Page, { flush: true },
+            React.createElement("div", { style: { padding: '4px 16px 0' } }, [['briefcase', '투자내역', invItems.length, () => setScreen('deals')], ['pin', '지방이전', relocation && relocation.total, () => openMove()],
+                ['book', '용어·개념', GLOSSARY.length, () => openLearn()], ['bookmark', '북마크', Object.values(bm).filter(Boolean).length, () => setScreen('bookmarks')],
+                ['user', '인사 동향', null, () => applyFilter('인사')], ['external', '영문 기사', null, () => applyFilter('EN')]].map(([ic, label, note, fn], i) => (React.createElement("div", { key: label, onClick: fn, className: "k-hit", style: { display: 'flex', alignItems: 'center', gap: 14, height: 52, borderTop: i ? `1px solid ${KB.line}` : 'none' } },
+                React.createElement(Ico, { n: ic, size: 21, color: KB.mute }),
+                React.createElement("span", { style: { font: F(500, 15.5) } }, label),
+                note != null && React.createElement("span", { className: "k-meta", style: { marginLeft: 'auto' } }, note))))),
+            React.createElement(Section, { title: "\uC720\uD615\uBCC4 \uAE30\uC0AC" },
+                React.createElement(Opts, null,
+                    GROUPS.map((g) => React.createElement(Chip, { key: g, onClick: () => applyFilter(g), count: groupCount(g) }, g)),
+                    React.createElement(Chip, { onClick: () => applyFilter('GP'), count: items.filter((i) => i.instGroup === 'Global GP' && i.cat !== '인사').length }, "Global GP"),
+                    React.createElement(Chip, { onClick: () => applyFilter('마켓'), count: items.filter((i) => i.cat === '마켓').length }, "\uC2DC\uC7A5 \uB3D9\uD5A5"))),
+            React.createElement(Section, { title: "\uC790\uC0B0\uAD70\uBCC4 \uAE30\uC0AC" },
+                React.createElement(Opts, null, Object.keys(ASSET).map((k) => React.createElement(Chip, { key: k, onClick: () => applyFilter(k), count: items.filter((i) => i.asset === k).length }, ASSET[k].label)))),
+            React.createElement(Section, { title: "\uC9C0\uC5ED\uBCC4 \uAE30\uC0AC" },
+                React.createElement(Opts, null, Object.keys(REGION).map((k) => React.createElement(Chip, { key: k, onClick: () => applyFilter(k), count: items.filter((i) => i.region === k).length }, REGION[k])))),
             React.createElement(Section, { title: "\uC6B4\uC6A9\uC0AC\uBCC4 \uAE30\uC0AC" },
-                React.createElement("div", { style: { display: 'flex', flexWrap: 'wrap', gap: 6 } }, gpRows.filter((r) => r.arts > 0).slice().sort((a, b) => b.arts - a.arts).slice(0, 24).map((r) => React.createElement(Chip, { key: r.name, onClick: () => applyFilter(r.name), count: r.arts }, r.name)))),
+                React.createElement(Opts, null, gpRows.filter((r) => r.arts > 0).slice().sort((a, b) => b.arts - a.arts).slice(0, 24).map((r) => React.createElement(Chip, { key: r.name, onClick: () => applyFilter(r.name), count: r.arts }, r.name)))),
             React.createElement(Section, { title: "\uB370\uC774\uD130 \uC548\uB0B4" }, [
                 ['기사', `국문·영문 뉴스 검색 결과를 3시간마다 수집합니다. 현재 ${items.length.toLocaleString('ko-KR')}건${latestAt ? `, 최근 ${latestAt}` : ''}.`],
                 ['기사 전문', '수집할 때 원문에서 본문을 추출해 두고, 광고·관련기사·기자 정보 등은 제외합니다. 유료·차단 매체는 앞부분만 제공됩니다.'],
@@ -708,51 +655,61 @@ function App() {
         const gpk = q && gpKorea ? Gpk.find(gpKorea, query).flatMap((x) => x.p.map((p) => ({ f: x.f, p }))) : [];
         const recent = items.filter((i) => read[i.id]).slice(0, 5);
         return (React.createElement("div", { style: { flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', background: KB.bg } },
-            React.createElement("div", { style: { flexShrink: 0, borderBottom: `1px solid ${KB.line}` } },
+            !isDesktop && (React.createElement("div", { style: { flexShrink: 0, padding: '0 16px 4px 6px' } },
                 React.createElement("div", { style: { height: 'env(safe-area-inset-top)' } }),
-                React.createElement("div", { style: { display: 'flex', alignItems: 'center', gap: 4, padding: '8px 16px 10px 6px' } },
-                    !isDesktop && React.createElement(IconBtn, { n: "back", label: "\uB4A4\uB85C", onClick: () => setScreen('home') }),
-                    React.createElement("div", { style: { flex: 1, marginLeft: isDesktop ? 14 : 0 } },
-                        React.createElement(SearchField, { value: query, onChange: setQuery, onClear: () => setQuery(''), autoFocus: !isDesktop, placeholder: "\uAE30\uC0AC\u00B7\uAE30\uAD00\u00B7\uC6A9\uC5B4 \uAC80\uC0C9 (\uC608: \uAD6D\uBBFC\uC5F0\uAE08, \uBE14\uB799\uC2A4\uD1A4, IRR)" })))),
-            React.createElement("div", { style: { flex: 1, minHeight: 0, overflowY: 'auto' } }, !q ? (React.createElement("div", { style: { padding: '18px 20px' } },
-                React.createElement("div", { style: { font: F(700, 14), color: KB.ink, marginBottom: 10 } }, "\uCD94\uCC9C \uAC80\uC0C9\uC5B4"),
-                React.createElement("div", { style: { display: 'flex', flexWrap: 'wrap', gap: 6 } }, ['국민연금', '교직원공제회', 'Blackstone', 'KKR', '사모대출', '세컨더리', '데이터센터', '항공기'].map((t) => React.createElement(Chip, { key: t, onClick: () => setQuery(t) }, t))),
+                React.createElement("div", { style: { display: 'flex', alignItems: 'center', gap: 4, paddingTop: 6 } },
+                    React.createElement(IconBtn, { n: "back", label: "\uB4A4\uB85C", onClick: () => setScreen('home') }),
+                    React.createElement("div", { style: { flex: 1 } },
+                        React.createElement(SearchField, { value: query, onChange: setQuery, onClear: () => setQuery(''), autoFocus: true, placeholder: "\uAE30\uC0AC\u00B7\uAE30\uAD00\u00B7\uC778\uBB3C\u00B7\uC6A9\uC5B4 \uAC80\uC0C9" }))))),
+            React.createElement("div", { style: { flex: 1, minHeight: 0, overflowY: 'auto' } }, !q ? (React.createElement("div", { style: { padding: `18px ${pad}px` } },
+                React.createElement("div", { className: "k-sh", style: { marginBottom: 8 } },
+                    React.createElement("h3", null, "\uCD94\uCC9C \uAC80\uC0C9\uC5B4")),
+                React.createElement(Opts, null, ['국민연금', '교직원공제회', 'Blackstone', 'KKR', '사모대출', '세컨더리', '데이터센터', '항공기'].map((t) => React.createElement(Chip, { key: t, onClick: () => setQuery(t) }, t))),
                 recent.length > 0 && (React.createElement(React.Fragment, null,
-                    React.createElement("div", { style: { font: F(700, 14), color: KB.ink, margin: '26px 0 2px' } }, "\uCD5C\uADFC \uBCF8 \uAE30\uC0AC"),
+                    React.createElement("div", { className: "k-sh", style: { marginTop: 28 } },
+                        React.createElement("h3", null, "\uCD5C\uADFC \uBCF8 \uAE30\uC0AC")),
                     recent.map((a, i) => React.createElement(MiniArticle, { key: a.id, a: a, first: i === 0, onOpen: openArticle })))))) : (React.createElement(React.Fragment, null,
-                insts.length > 0 && (React.createElement("div", { style: { padding: '14px 20px 4px' } },
-                    React.createElement("div", { style: { font: F(700, 13.5), color: KB.sub, marginBottom: 2 } }, "\uAE30\uAD00"),
-                    insts.map((x, i) => (React.createElement(ListRow, { key: x.inst, first: i === 0, chevron: true, onClick: () => openInst(x), pad: "12px 0" },
+                insts.length > 0 && (React.createElement("div", { style: { padding: `14px ${pad}px 4px` } },
+                    React.createElement("div", { className: "k-sh" },
+                        React.createElement("h3", null, "\uAE30\uAD00"),
+                        React.createElement("small", null,
+                            insts.length,
+                            "\uACF3")),
+                    insts.map((x, i) => (React.createElement(ListRow, { key: x.inst, first: i === 0, onClick: () => openInst(x), pad: "12px 0" },
                         React.createElement("span", { style: { font: F(600, 15), color: KB.ink } }, x.inst),
                         React.createElement("span", { style: { font: F(500, 12.5), color: KB.mute, marginLeft: 8 } }, x.sub)))))),
-                gpk.length > 0 && (React.createElement("div", { style: { padding: '14px 20px 4px' } },
-                    React.createElement("div", { style: { display: 'flex', alignItems: 'baseline', marginBottom: 2 } },
-                        React.createElement("span", { style: { font: F(700, 13.5), color: KB.sub } },
-                            "GP \uD55C\uAD6D \uC624\uD53C\uC2A4 ",
+                gpk.length > 0 && (React.createElement("div", { style: { padding: `14px ${pad}px 4px` } },
+                    React.createElement("div", { className: "k-sh" },
+                        React.createElement("h3", null, "GP \uD55C\uAD6D \uC624\uD53C\uC2A4"),
+                        React.createElement("small", null,
                             gpk.length,
                             "\uBA85"),
-                        React.createElement("span", { style: { marginLeft: 'auto' } },
+                        React.createElement("span", { className: "r" },
                             React.createElement(More, { onClick: () => openGpKorea({ q: query.trim() }) }, "\uC704\uACC4\uB3C4\uC5D0\uC11C \uBCF4\uAE30"))),
-                    gpk.slice(0, 5).map(({ f, p }, i) => (React.createElement(ListRow, { key: f.n + p.n, first: i === 0, chevron: true, onClick: () => openGpKorea({ firm: f.n }), pad: "12px 0" },
+                    gpk.slice(0, 5).map(({ f, p }, i) => (React.createElement(ListRow, { key: f.n + p.n, first: i === 0, onClick: () => openGpKorea({ firm: f.n }), pad: "12px 0" },
                         React.createElement("span", { style: { font: F(600, 15), color: KB.ink } }, p.n),
                         React.createElement("span", { style: { font: F(500, 12.5), color: KB.mute, marginLeft: 8 } }, [f.n, p.u, p.gone ? `전 ${p.t} · ${p.k}` : p.t].filter(Boolean).join(' · '))))))),
-                (relo.length > 0 || (relocation && /지방\s*이전|이전\s*기관|공공기관/.test(query))) && (React.createElement("div", { style: { padding: '14px 20px 4px' } },
-                    React.createElement("div", { style: { display: 'flex', alignItems: 'baseline', marginBottom: 2 } },
-                        React.createElement("span", { style: { font: F(700, 13.5), color: KB.sub } },
-                            "\uC9C0\uBC29\uC774\uC804",
-                            relo.length ? ` ${relo.length}곳` : ''),
-                        React.createElement("span", { style: { marginLeft: 'auto' } },
+                (relo.length > 0 || (relocation && /지방\s*이전|이전\s*기관|공공기관/.test(query))) && (React.createElement("div", { style: { padding: `14px ${pad}px 4px` } },
+                    React.createElement("div", { className: "k-sh" },
+                        React.createElement("h3", null, "\uC9C0\uBC29\uC774\uC804"),
+                        relo.length > 0 && React.createElement("small", null,
+                            relo.length,
+                            "\uACF3"),
+                        React.createElement("span", { className: "r" },
                             React.createElement(More, { onClick: () => openMove(relo.length ? { q: query.trim() } : null) }, "\uC9C0\uB3C4\uC5D0\uC11C \uBCF4\uAE30"))),
-                    relo.slice(0, 5).map((x, i) => (React.createElement(ListRow, { key: x.id, first: i === 0, chevron: true, onClick: () => openMove({ name: x.n }), pad: "12px 0" },
+                    relo.slice(0, 5).map((x, i) => (React.createElement(ListRow, { key: x.id, first: i === 0, onClick: () => openMove({ name: x.n }), pad: "12px 0" },
                         React.createElement("span", { style: { font: F(600, 15), color: KB.ink } }, x.n),
                         React.createElement("span", { style: { font: F(500, 12.5), color: KB.mute, marginLeft: 8 } }, reloTo(x))))))),
-                terms.length > 0 && (React.createElement("div", { style: { padding: '14px 20px 6px' } },
-                    React.createElement("div", { style: { font: F(700, 13.5), color: KB.sub, marginBottom: 8 } }, "\uC6A9\uC5B4"),
-                    React.createElement("div", { style: { display: 'flex', flexWrap: 'wrap', gap: 6 } }, terms.map((g) => React.createElement(Chip, { key: g.id, onClick: () => openTerm(g.id) }, g.term))))),
-                React.createElement("div", { style: { padding: '16px 20px 8px', font: F(700, 13.5), color: KB.sub } },
-                    "\uAE30\uC0AC ",
-                    arts.length,
-                    "\uAC74"),
+                terms.length > 0 && (React.createElement("div", { style: { padding: `14px ${pad}px 6px` } },
+                    React.createElement("div", { className: "k-sh", style: { marginBottom: 6 } },
+                        React.createElement("h3", null, "\uC6A9\uC5B4")),
+                    React.createElement(Opts, null, terms.map((g) => React.createElement(Chip, { key: g.id, onClick: () => openTerm(g.id) }, g.term))))),
+                React.createElement("div", { style: { padding: `14px ${pad}px 0` } },
+                    React.createElement("div", { className: "k-sh", style: { margin: 0 } },
+                        React.createElement("h3", null, "\uAE30\uC0AC"),
+                        React.createElement("small", null,
+                            arts.length,
+                            "\uAC74"))),
                 arts.length ? feedList(arts, { flat: true, all: arts.length <= 200 }) : React.createElement(Empty, { compact: true, title: "\uAC80\uC0C9 \uACB0\uACFC\uAC00 \uC5C6\uC2B5\uB2C8\uB2E4" }))))));
     })();
     const bmAll = items.filter((i) => bm[i.id]);
@@ -760,11 +717,11 @@ function App() {
     const bookmarksScreen = (React.createElement("div", { style: { flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', background: KB.bg } },
         React.createElement(TopBar, { big: true, title: "\uBD81\uB9C8\uD06C", sub: `저장한 기사 ${bmAll.length}건` }),
         React.createElement("div", { style: { flex: 1, minHeight: 0, overflowY: 'auto' } },
-            bmAll.length > 0 && React.createElement("div", { style: { padding: '12px 20px 4px' } },
+            bmAll.length > 0 && React.createElement("div", { style: { padding: `4px ${pad}px 4px` } },
                 React.createElement(SearchField, { value: bmQuery, onChange: setBmQuery, onClear: () => setBmQuery(''), placeholder: "\uC800\uC7A5\uD55C \uAE30\uC0AC\uC5D0\uC11C \uAC80\uC0C9" })),
             bmItems.length ? feedList(bmItems, { flat: true, all: true, noGroup: true })
                 : bmAll.length ? React.createElement(Empty, { compact: true, title: "\uAC80\uC0C9 \uACB0\uACFC\uAC00 \uC5C6\uC2B5\uB2C8\uB2E4" })
-                    : React.createElement(Empty, { icon: "bookmark", title: "\uC800\uC7A5\uD55C \uAE30\uC0AC\uAC00 \uC5C6\uC2B5\uB2C8\uB2E4", desc: "\uAE30\uC0AC \uBAA9\uB85D\uC758 \uBD81\uB9C8\uD06C \uC544\uC774\uCF58\uC744 \uB20C\uB7EC \uB098\uC911\uC5D0 \uBCFC \uAE30\uC0AC\uB97C \uC800\uC7A5\uD558\uC138\uC694." }))));
+                    : React.createElement(Empty, { title: "\uC800\uC7A5\uD55C \uAE30\uC0AC\uAC00 \uC5C6\uC2B5\uB2C8\uB2E4", desc: "\uAE30\uC0AC \uBAA9\uB85D\uC758 \uBD81\uB9C8\uD06C \uC544\uC774\uCF58\uC744 \uB20C\uB7EC \uB098\uC911\uC5D0 \uBCFC \uAE30\uC0AC\uB97C \uC800\uC7A5\uD558\uC138\uC694." }))));
     const detail = (full) => sel && (React.createElement(ArticleDetail, { sel: sel, bookmarked: !!bm[sel.id], onToggleBm: () => toggleBm(sel.id), onShare: () => onShare(sel), onBack: () => setScreen(prevScreen), showBack: full, deals: dealsByArticle[sel.id] || [], onOpenDeal: openDeal, onOpenInst: (x) => openInst({ inst: x.inst, role: x.role, instType: x.instType }), onOpenTerm: openTerm, onDead: onDead }));
     const screens = {
         home: homeScreen, brief: briefScreen, korlp: lpScreen, gp: gpScreen, menu: menuScreen,
@@ -776,23 +733,22 @@ function App() {
     };
     const navActive = screen === 'detail' ? prevScreen : screen;
     const bottomActive = ['home', 'brief', 'weekly', 'fund', 'korlp', 'gp'].includes(navActive) ? navActive : 'menu';
-    const sideActive = navActive === 'menu' ? 'home' : navActive;
     const master = isDesktop && LIST_SCREENS.includes(screen);
+    const inside = screen === 'detail' || screen === 'search' || (screen === 'korlp' && lpSel) || (screen === 'gp' && gpSel); // '뒤로'가 있는 안쪽 화면
+    const bar = (React.createElement(AppBar, { desktop: isDesktop, query: query, onQuery: (v) => { setQuery(v); if (screen !== 'search')
+            setScreen('search'); }, onSearch: () => setScreen('search'), onRefresh: () => syncAll(true), updated: latestAt }));
     return (React.createElement(UICtx.Provider, { value: { desktop: isDesktop } },
-        React.createElement("div", { className: "app-frame", style: { color: KB.ink, background: KB.bg, ...(isDesktop ? { flexDirection: 'row' } : {}) } },
-            isDesktop && React.createElement(Sidebar, { active: sideActive, onGo: go, badge: newCount, onRefresh: () => syncAll(true), updated: latestAt }),
-            React.createElement("div", { style: { flex: 1, minWidth: 0, minHeight: 0, display: 'flex', flexDirection: isDesktop ? 'row' : 'column' } },
-                screen === 'detail'
-                    ? detail(true)
-                    : master
-                        ? (React.createElement(React.Fragment, null,
-                            React.createElement("div", { style: { width: 440, flexShrink: 0, minWidth: 0, minHeight: 0, display: 'flex', flexDirection: 'column', borderRight: `1px solid ${KB.line}` } }, screens[screen]),
-                            React.createElement("div", { style: { flex: 1, minWidth: 0, minHeight: 0, display: 'flex', flexDirection: 'column' } }, detail(false) || React.createElement(ArticleDetail, { sel: null }))))
-                        : React.createElement("div", { style: { flex: 1, minWidth: 0, minHeight: 0, display: 'flex', flexDirection: 'column' } }, screens[screen] || homeScreen),
+        React.createElement("div", { className: "app-frame", style: isDesktop ? { flexDirection: 'row' } : {} },
+            isDesktop && React.createElement(Sidebar, { active: navActive, onGo: go, badge: newCount, onRefresh: () => syncAll(true) }),
+            React.createElement("div", { style: { flex: 1, minWidth: 0, minHeight: 0, display: 'flex', flexDirection: 'column' } },
+                (isDesktop || !inside) && bar,
+                React.createElement("div", { style: { flex: 1, minWidth: 0, minHeight: 0, display: 'flex' } },
+                    master && React.createElement("div", { style: { width: 460, flexShrink: 0, minHeight: 0, display: 'flex', flexDirection: 'column', borderRight: `1px solid ${KB.line}` } }, screens[screen]),
+                    React.createElement("div", { style: { flex: 1, minWidth: 0, minHeight: 0, display: 'flex', flexDirection: 'column' } }, screen === 'detail' ? detail(true) : master ? (detail(false) || React.createElement(ArticleDetail, { sel: null })) : (screens[screen] || homeScreen))),
                 !isDesktop && screen !== 'detail' && React.createElement(BottomNav, { active: bottomActive, onGo: go, badge: newCount })),
             trendSel && React.createElement(TrendModal, { series: histSeries && histSeries[trendSel.symbol], name: trendSel.name, unit: trendSel.unit, onClose: () => setTrendSel(null) }),
             React.createElement(TermSheet, { id: termSel, onClose: () => setTermSel(null), onOpenTerm: openTerm, onLearn: () => openLearn(termSel) }),
             React.createElement(ShareSheet, { open: !!shareItem, item: shareItem, onClose: () => setShareItem(null), onCopied: () => { setShareItem(null); flash('기사 링크를 복사했습니다'); } }),
-            toast && (React.createElement("div", { style: { position: 'absolute', left: '50%', transform: 'translateX(-50%)', bottom: isDesktop ? 32 : 82, background: KB.ink, color: '#fff', font: F(600, 13.5), padding: '12px 18px', borderRadius: 2, zIndex: 60, boxShadow: '0 8px 24px rgba(0,0,0,.2)', whiteSpace: 'nowrap' } }, toast)))));
+            toast && (React.createElement("div", { style: { position: 'absolute', left: '50%', transform: 'translateX(-50%)', bottom: isDesktop ? 32 : 82, background: KB.ink, color: KB.bg, font: F(500, 13.5), padding: '10px 16px', zIndex: 60, whiteSpace: 'nowrap' } }, toast)))));
 }
 ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(App, null));

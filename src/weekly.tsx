@@ -11,11 +11,7 @@
 const WK_ASSETS = [['PE', 'Private Equity'], ['PC', 'Private Credit'], ['RE', 'Real Estate'], ['IN', 'Infrastructure'], ['AV', 'Aviation']];
 const wkDate = (s) => { const m = String(s || '').match(/^(\d{4})-(\d{2})-(\d{2})$/); return m ? `${m[1]}.${m[2]}.${m[3]}` : String(s || ''); };
 const wkShort = (s) => { const m = String(s || '').match(/^\d{4}-(\d{2})-(\d{2})$/); return m ? `${+m[1]}/${+m[2]}` : String(s || ''); };
-const viaLabel = (v) => {
-  const m = String(v || '').match(/claude-(opus|sonnet|haiku|fable)-(\d+)-?(\d+)?/);
-  if (m) return `분석 Claude ${m[1][0].toUpperCase()}${m[1].slice(1)} ${m[2]}${m[3] ? '.' + m[3] : ''}`;
-  return /^claude/.test(v || '') ? '분석 Claude' : /^gemini/.test(v || '') ? '분석 Gemini' : '자동 집계(요약 모델 미사용)';
-};
+const viaLabel = (v) => (/claude/.test(v || '') ? 'Claude 분석' : /^gemini/.test(v || '') ? 'Gemini 분석' : '자동 집계');
 
 // 전주 대비 증감 표시
 function WkDelta({ cur, prev }) {
@@ -30,15 +26,12 @@ function WkRefs({ ids, refs, onOpen }) {
   const list = (ids || []).filter((id) => refs && refs[id]);
   if (!list.length) return null;
   return (
-    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 8 }}>
+    <div className="k-tags" style={{ gap: '0 14px', marginTop: 3 }}>
       {list.map((id, i) => {
         const r = refs[id];
         return (
           <span key={id + i} onClick={() => onOpen(id, { url: r.u })} title={nm(r.t)}
-            style={{ display: 'inline-flex', alignItems: 'center', gap: 4, maxWidth: '100%', padding: '4px 9px', borderRadius: 2, border: `1px solid ${KB.line}`, background: KB.card, cursor: 'pointer', font: F(500, 12), color: KB.ink2 }}>
-            <Ico n="external" size={12} color={KB.gray} />
-            <span style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', maxWidth: 260 }}>{r.s || '기사'} · {nm(r.t)}</span>
-          </span>
+            className="k-src" style={{ margin: 0, maxWidth: 'min(100%, 340px)' }}>{r.s || '기사'} — {nm(r.t)}</span>
         );
       })}
     </div>
@@ -61,40 +54,38 @@ function WkAsset({ A, rep, onOpen, q }) {
   const trends = (A.trends || []).filter((t) => hit(`${t.trend} ${t.why}`));
   const themes = A.themes || [];
   const typeChips = Object.entries(S.dealTypes || {}).sort((a, b) => b[1] - a[1]);
-  const grid = desktop ? { display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 8 } : { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 };
+  const grid = desktop ? { display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '0 32px' } : { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0 16px' };
   const P = ({ children }) => <div style={{ font: F(400, 14.5, 1.8), color: KB.ink2, wordBreak: 'keep-all' }}>{children}</div>;
   return (
     <>
-      <Section first no={1} title={`${A.label} 요약`} sub={`${wkDate(rep.from)} ~ ${wkDate(rep.to)}`}>
-        {A.summary ? <FocusNote style={{ font: F(500, 15, 1.75) }}>{nm(A.summary)}</FocusNote> : <Empty compact title="이번 주 요약이 없습니다" />}
+      <Section first title={`${A.label} 요약`}>
+        {A.summary ? <FocusNote style={{ font: F(600, 16, 1.7), padding: '6px 0 0' }}>{nm(A.summary)}</FocusNote> : <Empty compact title="이번 주 요약이 없습니다" />}
       </Section>
 
-      <Section no={2} title="시장 현황" sub="이번 주 수집 기준">
+      <Section title="시장 현황" sub="이번 주 수집 기준">
         <div style={grid}>
           <Metric label="관련 보도" value={`${S.articles || 0}건`} note={<WkDelta cur={S.articles || 0} prev={S.prevArticles} />} />
           <Metric label="딜(투자·인수·매각 등)" value={`${S.deals || 0}건`} />
-          <Metric accent label="파이널 클로즈" value={`${S.finals || 0}건`} />
+          <Metric label="파이널 클로즈" value={`${S.finals || 0}건`} />
           <Metric label="모집 개시·1차 클로즈" value={`${(S.launches || 0) + (S.otherCloses || 0)}건`} />
         </div>
         {typeChips.length > 0 && (
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 10 }}>
-            {typeChips.map(([t, n]) => <Tag key={t} tone="outline">{t} {n}</Tag>)}
-          </div>
+          <Dots style={{ marginTop: 10 }} items={typeChips.map(([t, n]) => `${t} ${n}`)} />
         )}
         {A.status && <div style={{ marginTop: 14 }}><P>{nm(A.status)}</P></div>}
         {(A.finals || []).length + (A.launches || []).length + (A.closes || []).length > 0 && (
           <>
             <SubHead>펀드레이징</SubHead>
             <table style={GRID.table}>
-              <colgroup><col style={{ width: desktop ? 110 : 76 }} /><col /><col style={{ width: desktop ? 120 : 78 }} /></colgroup>
-              <thead><tr>{['단계', '펀드', '규모'].map((h) => <th key={h} style={GRID.th}>{h}</th>)}</tr></thead>
+              <colgroup><col style={{ width: desktop ? 110 : 106 }} /><col /><col style={{ width: desktop ? 120 : 72 }} /></colgroup>
+              <thead><tr>{['단계', '펀드', '규모'].map((h, i) => <th key={h} style={i === 2 ? { ...GRID.th, textAlign: 'right', paddingRight: 0 } : GRID.th}>{h}</th>)}</tr></thead>
               <tbody>
                 {[...(A.finals || []).map((x) => ({ ...x, stage: '파이널 클로즈', fin: true })), ...(A.launches || []).map((x) => ({ ...x, stage: '모집 개시' })), ...(A.closes || [])].map((x, i) => (
-                  <tr key={x.id + i} onClick={() => onOpen(x.id, rep.refs && rep.refs[x.id] ? { url: rep.refs[x.id].u } : null)} style={{ cursor: 'pointer', background: x.fin ? KB.yellowTint : undefined }}>
-                    <td style={{ ...GRID.tag, font: F(700, 12.5), color: x.fin ? KB.yellowText : KB.blue, background: x.fin ? KB.yellowTint : KB.cell }}>{x.stage}</td>
+                  <tr key={x.id + i} onClick={() => onOpen(x.id, rep.refs && rep.refs[x.id] ? { url: rep.refs[x.id].u } : null)} style={{ cursor: 'pointer' }} className="k-hit">
+                    <td style={GRID.td}><Tag tone={x.fin ? 'dark' : 'outline'} style={{ whiteSpace: 'normal' }}>{x.stage}</Tag></td>
                     {/* 펀드 = '[운용사] 펀드명'(사용자 요청 2026-12-21, scripts/fund-label.mjs 의 label — 예전 보고서는 짧은 판) */}
                     <td style={{ ...GRID.td, font: F(600, 13.5, 1.45), color: KB.ink }}>{x.label || (x.fund && x.fund !== x.gp ? `[${x.gp}] ${x.fund}` : x.gp)}</td>
-                    <td style={{ ...GRID.td, textAlign: 'center', font: F(700, 13), color: KB.ink, whiteSpace: 'nowrap' }}>{x.size || '미상'}</td>
+                    <td style={{ ...GRID.td, textAlign: 'right', paddingRight: 0, font: F(700, 13.5, 1.45), color: KB.ink, whiteSpace: 'nowrap' }}>{x.size || '미상'}</td>
                   </tr>
                 ))}
               </tbody>
@@ -103,11 +94,11 @@ function WkAsset({ A, rep, onOpen, q }) {
         )}
       </Section>
 
-      <Section no={3} title="한국 투자자" sub="선호 자산·전략과 현황">
+      <Section title="한국 투자자" sub="선호 자산·전략과 현황">
         {A.korea ? <P>{nm(A.korea)}</P> : <div style={{ font: F(400, 13.5), color: KB.mute }}>이번 주 국내 투자자 관련 보도 없음</div>}
         {(A.strategies || []).length > 0 && (
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 12 }}>
-            <span style={{ font: F(600, 12.5), color: KB.sub, marginRight: 2, alignSelf: 'center' }}>주목 전략</span>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '2px 16px', marginTop: 12 }}>
+            <span className="k-meta">주목 전략</span>
             {A.strategies.map((s) => <Tag key={s} tone="yellow">{s}</Tag>)}
           </div>
         )}
@@ -115,12 +106,11 @@ function WkAsset({ A, rep, onOpen, q }) {
           <div style={{ marginTop: 14 }}>
             <SubHead style={{ marginTop: 0 }}>국내 기관 딜</SubHead>
             {A.krDeals.map((x, i) => (
-              <div key={x.id + x.inst + i} onClick={() => onOpen(x.id, rep.refs && rep.refs[x.id] ? { url: rep.refs[x.id].u } : null)} style={{ padding: '9px 0', borderTop: i ? `1px solid ${KB.line2}` : 'none', cursor: 'pointer' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
-                  <span style={{ font: F(700, 14), color: KB.ink }}>{x.inst}</span>
-                  <Tag tone="outline">{x.kind}</Tag>
-                  <Tag>{x.overseas ? '해외' : '국내'}</Tag>
-                  {x.amount && <span style={{ font: F(700, 13.5), color: KB.gray }}>{x.amount}</span>}
+              <div key={x.id + x.inst + i} onClick={() => onOpen(x.id, rep.refs && rep.refs[x.id] ? { url: rep.refs[x.id].u } : null)} style={{ padding: '9px 0', borderTop: i ? `1px solid ${KB.line}` : 'none', cursor: 'pointer' }}>
+                <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, flexWrap: 'wrap' }}>
+                  <span style={{ font: F(700, 14.5), color: KB.ink }}>{x.inst}</span>
+                  <Tag>{x.kind} · {x.overseas ? '해외' : '국내'}</Tag>
+                  {x.amount && <span style={{ font: F(700, 13.5), color: KB.ink }}>{x.amount}</span>}
                 </div>
                 <div style={{ font: F(500, 13, 1.5), color: KB.sub, marginTop: 3 }}>{nm(x.t)}</div>
               </div>
@@ -129,7 +119,7 @@ function WkAsset({ A, rep, onOpen, q }) {
         )}
       </Section>
 
-      <Section no={4} title="운용사별 이슈" sub={`${gpIssues.length}곳`}>
+      <Section title="운용사별 이슈" sub={`${gpIssues.length}곳`}>
         {gpIssues.length ? (
           <table style={GRID.table}>
             <colgroup><col style={{ width: desktop ? 150 : 84 }} /><col /></colgroup>
@@ -149,23 +139,23 @@ function WkAsset({ A, rep, onOpen, q }) {
         ) : <Empty compact title={q ? '검색 결과가 없습니다' : '이번 주 정리된 운용사 이슈가 없습니다'} />}
       </Section>
 
-      <Section no={5} title="트렌드와 그 이유" sub={`${trends.length}건`}>
+      <Section title="트렌드와 그 이유" sub={`${trends.length}건`}>
         {trends.length ? trends.map((t, i) => (
-          <div key={i} style={{ padding: '12px 0', borderTop: i ? `1px solid ${KB.line2}` : 'none' }}>
-            <SubHead style={{ margin: '0 0 4px', wordBreak: 'keep-all' }}>{`5-${i + 1}. `}{nm(t.trend)}</SubHead>
-            {t.why && <Bullets items={[<><span style={{ font: F(700, 13.5), color: KB.ink }}>이유: </span>{nm(t.why)}</>]} />}
+          <div key={i} style={{ padding: '12px 0', borderTop: i ? `1px solid ${KB.line}` : 'none' }}>
+            <SubHead style={{ margin: '0 0 4px', wordBreak: 'keep-all' }}>{nm(t.trend)}</SubHead>
+            {t.why && <div style={{ font: F(400, 14.5, 1.7), color: KB.ink }}>{nm(t.why)}</div>}
             <WkRefs ids={t.refs} refs={rep.refs} onOpen={onOpen} />
           </div>
         )) : <Empty compact title={q ? '검색 결과가 없습니다' : '이번 주 정리된 트렌드가 없습니다'} />}
       </Section>
 
       {themes.length > 0 && (
-        <Section no={6} title="테마별 보도 추이" sub="이번 주 · 직전 주 · 국내 보도">
+        <Section title="테마별 보도 추이" sub="이번 주 · 직전 주 · 국내 보도">
           <div>
             <table style={GRID.table}>
               <colgroup><col /><col style={{ width: desktop ? 80 : 52 }} /><col style={{ width: desktop ? 80 : 52 }} /><col style={{ width: desktop ? 90 : 58 }} /><col style={{ width: desktop ? 70 : 44 }} /></colgroup>
               <thead><tr>
-                {['테마', '이번 주', '직전 주', '변화', '국내'].map((h) => <th key={h} style={{ ...GRID.th, padding: '6px 4px' }}>{h}</th>)}
+                {['테마', '이번 주', '직전 주', '변화', '국내'].map((h, i) => <th key={h} style={{ ...GRID.th, ...(i ? { textAlign: 'right', paddingRight: i === 4 ? 0 : 8 } : {}) }}>{h}</th>)}
               </tr></thead>
               <tbody>
                 {themes.filter((t) => hit(t.name)).map((t, i) => {
@@ -176,10 +166,10 @@ function WkAsset({ A, rep, onOpen, q }) {
                         <div style={{ font: F(700, 13.5), color: KB.ink }}>{t.name}</div>
                         <div style={{ height: 4, background: KB.line2, marginTop: 5 }}><div style={{ width: `${(t.n / max) * 100}%`, height: 4, background: KB.yellow }}></div></div>
                       </td>
-                      <td style={{ ...GRID.td, textAlign: 'center', font: F(700, 13.5), color: KB.ink, padding: '7px 4px' }}>{t.n}</td>
-                      <td style={{ ...GRID.td, textAlign: 'center', font: F(500, 13), color: KB.sub, padding: '7px 4px' }}>{t.prev == null ? '–' : t.prev}</td>
-                      <td style={{ ...GRID.td, textAlign: 'center', padding: '7px 4px' }}><WkDelta cur={t.n} prev={t.prev} /></td>
-                      <td style={{ ...GRID.td, textAlign: 'center', font: F(500, 13), color: KB.sub, padding: '7px 4px' }}>{t.kr}</td>
+                      <td style={{ ...GRID.td, textAlign: 'right', font: F(700, 13.5, 1.55), color: KB.ink, paddingRight: 8 }}>{t.n}</td>
+                      <td style={{ ...GRID.td, textAlign: 'right', color: KB.sub, paddingRight: 8 }}>{t.prev == null ? '–' : t.prev}</td>
+                      <td style={{ ...GRID.td, textAlign: 'right', paddingRight: 8 }}><WkDelta cur={t.n} prev={t.prev} /></td>
+                      <td style={{ ...GRID.td, textAlign: 'right', color: KB.sub, paddingRight: 0 }}>{t.kr}</td>
                     </tr>
                   );
                 })}
@@ -202,52 +192,50 @@ function WkOverview({ rep, onAsset, onOpen, q }) {
   const rows = WK_ASSETS.map(([k, label]) => ({ k, label, A: (rep.assets || {})[k] || {} })).filter(({ label, A }) => hit(`${label} ${A.summary || ''} ${A.korea || ''} ${(A.gpIssues || []).map((g) => g.gp + ' ' + g.issue).join(' ')}`));
   return (
     <>
-      <Section first no={1} title="이번 주 한 줄" sub={`${wkDate(rep.from)} ~ ${wkDate(rep.to)}`}>
-        <FocusNote style={{ font: F(700, 16, 1.65) }}>{nm(rep.headline || '')}</FocusNote>
+      <Section first title="이번 주 한 줄">
+        <FocusNote style={{ font: F(700, 19, 1.5), padding: '6px 0 0' }}>{nm(rep.headline || '')}</FocusNote>
         <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap', marginTop: 10, font: F(500, 12.5), color: KB.sub }}>
           <span>보도 {rep.totals ? rep.totals.articles : 0}건 <WkDelta cur={rep.totals ? rep.totals.articles : 0} prev={rep.totals ? rep.totals.prevArticles : null} /></span>
           <span>딜 {rep.totals ? rep.totals.deals : 0}건</span>
         </div>
       </Section>
 
-      <Section no={2} title="한국 투자자 동향" sub="선호 자산군·전략">
+      <Section title="한국 투자자 동향" sub="선호 자산군·전략">
         {rep.korea && <div style={{ font: F(400, 14.5, 1.8), color: KB.ink2, wordBreak: 'keep-all' }}>{nm(rep.korea)}</div>}
         <div style={{ marginTop: 14 }}>
           <SubHead style={{ marginTop: 0 }}>자산군별 국내 관련 보도·국내 LP 딜</SubHead>
           {kr.map((x) => (
             <div key={x.k} onClick={() => onAsset(x.k)} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '6px 0', cursor: 'pointer' }}>
               <span style={{ width: desktop ? 130 : 104, flexShrink: 0, font: F(600, 13), color: KB.ink }}>{x.label}</span>
-              <div style={{ flex: 1, height: 10, background: KB.line2, overflow: 'hidden', display: 'flex' }}>
+              <div style={{ flex: 1, height: 8, background: KB.soft, display: 'flex' }}>
                 <div style={{ width: `${(x.articles / maxKr) * 100}%`, background: KB.yellow }}></div>
-                <div style={{ width: `${(x.deals / maxKr) * 100}%`, background: KB.woodDeep }}></div>
+                <div style={{ width: `${(x.deals / maxKr) * 100}%`, background: KB.gray }}></div>
               </div>
               <span style={{ width: 86, textAlign: 'right', font: F(600, 12.5), color: KB.sub, whiteSpace: 'nowrap' }}>{x.articles}건 · 딜 {x.deals}</span>
             </div>
           ))}
           <div style={{ display: 'flex', gap: 12, marginTop: 6, font: F(500, 11.5), color: KB.mute }}>
-            <span style={{ display: 'flex', alignItems: 'center', gap: 4 }}><span style={{ width: 9, height: 9, borderRadius: 2, background: KB.yellow }}></span>국내 관련 보도</span>
-            <span style={{ display: 'flex', alignItems: 'center', gap: 4 }}><span style={{ width: 9, height: 9, borderRadius: 2, background: KB.woodDeep }}></span>국내 LP 딜</span>
+            <span style={{ display: 'flex', alignItems: 'center', gap: 4 }}><span style={{ width: 9, height: 9, background: KB.yellow }}></span>국내 관련 보도</span>
+            <span style={{ display: 'flex', alignItems: 'center', gap: 4 }}><span style={{ width: 9, height: 9, background: KB.gray }}></span>국내 LP 딜</span>
           </div>
         </div>
       </Section>
 
-      <Section no={3} title="자산군별 한눈에" sub="누르면 상세">
+      <Section title="자산군별 한눈에">
         {rows.length ? rows.map(({ k, label, A }, i) => {
           const S = A.stats || {};
           return (
-            <div key={k} onClick={() => onAsset(k)} style={{ padding: '13px 0', borderTop: i ? `1px solid ${KB.line2}` : 'none', cursor: 'pointer' }}>
+            <div key={k} onClick={() => onAsset(k)} style={{ padding: '13px 0', borderTop: i ? `1px solid ${KB.line}` : 'none', cursor: 'pointer' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
                 <span style={{ font: F(700, 15), color: KB.ink }}>{label}</span>
                 <span style={{ font: F(500, 12), color: KB.sub }}>보도 {S.articles || 0}건</span>
                 <WkDelta cur={S.articles || 0} prev={S.prevArticles} />
                 <span style={{ font: F(500, 12), color: KB.sub }}>· 딜 {S.deals || 0} · 파이널 {S.finals || 0}</span>
-                <span style={{ marginLeft: 'auto', color: KB.faint }}><Ico n="chevron" size={16} sw={2} /></span>
+                
               </div>
               {A.summary && <div style={{ font: F(400, 13.5, 1.65), color: KB.ink2, marginTop: 5, display: '-webkit-box', WebkitLineClamp: 3, WebkitBoxOrient: 'vertical', overflow: 'hidden', wordBreak: 'keep-all' }}>{nm(A.summary)}</div>}
               {(A.gpIssues || []).length > 0 && (
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5, marginTop: 7 }}>
-                  {A.gpIssues.slice(0, 5).map((g) => <Tag key={g.gp} tone="outline">{g.gp}</Tag>)}
-                </div>
+                <Dots style={{ marginTop: 3 }} items={A.gpIssues.slice(0, 5).map((g) => g.gp)} />
               )}
             </div>
           );
@@ -275,33 +263,23 @@ function WeeklyScreen({ onOpen }) {
   const pos = (index || []).findIndex((x) => x.key === key);
   const go = (d) => { const n = (index || [])[pos + d]; if (n) { setKey(n.key); if (scrollRef.current) scrollRef.current.scrollTop = 0; } };
   const openAsset = (k) => { setTab(k); if (scrollRef.current) scrollRef.current.scrollTop = 0; };
-  const cur = (index || [])[pos];
+  const step = (d, on, label) => <span role="button" aria-label={label} onClick={() => on && go(d)} style={{ display: 'flex', padding: 6, cursor: on ? 'pointer' : 'default', color: on ? KB.ink : KB.faint, transform: d > 0 ? 'scaleX(-1)' : 'none' }}><Ico n="chevron" size={18} sw={2} /></span>;
+  const pick = index && index.length > 0 && (
+    <span style={{ display: 'inline-flex', alignItems: 'center', marginLeft: -6 }}>
+      {step(1, pos < index.length - 1, '이전 주')}
+      <select className="k-sel" aria-label="주간 고르기" value={key} onChange={(e) => { setKey(e.target.value); if (scrollRef.current) scrollRef.current.scrollTop = 0; }}>
+        {index.map((x, i) => <option key={x.key} value={x.key}>{wkDate(x.date)} 주간 ({wkShort(x.from)}~{wkShort(x.to)}){i ? '' : ' 최신'}</option>)}
+      </select>
+      {step(-1, pos > 0, '다음 주')}
+    </span>
+  );
   return (
-    <div style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', background: desktop ? KB.band : KB.bg }}>
-      <TopBar big title="시장현황" sub={rep ? `${wkDate(rep.from)} ~ ${wkDate(rep.to)} · 매주 월요일 갱신(지난주 월~일) · ${viaLabel(rep.via)}` : '주간 자산군별 시장현황'} border={false} />
-      {index && index.length > 0 && (
-        <div style={{ flexShrink: 0, display: 'flex', alignItems: 'center', gap: 10, padding: '0 20px 10px', background: KB.bg }}>
-          <span onClick={() => go(1)} style={{ cursor: pos < index.length - 1 ? 'pointer' : 'default', color: pos < index.length - 1 ? KB.sub : KB.faint, transform: 'scaleX(-1)', display: 'flex' }}><Ico n="chevron" size={20} sw={2} /></span>
-          <select value={key} onChange={(e) => { setKey(e.target.value); if (scrollRef.current) scrollRef.current.scrollTop = 0; }}
-            style={{ flex: desktop ? '0 0 auto' : 1, minWidth: 0, height: 36, padding: '0 10px', borderRadius: 2, border: `1px solid ${KB.line}`, background: KB.card, font: F(600, 14), color: KB.ink }}>
-            {index.map((x) => <option key={x.key} value={x.key}>{wkDate(x.date)} 주간 ({wkShort(x.from)}~{wkShort(x.to)})</option>)}
-          </select>
-          <span onClick={() => go(-1)} style={{ cursor: pos > 0 ? 'pointer' : 'default', color: pos > 0 ? KB.sub : KB.faint, display: 'flex' }}><Ico n="chevron" size={20} sw={2} /></span>
-          {cur && pos === 0 && <Tag tone="yellow">최신</Tag>}
-        </div>
-      )}
-      <div style={{ flexShrink: 0, background: KB.bg }}>
-        <Tabs scroll={desktop} grid={desktop ? 0 : 3} pad={20} items={[['all', '종합'], ...WK_ASSETS]} value={tab} onChange={openAsset} />
-      </div>
-      <div ref={scrollRef} style={{ flex: 1, minHeight: 0, overflowY: 'auto' }}>
-        <div style={{ maxWidth: desktop ? 960 : 'none', margin: '0 auto', padding: desktop ? '18px 24px 40px' : '0 0 30px' }}>
-          <div style={{ padding: desktop ? '0 0 14px' : '12px 20px 4px' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8, height: 44, padding: '0 14px', background: desktop ? KB.card : KB.band, borderRadius: 2, border: desktop ? `1px solid ${KB.line}` : 'none' }}>
-              <Ico n="search" size={18} color={KB.mute} />
-              <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="운용사·이슈·트렌드 검색 (예: Blackstone, 세컨더리)"
-                style={{ flex: 1, minWidth: 0, border: 'none', outline: 'none', background: 'transparent', font: F(500, 15), color: KB.ink }} />
-              {q && <span onClick={() => setQ('')} style={{ color: KB.mute, cursor: 'pointer', display: 'flex' }}><Ico n="close" size={18} /></span>}
-            </div>
+    <div style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', background: KB.bg }}>
+      <TopBar big title="시장현황" pick={pick} sub={rep ? `매주 월요일 갱신 · ${viaLabel(rep.via)}` : '주간 자산군별 시장현황'} />
+      <Tabs grid={desktop ? 0 : 3} items={[['all', '종합'], ...WK_ASSETS]} value={tab} onChange={openAsset} />
+      <Page flush boxRef={scrollRef} max={1080}>
+          <div style={{ maxWidth: 640, padding: desktop ? '0 0 22px' : '10px 16px 4px' }}>
+            <SearchField value={q} onChange={setQ} onClear={() => setQ('')} placeholder="운용사·이슈·트렌드 검색" />
           </div>
           {!index ? <Empty title="시장현황을 불러오는 중입니다" />
             : !index.length ? <Empty title="아직 발행된 시장현황이 없습니다" desc="매주 월요일 아침에 지난주(월~일)를 정리해 올립니다." />
@@ -309,12 +287,11 @@ function WeeklyScreen({ onOpen }) {
             : tab === 'all' ? <WkOverview rep={rep} onAsset={openAsset} onOpen={onOpen} q={q} />
             : <WkAsset A={{ label: (WK_ASSETS.find(([k]) => k === tab) || [])[1], ...((rep.assets || {})[tab] || {}) }} rep={rep} onOpen={onOpen} q={q} />}
           {rep && (
-            <div style={{ font: F(400, 12, 1.75), color: KB.mute, padding: desktop ? '16px 4px 0' : '16px 20px 0' }}>
-              {wkDate(rep.from)}~{wkDate(rep.to)}에 수집된 기사·딜·펀드레이징 기록만을 근거로 정리했습니다. 분석 문장은 근거 기사에 적힌 사실만 쓰도록 했고, 자료에서 확인되지 않는 숫자가 들어간 문장과 근거 기사가 없는 이슈·트렌드는 자동으로 뺐습니다{rep.droppedSentences ? `(이번 주 ${rep.droppedSentences}문장 제외)` : ''}. 투자 판단의 근거로 쓰기 전에 원문을 확인하세요.
+            <div style={{ font: F(400, 12, 1.75), color: KB.mute, padding: desktop ? '24px 0 0' : '20px 16px 0' }}>
+              {wkDate(rep.from)}~{wkDate(rep.to)}에 수집된 기사·딜·펀드레이징 기록을 근거로 정리했습니다. 근거 기사로 확인되지 않는 숫자·이슈는 뺐습니다{rep.droppedSentences ? `(이번 주 ${rep.droppedSentences}문장)` : ''}. 투자 판단에 쓰기 전에 원문을 확인하세요.
             </div>
           )}
-        </div>
-      </div>
+      </Page>
     </div>
   );
 }

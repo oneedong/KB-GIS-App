@@ -34,7 +34,11 @@ async function run(tag, viewport, steps) {
   await page.goto(base);
   await page.waitForTimeout(1500);
   for (const [label, fn] of steps) {
-    try { await fn(page); await page.waitForTimeout(500); console.log(`ok   ${tag} ${label}`); }
+    try {
+      await fn(page); await page.waitForTimeout(500);
+      const over = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth); if (over > 0) throw new Error(`가로로 ${over}px 넘침`);
+      console.log(`ok   ${tag} ${label}`);
+    }
     catch (e) { errors.push(`${tag} ${label}: ${e.message.split('\n')[0]}`); console.log(`FAIL ${tag} ${label}`); }
   }
   await ctx.close();
@@ -70,6 +74,16 @@ await run('mobile', { width: 390, height: 844 }, [
   }],
   ['기사 열기', async (p) => { await nav('홈')(p); const it = p.locator('text=/전문|EN/'); if (await it.count()) await it.first().click(); await p.waitForTimeout(1200); }],
 ]);
+// 틀의 치수 = KB GIS 의 app.css 와 같은 값(왼쪽 메뉴 220 · 머리줄 64 · 아래 메뉴 58, 고른 것 = 노랑 막대). 디자인을 바꾸면 두 앱을 함께
+await run('design', { width: 1440, height: 900 }, [['KB GIS 와 같은 틀(넓은 화면)', async (p) => {
+  const d = await p.evaluate(() => { const r = (q) => document.querySelector(q).getBoundingClientRect(), on = document.querySelector('.k-side .on');
+    return [r('.k-side').width, r('.k-top').height, r('.k-side .on').height, getComputedStyle(on, '::before').backgroundColor, getComputedStyle(document.body).backgroundColor].join(' '); });
+  if (d !== '220 64 42 rgb(255, 188, 0) rgb(255, 255, 255)') throw new Error(d);
+}]]);
+await run('design', { width: 390, height: 844 }, [['KB GIS 와 같은 틀(휴대폰)', async (p) => {
+  const d = await p.evaluate(() => [document.querySelector('.k-bn>div').getBoundingClientRect().height, document.querySelectorAll('.k-bn>div').length, getComputedStyle(document.querySelector('.k-bn>div')).fontSize].join(' '));
+  if (d !== '58 7 11.5px') throw new Error(d);
+}]]);
 await run('desktop', { width: 1440, height: 900 }, [
   ['홈', side('홈')], ['데일리 시황', side('데일리 시황')], ['시장현황', side('시장현황')], ['Korea LP', side('Korea LP')],
   ['Global GP', side('Global GP')], ['펀드레이징', side('펀드레이징')], ['투자내역', side('투자내역')], ['용어·개념', side('용어·개념')],
@@ -82,7 +96,7 @@ await run('desktop', { width: 1440, height: 900 }, [
     await p.locator('.rl-find input').fill('공제회'); await p.locator('.rl-map svg.find .rl-s.hit').first().waitFor();
     await p.locator('.rl-x').click(); await p.locator('.rl-seg button').nth(1).click();
   }],
-  ['검색', async (p) => { await side('검색')(p); await p.locator('input').first().fill('KKR'); }],
+  ['검색(위 머리줄 — 어느 화면에서나)', async (p) => { await side('투자내역')(p); await p.locator('.k-top input').fill('KKR'); await p.getByText('기사', { exact: true }).first().waitFor(); }],
   ['검색 → 지방이전 지도', async (p) => { await p.locator('input').first().fill('공제회'); await p.getByText('지도에서 보기').click(); await p.locator('.rl-map svg.find .rl-s.hit').first().waitFor(); }],
   ['GP 한국 오피스 위계도', async (p) => {
     await side('Global GP')(p); await p.getByText(/^한국 오피스/).first().click(); await p.locator('.gk-chart').waitFor();
@@ -95,7 +109,7 @@ await run('desktop', { width: 1440, height: 900 }, [
     await p.locator('.gk-seg button').nth(1).click(); if (await p.locator('.gk-mv li').count() !== n.moves) throw new Error('인사 변동 수가 다름');
     await p.locator('.gk-find input').fill('없는사람'); await p.locator('.gk-no').waitFor(); await p.locator('.gk-x').click();
   }],
-  ['검색 → GP 한국 오피스', async (p) => { await side('검색')(p); await p.locator('input').first().fill('베인'); await p.getByText('위계도에서 보기').click(); await p.locator('.gk-r').waitFor(); }],
+  ['검색 → GP 한국 오피스', async (p) => { await p.locator('.k-top input').fill('베인'); await p.getByText('위계도에서 보기').click(); await p.locator('.gk-r').waitFor(); }],
   ['북마크', side('북마크')],
 ]);
 await browser.close();

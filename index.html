@@ -12,7 +12,8 @@
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=4">
 <link rel="icon" type="image/png" sizes="512x512" href="./icons/icon-512.png?v=4">
 
-<!-- 지방이전 지도 -->
+<!-- 디자인: kb.css = KB GIS 와 두 저장소에 같은 파일(색·글꼴·부품) · relo/gpk = 두 앱 공용 화면 -->
+<link rel="stylesheet" href="./kb.css">
 <link rel="stylesheet" href="./relo.css">
 <link rel="stylesheet" href="./gpk.css">
 
@@ -27,27 +28,25 @@
   ::-webkit-scrollbar { width: 0; height: 0; }
   html, body { margin: 0; height: 100%; }
   body {
-    background: #F2F2F2;   /* 미팅노트와 같은 지면 바깥 회색 */
-    color: #222222;
-    font-family: 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--f-body);
     word-break: keep-all;
     font-variant-numeric: tabular-nums;
     -webkit-tap-highlight-color: transparent;
   }
   input { font-family: inherit; }
-  input::placeholder { color: #9A9A9A; }
+  input::placeholder { color: var(--muted); }
+  :focus-visible { outline: 2px solid var(--kb-yellow); outline-offset: 2px; }
   a { -webkit-tap-highlight-color: transparent; }
   ::selection { background: rgba(255, 188, 0, .35); }
-  /* 탭 글자: 선택되면 굵어지며 폭이 달라지므로, 굵은 글씨 폭을 보이지 않게 미리 잡아 둔다 */
-  .kb-tabw::before { content: attr(data-b); display: block; height: 0; overflow: hidden; visibility: hidden; font-weight: 700; }
-
   /* 앱 마크 — 열거나 새로고침할 때 가운데 보였다가 옅어지며 사라진다(사용자 요청 2026-12-23). 켜고 끄기 = src/app.tsx appMark().
      .veil = 새로고침 단추(보던 화면 위에 옅게), .out = 사라짐(바탕이 먼저 걷히고 마크가 천천히 — 그동안에도 화면을 누를 수 있다).
      8초 넘게 못 열면 흰 화면으로 두지 않고 이유를 보여 준다. */
   #mark { position: fixed; inset: 0; z-index: 90; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; background: #FFFFFF; }
   #mark img { width: 88px; height: 88px; }
-  #mark span { height: 0; opacity: 0; visibility: hidden; text-align: center; font-size: 14px; line-height: 1.7; color: #6E665B; animation: markslow .3s 8s forwards; }
-  #mark a { display: inline-block; margin-top: 10px; color: #222222; font-weight: 700; }
+  #mark span { height: 0; opacity: 0; visibility: hidden; text-align: center; font-size: 14px; line-height: 1.7; color: var(--muted); animation: markslow .3s 8s forwards; }
+  #mark a { display: inline-block; margin-top: 10px; color: var(--fg); font-weight: 700; }
   @keyframes markslow { to { opacity: 1; visibility: visible; } }
   #mark.veil, #mark.out { pointer-events: none; }
   #mark.veil span, #mark.out span { display: none; }
@@ -58,68 +57,9 @@
   @media (prefers-reduced-motion: reduce) { #mark.out img { transform: none; } }
   @media print { #mark { display: none; } }
 
-  /* #root centers the phone frame and fills the viewport */
-  #root {
-    box-sizing: border-box;
-    width: 100%;
-    min-width: 0;
-    min-height: 100dvh;
-    padding: 24px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  /* Phone frame as a centered card on large screens (matches the design mockup) */
-  .app-frame {
-    width: 404px;
-    height: 872px;
-    min-width: 0;
-    background: #FFFFFF;
-    border-radius: 36px;
-    border: 1px solid #D9D9D9;
-    box-shadow: 0 24px 60px rgba(0,0,0,.14);
-    overflow: hidden;
-    position: relative;
-    display: flex;
-    flex-direction: column;
-  }
-
-  /* On actual phones / installed app: fill the whole screen, drop the frame chrome */
-  @media (max-width: 480px) {
-    body { background: #FFFFFF; }
-    #root { padding: 0; align-items: stretch; }
-    .app-frame {
-      width: 100%;
-      height: 100dvh;
-      border-radius: 0;
-      border: none;
-      box-shadow: none;
-    }
-  }
-  @media (display-mode: standalone) {
-    #root { padding: 0; align-items: stretch; }
-    .app-frame {
-      width: 100%;
-      height: 100dvh;
-      border-radius: 0;
-      border: none;
-      box-shadow: none;
-    }
-  }
-
-  /* Desktop (>= 900px): fill the whole browser window, drop the card chrome */
-  @media (min-width: 900px) {
-    #root { padding: 0; align-items: stretch; }
-    .app-frame {
-      width: 100vw;
-      height: 100dvh;
-      max-width: none;
-      border-radius: 0;
-      border: none;
-      box-shadow: none;
-    }
-  }
+  /* 화면은 창을 꽉 채운다. 폭 900px 부터는 왼쪽 메뉴가 있는 넓은 배치(app.tsx) */
+  #root { width: 100%; min-width: 0; min-height: 100dvh; display: flex; }
+  .app-frame { width: 100%; height: 100dvh; min-width: 0; background: var(--bg); overflow: hidden; position: relative; display: flex; flex-direction: column; }
 </style>
 </head>
 <body>

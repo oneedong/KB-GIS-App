@@ -27,31 +27,24 @@ function RelocationMap({ data, target, onTargetDone, lpNames, onLp }) {
 function MoveScreen({ data, news, lpNames, target, onTargetDone, onLp, onOpen, onAllNews }) {
     const desktop = useDesktop();
     return (React.createElement("div", { style: { flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', background: KB.bg } },
-        React.createElement(TopBar, { big: true, title: "\uC9C0\uBC29\uC774\uC804", sub: data ? `${data.title} · ${data.announced.replace(/-/g, '.')} 발표` : '', border: desktop }),
-        React.createElement("div", { style: { flex: 1, minHeight: 0, overflowY: 'auto' } },
-            React.createElement("div", { style: { maxWidth: desktop ? 1280 : 'none', margin: '0 auto', padding: desktop ? '18px 28px 48px' : '4px 20px 32px', '--rl-room': '150px' } },
+        React.createElement(TopBar, { big: true, title: "\uC9C0\uBC29\uC774\uC804", sub: data ? `${data.title} · ${data.announced.replace(/-/g, '.')} 발표` : '' }),
+        React.createElement(Page, null,
+            React.createElement("div", { style: { '--rl-room': '190px' } },
                 data ? React.createElement(RelocationMap, { data: data, target: target, onTargetDone: onTargetDone, lpNames: lpNames, onLp: onLp }) : React.createElement(Empty, { compact: true, title: "\uC774\uC804 \uBA85\uB2E8\uC744 \uBD88\uB7EC\uC624\uB294 \uC911\uC785\uB2C8\uB2E4" }),
-                news.length > 0 && (React.createElement("div", { style: { marginTop: 34 } },
-                    React.createElement("div", { style: { display: 'flex', alignItems: 'baseline', paddingBottom: 7, borderBottom: `1.5px solid ${KB.warm}` } },
-                        React.createElement("span", { style: { font: F(700, 16), color: KB.ink } },
-                            "\uAD00\uB828 \uAE30\uC0AC ",
-                            React.createElement("span", { style: { font: F(500, 13), color: KB.mute } }, news.length)),
-                        React.createElement("span", { style: { marginLeft: 'auto' } },
-                            React.createElement(More, { onClick: onAllNews }))),
-                    news.slice(0, 6).map((a, i) => React.createElement(MiniArticle, { key: a.id, a: a, first: i === 0, onOpen: onOpen }))))))));
+                news.length > 0 && (React.createElement(Section, { title: "\uAD00\uB828 \uAE30\uC0AC", sub: `${news.length}건`, right: React.createElement(More, { onClick: onAllNews }), pad: false },
+                    React.createElement(TwoCol, null, news.slice(0, 6).map((a, i) => React.createElement(MiniArticle, { key: a.id, a: a, first: i < (desktop ? 2 : 1), onOpen: onOpen })))))))));
 }
 // 다른 화면(홈 '지방이전' 기사, Korea LP '지방이전')에서 지도로 가는 한 줄
-function MoveLink({ data, onClick }) {
+function MoveLink({ data, onClick, flush }) {
+    const p = usePad(), pad = flush && p > 16 ? 0 : p; // flush = 이미 여백이 있는 쪽(Page) 안
     if (!data)
         return null;
-    return (React.createElement("div", { onClick: onClick, role: "button", style: { display: 'flex', alignItems: 'center', gap: 10, padding: '12px 20px', background: KB.yellowTint, borderBottom: `1px solid ${KB.yellowLine}`, cursor: 'pointer' } },
-        React.createElement(Ico, { n: "pin", size: 18, color: KB.gray }),
-        React.createElement("span", { style: { font: F(600, 13.5), color: KB.ink } }, "\uC774\uC804 \uC9C0\uC5ED \uC9C0\uB3C4"),
-        React.createElement("span", { style: { font: F(500, 13), color: KB.sub } },
+    return (React.createElement("div", { onClick: onClick, role: "button", className: "k-hit", style: { display: 'flex', alignItems: 'center', gap: 10, padding: `10px ${pad}px`, borderBottom: `1px solid ${KB.line}` } },
+        React.createElement(Ico, { n: "pin", size: 19, color: KB.mute }),
+        React.createElement("span", { className: "k-btn" }, "\uC774\uC804 \uC9C0\uC5ED \uC9C0\uB3C4"),
+        React.createElement("span", { className: "k-meta" },
             data.regions.length,
             "\uAC1C \uC9C0\uC5ED \u00B7 ",
             data.total,
-            "\uACF3"),
-        React.createElement("span", { style: { marginLeft: 'auto', color: KB.gray } },
-            React.createElement(Ico, { n: "chevron", size: 17, sw: 2 }))));
+            "\uACF3")));
 }

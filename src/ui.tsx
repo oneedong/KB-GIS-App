@@ -1,59 +1,44 @@
 // @ts-nocheck
 /*
- * KB GIS — 디자인 시스템 (KB증권 글로벌상품영업부 문서 양식 = GP 미팅노트와 같은 디자인)
+ * KB GIS Market — 화면 부품
  *
- * 흰 지면 + 옅은 회색 바탕, 섹션 제목은 KB Yellow(#FFBC00) 막대와 KB Gray(#60584C) 밑줄,
- * 소제목·태그·강조 라벨은 KB Gray·KB Gold, 표 머리·제목 띠는 옅은 회색, 강조 박스는 옅은 노랑(#FFF4D1).
- * 글꼴은 맑은 고딕(없으면 Apple SD Gothic Neo·Noto Sans KR). 모서리는 각지게(문서 느낌).
+ * 모양은 kb.css(KB GIS 와 두 저장소에 글자까지 같은 파일)의 .k-* 가 정하고, 여기서는 그 이름을 붙이기만 한다.
+ * 색·글꼴도 kb.css 의 변수를 그대로 쓰므로 디자인은 kb.css 한 곳에서 고치면 두 앱에 함께 반영된다(사용자 요청 2026-12-24).
+ * 원칙: 흰 지면 한 장, 상자·그림자·색 바탕 없이 여백과 가는 선. 노랑은 고른 것·중요한 것에만.
  * 상승/하락은 국내 관행대로 빨강/파랑.
- * (예전 토큰 이름 yellow*·wood*·gray 는 호환을 위해 그대로 두고 값만 바꿨다.)
  *
  * 이 파일은 app.tsx 보다 먼저 로드되는 일반 스크립트다(index.html 참고).
  * 최상위 const/function 은 전역으로 공유되므로 React 훅은 React.useState 처럼 쓴다.
  */
 
-// KB금융그룹 색 규정 — 주색: KB Yellow Positive #FFBC00(Pantone 130C) · KB Yellow Negative #FFCC00(1235C) · KB Gray #60584C(404C)
-// 보조색: KB Dark Gray #545045(411C) · KB Gold(872C, 화면 근사 #85714D) · KB Silver(877C, 화면 근사 #8A8D8F)
-// 강조·라벨·링크는 이 색만 쓰고(이전의 파랑은 쓰지 않음), 시세 상승·하락만 관례대로 빨강·파랑을 둔다.
 const KB = {
-  yellow: '#FFBC00',      // KB Yellow Positive — 섹션 막대·선택 표시·막대그래프
-  yellow2: '#FFCC00',     // KB Yellow Negative — 어두운 바탕 위 노랑
-  yellowPress: '#E0A600', // 노랑 버튼 테두리(Positive 의 짙은 톤)
-  wood: '#FFBC00',
-  woodDeep: '#545045',    // KB Dark Gray — 흰 글자를 올리는 바탕(번호 원·강조 막대)
-  yellowTint: '#FFF4D1',  // 강조 박스 바탕(Yellow 옅은 톤)
-  yellowLine: '#FFCC00',  // 강조 박스 테두리(Yellow Negative)
-  yellowText: '#85714D',  // KB Gold — 노란 박스 위 글자·번호
-  gray: '#60584C',        // KB Gray — 기관명·강조 라벨
-  blue: '#85714D',        // KB Gold — 링크·출처·단계 표시(이름은 호환을 위해 유지)
-  gold: '#85714D',        // KB Gold
-  silver: '#8A8D8F',      // KB Silver
-  warm: '#60584C',        // KB Gray — 섹션 밑줄(KB 로고 글자색)
-  ink: '#2E2B26',         // 제목·본문(KB Dark Gray 의 짙은 톤)
-  ink2: '#3F3B34',
-  sub: '#545045',         // 보조 텍스트 — KB Dark Gray
-  mute: '#7A746B',        // 캡션·메타(KB Gray 옅은 톤)
-  faint: '#C4C0B9',
-  line: '#DEDCD8',        // 구분선(KB Gray 옅은 톤)
-  line2: '#E9E7E3',
-  rule: '#8A8D8F',        // 표 테두리 — KB Silver
-  head: '#ECEAE6',        // 표 머리·제목 띠
-  cell: '#F5F4F2',        // 표 머리열(태그 칸) 바탕
-  band: '#F2F1EF',        // 지면 바깥 바탕·섹션 사이 띠
-  bg: '#FFFFFF',          // 지면
-  card: '#FFFFFF',
-  up: '#D2382F',          // 상승(시세 관례)
-  down: '#2A62C4',        // 하락(시세 관례)
-  pos: '#3F7A4E',
-  ko: '#60584C',          // 영문 기사 한글 번역(병기) — KB Gray
+  yellow: 'var(--kb-yellow)',      // 고른 것·중요한 것
+  yellowTint: 'var(--sel)',        // 고른 줄
+  gray: 'var(--kb-gray)',          // KB Gray — 진한 막대·아이콘
+  gold: 'var(--kb-gold)',          // 링크 밑줄
+  ink: 'var(--fg)',                // 제목·본문
+  ink2: 'var(--fg)',
+  sub: 'var(--muted)',             // 보조 글자
+  mute: 'var(--muted)',
+  ko: 'var(--muted)',              // 영문 기사 한글 번역(병기)
+  faint: 'var(--faint)',
+  line: 'var(--line)',             // 가는 선
+  line2: 'var(--line)',
+  rule: 'var(--rule)',             // 제목 아래 진한 선
+  soft: 'var(--soft)',             // 막대그래프 바탕·자리표시
+  bg: 'var(--bg)',
+  up: '#D2382F',                   // 상승(시세 관례)
+  down: '#2A62C4',                 // 하락(시세 관례)
+  pos: 'var(--s-go)',
 };
-// 폰트 단축: F(굵기, 크기, 행간) — 미팅노트와 같은 맑은 고딕
-const FONT_STACK = "'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', -apple-system, sans-serif";
-const F = (w, size, lh) => `${w} ${size}px${lh ? '/' + lh : ''} ${FONT_STACK}`;
+// 폰트 단축: F(굵기, 크기, 행간) — 12px 보다 작은 글자는 쓰지 않는다
+const FONT_STACK = 'var(--f-body)';
+const F = (w, size, lh) => `${w} ${Math.max(size, 12)}px${lh ? '/' + lh : ''} ${FONT_STACK}`;
 
 // 화면 모드(모바일/데스크톱)를 하위 컴포넌트가 알 수 있게
 const UICtx = React.createContext({ desktop: false });
 const useDesktop = () => React.useContext(UICtx).desktop;
+const usePad = () => (useDesktop() ? 24 : 16);   // 화면 좌우 여백 — 머리·탭·내용이 같은 왼쪽 선에서 시작한다
 
 // ─── 아이콘 (24×24 선 아이콘, 이모지·유니코드 기호 대신) ─────────
 const ICON_PATHS = {
@@ -97,224 +82,183 @@ function Ico({ n, size = 22, color = 'currentColor', sw = 1.7, fill = 'none', st
   );
 }
 
-// ─── 로고 — KB증권 로고(미팅노트 헤더와 같은 벡터) + GIS ─────────────
-function Logo({ size = 18, onClick }) {
+// ─── 로고 — KB증권 로고 + GIS (누르면 새로고침, KB GIS 와 같음) ─────────────
+function Logo({ onClick }) {
   return (
-    <div onClick={onClick} style={{ display: 'flex', alignItems: 'center', gap: Math.round(size * 0.5), cursor: onClick ? 'pointer' : 'default', userSelect: 'none' }} aria-label="KB증권 GIS">
-      <img src="./icons/kb-logo.svg" alt="KB증권" style={{ height: Math.round(size * 1.25), width: 'auto', display: 'block', flexShrink: 0 }} />
-      <span style={{ font: F(700, Math.round(size * 0.9)), color: KB.warm, paddingLeft: Math.round(size * 0.5), borderLeft: `1px solid ${KB.faint}`, lineHeight: 1, letterSpacing: '.02em' }}>GIS</span>
+    <div onClick={onClick} role="button" title="새로고침" className="k-logo">
+      <img src="./icons/kb-logo.svg" alt="KB증권" /><span>GIS</span>
     </div>
   );
 }
 
-// ─── 문서 요소 — 미팅노트의 표·불릿·강조 박스 ───────────────────────
-// 그리드 표 칸 스타일: 머리(회색 바탕·굵게·가운데) / 칸(테두리) / 태그 칸(블루 굵게·옅은 회색)
+// ─── 표 — 테두리·바탕색 없이 줄마다 가는 선(kb.css .k-t 와 같은 모양) ───────────
 const GRID = {
   table: { width: '100%', borderCollapse: 'collapse', tableLayout: 'fixed' },
-  th: { border: `1px solid ${KB.rule}`, background: KB.head, font: F(700, 13), color: KB.ink, textAlign: 'center', padding: '6px 8px', whiteSpace: 'nowrap' },
-  td: { border: `1px solid ${KB.rule}`, font: F(400, 13.5, 1.5), color: KB.ink2, padding: '7px 9px', verticalAlign: 'middle' },
-  tag: { border: `1px solid ${KB.rule}`, background: KB.cell, font: F(700, 13), color: KB.blue, textAlign: 'center', padding: '7px 6px', verticalAlign: 'middle' },
+  th: { borderBottom: `1px solid ${KB.rule}`, font: F(600, 12.5, 1.5), color: KB.mute, textAlign: 'left', padding: '8px 12px 7px 0', whiteSpace: 'nowrap', verticalAlign: 'bottom' },
+  td: { borderBottom: `1px solid ${KB.line}`, font: F(400, 13.5, 1.55), color: KB.ink, padding: '9px 12px 9px 0', verticalAlign: 'top' },
+  tag: { borderBottom: `1px solid ${KB.line}`, font: F(600, 13.5, 1.55), color: KB.ink, textAlign: 'left', padding: '9px 12px 9px 0', verticalAlign: 'top' },
 };
-// 개조식 불릿 — 1단 ○, 2단 -
 // 출처 이름 줄이기 — "THE ELEC, Korea Electronics Industry Media" → "THE ELEC" (좁은 화면에서 넘치지 않게)
 const srcShort = (s) => { const t = String(s || '').split(/,\s|\s[-|–]\s/)[0].trim(); return !t ? '기사' : t.length > 22 ? t.slice(0, 21) + '…' : t; };
-// 문장 끝 출처 링크 — 앞에 공백을 둬 줄바꿈 자리를 만들고, 한 링크가 줄보다 길면 말줄임으로 잘라 상자 밖으로 나가지 않게 한다.
+// 문장 끝 출처 링크 — 앞에 공백을 둬 줄바꿈 자리를 만들고, 한 링크가 줄보다 길면 말줄임으로 자른다.
 function SrcLink({ name, onClick }) {
-  return (
-    <>{' '}<span onClick={onClick} title={name}
-      style={{ display: 'inline-block', maxWidth: '100%', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', verticalAlign: 'bottom', marginLeft: 2, font: F(500, 12, 1.9), color: KB.blue, cursor: 'pointer', textDecoration: 'underline', textUnderlineOffset: 2 }}>{srcShort(name)}</span></>
-  );
+  return <>{' '}<span className="k-src" onClick={onClick} title={name}>{srcShort(name)}</span></>;
 }
-
+// 불릿 — 작은 점, 둘째 단은 짧은 줄
 function Bullets({ items, sub, style }) {
   const list = (items || []).filter(Boolean);
   if (!list.length) return null;
-  return (
-    <ul style={{ listStyle: 'none', margin: 0, padding: sub ? '0 0 0 2px' : 0, ...(style || {}) }}>
-      {list.map((x, i) => (
-        <li key={i} style={{ position: 'relative', paddingLeft: sub ? 13 : 17, margin: sub ? '2px 0' : '5px 0', font: F(400, sub ? 13.5 : 14.5, 1.65), color: sub ? KB.ink2 : KB.ink }}>
-          <span style={{ position: 'absolute', left: 0, top: 0, font: F(400, sub ? 13.5 : 12.5, sub ? 1.65 : 1.95), color: sub ? KB.ink2 : '#444' }}>{sub ? '-' : '○'}</span>
-          {x}
-        </li>
-      ))}
-    </ul>
-  );
+  return <ul className={'k-ul' + (sub ? ' sub' : '')} style={{ font: F(400, sub ? 13.5 : 14.5), ...(style || {}) }}>{list.map((x, i) => <li key={i}>{x}</li>)}</ul>;
 }
-// 강조 박스 — 미팅노트 focusnote(왼쪽 노란 막대 + 옅은 노랑)
+// 꼭 볼 한 줄 — 노랑 네모 + 굵은 글자
 function FocusNote({ children, style }) {
-  return <div style={{ borderLeft: `4px solid ${KB.yellow}`, background: KB.yellowTint, padding: '10px 14px', font: F(500, 14.5, 1.65), color: KB.ink, ...(style || {}) }}>{children}</div>;
+  return <div className="k-key" style={style}><div style={{ minWidth: 0 }}>{children}</div></div>;
 }
 
 // ─── 화면 뼈대 ──────────────────────────────────────────────────
-// 상단바: 뒤로가기·제목·오른쪽 액션. 모바일은 안전영역 여백 포함.
-function TopBar({ title, sub, onBack, backLabel, right, border = true, big }) {
+// 쪽 머리(big): 큰 제목 + 고르기(pick) + 한 줄 설명, 오른쪽에 글자 단추 / 안쪽 화면(onBack): 뒤로 + 아이콘
+function TopBar({ title, sub, onBack, backLabel, right, big, pick }) {
+  const desktop = useDesktop();
+  if (big) {
+    return (
+      <header className="k-hd" style={{ flexShrink: 0, margin: 0, padding: desktop ? '22px 24px 12px' : '14px 16px 8px' }}>
+        <div>
+          <div className="k-hl"><h2>{title}</h2>{pick}</div>
+          {sub && <p className="k-lead">{sub}</p>}
+        </div>
+        {right && <div className="k-act">{right}</div>}
+      </header>
+    );
+  }
   return (
-    <div style={{ flexShrink: 0, background: KB.bg, borderBottom: border ? `1px solid ${KB.line}` : 'none' }}>
-      <div style={{ height: 'env(safe-area-inset-top)' }}></div>
-      <div style={{ minHeight: 54, display: 'flex', alignItems: 'center', gap: 6, padding: onBack ? '0 12px 0 6px' : '0 16px 0 20px' }}>
+    <div style={{ flexShrink: 0 }}>
+      {!desktop && <div style={{ height: 'env(safe-area-inset-top)' }}></div>}
+      <div style={{ minHeight: 52, display: 'flex', alignItems: 'center', gap: 6, padding: desktop ? '0 16px 0 24px' : '0 8px 0 16px' }}>
         {onBack && (
-          <div onClick={onBack} role="button" aria-label="뒤로" style={{ display: 'flex', alignItems: 'center', gap: 2, cursor: 'pointer', color: KB.ink, padding: '8px 6px' }}>
-            <Ico n="back" size={24} sw={2} />
-            {backLabel && <span style={{ font: F(600, 14.5), color: KB.ink2 }}>{backLabel}</span>}
+          <div onClick={onBack} role="button" aria-label="뒤로" style={{ display: 'flex', alignItems: 'center', gap: 6, cursor: 'pointer', color: KB.ink, marginLeft: -7, minHeight: 44 }}>
+            <Ico n="back" size={22} sw={1.9} />
+            <span style={{ font: F(600, 14.5) }}>{backLabel || '뒤로'}</span>
           </div>
         )}
-        <div style={{ flex: 1, minWidth: 0 }}>
-          {title && <div style={{ font: big ? F(700, 21) : F(700, 17), color: KB.ink, letterSpacing: '-.02em', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{title}</div>}
-          {sub && <div style={{ font: F(500, 12), color: KB.mute, marginTop: 2, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{sub}</div>}
-        </div>
+        <div style={{ flex: 1, minWidth: 0 }}></div>
         {right && <div style={{ display: 'flex', alignItems: 'center', gap: 2 }}>{right}</div>}
       </div>
     </div>
   );
 }
+// 쪽 내용(스크롤 칸)
+function Page({ children, max = 1680, flush, boxRef }) {
+  const desktop = useDesktop();
+  return (
+    <div ref={boxRef} style={{ flex: 1, minHeight: 0, overflowY: 'auto', position: 'relative' }}>
+      <div style={{ maxWidth: desktop ? max + 48 : 'none', padding: desktop ? '16px 24px 48px' : flush ? '0 0 32px' : '12px 16px 32px' }}>{children}</div>
+    </div>
+  );
+}
 // 상단바 아이콘 버튼
-function IconBtn({ n, onClick, label, active, size = 22 }) {
+function IconBtn({ n, onClick, label, active, size = 21 }) {
   return (
     <div onClick={onClick} role="button" aria-label={label} title={label}
-         style={{ width: 40, height: 40, display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', color: active ? KB.ink : KB.ink2, borderRadius: 4 }}>
-      <Ico n={n} size={size} fill={active && n === 'bookmark' ? KB.yellow : 'none'} color={active && n === 'bookmark' ? KB.gray : 'currentColor'} />
+         style={{ width: 40, height: 40, display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', color: KB.ink }}>
+      <Ico n={n} size={size} fill={active && n === 'bookmark' ? KB.yellow : 'none'} />
     </div>
   );
 }
 
-// 탭(밑줄형) — 선택 탭에 KB 노랑 막대
-// grid: 열 수. 가로 스크롤 대신 여러 줄로 모두 보여 준다(양끝이 화면 여백에 맞고 글자가 잘리지 않음).
-function Tabs({ items, value, onChange, scroll, pad = 20, grid }) {
-  if (grid) {
-    return (
-      <div style={{ display: 'grid', gridTemplateColumns: `repeat(${grid}, auto)`, justifyContent: 'space-between', columnGap: 6, padding: `0 ${pad}px`, borderBottom: `1px solid ${KB.line}`, background: KB.bg, flexShrink: 0 }}>
-        {items.map(([k, label, count]) => {
-          const on = value === k;
-          const cnt = count != null && <span style={{ font: F(600, 12), color: on ? KB.gray : KB.faint, marginLeft: 4 }}>{count}</span>;
-          return (
-            <div key={k} onClick={() => onChange(k)} style={{ textAlign: 'center', padding: '9px 1px 8px', cursor: 'pointer', position: 'relative', whiteSpace: 'nowrap', color: on ? KB.ink : KB.mute }}>
-              {/* kb-tabw(index.html): 굵은 글씨 폭을 미리 잡아 선택이 바뀌어도 줄이 흔들리지 않게 */}
-              <span className="kb-tabw" data-b={label} style={{ display: 'inline-block', font: on ? F(700, 14.5, 1.4) : F(500, 14.5, 1.4) }}>{label}</span>{cnt}
-              {on && <div style={{ position: 'absolute', left: 0, right: 0, bottom: 2, height: 3, background: KB.yellow }}></div>}
-            </div>
-          );
-        })}
+// 갈래 탭 — 고른 것 = 굵은 글자 + 노랑 밑줄
+// grid: 열 수. 휴대폰에서 가로로 밀지 않고 여러 줄로 모두 보여 준다(양끝이 화면 여백에 맞음).
+function Tabs({ items, value, onChange, grid, sm, flush }) {
+  const pad = usePad();
+  return (
+    <div style={{ flexShrink: 0, padding: flush ? 0 : `0 ${pad}px` }}>
+      <div className={'k-tabs' + (sm ? ' sm' : '') + (grid ? ' grid' : '')} style={grid ? { gridTemplateColumns: `repeat(${grid}, auto)` } : undefined}>
+        {items.map(([k, label, count]) => (
+          <button key={k} type="button" aria-pressed={value === k} onClick={() => onChange(k)}>
+            <b className="k-tw" data-b={label}>{label}</b>{count != null && <small>{count}</small>}
+          </button>
+        ))}
       </div>
-    );
-  }
-  return (
-    <div style={{ display: 'flex', gap: scroll ? 20 : 0, padding: `0 ${pad}px`, borderBottom: `1px solid ${KB.line}`, overflowX: scroll ? 'auto' : 'visible', whiteSpace: 'nowrap', background: KB.bg, flexShrink: 0 }}>
-      {items.map(([k, label, count]) => {
-        const on = value === k;
-        return (
-          <div key={k} onClick={() => onChange(k)} style={{ flex: scroll ? '0 0 auto' : 1, textAlign: 'center', padding: '12px 2px 11px', cursor: 'pointer', position: 'relative', font: on ? F(700, 14.5) : F(500, 14.5), color: on ? KB.ink : KB.mute }}>
-            {label}{count != null && <span style={{ font: F(600, 12), color: on ? KB.gray : KB.faint, marginLeft: 4 }}>{count}</span>}
-            {on && <div style={{ position: 'absolute', left: scroll ? 0 : '18%', right: scroll ? 0 : '18%', bottom: -1, height: 3, background: KB.yellow }}></div>}
-          </div>
-        );
-      })}
     </div>
   );
 }
 
-// 필터 칩 — 선택: KB 노랑 채움(미팅노트 툴바 '켜짐'과 같은 모양) / 미선택: 테두리
-function Chip({ active, onClick, children, count }) {
-  return (
-    <div onClick={onClick} style={{ flexShrink: 0, display: 'inline-flex', alignItems: 'center', gap: 4, height: 32, padding: '0 12px', borderRadius: 4, cursor: 'pointer', font: active ? F(700, 13) : F(500, 13), background: active ? KB.yellow : KB.card, color: active ? KB.ink : KB.ink2, border: `1px solid ${active ? KB.yellowPress : KB.faint}`, whiteSpace: 'nowrap' }}>
-      {children}{count != null && <span style={{ font: F(600, 11.5), color: active ? '#5C4500' : KB.mute }}>{count}</span>}
-    </div>
-  );
+// 고르기 — active 가 있으면 여럿 중 하나(노랑 밑줄), toggle 이면 켜고 끄기(작은 네모), 없으면 누르는 글자
+function Chip({ active, onClick, children, count, toggle }) {
+  const n = count != null && <small>{count}</small>;
+  if (active === undefined) return <button type="button" className="k-btn" onClick={onClick}>{children}{n}</button>;
+  return <button type="button" className={toggle ? 'k-tg' : 'k-opt'} aria-pressed={!!active} onClick={onClick}>{children}{n}</button>;
 }
+const Opts = ({ children, style }) => <div className="k-opts" style={style}>{children}</div>;
 
-// 작은 라벨. tone: base | yellow | dark | outline | up | down | pos
+// 작은 이름표. tone: base(옅은 글자) | yellow·dark·up·down·pos(작은 네모 + 글자) | outline(빈 네모 + 글자)
 function Tag({ children, tone = 'base', style }) {
-  const T = {
-    base: { background: KB.cell, color: KB.sub, boxShadow: `inset 0 0 0 1px ${KB.line2}` },
-    yellow: { background: '#FFF4D1', color: '#85714D' },          // 미팅노트 강조 표의 태그 칸
-    dark: { background: KB.blue, color: '#fff' },
-    outline: { background: KB.card, color: KB.sub, boxShadow: `inset 0 0 0 1px ${KB.faint}` },
-    up: { background: '#FDECEB', color: KB.up },
-    down: { background: '#E9F0FC', color: KB.down },
-    pos: { background: '#E7F4EC', color: KB.pos },
-  }[tone] || {};
-  return <span style={{ display: 'inline-flex', alignItems: 'center', height: 20, padding: '0 7px', borderRadius: 2, font: F(600, 11.5), whiteSpace: 'nowrap', flexShrink: 0, ...T, ...(style || {}) }}>{children}</span>;
+  const c = { yellow: KB.yellow, dark: KB.gray, up: KB.up, down: KB.down, pos: KB.pos }[tone];
+  if (tone === 'base') return <span className="k-meta" style={{ whiteSpace: 'nowrap', ...(style || {}) }}>{children}</span>;
+  return <span className={'k-sq' + (c ? '' : ' off')} style={{ font: F(600, 12.5, 1.6), ...(c ? { '--c': c } : {}), ...(style || {}) }}>{children}</span>;
 }
+// 가운뎃점으로 나눈 이름표 줄
+const Dots = ({ items, style }) => <div className="k-tags" style={style}>{items.filter(Boolean).map((x, i) => <span key={i}>{x}</span>)}</div>;
 
-// 섹션 — 미팅노트의 섹션 제목(왼쪽 KB 노랑 막대 + 웜그레이 밑줄). 모바일은 회색 띠로 나뉜 흰 지면, 데스크톱은 흰 지면 카드.
-// no: 번호("1.")를 붙이면 문서처럼 번호 매긴 제목이 된다.
-function Section({ title, sub, right, children, first, pad = true, id, no }) {
+// 섹션 — 굵은 제목 + 진한 선. 휴대폰에서는 좌우 16px 여백을 스스로 둔다(pad)
+function Section({ title, sub, right, children, first, pad = true, id }) {
   const desktop = useDesktop();
-  const head = (title || right) && (
-    <div style={{ display: 'flex', alignItems: 'center', gap: 8, margin: pad ? (desktop ? '18px 20px 12px' : '18px 20px 12px') : '0 0 12px', paddingBottom: 7, borderBottom: `1.5px solid ${KB.warm}` }}>
-      <span style={{ width: 4, height: 16, background: KB.yellow, flexShrink: 0 }}></span>
-      <div style={{ font: F(700, 16), color: KB.ink, letterSpacing: '-.01em', whiteSpace: 'nowrap', flexShrink: 0 }}>{no != null && <span style={{ marginRight: 5 }}>{no}.</span>}{title}</div>
-      {sub && <div style={{ font: F(500, 12), color: KB.mute, minWidth: 0, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{sub}</div>}
-      {right && <div style={{ marginLeft: 'auto', flexShrink: 0, whiteSpace: 'nowrap' }}>{right}</div>}
-    </div>
-  );
-  if (desktop) {
-    return (
-      <div id={id} style={{ background: KB.bg, border: `1px solid ${KB.line}`, boxShadow: '0 1px 4px rgba(0,0,0,.06)', marginTop: first ? 0 : 16, overflow: 'hidden' }}>
-        {head}
-        <div style={{ padding: pad ? '0 20px 18px' : 0 }}>{children}</div>
-      </div>
-    );
-  }
   return (
-    <div id={id} style={{ background: KB.bg, borderTop: first ? 'none' : `8px solid ${KB.band}` }}>
-      {head}
-      <div style={{ padding: pad ? '0 20px 20px' : 0 }}>{children}</div>
-    </div>
+    <section id={id} className="k-sec" style={{ padding: pad && !desktop ? '0 16px' : 0, marginTop: first ? (desktop ? 0 : 14) : 34 }}>
+      {(title || right) && <div className="k-sh"><h3>{title}</h3>{sub && <small>{sub}</small>}{right && <span className="r">{right}</span>}</div>}
+      <div style={{ paddingTop: 6 }}>{children}</div>
+    </section>
   );
 }
-// 소제목 — 미팅노트 h3(블루 굵게)
+// 소제목
 function SubHead({ children, style }) {
-  return <div style={{ font: F(700, 14.5), color: KB.blue, margin: '14px 0 6px', ...(style || {}) }}>{children}</div>;
+  return <div className="k-sub" style={style}>{children}</div>;
 }
-// 섹션 머리 오른쪽의 '더보기' 링크
+// 섹션 머리 오른쪽의 '더보기'
 function More({ onClick, children = '전체보기' }) {
-  return <span onClick={onClick} style={{ display: 'inline-flex', alignItems: 'center', gap: 1, font: F(500, 13), color: KB.sub, cursor: 'pointer' }}>{children}<Ico n="chevron" size={15} sw={2} /></span>;
+  return <button type="button" className="k-btn sm" onClick={onClick}>{children}</button>;
 }
 
-// 목록 한 줄 (구분선 포함)
-function ListRow({ children, onClick, first, pad = '14px 0', chevron, style }) {
-  return (
-    <div onClick={onClick} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: pad, borderTop: first ? 'none' : `1px solid ${KB.line2}`, cursor: onClick ? 'pointer' : 'default', ...(style || {}) }}>
-      <div style={{ flex: 1, minWidth: 0 }}>{children}</div>
-      {chevron && <span style={{ color: KB.faint }}><Ico n="chevron" size={18} sw={2} /></span>}
-    </div>
-  );
+// 목록 한 줄(가는 선)
+function ListRow({ children, onClick, first, pad = '12px 0', style }) {
+  return <div onClick={onClick} className={onClick ? 'k-hit' : undefined} style={{ padding: pad, borderTop: first ? 'none' : `1px solid ${KB.line}`, ...(style || {}) }}>{children}</div>;
 }
+// 목록을 넓은 화면에서 두 칸으로
+const TwoCol = ({ children }) => (useDesktop() ? <div className="k-two">{children}</div> : <>{children}</>);
 
-// 핵심 수치 타일
-function Metric({ value, label, note, accent, onClick }) {
-  return (
-    <div onClick={onClick} style={{ padding: '12px 14px 11px', background: accent ? KB.yellowTint : KB.cell, border: `1px solid ${accent ? KB.yellowLine : KB.line2}`, cursor: onClick ? 'pointer' : 'default', minWidth: 0 }}>
-      <div style={{ font: F(600, 12), color: accent ? KB.yellowText : KB.sub }}>{label}</div>
-      <div style={{ font: F(700, 20), color: KB.ink, marginTop: 5, letterSpacing: '-.02em', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{value}</div>
-      {note && <div style={{ font: F(500, 11.5), color: KB.mute, marginTop: 3, lineHeight: 1.45 }}>{note}</div>}
-    </div>
-  );
+// 핵심 수치 — 이름 · 큰 숫자 · 덧말, 아래 가는 선
+function Metric({ value, label, note, onClick }) {
+  return <div className="k-num" onClick={onClick} style={{ borderBottom: `1px solid ${KB.line}`, cursor: onClick ? 'pointer' : 'default' }}><span>{label}</span><b>{value}</b>{note && <small>{note}</small>}</div>;
 }
 
 // 빈 상태
-function Empty({ title, desc, icon = 'info', compact }) {
+function Empty({ title, desc, compact }) {
   return (
-    <div style={{ padding: compact ? '22px 10px' : '64px 24px', textAlign: 'center' }}>
-      <div style={{ display: 'flex', justifyContent: 'center', color: KB.faint }}><Ico n={icon} size={compact ? 26 : 34} sw={1.5} /></div>
-      {title && <div style={{ font: F(600, 14.5), color: KB.ink2, marginTop: 12 }}>{title}</div>}
-      {desc && <div style={{ font: F(400, 13, 1.6), color: KB.mute, marginTop: 6 }}>{desc}</div>}
+    <div style={{ padding: compact ? '18px 0' : '56px 24px', textAlign: 'center', color: KB.mute }}>
+      {title && <div style={{ font: F(500, 14, 1.6) }}>{title}</div>}
+      {desc && <div style={{ font: F(400, 13, 1.6), marginTop: 2 }}>{desc}</div>}
     </div>
   );
 }
 
-// 버튼 — primary(KB 노랑·검은 글자)·secondary(테두리)·dark(블루)
-function Btn({ children, onClick, kind = 'primary', href, full, style, icon }) {
-  const S = {
-    primary: { background: KB.yellow, color: KB.ink, border: `1px solid ${KB.yellowPress}` },
-    secondary: { background: KB.bg, color: KB.ink, border: `1px solid ${KB.rule}` },
-    dark: { background: KB.blue, color: '#fff', border: `1px solid ${KB.blue}` },
-  }[kind];
-  const st = { height: 48, padding: '0 18px', borderRadius: 4, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 6, font: F(700, 15), cursor: 'pointer', textDecoration: 'none', boxSizing: 'border-box', flex: full ? 1 : undefined, width: full ? '100%' : undefined, ...S, ...(style || {}) };
-  const inner = <>{icon && <Ico n={icon} size={18} sw={2} />}{children}</>;
+// 단추 — primary = 화면에 하나뿐인 노랑 단추, 나머지는 밑줄 글자
+function Btn({ children, onClick, kind = 'primary', href, style }) {
+  const cls = 'k-btn' + (kind === 'primary' ? ' main' : '');
   return href
-    ? <a href={href} target="_blank" rel="noopener noreferrer" style={st}>{inner}</a>
-    : <div onClick={onClick} role="button" style={st}>{inner}</div>;
+    ? <a href={href} target="_blank" rel="noopener noreferrer" className={cls} style={style}>{children}</a>
+    : <button type="button" onClick={onClick} className={cls} style={style}>{children}</button>;
+}
+
+// 찾기 칸 — 돋보기 + 밑줄. onChange 가 없으면 누르는 자리(검색 화면으로)
+function SearchField({ value, onChange, onFocus, placeholder, autoFocus, onClear, label }) {
+  return (
+    <div className="k-find" onClick={onChange ? undefined : onFocus} style={onChange ? undefined : { cursor: 'pointer' }}>
+      <Ico n="search" size={19} color={KB.mute} />
+      {onChange
+        ? <input value={value} autoFocus={autoFocus} onFocus={onFocus} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} aria-label={label || placeholder} />
+        : <span style={{ flex: 1, font: F(400, 15, 1.4), padding: '9px 0' }}>{placeholder}</span>}
+      {value && onClear ? <span role="button" aria-label="지우기" onClick={onClear} style={{ display: 'flex', cursor: 'pointer', padding: 6, marginRight: -6 }}><Ico n="close" size={17} /></span> : null}
+    </div>
+  );
 }
 
 // 상승/하락 표시 (국내 관행: 상승 빨강 ▲ / 하락 파랑 ▼)
@@ -333,13 +277,13 @@ function Sheet({ open, onClose, title, children, wide }) {
   const desktop = useDesktop();
   if (!open) return null;
   return (
-    <div onClick={onClose} style={{ position: 'absolute', inset: 0, background: 'rgba(15,16,18,.45)', zIndex: 50, display: 'flex', alignItems: desktop ? 'center' : 'flex-end', justifyContent: 'center', padding: desktop ? 24 : 0 }}>
-      <div onClick={(e) => e.stopPropagation()} style={{ width: '100%', maxWidth: desktop ? (wide ? 880 : 560) : 'none', maxHeight: desktop ? '88vh' : '86vh', display: 'flex', flexDirection: 'column', background: KB.bg, borderRadius: desktop ? 4 : '8px 8px 0 0', overflow: 'hidden', boxShadow: '0 20px 60px rgba(0,0,0,.25)' }}>
-        <div style={{ display: 'flex', alignItems: 'center', padding: '14px 12px 12px 20px', borderBottom: `1px solid ${KB.line}`, flexShrink: 0 }}>
-          <div style={{ flex: 1, font: F(700, 16.5), color: KB.ink }}>{title}</div>
-          <IconBtn n="close" onClick={onClose} label="닫기" />
+    <div onClick={onClose} style={{ position: 'absolute', inset: 0, background: 'rgba(30,27,22,.45)', zIndex: 50, display: 'flex', alignItems: desktop ? 'center' : 'flex-end', justifyContent: 'center', padding: desktop ? 24 : 0 }}>
+      <div onClick={(e) => e.stopPropagation()} style={{ width: '100%', maxWidth: desktop ? (wide ? 880 : 600) : 'none', maxHeight: '88vh', display: 'flex', flexDirection: 'column', background: KB.bg, overflow: 'hidden' }}>
+        <div style={{ display: 'flex', alignItems: 'center', padding: desktop ? '16px 24px 0' : '12px 16px 0', flexShrink: 0 }}>
+          <div style={{ flex: 1, font: F(700, 17, 1.4), color: KB.ink }}>{title}</div>
+          <button type="button" className="k-btn" onClick={onClose}>닫기</button>
         </div>
-        <div style={{ overflowY: 'auto', padding: '16px 20px calc(20px + env(safe-area-inset-bottom))' }}>{children}</div>
+        <div style={{ overflowY: 'auto', padding: desktop ? '14px 24px 24px' : '10px 16px calc(20px + env(safe-area-inset-bottom))' }}>{children}</div>
       </div>
     </div>
   );

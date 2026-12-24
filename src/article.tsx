@@ -9,13 +9,10 @@
  *   - 용어: 처음 나온 곳에 점선 밑줄 → 누르면 쉬운 설명·그림, 본문 아래에 '이 기사에 나온 용어'
  */
 
-// 형광펜 — 글자 높이 전체를 덮도록 인라인 배경 + 위아래 여백, 줄이 바뀌어도 각 줄에 같은 모양
+// 형광펜 — 줄이 바뀌어도 각 줄에 같은 모양
 const HIGHLIGHT = {
-  background: 'rgba(255, 188, 0, .32)',     // KB 노랑 형광펜
+  background: 'linear-gradient(transparent 58%, rgba(255, 188, 0, .38) 58%)',     // 글자 아래쪽만 그은 노랑 밑줄(글자 굵기는 그대로)
   color: KB.ink,
-  fontWeight: 600,
-  padding: '3px 1px',
-  borderRadius: 3,
   boxDecorationBreak: 'clone',
   WebkitBoxDecorationBreak: 'clone',
 };
@@ -23,59 +20,46 @@ const HIGHLIGHT = {
 function FeedItem({ item, more = [], onOpen, onOpenOther, onPress, onBookmark, isNew, selected }) {
   const [open, setOpen] = React.useState(false);
   const srcs = [...new Set(more.map((m) => m.source))];
+  const pad = usePad();
   return (
-    <div style={{ borderBottom: `1px solid ${KB.line2}`, background: selected ? KB.yellowTint : KB.bg }}>
-    <div onClick={onOpen} onPointerDown={onPress} style={{ display: 'flex', gap: 10, padding: more.length ? '16px 20px 8px' : '16px 20px', cursor: 'pointer' }}>
-      <div style={{ flex: 1, minWidth: 0 }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 5, font: F(600, 12.5), color: KB.gray, minWidth: 0 }}>
-          {isNew && <span title="새 기사" style={{ width: 6, height: 6, borderRadius: 3, background: KB.yellow, flexShrink: 0 }}></span>}
-          <span style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{item.instLabel}</span>
-          {item.assetLabel && <span style={{ color: KB.faint }}>·</span>}
-          {item.assetLabel && <span style={{ font: F(500, 12.5), color: KB.mute, whiteSpace: 'nowrap' }}>{item.assetLabel}</span>}
-        </div>
-        <div style={{ font: F(600, 16, 1.45), color: KB.ink, marginTop: 6, letterSpacing: '-.01em', wordBreak: 'keep-all', overflowWrap: 'anywhere', display: '-webkit-box', WebkitLineClamp: 3, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{item.ko}</div>
-        {item.tko && <div style={{ font: F(500, 14.5, 1.45), color: KB.ko, marginTop: 4, wordBreak: 'keep-all', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{item.tko}</div>}
-        <div style={{ display: 'flex', alignItems: 'center', gap: 5, marginTop: 8, font: F(500, 12), color: KB.mute, minWidth: 0 }}>
-          <span style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', maxWidth: '50%' }}>{item.source}</span>
-          <span>·</span>
-          <span style={{ whiteSpace: 'nowrap' }}>{shortWhen(item)}</span>
-          {item.b ? <Tag tone="outline" style={{ height: 18, padding: '0 5px', font: F(600, 10.5), marginLeft: 2 }}>전문</Tag> : null}
-          {item.lang === 'en' && <Tag tone="outline" style={{ height: 18, padding: '0 5px', font: F(600, 10.5) }}>EN</Tag>}
-        </div>
-      </div>
-      <div onClick={onBookmark} role="button" aria-label="북마크" style={{ alignSelf: 'flex-start', padding: 4, margin: '-2px -6px 0 0', cursor: 'pointer' }}>
-        <Ico n="bookmark" size={20} sw={1.7} fill={item.bookmarked ? KB.yellow : 'none'} color={item.bookmarked ? KB.gray : KB.faint} />
-      </div>
-    </div>
-    {more.length > 0 && (
-      <div style={{ padding: '0 20px 12px' }}>
-        <div onClick={() => setOpen((o) => !o)} role="button" style={{ display: 'inline-flex', alignItems: 'center', gap: 4, maxWidth: '100%', padding: '4px 10px', borderRadius: 2, background: KB.band, font: F(600, 12), color: KB.sub, cursor: 'pointer' }}>
-          <span style={{ whiteSpace: 'nowrap' }}>같은 소식 {more.length}건</span>
-          <span style={{ font: F(500, 12), color: KB.mute, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>· {srcs.slice(0, 3).join(', ')}{srcs.length > 3 ? ' 외' : ''}</span>
-          <span style={{ display: 'flex', transform: open ? 'rotate(180deg)' : 'none', color: KB.faint }}><Ico n="down" size={14} sw={2} /></span>
-        </div>
-        {open && (
-          <div style={{ marginTop: 6, borderLeft: `2px solid ${KB.line}`, paddingLeft: 12 }}>
-            {more.map((m) => (
-              <div key={m.id} onClick={() => onOpenOther && onOpenOther(m.id)} onPointerDown={() => fetchArchiveBody(m)} style={{ padding: '7px 0', cursor: 'pointer' }}>
-                <div style={{ font: F(500, 13.5, 1.45), color: KB.ink2, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{m.tko || m.ko}</div>
-                <div style={{ font: F(500, 11.5), color: KB.mute, marginTop: 2 }}>{m.source} · {shortWhen(m)}{m.b ? ' · 전문' : ''}</div>
-              </div>
-            ))}
+    <div className="k-hit" style={{ borderBottom: `1px solid ${KB.line}`, ...(selected ? { background: KB.yellowTint } : {}) }}>
+      <div onClick={onOpen} onPointerDown={onPress} style={{ display: 'flex', gap: 12, padding: more.length ? `14px ${pad}px 4px` : `14px ${pad}px` }}>
+        <div style={{ flex: 1, minWidth: 0 }}>
+          <div style={{ display: 'flex', alignItems: 'baseline', gap: 6, font: F(500, 12.5, 1.5), color: KB.mute, minWidth: 0 }}>
+            {isNew && <span title="새 기사" style={{ width: 7, height: 7, background: KB.yellow, flexShrink: 0, alignSelf: 'center' }}></span>}
+            <span style={{ fontWeight: 600, color: KB.ink, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{item.instLabel}</span>
+            {item.assetLabel && <span style={{ whiteSpace: 'nowrap' }}>{item.assetLabel}</span>}
+            <span style={{ marginLeft: 'auto', whiteSpace: 'nowrap' }}>{shortWhen(item)}</span>
           </div>
-        )}
+          <div style={{ font: F(600, 16, 1.45), color: KB.ink, marginTop: 3, wordBreak: 'keep-all', overflowWrap: 'anywhere', display: '-webkit-box', WebkitLineClamp: 3, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{item.ko}</div>
+          {item.tko && <div style={{ font: F(400, 14.5, 1.5), color: KB.ko, marginTop: 2, wordBreak: 'keep-all', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{item.tko}</div>}
+          <Dots style={{ marginTop: 4 }} items={[item.source, item.b ? '전문' : '', item.lang === 'en' ? 'EN' : '']} />
+        </div>
+        <div onClick={onBookmark} role="button" aria-label="북마크" style={{ alignSelf: 'flex-start', padding: 6, margin: '16px -8px 0 0', cursor: 'pointer' }}>
+          <Ico n="bookmark" size={19} sw={1.6} fill={item.bookmarked ? KB.yellow : 'none'} color={item.bookmarked ? KB.ink : KB.faint} />
+        </div>
       </div>
-    )}
+      {more.length > 0 && (
+        <div style={{ padding: `0 ${pad}px 12px` }}>
+          <button type="button" className="k-btn sm" aria-expanded={open} onClick={() => setOpen((o) => !o)} title={srcs.join(', ')}>같은 소식 {more.length}건{open ? ' 접기' : ''}</button>
+          {open && more.map((m, i) => (
+            <div key={m.id} onClick={() => onOpenOther && onOpenOther(m.id)} onPointerDown={() => fetchArchiveBody(m)} style={{ padding: '8px 0 8px 14px', borderTop: i ? `1px solid ${KB.line}` : 'none' }}>
+              <div style={{ font: F(500, 14, 1.5), color: KB.ink, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{m.tko || m.ko}</div>
+              <Dots items={[m.source, shortWhen(m), m.b ? '전문' : '']} />
+            </div>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
 
 // 날짜별 머리(목록 안에서 고정)
 function DayHeader({ label, count }) {
+  const pad = usePad();
   return (
-    <div style={{ position: 'sticky', top: 0, zIndex: 1, display: 'flex', alignItems: 'baseline', gap: 6, padding: '10px 20px 9px', background: KB.band, borderBottom: `1px solid ${KB.line}` }}>
-      <span style={{ font: F(700, 13.5), color: KB.ink }}>{label}</span>
-      {count != null && <span style={{ font: F(500, 12), color: KB.mute }}>{count}건</span>}
+    <div style={{ position: 'sticky', top: 0, zIndex: 1, background: KB.bg, padding: `18px ${pad}px 0` }}>
+      <div className="k-sh" style={{ margin: 0 }}><h3 style={{ fontSize: 14.5 }}>{label}</h3>{count != null && <small>{count}건</small>}</div>
     </div>
   );
 }
@@ -92,7 +76,7 @@ function BodySkeleton() {
   return (
     <div aria-label="본문을 불러오는 중">
       {[92, 100, 96, 88, 60, 0, 97, 100, 84].map((w, i) => (
-        w ? <div key={i} style={{ height: 14, width: w + '%', background: KB.band, borderRadius: 4, margin: '0 0 13px' }}></div> : <div key={i} style={{ height: 12 }}></div>
+        w ? <div key={i} style={{ height: 14, width: w + '%', background: KB.soft, margin: '0 0 13px' }}></div> : <div key={i} style={{ height: 12 }}></div>
       ))}
     </div>
   );
@@ -126,8 +110,8 @@ function ArticleDetail({ sel, bookmarked, onToggleBm, onShare, onBack, showBack,
 
   if (!sel) {
     return (
-      <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', background: KB.band }}>
-        <Empty icon="book" title="왼쪽 목록에서 기사를 선택하세요" desc="기사 전문과 핵심 문장, 용어 설명을 함께 볼 수 있습니다." />
+      <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <Empty title="왼쪽 목록에서 기사를 선택하세요" desc="기사 전문과 핵심 문장, 용어 설명을 함께 볼 수 있습니다." />
       </div>
     );
   }
@@ -203,44 +187,34 @@ function ArticleDetail({ sel, bookmarked, onToggleBm, onShare, onBack, showBack,
 
   return (
     <div style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', background: KB.bg }}>
-      <TopBar onBack={showBack ? onBack : null} backLabel={showBack ? '' : ''} title={desktop ? '' : ''}
+      <TopBar onBack={showBack ? onBack : null}
         right={<>
           <IconBtn n="bookmark" label={bookmarked ? '북마크 해제' : '북마크'} active={bookmarked} onClick={onToggleBm} />
           <IconBtn n="share" label="공유" onClick={onShare} />
           {viewUrl && <a href={viewUrl} target="_blank" rel="noopener noreferrer" aria-label="원문 열기" title="원문 열기" style={{ width: 40, height: 40, display: 'flex', alignItems: 'center', justifyContent: 'center', color: KB.ink2 }}><Ico n="external" size={21} /></a>}
         </>} />
       <div ref={scrollRef} style={{ flex: 1, minHeight: 0, overflowY: 'auto' }}>
-        <article style={{ maxWidth: 720, margin: '0 auto', padding: desktop ? '28px 32px 48px' : '22px 20px 40px' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
-            <Tag tone="dark">{sel.catLabel}</Tag>
-            {sel.cat !== '마켓' && sel.inst && (
-              <span onClick={() => onOpenInst && onOpenInst(sel)} style={{ font: F(600, 13), color: KB.gray, cursor: onOpenInst ? 'pointer' : 'default' }}>{sel.inst}</span>
-            )}
-            <span style={{ font: F(500, 13), color: KB.mute }}>{[sel.assetLabel, sel.regionLabel].filter(Boolean).join(' · ')}</span>
-          </div>
-          <h1 style={{ font: F(700, desktop ? 26 : 23, 1.4), color: KB.ink, letterSpacing: '-.025em', margin: '12px 0 0', wordBreak: 'keep-all', overflowWrap: 'anywhere' }}>{sel.ko}</h1>
+        <article style={{ maxWidth: 720, margin: '0 auto', padding: desktop ? '6px 32px 48px' : '4px 16px 40px' }}>
+          <Dots style={{ fontSize: 13 }} items={[sel.cat !== '마켓' && sel.inst ? (onOpenInst ? <button type="button" className="k-go" style={{ fontWeight: 600 }} onClick={() => onOpenInst(sel)}>{sel.inst}</button> : <b>{sel.inst}</b>) : '', sel.catLabel, sel.assetLabel, sel.regionLabel]} />
+          <h1 style={{ font: F(800, desktop ? 26 : 22, 1.4), color: KB.ink, margin: '6px 0 0', wordBreak: 'keep-all', overflowWrap: 'anywhere' }}>{sel.ko}</h1>
           {sel.tko && <div style={{ font: F(600, isEn ? 19 : 17, 1.45), color: KB.ko, marginTop: 8, wordBreak: 'keep-all' }}>{sel.tko}</div>}
           <div style={{ font: F(500, 13), color: KB.mute, marginTop: 12, paddingBottom: 18, borderBottom: `1px solid ${KB.line}` }}>{sel.source} · {when}</div>
 
           {isEn && (
             <div style={{ margin: '16px 0 0' }}>
               {ko ? (
-                <div style={{ display: 'inline-flex', padding: 3, background: KB.band, borderRadius: 2 }}>
-                  {[['both', '한영 병기'], ['ko', '한글'], ['en', 'English']].map(([k, l]) => (
-                    <div key={k} onClick={() => setLang(k)} style={{ padding: '7px 14px', borderRadius: 2, cursor: 'pointer', font: lang === k ? F(700, 13) : F(500, 13), color: lang === k ? KB.ink : KB.sub, background: lang === k ? KB.card : 'transparent', boxShadow: lang === k ? '0 1px 2px rgba(0,0,0,.08)' : 'none' }}>{l}</div>
-                  ))}
-                </div>
+                <Tabs sm flush items={[['both', '한영 병기'], ['ko', '한글'], ['en', 'English']]} value={lang} onChange={setLang} />
               ) : (!loading && paragraphs.length > 0 && (
                 <div style={{ font: F(500, 12.5, 1.6), color: KB.mute }}>본문 번역은 수집할 때 최신 기사부터 차례로 반영됩니다. 아직 번역되지 않아 영문으로 표시합니다.</div>
               ))}
-              {ko && <div style={{ font: F(500, 12, 1.6), color: KB.mute, marginTop: 8 }}><span style={{ color: KB.ko, fontWeight: 600 }}>파란 글씨</span>는 한국어 번역입니다{ko.src === 'gt' ? '(구글 자동 번역 — 용어만 업계 표현으로 정리)' : ''}{ko.n && ko.n < paragraphs.length ? ` · 앞 ${ko.n}개 문단 번역` : ''}.</div>}
+              {ko && <div style={{ font: F(500, 12, 1.6), color: KB.mute, marginTop: 8 }}><span style={{ color: KB.ko, fontWeight: 600 }}>옅은 글씨</span>는 한국어 번역입니다{ko.src === 'gt' ? '(구글 자동 번역 — 용어만 업계 표현으로 정리)' : ''}{ko.n && ko.n < paragraphs.length ? ` · 앞 ${ko.n}개 문단 번역` : ''}.</div>}
             </div>
           )}
           <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap', margin: '18px 0 16px', font: F(500, 12.5), color: KB.mute }}>
             {loading && !paragraphs.length ? <span>원문에서 본문을 불러오는 중</span>
-              : isFull ? <Tag tone="outline">전문</Tag>
+              : isFull ? <Tag>전문</Tag>
               : paragraphs.length ? <Tag>기사 앞부분</Tag> : null}
-            {hlCount > 0 && <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><span style={{ ...HIGHLIGHT, padding: '0 6px', fontWeight: 600, font: F(600, 11.5) }}>핵심</span>문단별 핵심 구절</span>}
+            {hlCount > 0 && <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><span style={{ ...HIGHLIGHT, padding: '0 2px' }}>문단별 핵심 구절</span></span>}
             {terms.length > 0 && <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><span style={{ borderBottom: `1.5px dotted ${KB.gray}`, color: KB.ink2 }}>용어</span>누르면 설명</span>}
             {loading && paragraphs.length > 0 && <span>전문 불러오는 중</span>}
           </div>
@@ -248,21 +222,21 @@ function ArticleDetail({ sel, bookmarked, onToggleBm, onShare, onBack, showBack,
           {paragraphs.length ? bodyNodes
             : loading ? <BodySkeleton />
             : (mine && st.dead)
-              ? <div style={{ padding: '14px 16px', background: KB.band, borderRadius: 2, font: F(500, 14, 1.65), color: KB.ink2 }}>원문 기사가 삭제되어 더 이상 볼 수 없습니다. 다음 수집 때 목록에서 빠집니다.</div>
-              : <div style={{ padding: '14px 16px', background: KB.band, borderRadius: 2, font: F(500, 14, 1.65), color: KB.ink2 }}>
+              ? <div style={{ font: F(400, 14.5, 1.7), color: KB.mute }}>원문 기사가 삭제되어 더 이상 볼 수 없습니다. 다음 수집 때 목록에서 빠집니다.</div>
+              : <div style={{ font: F(400, 14.5, 1.7), color: KB.mute }}>
                   언론사 보안 정책(유료·접근 제한)으로 본문을 가져오지 못했습니다. 아래 ‘원문 보기’로 확인하세요.
-                  {realUrl && <span onClick={() => setRetryOf({ id: sel.id, n: retry + 1 })} role="button" style={{ display: 'inline-block', marginLeft: 6, font: F(600, 13.5), color: KB.gray, textDecoration: 'underline', textUnderlineOffset: 3, cursor: 'pointer' }}>다시 시도</span>}
+                  {realUrl && <button type="button" className="k-btn" style={{ marginLeft: 8 }} onClick={() => setRetryOf({ id: sel.id, n: retry + 1 })}>다시 시도</button>}
                 </div>}
 
           {!loading && paragraphs.length > 0 && !isFull && realUrl && (
-            <div style={{ font: F(500, 13.5, 1.6), color: KB.sub, padding: '12px 14px', background: KB.band, borderRadius: 2, marginTop: 4 }}>
+            <div style={{ font: F(400, 13.5, 1.65), color: KB.sub, marginTop: 4 }}>
               {sel.paywalled ? '유료 기사라 앞부분만 제공됩니다. 전체 내용은 원문에서 확인하세요.' : '언론사 보안 정책(유료·접근 제한)으로 전문을 가져오지 못해 앞부분만 표시했습니다. 전체 내용은 원문에서 확인하세요.'}
             </div>
           )}
 
-          <div style={{ display: 'flex', gap: 8, marginTop: 22 }}>
-            {viewUrl && <Btn href={viewUrl} icon="external" full>원문 보기</Btn>}
-            <Btn kind="secondary" icon="share" onClick={onShare} style={{ flex: viewUrl ? '0 0 auto' : 1, width: viewUrl ? 'auto' : '100%' }}>공유</Btn>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 20, marginTop: 24 }}>
+            {viewUrl && <Btn href={viewUrl}>원문 보기</Btn>}
+            <Btn kind="text" onClick={onShare}>공유</Btn>
           </div>
           <div style={{ font: F(400, 12, 1.7), color: KB.mute, marginTop: 12 }}>
             {paragraphs.length
@@ -272,17 +246,14 @@ function ArticleDetail({ sel, bookmarked, onToggleBm, onShare, onBack, showBack,
 
           {deals && deals.length > 0 && (
             <div style={{ marginTop: 34 }}>
-              <div style={{ font: F(700, 17), color: KB.ink, paddingBottom: 10, borderBottom: `2px solid ${KB.ink}` }}>이 기사의 투자내역</div>
+              <div className="k-sh"><h3>이 기사의 투자내역</h3></div>
               {clusterDeals(deals).map((c, i) => <DealRow key={c.key + i} c={c} first showInst onInst={onOpenInst ? (e) => onOpenInst(e) : null} />)}
             </div>
           )}
 
           {terms.length > 0 && (
             <div style={{ marginTop: 34 }}>
-              <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, paddingBottom: 10, borderBottom: `2px solid ${KB.ink}` }}>
-                <span style={{ font: F(700, 17), color: KB.ink }}>이 기사에 나온 용어</span>
-                <span style={{ font: F(500, 12.5), color: KB.mute }}>눌러서 쉬운 설명과 그림 보기</span>
-              </div>
+              <div className="k-sh"><h3>이 기사에 나온 용어</h3><small>{terms.length}개</small></div>
               {terms.map((g) => (
                 <TermCard key={g.id} g={g} open={openTerm === g.id} onToggle={() => setOpenTerm((o) => (o === g.id ? null : g.id))} onOpenTerm={onOpenTerm} />
               ))}
@@ -302,7 +273,7 @@ function TermSheet({ id, onClose, onOpenTerm, onLearn }) {
       {g && (
         <>
           <TermCard g={g} open onToggle={() => {}} onOpenTerm={onOpenTerm} />
-          <div style={{ marginTop: 16 }}><Btn kind="secondary" full icon="book" onClick={onLearn}>용어·개념 전체 보기</Btn></div>
+          <div style={{ marginTop: 16 }}><Btn kind="text" onClick={onLearn}>용어·개념 전체 보기</Btn></div>
         </>
       )}
     </Sheet>
@@ -322,11 +293,11 @@ function ShareSheet({ open, item, onClose, onCopied }) {
     <Sheet open={open} onClose={onClose} title="공유">
       <div style={{ font: F(600, 15, 1.5), color: KB.ink }}>{item.ko}</div>
       <div style={{ font: F(500, 12.5), color: KB.mute, marginTop: 4 }}>{item.source}</div>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 16, padding: '10px 10px 10px 14px', background: KB.band, borderRadius: 2 }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 16, marginTop: 14, borderTop: `1px solid ${KB.line}`, paddingTop: 14 }}>
         <span style={{ flex: 1, minWidth: 0, font: F(500, 13), color: KB.sub, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{url}</span>
-        <Btn onClick={copy} style={{ height: 36, padding: '0 14px', font: F(700, 13) }}>복사</Btn>
+        <Btn onClick={copy}>주소 복사</Btn>
       </div>
-      <div style={{ marginTop: 10 }}><Btn kind="secondary" full href={mail} icon="external">메일로 보내기</Btn></div>
+      <div style={{ marginTop: 10 }}><Btn kind="text" href={mail}>메일로 보내기</Btn></div>
     </Sheet>
   );
 }

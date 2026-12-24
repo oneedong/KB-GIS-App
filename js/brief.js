@@ -82,7 +82,7 @@ function TrendModal({ series, name, unit, onClose }) {
     }
     const N = { '1M': 22, '6M': 130, '1Y': 260, '5Y': 100000 }[range];
     const d = series.d.slice(-N), c = series.c.slice(-N);
-    const W = 900, H = desktop ? 380 : 440, PL = 70, PR = 16, PT = 20, PB = 38;
+    const W = desktop ? 900 : 440, H = desktop ? 380 : 260, PL = 70, PR = 16, PT = 20, PB = 38; // 휴대폰은 좌표계를 좁혀 축 글자가 읽히는 크기로
     const min = Math.min(...c), max = Math.max(...c), span = (max - min) || 1;
     const x = (i) => PL + (c.length <= 1 ? 0 : (W - PL - PR) * i / (c.length - 1));
     const y = (v) => PT + (H - PT - PB) * (1 - (v - min) / span);
@@ -126,8 +126,7 @@ function TrendModal({ series, name, unit, onClose }) {
                     hChg >= 0 ? '+' : '−',
                     Math.abs(hChg).toFixed(2),
                     "%")),
-        React.createElement("div", { style: { font: F(500, 12), color: KB.mute, marginTop: 4, minHeight: 16 } }, hi == null ? '그래프를 손가락으로 끌거나 마우스를 올리면 날짜별 값이 표시됩니다' : '손을 떼면 최신 값으로 돌아갑니다'),
-        React.createElement("div", { style: { display: 'flex', gap: 6, margin: '12px 0 8px' } }, ['1M', '6M', '1Y', '5Y'].map((r) => React.createElement(Chip, { key: r, active: range === r, onClick: () => { setRange(r); setHover(null); } }, r))),
+        React.createElement(Opts, { style: { margin: '8px 0' } }, ['1M', '6M', '1Y', '5Y'].map((r) => React.createElement(Chip, { key: r, active: range === r, onClick: () => { setRange(r); setHover(null); } }, r))),
         React.createElement("svg", { ref: svgRef, viewBox: `0 0 ${W} ${H}`, style: { width: '100%', height: 'auto', display: 'block', touchAction: 'none', cursor: 'crosshair' }, onMouseMove: pick, onMouseLeave: () => setHover(null), onTouchStart: (e) => { e.preventDefault(); pick(e); }, onTouchMove: (e) => { e.preventDefault(); pick(e); }, onTouchEnd: () => setHover(null) },
             React.createElement("defs", null,
                 React.createElement("linearGradient", { id: "tmFill", x1: "0", y1: "0", x2: "0", y2: "1" },
@@ -143,12 +142,12 @@ function TrendModal({ series, name, unit, onClose }) {
             React.createElement("path", { d: path, fill: "none", stroke: col, strokeWidth: "2.4", strokeLinejoin: "round" }),
             hi != null && (React.createElement("g", null,
                 React.createElement("line", { x1: x(hi), y1: PT, x2: x(hi), y2: H - PB, stroke: KB.faint, strokeWidth: "1.5", strokeDasharray: "4 4" }),
-                React.createElement("circle", { cx: x(hi), cy: y(hv), r: "6.5", fill: KB.card, stroke: col, strokeWidth: "3" }),
+                React.createElement("circle", { cx: x(hi), cy: y(hv), r: "6.5", fill: KB.bg, stroke: col, strokeWidth: "3" }),
                 React.createElement("g", { transform: `translate(${tipX - 70}, ${Math.max(PT, y(hv) - 58)})` },
                     React.createElement("rect", { width: "140", height: "46", rx: "8", fill: KB.ink, opacity: "0.92" }),
                     React.createElement("text", { x: "70", y: "19", textAnchor: "middle", fontSize: "13", fill: "#cfd1d6", fontFamily: FONT_STACK }, fmtD(hd)),
                     React.createElement("text", { x: "70", y: "37", textAnchor: "middle", fontSize: "16", fill: "#fff", fontWeight: "700", fontFamily: FONT_STACK }, fmtV(hv))))),
-            [0, Math.floor((d.length - 1) / 4), Math.floor((d.length - 1) / 2), Math.floor((d.length - 1) * 3 / 4), d.length - 1].map((i, k) => (React.createElement("text", { key: k, x: x(i), y: H - 12, textAnchor: k === 0 ? 'start' : k === 4 ? 'end' : 'middle', fontSize: "14", fill: KB.mute, fontFamily: FONT_STACK }, fmtDs(d[i]))))),
+            [0, Math.floor((d.length - 1) / 4), Math.floor((d.length - 1) / 2), Math.floor((d.length - 1) * 3 / 4), d.length - 1].map((i, k) => (desktop || k % 2 === 0) && (React.createElement("text", { key: k, x: x(i), y: H - 12, textAnchor: k === 0 ? 'start' : k === 4 ? 'end' : 'middle', fontSize: "14", fill: KB.mute, fontFamily: FONT_STACK }, fmtDs(d[i]))))),
         React.createElement("div", { style: { font: F(500, 11.5), color: KB.mute, marginTop: 8 } },
             "\uC77C\uBCC4 \uC885\uAC00 \u00B7 \uCD9C\uCC98 Yahoo Finance \u00B7 ",
             d.length,
@@ -159,14 +158,13 @@ function MarketTable({ rows, live, onPick, digits }) {
     const list = rows || [];
     if (!list.length)
         return React.createElement(Empty, { compact: true, title: "\uC2DC\uC138\uB97C \uBC1B\uC9C0 \uBABB\uD588\uC74C" });
-    // 미팅노트 표 양식: 회색 머리·테두리, 첫 열(지표)은 굵게
     return (React.createElement("table", { style: GRID.table },
         React.createElement("colgroup", null,
             React.createElement("col", null),
             React.createElement("col", { style: { width: '34%' } }),
             React.createElement("col", { style: { width: 92 } })),
         React.createElement("thead", null,
-            React.createElement("tr", null, ['지표', live && list.some((r) => live[r.symbol]) ? '현재가' : '종가', '등락'].map((h) => React.createElement("th", { key: h, style: GRID.th }, h)))),
+            React.createElement("tr", null, ['지표', live && list.some((r) => live[r.symbol]) ? '현재가' : '종가', '등락'].map((h, i) => React.createElement("th", { key: h, style: { ...GRID.th, ...(i ? { textAlign: 'right' } : {}), ...(i === 2 ? { paddingRight: 0 } : {}) } }, h)))),
         React.createElement("tbody", null, list.map((x0, i) => {
             const lv = live && live[x0.symbol];
             const x = lv ? { ...x0, ...lv } : x0;
@@ -174,23 +172,21 @@ function MarketTable({ rows, live, onPick, digits }) {
             return (React.createElement("tr", { key: x.name + i, onClick: () => onPick && onPick(x0), style: { cursor: onPick ? 'pointer' : 'default' } },
                 React.createElement("td", { style: { ...GRID.td, font: F(700, 14), color: KB.ink, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' } },
                     x.name,
-                    lv && React.createElement("span", { title: "\uC2E4\uC2DC\uAC04", style: { display: 'inline-block', width: 6, height: 6, borderRadius: 3, background: KB.pos, marginLeft: 6, verticalAlign: 'middle' } })),
-                React.createElement("td", { style: { ...GRID.td, textAlign: 'right', font: F(700, 14.5), color: KB.ink, whiteSpace: 'nowrap', fontVariantNumeric: 'tabular-nums' } },
+                    lv && React.createElement("span", { title: "\uC2E4\uC2DC\uAC04", style: { display: 'inline-block', width: 6, height: 6, background: KB.pos, marginLeft: 6, verticalAlign: 'middle' } })),
+                React.createElement("td", { style: { ...GRID.td, textAlign: 'right', font: F(700, 14.5, 1.55), color: KB.ink, whiteSpace: 'nowrap' } },
                     x.unit === '$' ? '$' : '',
                     x.last == null ? '–' : x.last.toLocaleString('ko-KR', { minimumFractionDigits: dg, maximumFractionDigits: dg })),
-                React.createElement("td", { style: { ...GRID.td, textAlign: 'right', padding: '7px 8px' } },
+                React.createElement("td", { style: { ...GRID.td, textAlign: 'right', paddingRight: 0 } },
                     React.createElement(Delta, { v: x.chgPct }))));
         }))));
 }
 // 금리 한 줄 — 값이 없으면 지어내지 않고 비운다
 function RateLine({ label, value, sub, href, first }) {
     const Tag2 = href ? 'a' : 'div';
-    return (React.createElement(Tag2, { ...(href ? { href, target: '_blank', rel: 'noopener noreferrer' } : {}), style: { display: 'flex', alignItems: 'center', gap: 10, padding: '13px 0', borderTop: first ? 'none' : `1px solid ${KB.line2}`, textDecoration: 'none', color: 'inherit' } },
+    return (React.createElement(Tag2, { ...(href ? { href, target: '_blank', rel: 'noopener noreferrer' } : {}), style: { display: 'flex', alignItems: 'center', gap: 10, padding: '13px 0', borderTop: first ? 'none' : `1px solid ${KB.line}`, textDecoration: 'none', color: 'inherit' } },
         React.createElement("div", { style: { flex: 1, minWidth: 0 } },
             React.createElement("div", { style: { font: F(500, 15), color: KB.ink } }, label),
-            sub && React.createElement("div", { style: { font: F(500, 12), color: KB.mute, marginTop: 3 } },
-                sub,
-                href ? ' ↗' : '')),
+            sub && React.createElement("div", { style: { font: F(500, 12), color: KB.mute, marginTop: 3 } }, sub)),
         React.createElement("div", { style: { font: F(700, 15.5), color: value ? KB.ink : KB.faint, whiteSpace: 'nowrap' } }, value || '–')));
 }
 // ─── 환헤지 비용 · 스왑포인트 ────────────────────────────────
@@ -198,11 +194,7 @@ function HedgeBlock({ hedge }) {
     const [open, setOpen] = React.useState(false);
     const legs = (hedge && hedge.legs) || [];
     return (React.createElement("div", null,
-        React.createElement("div", { onClick: () => setOpen((o) => !o), style: { display: 'flex', alignItems: 'center', gap: 6, padding: '10px 12px', background: KB.band, borderRadius: 2, cursor: 'pointer', marginBottom: 12 } },
-            React.createElement(Ico, { n: "info", size: 17, color: KB.gray }),
-            React.createElement("span", { style: { flex: 1, font: F(600, 13.5), color: KB.ink2 } }, "\uC2A4\uC651\uD3EC\uC778\uD2B8\uB780? \uC65C \uC774\uB7F0 \uAC12\uC774 \uB098\uC624\uB098\uC694"),
-            React.createElement("span", { style: { color: KB.mute, transform: open ? 'rotate(180deg)' : 'none' } },
-                React.createElement(Ico, { n: "down", size: 17, sw: 2 }))),
+        React.createElement(Btn, { kind: "text", onClick: () => setOpen((o) => !o), style: { marginBottom: 10 } }, open ? '설명 접기' : '스왑포인트란?'),
         open && (React.createElement("div", { style: { marginBottom: 14 } },
             React.createElement(Diagram, { id: "hedge", compact: true }),
             React.createElement("div", { style: { font: F(400, 13.5, 1.8), color: KB.ink2, marginTop: 10 } },
@@ -238,7 +230,7 @@ function HedgeBlock({ hedge }) {
                 leg.diffPct > 0 ? '+' : '−',
                 Math.abs(leg.diffPct).toFixed(2),
                 "%p"),
-            leg.points.map((pt, i) => (React.createElement("div", { key: pt.tenor, style: { display: 'flex', alignItems: 'center', gap: 10, padding: '11px 0', borderTop: `1px solid ${KB.line2}` } },
+            leg.points.map((pt, i) => (React.createElement("div", { key: pt.tenor, style: { display: 'flex', alignItems: 'center', gap: 10, padding: '11px 0', borderTop: `1px solid ${KB.line}` } },
                 React.createElement("span", { style: { font: F(600, 14), color: KB.ink, width: 40 } }, pt.tenor),
                 React.createElement("span", { style: { font: F(500, 12.5), color: KB.mute, flex: 1 } },
                     "\uC120\uBB3C ",
@@ -307,12 +299,12 @@ function BriefCalendar({ keys, value, onPick }) {
                     return React.createElement("div", { key: 'e' + i });
                 const k = key(d), ok = has.has(k), on = k === cur;
                 return (React.createElement("div", { key: k, onClick: () => ok && onPick(k), style: { height: 40, display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: ok ? 'pointer' : 'default' } },
-                    React.createElement("span", { style: { width: 36, height: 36, borderRadius: 18, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', background: on ? KB.woodDeep : 'transparent', color: on ? '#fff' : ok ? KB.ink : KB.faint, font: ok ? F(700, 14) : F(400, 14), position: 'relative' } },
+                    React.createElement("span", { style: { width: 36, height: 36, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', color: ok ? KB.ink : KB.faint, boxShadow: on ? `inset 0 -3px 0 ${KB.yellow}` : 'none', font: ok ? F(700, 14) : F(400, 14), position: 'relative' } },
                         d,
-                        ok && !on && React.createElement("span", { style: { position: 'absolute', bottom: 4, width: 4, height: 4, borderRadius: 2, background: KB.yellow } }))));
+                        ok && !on && React.createElement("span", { style: { position: 'absolute', bottom: 3, width: 5, height: 5, background: KB.yellow } }))));
             })),
         !monthHas && React.createElement("div", { style: { font: F(500, 12.5), color: KB.mute, textAlign: 'center', marginTop: 8 } }, "\uC774 \uB2EC\uC5D0\uB294 \uC800\uC7A5\uB41C \uC2DC\uD669\uC774 \uC5C6\uC2B5\uB2C8\uB2E4"),
-        React.createElement("div", { style: { font: F(500, 12), color: KB.mute, textAlign: 'center', marginTop: 8 } }, "\uC810\uC774 \uC788\uB294 \uB0A0\uC9DC\uB97C \uB204\uB974\uBA74 \uADF8\uB0A0 \uC2DC\uD669\uC744 \uBCFC \uC218 \uC788\uC2B5\uB2C8\uB2E4")));
+        React.createElement("div", { style: { font: F(500, 12), color: KB.mute, textAlign: 'center', marginTop: 8 } }, "\uB178\uB780 \uC810 = \uC2DC\uD669\uC774 \uC788\uB294 \uB0A0")));
 }
 // ─── 시황 화면 ───────────────────────────────────────────────
 const BRIEF_SYN = {
@@ -322,6 +314,7 @@ const BRIEF_SYN = {
 };
 function BriefScreen({ b, market, briefIndex, onSelectDate, live, liveAt, liveBusy, onRefreshLive, onPick }) {
     const desktop = useDesktop();
+    const pad = usePad();
     const [cal, setCal] = React.useState(false);
     const [q, setQ] = React.useState('');
     const isLatest = !!(b && market && b.dateKey === market.dateKey);
@@ -329,7 +322,7 @@ function BriefScreen({ b, market, briefIndex, onSelectDate, live, liveAt, liveBu
     const top = heads[0], points = heads.slice(1, 5), rest = heads.slice(5);
     const lv = isLatest ? live : null;
     const U = b && b.ust && b.ust[0] ? (lv && lv['^TNX'] ? { ...b.ust[0], ...lv['^TNX'] } : b.ust[0]) : null; // 미 국채 10년(실시간 덮어쓰기)
-    const grid = desktop ? { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0 16px', alignItems: 'start' } : {};
+    const grid = desktop ? { display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '0 56px', alignItems: 'start' } : {};
     const col = (children) => React.createElement("div", { style: { minWidth: 0 } }, children);
     // 시황 안 검색: 뉴스 제목·출처, 지표 이름, 금리 테너
     const qa = q.trim().toLowerCase(), qb = (nm(q.trim()) || '').toLowerCase();
@@ -346,146 +339,126 @@ function BriefScreen({ b, market, briefIndex, onSelectDate, live, liveAt, liveBu
     const madeAt = b && !b.basis && b.ts ? new Date(Date.parse(b.ts) + 9 * 3600 * 1000) : null;
     const madeMin = madeAt ? madeAt.getUTCHours() * 60 + madeAt.getUTCMinutes() : -1;
     const oldIntraday = !!madeAt && madeAt.getUTCDay() >= 1 && madeAt.getUTCDay() <= 5 && madeMin >= 540 && madeMin < 930;
-    return (React.createElement("div", { style: { flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', background: desktop ? KB.band : KB.bg } },
-        React.createElement(TopBar, { big: true, title: b && b.dateKey ? `${briefDay(b.dateKey)} 시황` : '데일리 시황', sub: b ? (lv && liveAt ? `시세 실시간 ${liveAt}(CNBC) · 뉴스·요약 ${b.asOf}` : `${b.asOf} 기준 · 매일 아침 갱신`) : '브리핑을 불러오는 중입니다', right: isLatest && (React.createElement("div", { onClick: onRefreshLive, style: { display: 'flex', alignItems: 'center', gap: 5, height: 32, padding: '0 11px', borderRadius: 2, border: `1px solid ${KB.line}`, cursor: 'pointer', font: F(600, 12.5), color: liveAt ? KB.pos : KB.sub } },
-                liveAt && React.createElement("span", { style: { width: 6, height: 6, borderRadius: 3, background: KB.pos } }),
-                liveBusy ? '조회 중…' : liveAt ? `실시간 ${liveAt}` : '실시간 조회')) }),
-        briefIndex && briefIndex.length > 0 && (React.createElement("div", { style: { flexShrink: 0, background: KB.bg, borderBottom: `1px solid ${KB.line}` } },
-            React.createElement("div", { onClick: () => setCal((c) => !c), style: { display: 'flex', alignItems: 'center', gap: 8, padding: '10px 20px', cursor: 'pointer' } },
-                React.createElement(Ico, { n: "calendar", size: 19, color: KB.gray }),
-                React.createElement("span", { style: { font: F(700, 14.5), color: KB.ink } }, b && b.dateKey ? `${b.dateKey.slice(0, 4)}.${b.dateKey.slice(4, 6)}.${b.dateKey.slice(6, 8)} (${['일', '월', '화', '수', '목', '금', '토'][dk2d(b.dateKey).getUTCDay()]})` : '날짜 선택'),
-                React.createElement("span", { style: { font: F(500, 12.5), color: KB.mute } },
-                    briefIndex.length,
-                    "\uC77C\uCE58 \uC800\uC7A5"),
-                React.createElement("span", { style: { marginLeft: 'auto', font: F(600, 13), color: KB.sub, display: 'flex', alignItems: 'center', gap: 3 } },
-                    "\uB2EC\uB825",
-                    React.createElement("span", { style: { transform: cal ? 'rotate(180deg)' : 'none', display: 'flex' } },
-                        React.createElement(Ico, { n: "down", size: 16, sw: 2 })))),
-            cal && (React.createElement("div", { style: { maxWidth: 420, margin: '0 auto', padding: '0 16px 12px' } },
-                React.createElement(BriefCalendar, { keys: briefIndex.map((x) => x.dateKey), value: b && b.dateKey, onPick: (k) => { onSelectDate(k); setCal(false); } }))))),
-        oldIntraday && (React.createElement("div", { style: { flexShrink: 0, padding: '8px 20px', background: KB.yellowTint, borderBottom: `1px solid ${KB.yellowLine}`, font: F(500, 12.5, 1.55), color: KB.ink2, wordBreak: 'keep-all' } },
+    return (React.createElement("div", { style: { flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', background: KB.bg } },
+        React.createElement(TopBar, { big: true, title: "\uB370\uC77C\uB9AC \uC2DC\uD669", pick: briefIndex && briefIndex.length > 0 && React.createElement("button", { type: "button", className: "k-sel", "aria-expanded": cal, onClick: () => setCal((c) => !c) }, b && b.dateKey ? `${b.dateKey.slice(0, 4)}.${b.dateKey.slice(4, 6)}.${b.dateKey.slice(6, 8)} (${['일', '월', '화', '수', '목', '금', '토'][dk2d(b.dateKey).getUTCDay()]})` : '날짜 선택'), sub: b ? (lv && liveAt ? `시세 실시간 ${liveAt}(CNBC) · 뉴스·요약 ${b.asOf}` : `${String(b.asOf).replace(/^[^)]*\)\s*/, '')} 기준 · 매일 아침 갱신`) : '브리핑을 불러오는 중입니다', right: isLatest && React.createElement(Btn, { kind: "text", onClick: onRefreshLive }, liveBusy ? '조회 중…' : liveAt ? `실시간 ${liveAt}` : '실시간 조회') }),
+        cal && briefIndex && briefIndex.length > 0 && (React.createElement("div", { style: { flexShrink: 0, maxWidth: 372, padding: `0 ${pad}px 12px` } },
+            React.createElement(BriefCalendar, { keys: briefIndex.map((x) => x.dateKey), value: b && b.dateKey, onPick: (k) => { onSelectDate(k); setCal(false); } }))),
+        oldIntraday && (React.createElement("div", { style: { flexShrink: 0, padding: `0 ${pad}px 8px`, font: F(500, 13, 1.55), color: 'var(--warn)' } },
             "\uC774 \uB0A0\uC9DC\uC758 \uAD6D\uB0B4 \uC9C0\uC218\uB294 \uC885\uAC00\uAC00 \uC544\uB2C8\uB77C \uC791\uC131 \uC2DC\uAC01(",
             pad2(madeAt.getUTCHours()),
             ":",
             pad2(madeAt.getUTCMinutes()),
             ") \uC7A5\uC911 \uAC12\uC785\uB2C8\uB2E4. \uC2E4\uC81C \uC885\uAC00\uC640 \uB2E4\uB97C \uC218 \uC788\uC2B5\uB2C8\uB2E4.")),
-        React.createElement("div", { style: { flex: 1, minHeight: 0, overflowY: 'auto' } },
-            React.createElement("div", { style: { maxWidth: desktop ? 1120 : 'none', margin: '0 auto', padding: desktop ? '20px 24px 40px' : 0 } },
-                b && (React.createElement("div", { style: { padding: desktop ? '0 0 14px' : '12px 20px 0' } },
-                    React.createElement("div", { style: { display: 'flex', alignItems: 'center', gap: 8, height: 44, padding: '0 14px', background: desktop ? KB.card : KB.band, borderRadius: 2, border: desktop ? `1px solid ${KB.line}` : 'none' } },
-                        React.createElement(Ico, { n: "search", size: 18, color: KB.mute }),
-                        React.createElement("input", { value: q, onChange: (e) => setQ(e.target.value), placeholder: "\uC2DC\uD669 \uAC80\uC0C9 (\uC608: \uB098\uC2A4\uB2E5, \uD658\uC728, SOFR, \uAE08\uB9AC)", style: { flex: 1, minWidth: 0, border: 'none', outline: 'none', background: 'transparent', font: F(500, 15), color: KB.ink } }),
-                        q && React.createElement("span", { onClick: () => setQ(''), style: { color: KB.mute, cursor: 'pointer', display: 'flex' } },
-                            React.createElement(Ico, { n: "close", size: 18 }))))),
-                !b ? React.createElement(Empty, { title: "\uC544\uC9C1 \uBE0C\uB9AC\uD551\uC774 \uC5C6\uC2B5\uB2C8\uB2E4", desc: "\uB9E4\uC77C \uC544\uCE68 \uC804\uC77C \uC2DC\uC7A5\uC744 \uC815\uB9AC\uD574 \uC62C\uB9BD\uB2C8\uB2E4." }) : qa ? (React.createElement(React.Fragment, null,
-                    React.createElement(Section, { first: true, title: "\uC9C0\uD45C", sub: `${qMk.reduce((n, [, r]) => n + r.length, 0) + qRates.length}건` }, qMk.length || qRates.length ? (React.createElement(React.Fragment, null,
-                        qMk.map(([t, rows]) => React.createElement("div", { key: t, style: { marginBottom: 10 } },
-                            React.createElement("div", { style: { font: F(700, 13), color: KB.gray, marginBottom: 2 } }, t),
-                            React.createElement(MarketTable, { rows: rows, live: lv, onPick: onPick, digits: t === '환율' ? 4 : undefined }))),
-                        qRates.map((r, i) => (React.createElement("div", { key: r.group + r.tenor + i, style: { display: 'flex', alignItems: 'center', gap: 10, padding: '10px 0', borderTop: `1px solid ${KB.line2}` } },
-                            React.createElement("span", { style: { flex: 1, font: F(500, 14.5), color: KB.ink } },
-                                r.group,
-                                " ",
-                                r.tenor),
-                            React.createElement("span", { style: { font: F(700, 15), color: KB.ink } },
-                                r.rate.toFixed(3),
-                                "%"),
-                            React.createElement("span", { style: { font: F(500, 11.5), color: KB.mute, minWidth: 78, textAlign: 'right' } }, r.asOf)))))) : React.createElement("div", { style: { font: F(400, 13.5), color: KB.mute } }, "\uC77C\uCE58\uD558\uB294 \uC9C0\uD45C\uAC00 \uC5C6\uC74C")),
-                    React.createElement(Section, { title: "\uC2DC\uD669 \uB274\uC2A4", sub: `${qNews.length}건` }, qNews.length ? qNews.map((it, i) => (React.createElement("a", { key: i, href: it.url, target: "_blank", rel: "noopener noreferrer", style: { display: 'block', textDecoration: 'none', color: 'inherit', padding: '13px 0', borderTop: i ? `1px solid ${KB.line2}` : 'none' } },
+        React.createElement(Page, { flush: true },
+            b && (React.createElement("div", { style: { maxWidth: 640, padding: desktop ? '0 0 22px' : '4px 16px 8px' } },
+                React.createElement(SearchField, { value: q, onChange: setQ, onClear: () => setQ(''), placeholder: "\uC2DC\uD669 \uAC80\uC0C9 (\uC608: \uB098\uC2A4\uB2E5, \uD658\uC728, SOFR, \uAE08\uB9AC)" }))),
+            !b ? React.createElement(Empty, { title: "\uC544\uC9C1 \uBE0C\uB9AC\uD551\uC774 \uC5C6\uC2B5\uB2C8\uB2E4", desc: "\uB9E4\uC77C \uC544\uCE68 \uC804\uC77C \uC2DC\uC7A5\uC744 \uC815\uB9AC\uD574 \uC62C\uB9BD\uB2C8\uB2E4." }) : qa ? (React.createElement(React.Fragment, null,
+                React.createElement(Section, { first: true, title: "\uC9C0\uD45C", sub: `${qMk.reduce((n, [, r]) => n + r.length, 0) + qRates.length}건` }, qMk.length || qRates.length ? (React.createElement(React.Fragment, null,
+                    qMk.map(([t, rows]) => React.createElement("div", { key: t, style: { marginBottom: 10 } },
+                        React.createElement("div", { style: { font: F(700, 13.5), marginTop: 10 } }, t),
+                        React.createElement(MarketTable, { rows: rows, live: lv, onPick: onPick, digits: t === '환율' ? 4 : undefined }))),
+                    qRates.map((r, i) => (React.createElement("div", { key: r.group + r.tenor + i, style: { display: 'flex', alignItems: 'center', gap: 10, padding: '10px 0', borderTop: `1px solid ${KB.line}` } },
+                        React.createElement("span", { style: { flex: 1, font: F(500, 14.5), color: KB.ink } },
+                            r.group,
+                            " ",
+                            r.tenor),
+                        React.createElement("span", { style: { font: F(700, 15), color: KB.ink } },
+                            r.rate.toFixed(3),
+                            "%"),
+                        React.createElement("span", { style: { font: F(500, 11.5), color: KB.mute, minWidth: 78, textAlign: 'right' } }, r.asOf)))))) : React.createElement("div", { style: { font: F(400, 13.5), color: KB.mute } }, "\uC77C\uCE58\uD558\uB294 \uC9C0\uD45C\uAC00 \uC5C6\uC74C")),
+                React.createElement(Section, { title: "\uC2DC\uD669 \uB274\uC2A4", sub: `${qNews.length}건` }, qNews.length ? qNews.map((it, i) => (React.createElement("a", { key: i, href: it.url, target: "_blank", rel: "noopener noreferrer", style: { display: 'block', textDecoration: 'none', color: 'inherit', padding: '13px 0', borderTop: i ? `1px solid ${KB.line}` : 'none' } },
+                    React.createElement("div", { style: { font: F(500, 14.5, 1.5), color: KB.ink } }, nm(stripMedia(it.title, it.source))),
+                    React.createElement("div", { style: { font: F(500, 12), color: KB.mute, marginTop: 5 } }, it.source)))) : React.createElement("div", { style: { font: F(400, 13.5), color: KB.mute } }, "\uC77C\uCE58\uD558\uB294 \uB274\uC2A4\uAC00 \uC5C6\uC74C")))) : (React.createElement(React.Fragment, null,
+                React.createElement(Section, { first: true, title: "\uD55C\uC904 \uC694\uC57D" },
+                    top ? (React.createElement("a", { href: top.url, target: "_blank", rel: "noopener noreferrer", className: "k-key", style: { textDecoration: 'none', padding: '6px 0 2px' } },
+                        React.createElement("span", null,
+                            React.createElement("span", { style: { display: 'block', font: F(700, 19, 1.5), color: KB.ink, wordBreak: 'keep-all' } }, nm(stripMedia(top.title, top.source))),
+                            React.createElement("span", { className: "k-meta" }, top.source)))) : React.createElement(FocusNote, { style: { fontSize: 17 } }, b.summary),
+                    React.createElement(SubHead, { style: { marginTop: 18 } }, "\uAD00\uCC30 \uD3EC\uC778\uD2B8"),
+                    points.length ? (React.createElement(Bullets, { items: points.map((w, i) => (React.createElement("a", { key: i, href: w.url, target: "_blank", rel: "noopener noreferrer", style: { textDecoration: 'none', color: 'inherit' } },
+                            React.createElement("span", { style: { font: F(600, 14.5, 1.6), color: KB.ink, wordBreak: 'keep-all' } }, nm(stripMedia(w.title, w.source))),
+                            React.createElement("span", { style: { font: F(500, 12), color: KB.mute, marginLeft: 6 } }, w.source)))) })) : (b.watch && b.watch.length ? React.createElement(Bullets, { items: b.watch }) : React.createElement("div", { style: { font: F(400, 13.5), color: KB.mute } }, "\uC218\uC9D1\uB41C \uD575\uC2EC \uB274\uC2A4\uAC00 \uC5C6\uC74C"))),
+                React.createElement("div", { style: grid },
+                    col(React.createElement(React.Fragment, null,
+                        React.createElement(Section, { title: "\uAD6D\uB0B4\uC99D\uC2DC" },
+                            React.createElement(MarketTable, { rows: b.kr, live: lv, onPick: onPick })),
+                        React.createElement(Section, { title: "\uD574\uC678\uC99D\uC2DC" },
+                            React.createElement(MarketTable, { rows: b.global, live: lv, onPick: onPick })),
+                        React.createElement(Section, { title: "\uD658\uC728" },
+                            React.createElement(MarketTable, { rows: b.fx, live: lv, onPick: onPick, digits: 4 })),
+                        React.createElement(Section, { title: "\uC6D0\uC790\uC7AC", sub: "USD" },
+                            React.createElement(MarketTable, { rows: b.commodity, live: lv, onPick: onPick })),
+                        React.createElement(Section, { title: "\uD06C\uB9BD\uD1A0", sub: "USD \u00B7 \uC2E4\uC2DC\uAC04" },
+                            React.createElement(MarketTable, { rows: b.crypto, live: lv, onPick: onPick })))),
+                    col(React.createElement(React.Fragment, null,
+                        React.createElement(Section, { title: "\uAE30\uC900\uAE08\uB9AC" },
+                            React.createElement(RateLine, { first: true, label: "\uD55C\uAD6D (\uD55C\uAD6D\uC740\uD589)", value: b.rates && b.rates.kr && b.rates.kr.rate != null ? `${b.rates.kr.rate.toFixed(2)}%` : '', sub: b.rates && b.rates.kr ? `${b.rates.kr.asOf || ''} · ${b.rates.kr.src || '한국은행'}` : '이번 회차 수집 실패', href: b.rates && b.rates.kr && b.rates.kr.url }),
+                            React.createElement(RateLine, { label: "\uBBF8\uAD6D (FOMC \uBAA9\uD45C\uBC94\uC704)", value: b.rates && b.rates.us ? (b.rates.us.target || `${(b.rates.us.effr || 0).toFixed(2)}%`) : '', sub: b.rates && b.rates.us ? `EFFR ${b.rates.us.effr != null ? b.rates.us.effr.toFixed(2) + '%' : '–'} · ${b.rates.us.asOf || ''} · New York Fed` : '이번 회차 수집 실패' }),
+                            U && U.last != null && (React.createElement("div", { onClick: () => onPick(b.ust[0]), style: { cursor: 'pointer' } },
+                                React.createElement(RateLine, { label: U.name, value: `${U.last.toFixed(2)}%`, sub: `전일 대비 ${U.chg >= 0 ? '+' : '−'}${Math.abs(U.chg * 100).toFixed(0)}bp` })))),
+                        React.createElement(Section, { title: "SOFR \u00B7 SONIA \u00B7 EURIBOR \u00B7 TONA", sub: "\uC2E4\uBB34 \uC8FC\uC694 \uD14C\uB108" }, rateGroups.length ? rateGroups.map(([g, rows], gi) => (React.createElement("div", { key: g, style: { marginTop: gi ? 14 : 0 } },
+                            React.createElement("div", { style: { display: 'flex', alignItems: 'baseline', font: F(700, 14), color: KB.ink, paddingBottom: 6, borderBottom: `1px solid ${KB.line}` } },
+                                React.createElement("span", null, g),
+                                React.createElement("span", { style: { marginLeft: 'auto', font: F(500, 11.5), color: KB.mute } }, rows[0].src)),
+                            rows.map((r, i) => (React.createElement("div", { key: r.tenor + i, style: { display: 'flex', alignItems: 'center', gap: 10, padding: '10px 0', borderTop: i ? `1px solid ${KB.line}` : 'none' } },
+                                React.createElement("span", { style: { flex: 1, font: F(500, 14.5), color: KB.ink } }, r.tenor),
+                                React.createElement("span", { style: { font: F(700, 15), color: KB.ink } },
+                                    r.rate.toFixed(3),
+                                    "%"),
+                                React.createElement("span", { style: { font: F(500, 11.5), color: KB.mute, minWidth: 78, textAlign: 'right' } }, r.asOf))))))) : React.createElement(Empty, { compact: true, title: "\uAE08\uB9AC \uB370\uC774\uD130\uB97C \uBC1B\uC9C0 \uBABB\uD588\uC74C" })),
+                        React.createElement(Section, { title: "\uD658\uD5E4\uC9C0 \uBE44\uC6A9 \u00B7 \uC2A4\uC651\uD3EC\uC778\uD2B8" },
+                            React.createElement(HedgeBlock, { hedge: b.hedge }))))),
+                React.createElement(Section, { title: "\uADF8 \uBC16\uC758 \uC2DC\uD669 \uB274\uC2A4" },
+                    rest.length ? (React.createElement("div", { style: desktop ? { display: 'grid', gridTemplateColumns: '1fr 1fr', columnGap: 56 } : {} }, rest.map((it, i) => (React.createElement("a", { key: i, href: it.url, target: "_blank", rel: "noopener noreferrer", style: { display: 'block', textDecoration: 'none', color: 'inherit', padding: '13px 0', borderTop: `1px solid ${KB.line}` } },
                         React.createElement("div", { style: { font: F(500, 14.5, 1.5), color: KB.ink } }, nm(stripMedia(it.title, it.source))),
-                        React.createElement("div", { style: { font: F(500, 12), color: KB.mute, marginTop: 5 } }, it.source)))) : React.createElement("div", { style: { font: F(400, 13.5), color: KB.mute } }, "\uC77C\uCE58\uD558\uB294 \uB274\uC2A4\uAC00 \uC5C6\uC74C")))) : (React.createElement(React.Fragment, null,
-                    React.createElement(Section, { first: true, no: 1, title: "\uD55C\uC904 \uC694\uC57D", sub: "\uC2DC\uC7A5\uC744 \uC6C0\uC9C1\uC778 \uD575\uC2EC \uB274\uC2A4" },
-                        top ? (React.createElement("a", { href: top.url, target: "_blank", rel: "noopener noreferrer", style: { display: 'block', textDecoration: 'none', padding: '14px 16px', background: KB.yellowTint, borderRadius: 2, borderLeft: `4px solid ${KB.yellow}` } },
-                            React.createElement("div", { style: { font: F(700, 17, 1.5), color: KB.ink, wordBreak: 'keep-all' } }, nm(stripMedia(top.title, top.source))),
-                            React.createElement("div", { style: { font: F(500, 12.5), color: KB.sub, marginTop: 6 } }, top.source))) : React.createElement("div", { style: { font: F(500, 15.5, 1.75), color: KB.ink, padding: '14px 16px', background: KB.yellowTint, borderRadius: 2, borderLeft: `4px solid ${KB.yellow}` } }, b.summary),
-                        React.createElement(SubHead, { style: { marginTop: 18 } }, "\uAD00\uCC30 \uD3EC\uC778\uD2B8"),
-                        points.length ? (React.createElement(Bullets, { items: points.map((w, i) => (React.createElement("a", { key: i, href: w.url, target: "_blank", rel: "noopener noreferrer", style: { textDecoration: 'none', color: 'inherit' } },
-                                React.createElement("span", { style: { font: F(600, 14.5, 1.6), color: KB.ink, wordBreak: 'keep-all' } }, nm(stripMedia(w.title, w.source))),
-                                React.createElement("span", { style: { font: F(500, 12), color: KB.mute, marginLeft: 6 } }, w.source)))) })) : (b.watch && b.watch.length ? React.createElement(Bullets, { items: b.watch }) : React.createElement("div", { style: { font: F(400, 13.5), color: KB.mute } }, "\uC218\uC9D1\uB41C \uD575\uC2EC \uB274\uC2A4\uAC00 \uC5C6\uC74C"))),
-                    React.createElement("div", { style: grid },
-                        col(React.createElement(React.Fragment, null,
-                            React.createElement(Section, { no: 2, title: "\uAD6D\uB0B4\uC99D\uC2DC", sub: "\uB204\uB974\uBA74 5\uB144 \uCD94\uC774" },
-                                React.createElement(MarketTable, { rows: b.kr, live: lv, onPick: onPick })),
-                            React.createElement(Section, { no: 3, title: "\uD574\uC678\uC99D\uC2DC" },
-                                React.createElement(MarketTable, { rows: b.global, live: lv, onPick: onPick })),
-                            React.createElement(Section, { no: 4, title: "\uD658\uC728" },
-                                React.createElement(MarketTable, { rows: b.fx, live: lv, onPick: onPick, digits: 4 })),
-                            React.createElement(Section, { no: 5, title: "\uC6D0\uC790\uC7AC", sub: "USD" },
-                                React.createElement(MarketTable, { rows: b.commodity, live: lv, onPick: onPick })),
-                            React.createElement(Section, { no: 6, title: "\uD06C\uB9BD\uD1A0", sub: "USD \u00B7 \uC2E4\uC2DC\uAC04" },
-                                React.createElement(MarketTable, { rows: b.crypto, live: lv, onPick: onPick })))),
-                        col(React.createElement(React.Fragment, null,
-                            React.createElement(Section, { no: 7, title: "\uAE30\uC900\uAE08\uB9AC" },
-                                React.createElement(RateLine, { first: true, label: "\uD55C\uAD6D (\uD55C\uAD6D\uC740\uD589)", value: b.rates && b.rates.kr && b.rates.kr.rate != null ? `${b.rates.kr.rate.toFixed(2)}%` : '', sub: b.rates && b.rates.kr ? `${b.rates.kr.asOf || ''} · ${b.rates.kr.src || '한국은행'}` : '이번 회차 수집 실패', href: b.rates && b.rates.kr && b.rates.kr.url }),
-                                React.createElement(RateLine, { label: "\uBBF8\uAD6D (FOMC \uBAA9\uD45C\uBC94\uC704)", value: b.rates && b.rates.us ? (b.rates.us.target || `${(b.rates.us.effr || 0).toFixed(2)}%`) : '', sub: b.rates && b.rates.us ? `EFFR ${b.rates.us.effr != null ? b.rates.us.effr.toFixed(2) + '%' : '–'} · ${b.rates.us.asOf || ''} · New York Fed` : '이번 회차 수집 실패' }),
-                                U && U.last != null && (React.createElement("div", { onClick: () => onPick(b.ust[0]), style: { cursor: 'pointer' } },
-                                    React.createElement(RateLine, { label: U.name, value: `${U.last.toFixed(2)}%`, sub: `전일 대비 ${U.chg >= 0 ? '+' : '−'}${Math.abs(U.chg * 100).toFixed(0)}bp · 누르면 5년 추이` })))),
-                            React.createElement(Section, { no: 8, title: "SOFR \u00B7 SONIA \u00B7 EURIBOR \u00B7 TONA", sub: "\uC2E4\uBB34 \uC8FC\uC694 \uD14C\uB108" }, rateGroups.length ? rateGroups.map(([g, rows], gi) => (React.createElement("div", { key: g, style: { marginTop: gi ? 14 : 0 } },
-                                React.createElement("div", { style: { display: 'flex', alignItems: 'baseline', font: F(700, 14), color: KB.blue, paddingBottom: 6, borderBottom: `1px solid ${KB.line}` } },
-                                    React.createElement("span", null, g),
-                                    React.createElement("span", { style: { marginLeft: 'auto', font: F(500, 11.5), color: KB.mute } }, rows[0].src)),
-                                rows.map((r, i) => (React.createElement("div", { key: r.tenor + i, style: { display: 'flex', alignItems: 'center', gap: 10, padding: '10px 0', borderTop: i ? `1px solid ${KB.line2}` : 'none' } },
-                                    React.createElement("span", { style: { flex: 1, font: F(500, 14.5), color: KB.ink } }, r.tenor),
-                                    React.createElement("span", { style: { font: F(700, 15), color: KB.ink } },
-                                        r.rate.toFixed(3),
-                                        "%"),
-                                    React.createElement("span", { style: { font: F(500, 11.5), color: KB.mute, minWidth: 78, textAlign: 'right' } }, r.asOf))))))) : React.createElement(Empty, { compact: true, title: "\uAE08\uB9AC \uB370\uC774\uD130\uB97C \uBC1B\uC9C0 \uBABB\uD588\uC74C" })),
-                            React.createElement(Section, { no: 9, title: "\uD658\uD5E4\uC9C0 \uBE44\uC6A9 \u00B7 \uC2A4\uC651\uD3EC\uC778\uD2B8" },
-                                React.createElement(HedgeBlock, { hedge: b.hedge }))))),
-                    React.createElement(Section, { no: 10, title: "\uADF8 \uBC16\uC758 \uC2DC\uD669 \uB274\uC2A4" },
-                        rest.length ? (React.createElement("div", { style: desktop ? { display: 'grid', gridTemplateColumns: '1fr 1fr', columnGap: 24 } : {} }, rest.map((it, i) => (React.createElement("a", { key: i, href: it.url, target: "_blank", rel: "noopener noreferrer", style: { display: 'block', textDecoration: 'none', color: 'inherit', padding: '13px 0', borderTop: `1px solid ${KB.line2}` } },
-                            React.createElement("div", { style: { font: F(500, 14.5, 1.5), color: KB.ink } }, nm(stripMedia(it.title, it.source))),
-                            React.createElement("div", { style: { font: F(500, 12), color: KB.mute, marginTop: 5 } }, it.source)))))) : React.createElement("div", { style: { font: F(400, 13.5), color: KB.mute } }, "\uC704 \uD575\uC2EC \uB274\uC2A4 \uC678 \uCD94\uAC00 \uAE30\uC0AC \uC5C6\uC74C"),
-                        (b.errors && b.errors.length > 0) && React.createElement("div", { style: { font: F(500, 12, 1.6), color: KB.mute, marginTop: 12 } },
-                            "\u203B \uBC1B\uC9C0 \uBABB\uD55C \uD56D\uBAA9 ",
-                            b.errors.length,
-                            "\uAC74 \u2014 \uAC12\uC744 \uCD94\uC815\uD558\uC9C0 \uC54A\uACE0 \uBE44\uC6CC \uB480\uC74C"),
-                        React.createElement("div", { style: { font: F(400, 12, 1.8), color: KB.mute, marginTop: 14, paddingTop: 12, borderTop: `1px solid ${KB.line}` } }, "\uCD9C\uCC98 \u00B7 \uC9C0\uC218\u00B7\uD658\uC728\u00B7\uC6D0\uC790\uC7AC\u00B7\uCD94\uC774 Yahoo Finance(\uD3F4\uBC31 Stooq) \u00B7 \uD06C\uB9BD\uD1A0 Binance(\uD3F4\uBC31 Coinbase) \u00B7 SOFR/EFFR\u00B7FOMC New York Fed \u00B7 SONIA\u00B7\uC601\uAD6D \uC815\uCC45\uAE08\uB9AC Bank of England \u00B7 \u20ACSTR ECB \u00B7 EURIBOR \uC77C\uBCC4 \uACF5\uD45C \u00B7 TONA \uC77C\uBCF8\uC740\uD589 \u00B7 \uD55C\uAD6D \uAE30\uC900\uAE08\uB9AC \uD55C\uAD6D\uC740\uD589 \u00B7 \uB274\uC2A4 \uAD6C\uAE00 \uB274\uC2A4 \u00B7 \uD658\uD5E4\uC9C0\uB294 \uC704 \uAE08\uB9AC\uB85C \uAE08\uB9AC\uD3C9\uD615 \uACC4\uC0B0"))))))));
+                        React.createElement("div", { style: { font: F(500, 12), color: KB.mute, marginTop: 5 } }, it.source)))))) : React.createElement("div", { style: { font: F(400, 13.5), color: KB.mute } }, "\uC704 \uD575\uC2EC \uB274\uC2A4 \uC678 \uCD94\uAC00 \uAE30\uC0AC \uC5C6\uC74C"),
+                    (b.errors && b.errors.length > 0) && React.createElement("div", { style: { font: F(500, 12, 1.6), color: KB.mute, marginTop: 12 } },
+                        "\u203B \uBC1B\uC9C0 \uBABB\uD55C \uD56D\uBAA9 ",
+                        b.errors.length,
+                        "\uAC74 \u2014 \uAC12\uC744 \uCD94\uC815\uD558\uC9C0 \uC54A\uACE0 \uBE44\uC6CC \uB480\uC74C"),
+                    React.createElement("div", { style: { font: F(400, 12, 1.8), color: KB.mute, marginTop: 14, paddingTop: 12, borderTop: `1px solid ${KB.line}` } }, "\uCD9C\uCC98 \u00B7 \uC9C0\uC218\u00B7\uD658\uC728\u00B7\uC6D0\uC790\uC7AC\u00B7\uCD94\uC774 Yahoo Finance(\uD3F4\uBC31 Stooq) \u00B7 \uD06C\uB9BD\uD1A0 Binance(\uD3F4\uBC31 Coinbase) \u00B7 SOFR/EFFR\u00B7FOMC New York Fed \u00B7 SONIA\u00B7\uC601\uAD6D \uC815\uCC45\uAE08\uB9AC Bank of England \u00B7 \u20ACSTR ECB \u00B7 EURIBOR \uC77C\uBCC4 \uACF5\uD45C \u00B7 TONA \uC77C\uBCF8\uC740\uD589 \u00B7 \uD55C\uAD6D \uAE30\uC900\uAE08\uB9AC \uD55C\uAD6D\uC740\uD589 \u00B7 \uB274\uC2A4 \uAD6C\uAE00 \uB274\uC2A4 \u00B7 \uD658\uD5E4\uC9C0\uB294 \uC704 \uAE08\uB9AC\uB85C \uAE08\uB9AC\uD3C9\uD615 \uACC4\uC0B0")))))));
 }
 // '20260927' → '9월 27일'
 const briefDay = (k) => { const m = String(k || '').match(/^(\d{4})(\d{2})(\d{2})$/); return m ? `${+m[2]}월 ${+m[3]}일` : String(k || ''); };
 // 홈 상단 요약 카드 — 오늘의 시황 한눈에
 // 홈 '오늘의 해외대체' — 매일 아침 Claude 가 최근 기사로 쓴 핵심 3~5줄(alt-brief.json). 출처를 누르면 근거 기사로 연다.
 function AltDigest({ alt, onOpenArticle }) {
+    const pad = usePad();
     if (!alt || !Array.isArray(alt.points) || !alt.points.length)
         return null;
     if (Date.now() - Date.parse(alt.generatedAt || 0) > 3 * 864e5)
         return null; // 사흘 넘은 브리핑은 숨김
     const refs = alt.refs || {};
     const src = (ids) => ids.filter((id) => refs[id]).map((id) => (React.createElement(SrcLink, { key: id, name: refs[id].s, onClick: (e) => { e.stopPropagation(); onOpenArticle(id, { url: refs[id].u }); } })));
-    return (React.createElement("div", { style: { margin: '10px 16px 4px', padding: '14px 16px', border: `1px solid ${KB.line}`, background: KB.bg } },
-        React.createElement("div", { style: { display: 'flex', alignItems: 'center', gap: 7, paddingBottom: 7, borderBottom: `1.5px solid ${KB.warm}` } },
-            React.createElement("span", { style: { width: 4, height: 15, background: KB.yellow, flexShrink: 0 } }),
-            React.createElement("span", { style: { font: F(700, 14.5), color: KB.ink } }, "\uC624\uB298\uC758 \uD574\uC678\uB300\uCCB4"),
-            React.createElement("span", { style: { font: F(500, 12), color: KB.mute } },
+    return (React.createElement("div", { style: { padding: `24px ${pad}px 0` } },
+        React.createElement("div", { className: "k-sh" },
+            React.createElement("h3", null, "\uC624\uB298\uC758 \uD574\uC678\uB300\uCCB4"),
+            React.createElement("small", null,
                 briefDay(String(alt.date || '').replace(/-/g, '')),
                 " \u00B7 Claude \uC694\uC57D")),
         alt.headline && React.createElement("div", { style: { font: F(700, 14.5, 1.55), color: KB.ink, marginTop: 9, wordBreak: 'keep-all' } }, nm(alt.headline)),
         React.createElement(Bullets, { style: { marginTop: 4 }, items: alt.points.map((p, i) => React.createElement("span", { key: i, style: { wordBreak: 'keep-all' } },
                 nm(p.text),
                 src(p.ids || []))) }),
-        alt.korea && React.createElement(FocusNote, { style: { marginTop: 8, font: F(500, 13.5, 1.6) } },
-            React.createElement("span", { style: { font: F(700, 13.5), color: KB.yellowText, marginRight: 6 } }, "\uAD6D\uB0B4 \uAE30\uAD00 \uAD00\uC810"),
+        alt.korea && React.createElement(FocusNote, { style: { marginTop: 10, font: F(500, 14, 1.65) } },
+            React.createElement("b", { style: { marginRight: 6 } }, "\uAD6D\uB0B4 \uAE30\uAD00 \uAD00\uC810"),
             nm(alt.korea))));
 }
 function BriefDigest({ market, onOpen, live, liveAt }) {
+    const pad = usePad();
     if (!market || !Array.isArray(market.kr))
         return null;
     const pickRow = (list, name) => { const r = (list || []).find((x) => x.name === name); return r && live && live[r.symbol] ? { ...r, ...live[r.symbol], live: true } : r; };
     const rows = [pickRow(market.kr, '코스피'), pickRow(market.global, 'S&P 500'), pickRow(market.global, '나스닥'), pickRow(market.fx, '달러/원')].filter(Boolean);
-    return (React.createElement("div", { onClick: onOpen, style: { margin: '14px 16px 4px', padding: '14px 16px', borderRadius: 2, border: `1px solid ${KB.line}`, background: KB.bg, cursor: 'pointer' } },
-        React.createElement("div", { style: { display: 'flex', alignItems: 'center', gap: 6 } },
-            React.createElement("span", { style: { font: F(700, 14.5), color: KB.ink } }, "\uC624\uB298\uC758 \uC2DC\uD669"),
-            React.createElement("span", { style: { font: F(500, 12), color: KB.mute } }, briefDay(market.dateKey)),
-            liveAt && rows.some((r) => r.live) && React.createElement("span", { style: { font: F(600, 11.5), color: KB.gold, display: 'inline-flex', alignItems: 'center', gap: 4 } },
-                React.createElement("span", { style: { width: 6, height: 6, borderRadius: 3, background: KB.yellow } }),
-                "\uC2DC\uC138 \uC2E4\uC2DC\uAC04 ",
-                liveAt),
-            React.createElement("span", { style: { marginLeft: 'auto', color: KB.faint } },
-                React.createElement(Ico, { n: "chevron", size: 17, sw: 2 }))),
-        React.createElement("div", { style: { font: F(600, 14.5, 1.5), color: KB.ink, marginTop: 6, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' } }, nm(stripMedia((marketHeadlines(market.issues)[0] || {}).title, (marketHeadlines(market.issues)[0] || {}).source)) || market.summary),
+    return (React.createElement("div", { onClick: onOpen, style: { padding: `16px ${pad}px 0`, cursor: 'pointer' } },
+        React.createElement("div", { className: "k-sh" },
+            React.createElement("h3", null, "\uC624\uB298\uC758 \uC2DC\uD669"),
+            React.createElement("small", null,
+                briefDay(market.dateKey),
+                liveAt && rows.some((r) => r.live) ? ` · 시세 실시간 ${liveAt}` : '')),
+        React.createElement("div", { style: { font: F(700, 14.5, 1.55), color: KB.ink, marginTop: 8, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' } }, nm(stripMedia((marketHeadlines(market.issues)[0] || {}).title, (marketHeadlines(market.issues)[0] || {}).source)) || market.summary),
         React.createElement("div", { style: { display: 'grid', gridTemplateColumns: `repeat(${rows.length}, 1fr)`, gap: 8, marginTop: 10 } }, rows.map((r) => (React.createElement("div", { key: r.name, style: { minWidth: 0 } },
             React.createElement("div", { style: { font: F(500, 11.5), color: KB.mute, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' } }, r.name),
-            React.createElement("div", { style: { font: F(700, 13.5), color: KB.ink, marginTop: 2 } }, r.last == null ? '–' : r.last.toLocaleString('ko-KR', { maximumFractionDigits: 2 })),
+            React.createElement("div", { style: { font: F(700, 15), color: KB.ink, marginTop: 1 } }, r.last == null ? '–' : r.last.toLocaleString('ko-KR', { maximumFractionDigits: 2 })),
             React.createElement(Delta, { v: r.chgPct, size: 11.5 })))))));
 }

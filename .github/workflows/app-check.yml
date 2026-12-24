@@ -6,7 +6,7 @@ name: App check (배포 전 점검)
 on:
   push:
     branches: [ main ]
-    paths: [ 'src/**', 'js/**', 'index.html', 'sw.js', 'article-clean.js', 'vendor/**', 'icons/**', 'scripts/sw-version.mjs', 'manifest.webmanifest', 'tests/**', 'package.json', '.github/workflows/app-check.yml' ]
+    paths: [ 'src/**', 'js/**', 'index.html', '*.css', '*.js', 'vendor/**', 'icons/**', 'scripts/sw-version.mjs', 'manifest.webmanifest', 'tests/**', 'package.json', '.github/workflows/app-check.yml' ]
   workflow_dispatch: {}
   schedule:
     - cron: '37 22 * * *'   # 매일 07:37 KST — 데이터 갱신으로 화면이 깨지지 않았는지도 확인
@@ -34,6 +34,9 @@ jobs:
             git --no-pager diff --stat -- js/
             exit 1
           fi
+      - name: Same design as KB GIS (shared files)
+        if: github.event_name != 'push'   # push 때는 이쪽(원본)이 먼저 올라가므로 매일 아침에만 견준다. KB GIS 쪽은 push 마다 확인
+        run: node scripts/same-design.mjs https://github.com/oneedong/KB-GIS-Meeting-Note
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
       - name: Smoke test

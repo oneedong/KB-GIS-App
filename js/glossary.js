@@ -333,7 +333,7 @@ function findTerms(text, limit = 8) {
 // ─── 개념 도식 (SVG, 모바일 폭 360 기준 좌표) ───────────────────
 // 글자 크기가 폰에서 그대로 읽히도록 좌표계를 휴대폰 폭에 맞췄다.
 const D = {
-    box: KB.cell, line: KB.rule, ink: KB.ink, sub: KB.sub, faint: KB.silver, y: KB.yellow, yt: KB.yellowTint, g: KB.gray, card: KB.card,
+    box: KB.soft, line: KB.faint, ink: KB.ink, sub: KB.sub, faint: KB.faint, y: KB.yellow, yt: KB.yellowTint, g: KB.gray, card: KB.bg,
 };
 function Arrow({ id }) {
     return (React.createElement("defs", null,
@@ -341,7 +341,7 @@ function Arrow({ id }) {
             React.createElement("path", { d: "M0 0 L10 5 L0 10 z", fill: D.g }))));
 }
 const T = (x, y, s, o = {}) => React.createElement("text", { x: x, y: y, fontSize: o.size || 12, fontWeight: o.w || 500, fill: o.c || D.ink, textAnchor: o.a || 'middle', fontFamily: FONT_STACK }, s);
-const Box = (x, y, w, h, o = {}) => React.createElement("rect", { x: x, y: y, width: w, height: h, rx: o.r == null ? 2 : o.r, fill: o.f || D.box, stroke: o.s || D.line, strokeWidth: o.sw || 1 });
+const Box = (x, y, w, h, o = {}) => React.createElement("rect", { x: x, y: y, width: w, height: h, rx: o.r || 0, fill: o.f || D.box, stroke: o.s || D.line, strokeWidth: o.sw || 1 });
 const Ln = (x1, y1, x2, y2, id, o = {}) => React.createElement("line", { x1: x1, y1: y1, x2: x2, y2: y2, stroke: o.c || D.g, strokeWidth: o.w || 1.5, strokeDasharray: o.dash, markerEnd: id ? `url(#${id})` : undefined });
 const DIAGRAMS = {
     // 1) 펀드 구조
@@ -375,7 +375,7 @@ const DIAGRAMS = {
             T(180, 278, '분배 순서: LP 원금 → 우선수익 → GP 성과보수(캐리)', { size: 10.5, c: D.g, w: 600 }),
             T(180, 297, 'GP는 관리보수(연 1.5~2%)를 받고 약정의 1~3%를 직접 출자', { size: 10, c: D.sub }))) },
     // 2) 자금 흐름 + J커브 — 약정 100 기준 가상의 예시(총 납입 95, 총 분배 150)
-    flow: { title: '캐피탈콜·분배와 J커브', cap: '막대는 해마다 오간 돈(아래 청회색: LP가 낸 캐피탈콜, 위 나무색: 돌려받은 분배), 검은 선은 그 누적 합계예요. 투자 초기엔 돈이 나가기만 해 누적이 마이너스로 파였다가, 회수가 시작되면 J 모양으로 올라와 0을 넘어서요. (약정 100 기준 가상의 예시)', render: (k) => {
+    flow: { title: '캐피탈콜·분배와 J커브', cap: '막대는 해마다 오간 돈(아래 회색: LP가 낸 캐피탈콜, 위 노랑: 돌려받은 분배), 검은 선은 그 누적 합계예요. 투자 초기엔 돈이 나가기만 해 누적이 마이너스로 파였다가, 회수가 시작되면 J 모양으로 올라와 0을 넘어서요. (약정 100 기준 가상의 예시)', render: (k) => {
             const calls = [-22, -25, -20, -13, -8, -4, -2, -1, 0, 0];
             const dists = [0, 0, 3, 8, 15, 24, 30, 30, 24, 16];
             const Z = 126, S = 1.3; // 0선 위치 · 1단위당 픽셀
@@ -619,9 +619,9 @@ function Diagram({ id, compact }) {
     if (!d)
         return null;
     const key = `arr-${id}-${compact ? 'c' : 'f'}`;
-    return (React.createElement("figure", { style: { margin: 0, padding: compact ? '12px 12px 10px' : '16px 16px 12px', border: `1px solid ${KB.line}`, borderRadius: 2, background: KB.card } },
-        React.createElement("figcaption", { style: { font: F(700, 13.5), color: KB.ink, marginBottom: 10 } }, d.title),
-        React.createElement("div", { style: { maxWidth: 520, margin: '0 auto' } }, d.render(key)),
+    return (React.createElement("figure", { style: { margin: 0, padding: compact ? '0 0 6px' : '0 0 10px' } },
+        React.createElement("figcaption", { className: "k-sub", style: { margin: '0 0 10px' } }, d.title),
+        React.createElement("div", { style: { maxWidth: 520 } }, d.render(key)),
         React.createElement("div", { style: { font: F(400, 12.5, 1.65), color: KB.sub, marginTop: 8 } }, d.cap)));
 }
 // 용어 카드 — 한 줄 정의 + (펼치면) 쉬운 설명·예시·도식·연관 용어
@@ -958,19 +958,19 @@ const GLOSSARY_CALC = {
     },
 };
 function CalcBlock({ c }) {
-    return (React.createElement("div", { style: { marginTop: 10, border: `1px solid ${KB.line}`, borderRadius: 2, overflow: 'hidden', background: KB.card } },
-        React.createElement("div", { style: { padding: '10px 13px', background: KB.yellowTint, borderBottom: `1px solid ${KB.line}` } },
-            React.createElement("span", { style: { font: F(700, 12), color: KB.woodDeep, marginRight: 6 } }, "\uC22B\uC790\uB85C \uB530\uB77C\uAC00\uAE30"),
-            React.createElement("span", { style: { font: F(600, 13, 1.5), color: KB.ink } }, c.title)),
-        React.createElement("div", null, c.rows.map(([k, f, r], i) => (React.createElement("div", { key: i, style: { display: 'grid', gridTemplateColumns: 'minmax(84px, 30%) 1fr', gap: '2px 10px', padding: '9px 13px', borderTop: i ? `1px solid ${KB.line2}` : 'none', background: /^합계|^TVPI|^MOIC$|^성과$|^NAV$/.test(k) ? KB.band : 'transparent' } },
-            React.createElement("div", { style: { font: F(700, 12.5, 1.5), color: KB.gray } }, k),
+    return (React.createElement("div", { style: { marginTop: 18, maxWidth: 720 } },
+        React.createElement("div", { className: "k-sh" },
+            React.createElement("h3", { style: { fontSize: 14.5 } }, "\uC22B\uC790\uB85C \uB530\uB77C\uAC00\uAE30")),
+        React.createElement("div", { style: { font: F(500, 13.5, 1.6), padding: '8px 0 6px' } }, c.title),
+        c.rows.map(([k, f, r], i) => (React.createElement("div", { key: i, style: { display: 'grid', gridTemplateColumns: 'minmax(84px, 26%) 1fr', gap: '2px 14px', padding: '8px 0', borderTop: `1px solid ${/^합계|^TVPI|^MOIC$|^성과$|^NAV$/.test(k) ? KB.rule : KB.line}` } },
+            React.createElement("div", { style: { font: F(600, 13, 1.55) } }, k),
             React.createElement("div", { style: { minWidth: 0 } },
-                f && React.createElement("div", { style: { font: F(500, 12.5, 1.55), color: KB.sub, fontVariantNumeric: 'tabular-nums' } }, f),
-                r && React.createElement("div", { style: { font: F(700, 13.5, 1.5), color: KB.ink, fontVariantNumeric: 'tabular-nums' } }, r)))))),
-        c.note && React.createElement("div", { style: { padding: '10px 13px', borderTop: `1px solid ${KB.line}`, font: F(400, 12.5, 1.65), color: KB.ink2 } }, c.note)));
+                f && React.createElement("div", { style: { font: F(400, 13, 1.55), color: KB.sub } }, f),
+                r && React.createElement("div", { style: { font: F(700, 14, 1.5) } }, r))))),
+        c.note && React.createElement("div", { style: { padding: '10px 0 0', borderTop: `1px solid ${KB.line}`, font: F(400, 13, 1.65), color: KB.sub } }, c.note)));
 }
 function TermCard({ g, open, onToggle, onOpenTerm, showDiagram = true }) {
-    return (React.createElement("div", { style: { borderTop: `1px solid ${KB.line2}` } },
+    return (React.createElement("div", { style: { borderTop: `1px solid ${KB.line}` } },
         React.createElement("div", { onClick: onToggle, style: { display: 'flex', alignItems: 'flex-start', gap: 10, padding: '14px 0', cursor: 'pointer' } },
             React.createElement("div", { style: { flex: 1, minWidth: 0 } },
                 React.createElement("div", { style: { display: 'flex', alignItems: 'baseline', gap: 6, flexWrap: 'wrap' } },
@@ -980,16 +980,17 @@ function TermCard({ g, open, onToggle, onOpenTerm, showDiagram = true }) {
             React.createElement("span", { style: { color: KB.faint, marginTop: 2, transform: open ? 'rotate(180deg)' : 'none', transition: 'transform .15s' } },
                 React.createElement(Ico, { n: "down", size: 18, sw: 2 }))),
         open && (React.createElement("div", { style: { padding: '0 0 16px' } },
-            React.createElement("div", { style: { font: F(400, 14, 1.8), color: KB.ink2 } }, g.body),
-            g.ex && (React.createElement("div", { style: { marginTop: 10, padding: '11px 13px', background: KB.band, borderRadius: 2, font: F(400, 13, 1.65), color: KB.ink2 } },
-                React.createElement("span", { style: { font: F(700, 12), color: KB.gray, marginRight: 6 } }, "\uC608\uC2DC"),
-                g.ex)),
+            React.createElement("div", { style: { font: F(400, 14.5, 1.8), color: KB.ink, maxWidth: 720 } }, g.body),
+            g.ex && (React.createElement("div", { className: "k-key", style: { marginTop: 10, font: F(400, 14, 1.75), maxWidth: 720 } },
+                React.createElement("div", null,
+                    React.createElement("b", { style: { marginRight: 8 } }, "\uC608\uC2DC"),
+                    g.ex))),
             GLOSSARY_CALC[g.id] && React.createElement(CalcBlock, { c: GLOSSARY_CALC[g.id] }),
             showDiagram && g.dia && React.createElement("div", { style: { marginTop: 12 } },
                 React.createElement(Diagram, { id: g.dia, compact: true })),
-            g.rel && g.rel.length > 0 && (React.createElement("div", { style: { display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 6, marginTop: 12 } },
-                React.createElement("span", { style: { font: F(600, 12), color: KB.mute, marginRight: 2 } }, "\uD568\uAED8 \uBCF4\uAE30"),
-                g.rel.map((r) => GLOSSARY_BY_ID[r] && (React.createElement("span", { key: r, onClick: () => onOpenTerm && onOpenTerm(r), style: { font: F(500, 12.5), color: KB.ink2, padding: '4px 10px', borderRadius: 2, border: `1px solid ${KB.line}`, cursor: 'pointer' } }, GLOSSARY_BY_ID[r].term.split(' (')[0])))))))));
+            g.rel && g.rel.length > 0 && (React.createElement("div", { style: { display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '2px 14px', marginTop: 14 } },
+                React.createElement("span", { className: "k-meta" }, "\uD568\uAED8 \uBCF4\uAE30"),
+                g.rel.map((r) => GLOSSARY_BY_ID[r] && (React.createElement("button", { type: "button", key: r, className: "k-btn sm", onClick: () => onOpenTerm && onOpenTerm(r) }, GLOSSARY_BY_ID[r].term.split(' (')[0])))))))));
 }
 // ─── 용어·개념 학습 화면 ─────────────────────────────────────
 // 처음 보는 사람을 위한 순서: 누가(LP·GP) → 돈이 어떻게 오가나(약정·캐피탈콜·분배·워터폴)
@@ -1022,35 +1023,30 @@ function LearnScreen({ focus, onFocusDone }) {
         && (!ql || `${g.term} ${g.en} ${g.short}`.toLowerCase().includes(ql) || g.aliases.test(q.trim())));
     const count = (c) => GLOSSARY.filter((g) => g.cat === c).length;
     return (React.createElement("div", { style: { flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', background: KB.bg } },
-        React.createElement(TopBar, { big: true, title: "\uC6A9\uC5B4\u00B7\uAC1C\uB150", sub: `해외대체투자 기초 용어 ${GLOSSARY.length}개 · 그림 ${Object.keys(DIAGRAMS).length}장`, border: false }),
+        React.createElement(TopBar, { big: true, title: "\uC6A9\uC5B4\u00B7\uAC1C\uB150", sub: `해외대체투자 기초 용어 ${GLOSSARY.length}개 · 그림 ${Object.keys(DIAGRAMS).length}장` }),
         React.createElement(Tabs, { items: [['terms', '용어 사전'], ['diagrams', '그림으로 이해하기']], value: tab, onChange: setTab }),
-        React.createElement("div", { ref: scrollRef, style: { flex: 1, minHeight: 0, overflowY: 'auto', position: 'relative' } },
-            React.createElement("div", { style: { maxWidth: 820, margin: '0 auto', padding: desktop ? '20px 24px 48px' : '16px 20px 40px' } }, tab === 'terms' ? (React.createElement(React.Fragment, null,
-                React.createElement("div", { style: { display: 'flex', alignItems: 'center', gap: 8, height: 46, padding: '0 14px', background: KB.band, borderRadius: 2 } },
-                    React.createElement(Ico, { n: "search", size: 19, color: KB.mute }),
-                    React.createElement("input", { value: q, onChange: (e) => setQ(e.target.value), placeholder: "\uC6A9\uC5B4 \uAC80\uC0C9 (\uC608: \uCE90\uD53C\uD0C8\uCF5C, IRR, \uC6CC\uD130\uD3F4)", style: { flex: 1, border: 'none', outline: 'none', background: 'transparent', font: F(500, 15), color: KB.ink, minWidth: 0 } }),
-                    q && React.createElement("span", { onClick: () => setQ(''), style: { color: KB.mute, cursor: 'pointer' } },
-                        React.createElement(Ico, { n: "close", size: 18 }))),
-                !ql && cat === 'all' && (React.createElement("div", { style: { marginTop: 18, padding: '16px 16px 12px', border: `1px solid ${KB.yellowLine}`, background: KB.yellowTint, borderRadius: 2 } },
-                    React.createElement("div", { style: { font: F(700, 15), color: KB.ink } }, "\uCC98\uC74C\uC774\uB77C\uBA74 \uC774 \uC21C\uC11C\uB85C \uC77D\uC5B4 \uBCF4\uC138\uC694"),
-                    React.createElement("div", { style: { font: F(400, 13, 1.6), color: KB.sub, marginTop: 4 } }, "\uB204\uAC00 \uB3C8\uC744 \uB0B4\uACE0(LP) \uB204\uAC00 \uAD74\uB9AC\uB294\uC9C0(GP)\uBD80\uD130, \uB3C8\uC774 \uC624\uAC00\uB294 \uD750\uB984\uACFC \uC131\uACFC\uB97C \uC7AC\uB294 \uBC29\uBC95\uAE4C\uC9C0."),
-                    React.createElement("div", { style: { display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 12 } }, LEARN_PATH.map((id, i) => GLOSSARY_BY_ID[id] && (React.createElement("span", { key: id, onClick: () => jump(id), style: { display: 'inline-flex', alignItems: 'center', gap: 6, height: 32, padding: '0 12px 0 6px', borderRadius: 2, background: KB.card, border: `1px solid ${KB.yellowLine}`, cursor: 'pointer', font: F(600, 13), color: KB.ink2 } },
-                        React.createElement("span", { style: { width: 20, height: 20, borderRadius: 10, background: KB.woodDeep, color: '#fff', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', font: F(700, 11) } }, i + 1),
-                        GLOSSARY_BY_ID[id].term.split(' (')[0])))))),
-                React.createElement("div", { style: { display: 'flex', gap: 6, flexWrap: 'wrap', margin: '18px 0 6px', paddingBottom: 2 } },
-                    React.createElement(Chip, { active: cat === 'all', onClick: () => setCat('all'), count: GLOSSARY.length }, "\uC804\uCCB4"),
-                    GLOSSARY_CATS.map(([k, label]) => React.createElement(Chip, { key: k, active: cat === k, onClick: () => setCat(k), count: count(k) }, label))),
-                list.length === 0 && React.createElement(Empty, { compact: true, title: "\uCC3E\uB294 \uC6A9\uC5B4\uAC00 \uC5C6\uC2B5\uB2C8\uB2E4", desc: "\uB2E4\uB978 \uD45C\uD604\uC73C\uB85C \uAC80\uC0C9\uD574 \uBCF4\uC138\uC694." }),
-                list.map((g) => (React.createElement("div", { key: g.id, id: 'term-' + g.id },
-                    React.createElement(TermCard, { g: g, open: open === g.id, onToggle: () => setOpen((o) => (o === g.id ? null : g.id)), onOpenTerm: jump })))),
-                React.createElement("div", { style: { font: F(400, 12, 1.7), color: KB.mute, marginTop: 18 } }, "\uC608\uC2DC\uC758 \uC22B\uC790\uB294 \uC774\uD574\uB97C \uB3D5\uAE30 \uC704\uD55C \uAC00\uC0C1\uC758 \uAC12\uC774\uBA70 \uD2B9\uC815 \uD380\uB4DC\uC758 \uC2E4\uC81C \uC870\uAC74\uC774 \uC544\uB2D9\uB2C8\uB2E4."))) : (React.createElement("div", { style: { display: 'grid', gridTemplateColumns: desktop ? '1fr 1fr' : '1fr', gap: 14 } }, Object.keys(DIAGRAMS).map((id) => {
-                const rel = GLOSSARY.filter((g) => g.dia === id);
-                return (React.createElement("div", { key: id },
-                    React.createElement(Diagram, { id: id }),
-                    rel.length > 0 && (React.createElement("div", { style: { display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 6, marginTop: 8 } },
-                        React.createElement("span", { style: { font: F(600, 12), color: KB.mute } }, "\uAD00\uB828 \uC6A9\uC5B4"),
-                        rel.map((g) => (React.createElement("span", { key: g.id, onClick: () => jump(g.id), style: { font: F(500, 12.5), color: KB.ink2, padding: '4px 10px', borderRadius: 2, border: `1px solid ${KB.line}`, cursor: 'pointer' } }, g.term.split(' (')[0])))))));
-            })))))));
+        React.createElement(Page, { boxRef: scrollRef, max: tab === 'terms' ? 880 : 1240 }, tab === 'terms' ? (React.createElement(React.Fragment, null,
+            React.createElement(SearchField, { value: q, onChange: setQ, onClear: () => setQ(''), placeholder: "\uC6A9\uC5B4 \uAC80\uC0C9 (\uC608: \uCE90\uD53C\uD0C8\uCF5C, IRR, \uC6CC\uD130\uD3F4)" }),
+            !ql && cat === 'all' && (React.createElement("div", { style: { marginTop: 20 } },
+                React.createElement("div", { className: "k-sh", style: { marginBottom: 8 } },
+                    React.createElement("h3", null, "\uCC98\uC74C\uC774\uB77C\uBA74 \uC774 \uC21C\uC11C\uB85C")),
+                React.createElement(Opts, null, LEARN_PATH.map((id, i) => GLOSSARY_BY_ID[id] && (React.createElement("span", { key: id, style: { whiteSpace: 'nowrap' } },
+                    React.createElement("span", { className: "k-meta", style: { marginRight: 5 } }, i + 1),
+                    React.createElement("button", { type: "button", className: "k-btn", onClick: () => jump(id) }, GLOSSARY_BY_ID[id].term.split(' (')[0]))))))),
+            React.createElement(Opts, { style: { margin: '18px 0 8px' } },
+                React.createElement(Chip, { active: cat === 'all', onClick: () => setCat('all'), count: GLOSSARY.length }, "\uC804\uCCB4"),
+                GLOSSARY_CATS.map(([k, label]) => React.createElement(Chip, { key: k, active: cat === k, onClick: () => setCat(k), count: count(k) }, label))),
+            list.length === 0 && React.createElement(Empty, { compact: true, title: "\uCC3E\uB294 \uC6A9\uC5B4\uAC00 \uC5C6\uC2B5\uB2C8\uB2E4", desc: "\uB2E4\uB978 \uD45C\uD604\uC73C\uB85C \uAC80\uC0C9\uD574 \uBCF4\uC138\uC694." }),
+            list.map((g) => (React.createElement("div", { key: g.id, id: 'term-' + g.id },
+                React.createElement(TermCard, { g: g, open: open === g.id, onToggle: () => setOpen((o) => (o === g.id ? null : g.id)), onOpenTerm: jump })))),
+            React.createElement("div", { style: { font: F(400, 12, 1.7), color: KB.mute, marginTop: 18 } }, "\uC608\uC2DC\uC758 \uC22B\uC790\uB294 \uC774\uD574\uB97C \uB3D5\uAE30 \uC704\uD55C \uAC00\uC0C1\uC758 \uAC12\uC774\uBA70 \uD2B9\uC815 \uD380\uB4DC\uC758 \uC2E4\uC81C \uC870\uAC74\uC774 \uC544\uB2D9\uB2C8\uB2E4."))) : (React.createElement("div", { style: { display: 'grid', gridTemplateColumns: desktop ? '1fr 1fr' : '1fr', gap: desktop ? '36px 56px' : 30 } }, Object.keys(DIAGRAMS).map((id) => {
+            const rel = GLOSSARY.filter((g) => g.dia === id);
+            return (React.createElement("div", { key: id },
+                React.createElement(Diagram, { id: id }),
+                rel.length > 0 && (React.createElement("div", { style: { display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '2px 14px', marginTop: 4 } },
+                    React.createElement("span", { className: "k-meta" }, "\uAD00\uB828 \uC6A9\uC5B4"),
+                    rel.map((g) => (React.createElement("button", { type: "button", key: g.id, className: "k-btn sm", onClick: () => jump(g.id) }, g.term.split(' (')[0])))))));
+        }))))));
 }
 // 오늘의 용어 — 날짜마다 하나씩 돌아가며 보여 준다(같은 날엔 같은 용어)
 function termOfDay() {

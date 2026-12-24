@@ -341,7 +341,7 @@ function findTerms(text, limit = 8) {
 // ─── 개념 도식 (SVG, 모바일 폭 360 기준 좌표) ───────────────────
 // 글자 크기가 폰에서 그대로 읽히도록 좌표계를 휴대폰 폭에 맞췄다.
 const D = {
-  box: KB.cell, line: KB.rule, ink: KB.ink, sub: KB.sub, faint: KB.silver, y: KB.yellow, yt: KB.yellowTint, g: KB.gray, card: KB.card,
+  box: KB.soft, line: KB.faint, ink: KB.ink, sub: KB.sub, faint: KB.faint, y: KB.yellow, yt: KB.yellowTint, g: KB.gray, card: KB.bg,
 };
 function Arrow({ id }) {
   return (
@@ -353,7 +353,7 @@ function Arrow({ id }) {
   );
 }
 const T = (x, y, s, o = {}) => <text x={x} y={y} fontSize={o.size || 12} fontWeight={o.w || 500} fill={o.c || D.ink} textAnchor={o.a || 'middle'} fontFamily={FONT_STACK}>{s}</text>;
-const Box = (x, y, w, h, o = {}) => <rect x={x} y={y} width={w} height={h} rx={o.r == null ? 2 : o.r} fill={o.f || D.box} stroke={o.s || D.line} strokeWidth={o.sw || 1} />;
+const Box = (x, y, w, h, o = {}) => <rect x={x} y={y} width={w} height={h} rx={o.r || 0} fill={o.f || D.box} stroke={o.s || D.line} strokeWidth={o.sw || 1} />;
 const Ln = (x1, y1, x2, y2, id, o = {}) => <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={o.c || D.g} strokeWidth={o.w || 1.5} strokeDasharray={o.dash} markerEnd={id ? `url(#${id})` : undefined} />;
 
 const DIAGRAMS = {
@@ -378,7 +378,7 @@ const DIAGRAMS = {
     </svg>) },
 
   // 2) 자금 흐름 + J커브 — 약정 100 기준 가상의 예시(총 납입 95, 총 분배 150)
-  flow: { title: '캐피탈콜·분배와 J커브', cap: '막대는 해마다 오간 돈(아래 청회색: LP가 낸 캐피탈콜, 위 나무색: 돌려받은 분배), 검은 선은 그 누적 합계예요. 투자 초기엔 돈이 나가기만 해 누적이 마이너스로 파였다가, 회수가 시작되면 J 모양으로 올라와 0을 넘어서요. (약정 100 기준 가상의 예시)', render: (k) => {
+  flow: { title: '캐피탈콜·분배와 J커브', cap: '막대는 해마다 오간 돈(아래 회색: LP가 낸 캐피탈콜, 위 노랑: 돌려받은 분배), 검은 선은 그 누적 합계예요. 투자 초기엔 돈이 나가기만 해 누적이 마이너스로 파였다가, 회수가 시작되면 J 모양으로 올라와 0을 넘어서요. (약정 100 기준 가상의 예시)', render: (k) => {
     const calls = [-22, -25, -20, -13, -8, -4, -2, -1, 0, 0];
     const dists = [0, 0, 3, 8, 15, 24, 30, 30, 24, 16];
     const Z = 126, S = 1.3;                        // 0선 위치 · 1단위당 픽셀
@@ -635,9 +635,9 @@ function Diagram({ id, compact }) {
   if (!d) return null;
   const key = `arr-${id}-${compact ? 'c' : 'f'}`;
   return (
-    <figure style={{ margin: 0, padding: compact ? '12px 12px 10px' : '16px 16px 12px', border: `1px solid ${KB.line}`, borderRadius: 2, background: KB.card }}>
-      <figcaption style={{ font: F(700, 13.5), color: KB.ink, marginBottom: 10 }}>{d.title}</figcaption>
-      <div style={{ maxWidth: 520, margin: '0 auto' }}>{d.render(key)}</div>
+    <figure style={{ margin: 0, padding: compact ? '0 0 6px' : '0 0 10px' }}>
+      <figcaption className="k-sub" style={{ margin: '0 0 10px' }}>{d.title}</figcaption>
+      <div style={{ maxWidth: 520 }}>{d.render(key)}</div>
       <div style={{ font: F(400, 12.5, 1.65), color: KB.sub, marginTop: 8 }}>{d.cap}</div>
     </figure>
   );
@@ -979,30 +979,26 @@ const GLOSSARY_CALC = {
 
 function CalcBlock({ c }) {
   return (
-    <div style={{ marginTop: 10, border: `1px solid ${KB.line}`, borderRadius: 2, overflow: 'hidden', background: KB.card }}>
-      <div style={{ padding: '10px 13px', background: KB.yellowTint, borderBottom: `1px solid ${KB.line}` }}>
-        <span style={{ font: F(700, 12), color: KB.woodDeep, marginRight: 6 }}>숫자로 따라가기</span>
-        <span style={{ font: F(600, 13, 1.5), color: KB.ink }}>{c.title}</span>
-      </div>
-      <div>
-        {c.rows.map(([k, f, r], i) => (
-          <div key={i} style={{ display: 'grid', gridTemplateColumns: 'minmax(84px, 30%) 1fr', gap: '2px 10px', padding: '9px 13px', borderTop: i ? `1px solid ${KB.line2}` : 'none', background: /^합계|^TVPI|^MOIC$|^성과$|^NAV$/.test(k) ? KB.band : 'transparent' }}>
-            <div style={{ font: F(700, 12.5, 1.5), color: KB.gray }}>{k}</div>
-            <div style={{ minWidth: 0 }}>
-              {f && <div style={{ font: F(500, 12.5, 1.55), color: KB.sub, fontVariantNumeric: 'tabular-nums' }}>{f}</div>}
-              {r && <div style={{ font: F(700, 13.5, 1.5), color: KB.ink, fontVariantNumeric: 'tabular-nums' }}>{r}</div>}
-            </div>
+    <div style={{ marginTop: 18, maxWidth: 720 }}>
+      <div className="k-sh"><h3 style={{ fontSize: 14.5 }}>숫자로 따라가기</h3></div>
+      <div style={{ font: F(500, 13.5, 1.6), padding: '8px 0 6px' }}>{c.title}</div>
+      {c.rows.map(([k, f, r], i) => (
+        <div key={i} style={{ display: 'grid', gridTemplateColumns: 'minmax(84px, 26%) 1fr', gap: '2px 14px', padding: '8px 0', borderTop: `1px solid ${/^합계|^TVPI|^MOIC$|^성과$|^NAV$/.test(k) ? KB.rule : KB.line}` }}>
+          <div style={{ font: F(600, 13, 1.55) }}>{k}</div>
+          <div style={{ minWidth: 0 }}>
+            {f && <div style={{ font: F(400, 13, 1.55), color: KB.sub }}>{f}</div>}
+            {r && <div style={{ font: F(700, 14, 1.5) }}>{r}</div>}
           </div>
-        ))}
-      </div>
-      {c.note && <div style={{ padding: '10px 13px', borderTop: `1px solid ${KB.line}`, font: F(400, 12.5, 1.65), color: KB.ink2 }}>{c.note}</div>}
+        </div>
+      ))}
+      {c.note && <div style={{ padding: '10px 0 0', borderTop: `1px solid ${KB.line}`, font: F(400, 13, 1.65), color: KB.sub }}>{c.note}</div>}
     </div>
   );
 }
 
 function TermCard({ g, open, onToggle, onOpenTerm, showDiagram = true }) {
   return (
-    <div style={{ borderTop: `1px solid ${KB.line2}` }}>
+    <div style={{ borderTop: `1px solid ${KB.line}` }}>
       <div onClick={onToggle} style={{ display: 'flex', alignItems: 'flex-start', gap: 10, padding: '14px 0', cursor: 'pointer' }}>
         <div style={{ flex: 1, minWidth: 0 }}>
           <div style={{ display: 'flex', alignItems: 'baseline', gap: 6, flexWrap: 'wrap' }}>
@@ -1015,19 +1011,19 @@ function TermCard({ g, open, onToggle, onOpenTerm, showDiagram = true }) {
       </div>
       {open && (
         <div style={{ padding: '0 0 16px' }}>
-          <div style={{ font: F(400, 14, 1.8), color: KB.ink2 }}>{g.body}</div>
+          <div style={{ font: F(400, 14.5, 1.8), color: KB.ink, maxWidth: 720 }}>{g.body}</div>
           {g.ex && (
-            <div style={{ marginTop: 10, padding: '11px 13px', background: KB.band, borderRadius: 2, font: F(400, 13, 1.65), color: KB.ink2 }}>
-              <span style={{ font: F(700, 12), color: KB.gray, marginRight: 6 }}>예시</span>{g.ex}
+            <div className="k-key" style={{ marginTop: 10, font: F(400, 14, 1.75), maxWidth: 720 }}>
+              <div><b style={{ marginRight: 8 }}>예시</b>{g.ex}</div>
             </div>
           )}
           {GLOSSARY_CALC[g.id] && <CalcBlock c={GLOSSARY_CALC[g.id]} />}
           {showDiagram && g.dia && <div style={{ marginTop: 12 }}><Diagram id={g.dia} compact /></div>}
           {g.rel && g.rel.length > 0 && (
-            <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 6, marginTop: 12 }}>
-              <span style={{ font: F(600, 12), color: KB.mute, marginRight: 2 }}>함께 보기</span>
+            <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '2px 14px', marginTop: 14 }}>
+              <span className="k-meta">함께 보기</span>
               {g.rel.map((r) => GLOSSARY_BY_ID[r] && (
-                <span key={r} onClick={() => onOpenTerm && onOpenTerm(r)} style={{ font: F(500, 12.5), color: KB.ink2, padding: '4px 10px', borderRadius: 2, border: `1px solid ${KB.line}`, cursor: 'pointer' }}>{GLOSSARY_BY_ID[r].term.split(' (')[0]}</span>
+                <button type="button" key={r} className="k-btn sm" onClick={() => onOpenTerm && onOpenTerm(r)}>{GLOSSARY_BY_ID[r].term.split(' (')[0]}</button>
               ))}
             </div>
           )}
@@ -1063,36 +1059,26 @@ function LearnScreen({ focus, onFocusDone }) {
   const count = (c) => GLOSSARY.filter((g) => g.cat === c).length;
   return (
     <div style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', background: KB.bg }}>
-      <TopBar big title="용어·개념" sub={`해외대체투자 기초 용어 ${GLOSSARY.length}개 · 그림 ${Object.keys(DIAGRAMS).length}장`} border={false} />
+      <TopBar big title="용어·개념" sub={`해외대체투자 기초 용어 ${GLOSSARY.length}개 · 그림 ${Object.keys(DIAGRAMS).length}장`} />
       <Tabs items={[['terms', '용어 사전'], ['diagrams', '그림으로 이해하기']]} value={tab} onChange={setTab} />
-      <div ref={scrollRef} style={{ flex: 1, minHeight: 0, overflowY: 'auto', position: 'relative' }}>
-        <div style={{ maxWidth: 820, margin: '0 auto', padding: desktop ? '20px 24px 48px' : '16px 20px 40px' }}>
+      <Page boxRef={scrollRef} max={tab === 'terms' ? 880 : 1240}>
           {tab === 'terms' ? (
             <>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8, height: 46, padding: '0 14px', background: KB.band, borderRadius: 2 }}>
-                <Ico n="search" size={19} color={KB.mute} />
-                <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="용어 검색 (예: 캐피탈콜, IRR, 워터폴)"
-                       style={{ flex: 1, border: 'none', outline: 'none', background: 'transparent', font: F(500, 15), color: KB.ink, minWidth: 0 }} />
-                {q && <span onClick={() => setQ('')} style={{ color: KB.mute, cursor: 'pointer' }}><Ico n="close" size={18} /></span>}
-              </div>
+              <SearchField value={q} onChange={setQ} onClear={() => setQ('')} placeholder="용어 검색 (예: 캐피탈콜, IRR, 워터폴)" />
               {!ql && cat === 'all' && (
-                <div style={{ marginTop: 18, padding: '16px 16px 12px', border: `1px solid ${KB.yellowLine}`, background: KB.yellowTint, borderRadius: 2 }}>
-                  <div style={{ font: F(700, 15), color: KB.ink }}>처음이라면 이 순서로 읽어 보세요</div>
-                  <div style={{ font: F(400, 13, 1.6), color: KB.sub, marginTop: 4 }}>누가 돈을 내고(LP) 누가 굴리는지(GP)부터, 돈이 오가는 흐름과 성과를 재는 방법까지.</div>
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 12 }}>
+                <div style={{ marginTop: 20 }}>
+                  <div className="k-sh" style={{ marginBottom: 8 }}><h3>처음이라면 이 순서로</h3></div>
+                  <Opts>
                     {LEARN_PATH.map((id, i) => GLOSSARY_BY_ID[id] && (
-                      <span key={id} onClick={() => jump(id)} style={{ display: 'inline-flex', alignItems: 'center', gap: 6, height: 32, padding: '0 12px 0 6px', borderRadius: 2, background: KB.card, border: `1px solid ${KB.yellowLine}`, cursor: 'pointer', font: F(600, 13), color: KB.ink2 }}>
-                        <span style={{ width: 20, height: 20, borderRadius: 10, background: KB.woodDeep, color: '#fff', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', font: F(700, 11) }}>{i + 1}</span>
-                        {GLOSSARY_BY_ID[id].term.split(' (')[0]}
-                      </span>
+                      <span key={id} style={{ whiteSpace: 'nowrap' }}><span className="k-meta" style={{ marginRight: 5 }}>{i + 1}</span><button type="button" className="k-btn" onClick={() => jump(id)}>{GLOSSARY_BY_ID[id].term.split(' (')[0]}</button></span>
                     ))}
-                  </div>
+                  </Opts>
                 </div>
               )}
-              <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', margin: '18px 0 6px', paddingBottom: 2 }}>
+              <Opts style={{ margin: '18px 0 8px' }}>
                 <Chip active={cat === 'all'} onClick={() => setCat('all')} count={GLOSSARY.length}>전체</Chip>
                 {GLOSSARY_CATS.map(([k, label]) => <Chip key={k} active={cat === k} onClick={() => setCat(k)} count={count(k)}>{label}</Chip>)}
-              </div>
+              </Opts>
               {list.length === 0 && <Empty compact title="찾는 용어가 없습니다" desc="다른 표현으로 검색해 보세요." />}
               {list.map((g) => (
                 <div key={g.id} id={'term-' + g.id}>
@@ -1102,17 +1088,17 @@ function LearnScreen({ focus, onFocusDone }) {
               <div style={{ font: F(400, 12, 1.7), color: KB.mute, marginTop: 18 }}>예시의 숫자는 이해를 돕기 위한 가상의 값이며 특정 펀드의 실제 조건이 아닙니다.</div>
             </>
           ) : (
-            <div style={{ display: 'grid', gridTemplateColumns: desktop ? '1fr 1fr' : '1fr', gap: 14 }}>
+            <div style={{ display: 'grid', gridTemplateColumns: desktop ? '1fr 1fr' : '1fr', gap: desktop ? '36px 56px' : 30 }}>
               {Object.keys(DIAGRAMS).map((id) => {
                 const rel = GLOSSARY.filter((g) => g.dia === id);
                 return (
                   <div key={id}>
                     <Diagram id={id} />
                     {rel.length > 0 && (
-                      <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 6, marginTop: 8 }}>
-                        <span style={{ font: F(600, 12), color: KB.mute }}>관련 용어</span>
+                      <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '2px 14px', marginTop: 4 }}>
+                        <span className="k-meta">관련 용어</span>
                         {rel.map((g) => (
-                          <span key={g.id} onClick={() => jump(g.id)} style={{ font: F(500, 12.5), color: KB.ink2, padding: '4px 10px', borderRadius: 2, border: `1px solid ${KB.line}`, cursor: 'pointer' }}>{g.term.split(' (')[0]}</span>
+                          <button type="button" key={g.id} className="k-btn sm" onClick={() => jump(g.id)}>{g.term.split(' (')[0]}</button>
                         ))}
                       </div>
                     )}
@@ -1121,8 +1107,7 @@ function LearnScreen({ focus, onFocusDone }) {
               })}
             </div>
           )}
-        </div>
-      </div>
+      </Page>
     </div>
   );
 }

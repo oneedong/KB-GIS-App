@@ -74,7 +74,7 @@ function TrendModal({ series, name, unit, onClose }) {
   }
   const N = { '1M': 22, '6M': 130, '1Y': 260, '5Y': 100000 }[range];
   const d = series.d.slice(-N), c = series.c.slice(-N);
-  const W = 900, H = desktop ? 380 : 440, PL = 70, PR = 16, PT = 20, PB = 38;
+  const W = desktop ? 900 : 440, H = desktop ? 380 : 260, PL = 70, PR = 16, PT = 20, PB = 38;   // 휴대폰은 좌표계를 좁혀 축 글자가 읽히는 크기로
   const min = Math.min(...c), max = Math.max(...c), span = (max - min) || 1;
   const x = (i) => PL + (c.length <= 1 ? 0 : (W - PL - PR) * i / (c.length - 1));
   const y = (v) => PT + (H - PT - PB) * (1 - (v - min) / span);
@@ -106,10 +106,9 @@ function TrendModal({ series, name, unit, onClose }) {
           ? <span style={{ font: F(600, 13.5), color: col }}>{range} {chg >= 0 ? '▲' : '▼'} {Math.abs(chg).toFixed(2)}%</span>
           : <span style={{ font: F(600, 13.5), color: hChg >= 0 ? KB.up : KB.down }}>{fmtD(hd)} · 구간 시작 대비 {hChg >= 0 ? '+' : '−'}{Math.abs(hChg).toFixed(2)}%</span>}
       </div>
-      <div style={{ font: F(500, 12), color: KB.mute, marginTop: 4, minHeight: 16 }}>{hi == null ? '그래프를 손가락으로 끌거나 마우스를 올리면 날짜별 값이 표시됩니다' : '손을 떼면 최신 값으로 돌아갑니다'}</div>
-      <div style={{ display: 'flex', gap: 6, margin: '12px 0 8px' }}>
+      <Opts style={{ margin: '8px 0' }}>
         {['1M', '6M', '1Y', '5Y'].map((r) => <Chip key={r} active={range === r} onClick={() => { setRange(r); setHover(null); }}>{r}</Chip>)}
-      </div>
+      </Opts>
       <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', cursor: 'crosshair' }}
            onMouseMove={pick} onMouseLeave={() => setHover(null)}
            onTouchStart={(e) => { e.preventDefault(); pick(e); }} onTouchMove={(e) => { e.preventDefault(); pick(e); }} onTouchEnd={() => setHover(null)}>
@@ -132,7 +131,7 @@ function TrendModal({ series, name, unit, onClose }) {
         {hi != null && (
           <g>
             <line x1={x(hi)} y1={PT} x2={x(hi)} y2={H - PB} stroke={KB.faint} strokeWidth="1.5" strokeDasharray="4 4" />
-            <circle cx={x(hi)} cy={y(hv)} r="6.5" fill={KB.card} stroke={col} strokeWidth="3" />
+            <circle cx={x(hi)} cy={y(hv)} r="6.5" fill={KB.bg} stroke={col} strokeWidth="3" />
             <g transform={`translate(${tipX - 70}, ${Math.max(PT, y(hv) - 58)})`}>
               <rect width="140" height="46" rx="8" fill={KB.ink} opacity="0.92" />
               <text x="70" y="19" textAnchor="middle" fontSize="13" fill="#cfd1d6" fontFamily={FONT_STACK}>{fmtD(hd)}</text>
@@ -140,7 +139,7 @@ function TrendModal({ series, name, unit, onClose }) {
             </g>
           </g>
         )}
-        {[0, Math.floor((d.length - 1) / 4), Math.floor((d.length - 1) / 2), Math.floor((d.length - 1) * 3 / 4), d.length - 1].map((i, k) => (
+        {[0, Math.floor((d.length - 1) / 4), Math.floor((d.length - 1) / 2), Math.floor((d.length - 1) * 3 / 4), d.length - 1].map((i, k) => (desktop || k % 2 === 0) && (
           <text key={k} x={x(i)} y={H - 12} textAnchor={k === 0 ? 'start' : k === 4 ? 'end' : 'middle'} fontSize="14" fill={KB.mute} fontFamily={FONT_STACK}>{fmtDs(d[i])}</text>
         ))}
       </svg>
@@ -153,11 +152,10 @@ function TrendModal({ series, name, unit, onClose }) {
 function MarketTable({ rows, live, onPick, digits }) {
   const list = rows || [];
   if (!list.length) return <Empty compact title="시세를 받지 못했음" />;
-  // 미팅노트 표 양식: 회색 머리·테두리, 첫 열(지표)은 굵게
   return (
     <table style={GRID.table}>
       <colgroup><col /><col style={{ width: '34%' }} /><col style={{ width: 92 }} /></colgroup>
-      <thead><tr>{['지표', live && list.some((r) => live[r.symbol]) ? '현재가' : '종가', '등락'].map((h) => <th key={h} style={GRID.th}>{h}</th>)}</tr></thead>
+      <thead><tr>{['지표', live && list.some((r) => live[r.symbol]) ? '현재가' : '종가', '등락'].map((h, i) => <th key={h} style={{ ...GRID.th, ...(i ? { textAlign: 'right' } : {}), ...(i === 2 ? { paddingRight: 0 } : {}) }}>{h}</th>)}</tr></thead>
       <tbody>
         {list.map((x0, i) => {
           const lv = live && live[x0.symbol];
@@ -167,12 +165,12 @@ function MarketTable({ rows, live, onPick, digits }) {
             <tr key={x.name + i} onClick={() => onPick && onPick(x0)} style={{ cursor: onPick ? 'pointer' : 'default' }}>
               <td style={{ ...GRID.td, font: F(700, 14), color: KB.ink, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                 {x.name}
-                {lv && <span title="실시간" style={{ display: 'inline-block', width: 6, height: 6, borderRadius: 3, background: KB.pos, marginLeft: 6, verticalAlign: 'middle' }}></span>}
+                {lv && <span title="실시간" style={{ display: 'inline-block', width: 6, height: 6, background: KB.pos, marginLeft: 6, verticalAlign: 'middle' }}></span>}
               </td>
-              <td style={{ ...GRID.td, textAlign: 'right', font: F(700, 14.5), color: KB.ink, whiteSpace: 'nowrap', fontVariantNumeric: 'tabular-nums' }}>
+              <td style={{ ...GRID.td, textAlign: 'right', font: F(700, 14.5, 1.55), color: KB.ink, whiteSpace: 'nowrap' }}>
                 {x.unit === '$' ? '$' : ''}{x.last == null ? '–' : x.last.toLocaleString('ko-KR', { minimumFractionDigits: dg, maximumFractionDigits: dg })}
               </td>
-              <td style={{ ...GRID.td, textAlign: 'right', padding: '7px 8px' }}><Delta v={x.chgPct} /></td>
+              <td style={{ ...GRID.td, textAlign: 'right', paddingRight: 0 }}><Delta v={x.chgPct} /></td>
             </tr>
           );
         })}
@@ -186,10 +184,10 @@ function RateLine({ label, value, sub, href, first }) {
   const Tag2 = href ? 'a' : 'div';
   return (
     <Tag2 {...(href ? { href, target: '_blank', rel: 'noopener noreferrer' } : {})}
-          style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '13px 0', borderTop: first ? 'none' : `1px solid ${KB.line2}`, textDecoration: 'none', color: 'inherit' }}>
+          style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '13px 0', borderTop: first ? 'none' : `1px solid ${KB.line}`, textDecoration: 'none', color: 'inherit' }}>
       <div style={{ flex: 1, minWidth: 0 }}>
         <div style={{ font: F(500, 15), color: KB.ink }}>{label}</div>
-        {sub && <div style={{ font: F(500, 12), color: KB.mute, marginTop: 3 }}>{sub}{href ? ' ↗' : ''}</div>}
+        {sub && <div style={{ font: F(500, 12), color: KB.mute, marginTop: 3 }}>{sub}</div>}
       </div>
       <div style={{ font: F(700, 15.5), color: value ? KB.ink : KB.faint, whiteSpace: 'nowrap' }}>{value || '–'}</div>
     </Tag2>
@@ -202,11 +200,7 @@ function HedgeBlock({ hedge }) {
   const legs = (hedge && hedge.legs) || [];
   return (
     <div>
-      <div onClick={() => setOpen((o) => !o)} style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '10px 12px', background: KB.band, borderRadius: 2, cursor: 'pointer', marginBottom: 12 }}>
-        <Ico n="info" size={17} color={KB.gray} />
-        <span style={{ flex: 1, font: F(600, 13.5), color: KB.ink2 }}>스왑포인트란? 왜 이런 값이 나오나요</span>
-        <span style={{ color: KB.mute, transform: open ? 'rotate(180deg)' : 'none' }}><Ico n="down" size={17} sw={2} /></span>
-      </div>
+      <Btn kind="text" onClick={() => setOpen((o) => !o)} style={{ marginBottom: 10 }}>{open ? '설명 접기' : '스왑포인트란?'}</Btn>
       {open && (
         <div style={{ marginBottom: 14 }}>
           <Diagram id="hedge" compact />
@@ -229,7 +223,7 @@ function HedgeBlock({ hedge }) {
             원화 {leg.krwRate.toFixed(2)}% − {leg.baseLabel} {leg.foreignRate.toFixed(2)}% = {leg.diffPct > 0 ? '+' : '−'}{Math.abs(leg.diffPct).toFixed(2)}%p
           </div>
           {leg.points.map((pt, i) => (
-            <div key={pt.tenor} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '11px 0', borderTop: `1px solid ${KB.line2}` }}>
+            <div key={pt.tenor} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '11px 0', borderTop: `1px solid ${KB.line}` }}>
               <span style={{ font: F(600, 14), color: KB.ink, width: 40 }}>{pt.tenor}</span>
               <span style={{ font: F(500, 12.5), color: KB.mute, flex: 1 }}>선물 {pt.forward.toLocaleString('ko-KR', { maximumFractionDigits: 2 })}원</span>
               <span style={{ font: F(700, 14.5), color: pt.point < 0 ? KB.down : KB.up }}>{pt.point > 0 ? '+' : '−'}{Math.abs(pt.point).toFixed(2)}원</span>
@@ -290,16 +284,16 @@ function BriefCalendar({ keys, value, onPick }) {
           const k = key(d), ok = has.has(k), on = k === cur;
           return (
             <div key={k} onClick={() => ok && onPick(k)} style={{ height: 40, display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: ok ? 'pointer' : 'default' }}>
-              <span style={{ width: 36, height: 36, borderRadius: 18, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', background: on ? KB.woodDeep : 'transparent', color: on ? '#fff' : ok ? KB.ink : KB.faint, font: ok ? F(700, 14) : F(400, 14), position: 'relative' }}>
+              <span style={{ width: 36, height: 36, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', color: ok ? KB.ink : KB.faint, boxShadow: on ? `inset 0 -3px 0 ${KB.yellow}` : 'none', font: ok ? F(700, 14) : F(400, 14), position: 'relative' }}>
                 {d}
-                {ok && !on && <span style={{ position: 'absolute', bottom: 4, width: 4, height: 4, borderRadius: 2, background: KB.yellow }}></span>}
+                {ok && !on && <span style={{ position: 'absolute', bottom: 3, width: 5, height: 5, background: KB.yellow }}></span>}
               </span>
             </div>
           );
         })}
       </div>
       {!monthHas && <div style={{ font: F(500, 12.5), color: KB.mute, textAlign: 'center', marginTop: 8 }}>이 달에는 저장된 시황이 없습니다</div>}
-      <div style={{ font: F(500, 12), color: KB.mute, textAlign: 'center', marginTop: 8 }}>점이 있는 날짜를 누르면 그날 시황을 볼 수 있습니다</div>
+      <div style={{ font: F(500, 12), color: KB.mute, textAlign: 'center', marginTop: 8 }}>노란 점 = 시황이 있는 날</div>
     </div>
   );
 }
@@ -312,6 +306,7 @@ const BRIEF_SYN = {
 };
 function BriefScreen({ b, market, briefIndex, onSelectDate, live, liveAt, liveBusy, onRefreshLive, onPick }) {
   const desktop = useDesktop();
+  const pad = usePad();
   const [cal, setCal] = React.useState(false);
   const [q, setQ] = React.useState('');
   const isLatest = !!(b && market && b.dateKey === market.dateKey);
@@ -319,7 +314,7 @@ function BriefScreen({ b, market, briefIndex, onSelectDate, live, liveAt, liveBu
   const top = heads[0], points = heads.slice(1, 5), rest = heads.slice(5);
   const lv = isLatest ? live : null;
   const U = b && b.ust && b.ust[0] ? (lv && lv['^TNX'] ? { ...b.ust[0], ...lv['^TNX'] } : b.ust[0]) : null;   // 미 국채 10년(실시간 덮어쓰기)
-  const grid = desktop ? { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0 16px', alignItems: 'start' } : {};
+  const grid = desktop ? { display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '0 56px', alignItems: 'start' } : {};
   const col = (children) => <div style={{ minWidth: 0 }}>{children}</div>;
   // 시황 안 검색: 뉴스 제목·출처, 지표 이름, 금리 테너
   const qa = q.trim().toLowerCase(), qb = (nm(q.trim()) || '').toLowerCase();
@@ -337,44 +332,23 @@ function BriefScreen({ b, market, briefIndex, onSelectDate, live, liveAt, liveBu
   const madeMin = madeAt ? madeAt.getUTCHours() * 60 + madeAt.getUTCMinutes() : -1;
   const oldIntraday = !!madeAt && madeAt.getUTCDay() >= 1 && madeAt.getUTCDay() <= 5 && madeMin >= 540 && madeMin < 930;
   return (
-    <div style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', background: desktop ? KB.band : KB.bg }}>
-      <TopBar big title={b && b.dateKey ? `${briefDay(b.dateKey)} 시황` : '데일리 시황'} sub={b ? (lv && liveAt ? `시세 실시간 ${liveAt}(CNBC) · 뉴스·요약 ${b.asOf}` : `${b.asOf} 기준 · 매일 아침 갱신`) : '브리핑을 불러오는 중입니다'}
-        right={isLatest && (
-          <div onClick={onRefreshLive} style={{ display: 'flex', alignItems: 'center', gap: 5, height: 32, padding: '0 11px', borderRadius: 2, border: `1px solid ${KB.line}`, cursor: 'pointer', font: F(600, 12.5), color: liveAt ? KB.pos : KB.sub }}>
-            {liveAt && <span style={{ width: 6, height: 6, borderRadius: 3, background: KB.pos }}></span>}
-            {liveBusy ? '조회 중…' : liveAt ? `실시간 ${liveAt}` : '실시간 조회'}
-          </div>
-        )} />
-      {briefIndex && briefIndex.length > 0 && (
-        <div style={{ flexShrink: 0, background: KB.bg, borderBottom: `1px solid ${KB.line}` }}>
-          <div onClick={() => setCal((c) => !c)} style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '10px 20px', cursor: 'pointer' }}>
-            <Ico n="calendar" size={19} color={KB.gray} />
-            <span style={{ font: F(700, 14.5), color: KB.ink }}>{b && b.dateKey ? `${b.dateKey.slice(0, 4)}.${b.dateKey.slice(4, 6)}.${b.dateKey.slice(6, 8)} (${['일', '월', '화', '수', '목', '금', '토'][dk2d(b.dateKey).getUTCDay()]})` : '날짜 선택'}</span>
-            <span style={{ font: F(500, 12.5), color: KB.mute }}>{briefIndex.length}일치 저장</span>
-            <span style={{ marginLeft: 'auto', font: F(600, 13), color: KB.sub, display: 'flex', alignItems: 'center', gap: 3 }}>달력<span style={{ transform: cal ? 'rotate(180deg)' : 'none', display: 'flex' }}><Ico n="down" size={16} sw={2} /></span></span>
-          </div>
-          {cal && (
-            <div style={{ maxWidth: 420, margin: '0 auto', padding: '0 16px 12px' }}>
-              <BriefCalendar keys={briefIndex.map((x) => x.dateKey)} value={b && b.dateKey} onPick={(k) => { onSelectDate(k); setCal(false); }} />
-            </div>
-          )}
+    <div style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', background: KB.bg }}>
+      <TopBar big title="데일리 시황" pick={briefIndex && briefIndex.length > 0 && <button type="button" className="k-sel" aria-expanded={cal} onClick={() => setCal((c) => !c)}>{b && b.dateKey ? `${b.dateKey.slice(0, 4)}.${b.dateKey.slice(4, 6)}.${b.dateKey.slice(6, 8)} (${['일', '월', '화', '수', '목', '금', '토'][dk2d(b.dateKey).getUTCDay()]})` : '날짜 선택'}</button>} sub={b ? (lv && liveAt ? `시세 실시간 ${liveAt}(CNBC) · 뉴스·요약 ${b.asOf}` : `${String(b.asOf).replace(/^[^)]*\)\s*/, '')} 기준 · 매일 아침 갱신`) : '브리핑을 불러오는 중입니다'}
+        right={isLatest && <Btn kind="text" onClick={onRefreshLive}>{liveBusy ? '조회 중…' : liveAt ? `실시간 ${liveAt}` : '실시간 조회'}</Btn>} />
+      {cal && briefIndex && briefIndex.length > 0 && (
+        <div style={{ flexShrink: 0, maxWidth: 372, padding: `0 ${pad}px 12px` }}>
+          <BriefCalendar keys={briefIndex.map((x) => x.dateKey)} value={b && b.dateKey} onPick={(k) => { onSelectDate(k); setCal(false); }} />
         </div>
       )}
       {oldIntraday && (
-        <div style={{ flexShrink: 0, padding: '8px 20px', background: KB.yellowTint, borderBottom: `1px solid ${KB.yellowLine}`, font: F(500, 12.5, 1.55), color: KB.ink2, wordBreak: 'keep-all' }}>
+        <div style={{ flexShrink: 0, padding: `0 ${pad}px 8px`, font: F(500, 13, 1.55), color: 'var(--warn)' }}>
           이 날짜의 국내 지수는 종가가 아니라 작성 시각({pad2(madeAt.getUTCHours())}:{pad2(madeAt.getUTCMinutes())}) 장중 값입니다. 실제 종가와 다를 수 있습니다.
         </div>
       )}
-      <div style={{ flex: 1, minHeight: 0, overflowY: 'auto' }}>
-        <div style={{ maxWidth: desktop ? 1120 : 'none', margin: '0 auto', padding: desktop ? '20px 24px 40px' : 0 }}>
+      <Page flush>
           {b && (
-            <div style={{ padding: desktop ? '0 0 14px' : '12px 20px 0' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8, height: 44, padding: '0 14px', background: desktop ? KB.card : KB.band, borderRadius: 2, border: desktop ? `1px solid ${KB.line}` : 'none' }}>
-                <Ico n="search" size={18} color={KB.mute} />
-                <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="시황 검색 (예: 나스닥, 환율, SOFR, 금리)"
-                  style={{ flex: 1, minWidth: 0, border: 'none', outline: 'none', background: 'transparent', font: F(500, 15), color: KB.ink }} />
-                {q && <span onClick={() => setQ('')} style={{ color: KB.mute, cursor: 'pointer', display: 'flex' }}><Ico n="close" size={18} /></span>}
-              </div>
+            <div style={{ maxWidth: 640, padding: desktop ? '0 0 22px' : '4px 16px 8px' }}>
+              <SearchField value={q} onChange={setQ} onClear={() => setQ('')} placeholder="시황 검색 (예: 나스닥, 환율, SOFR, 금리)" />
             </div>
           )}
           {!b ? <Empty title="아직 브리핑이 없습니다" desc="매일 아침 전일 시장을 정리해 올립니다." /> : qa ? (
@@ -382,9 +356,9 @@ function BriefScreen({ b, market, briefIndex, onSelectDate, live, liveAt, liveBu
               <Section first title="지표" sub={`${qMk.reduce((n, [, r]) => n + r.length, 0) + qRates.length}건`}>
                 {qMk.length || qRates.length ? (
                   <>
-                    {qMk.map(([t, rows]) => <div key={t} style={{ marginBottom: 10 }}><div style={{ font: F(700, 13), color: KB.gray, marginBottom: 2 }}>{t}</div><MarketTable rows={rows} live={lv} onPick={onPick} digits={t === '환율' ? 4 : undefined} /></div>)}
+                    {qMk.map(([t, rows]) => <div key={t} style={{ marginBottom: 10 }}><div style={{ font: F(700, 13.5), marginTop: 10 }}>{t}</div><MarketTable rows={rows} live={lv} onPick={onPick} digits={t === '환율' ? 4 : undefined} /></div>)}
                     {qRates.map((r, i) => (
-                      <div key={r.group + r.tenor + i} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '10px 0', borderTop: `1px solid ${KB.line2}` }}>
+                      <div key={r.group + r.tenor + i} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '10px 0', borderTop: `1px solid ${KB.line}` }}>
                         <span style={{ flex: 1, font: F(500, 14.5), color: KB.ink }}>{r.group} {r.tenor}</span>
                         <span style={{ font: F(700, 15), color: KB.ink }}>{r.rate.toFixed(3)}%</span>
                         <span style={{ font: F(500, 11.5), color: KB.mute, minWidth: 78, textAlign: 'right' }}>{r.asOf}</span>
@@ -395,7 +369,7 @@ function BriefScreen({ b, market, briefIndex, onSelectDate, live, liveAt, liveBu
               </Section>
               <Section title="시황 뉴스" sub={`${qNews.length}건`}>
                 {qNews.length ? qNews.map((it, i) => (
-                  <a key={i} href={it.url} target="_blank" rel="noopener noreferrer" style={{ display: 'block', textDecoration: 'none', color: 'inherit', padding: '13px 0', borderTop: i ? `1px solid ${KB.line2}` : 'none' }}>
+                  <a key={i} href={it.url} target="_blank" rel="noopener noreferrer" style={{ display: 'block', textDecoration: 'none', color: 'inherit', padding: '13px 0', borderTop: i ? `1px solid ${KB.line}` : 'none' }}>
                     <div style={{ font: F(500, 14.5, 1.5), color: KB.ink }}>{nm(stripMedia(it.title, it.source))}</div>
                     <div style={{ font: F(500, 12), color: KB.mute, marginTop: 5 }}>{it.source}</div>
                   </a>
@@ -404,13 +378,13 @@ function BriefScreen({ b, market, briefIndex, onSelectDate, live, liveAt, liveBu
             </>
           ) : (
             <>
-              <Section first no={1} title="한줄 요약" sub="시장을 움직인 핵심 뉴스">
+              <Section first title="한줄 요약">
                 {top ? (
-                  <a href={top.url} target="_blank" rel="noopener noreferrer" style={{ display: 'block', textDecoration: 'none', padding: '14px 16px', background: KB.yellowTint, borderRadius: 2, borderLeft: `4px solid ${KB.yellow}` }}>
-                    <div style={{ font: F(700, 17, 1.5), color: KB.ink, wordBreak: 'keep-all' }}>{nm(stripMedia(top.title, top.source))}</div>
-                    <div style={{ font: F(500, 12.5), color: KB.sub, marginTop: 6 }}>{top.source}</div>
+                  <a href={top.url} target="_blank" rel="noopener noreferrer" className="k-key" style={{ textDecoration: 'none', padding: '6px 0 2px' }}><span>
+                    <span style={{ display: 'block', font: F(700, 19, 1.5), color: KB.ink, wordBreak: 'keep-all' }}>{nm(stripMedia(top.title, top.source))}</span>
+                    <span className="k-meta">{top.source}</span></span>
                   </a>
-                ) : <div style={{ font: F(500, 15.5, 1.75), color: KB.ink, padding: '14px 16px', background: KB.yellowTint, borderRadius: 2, borderLeft: `4px solid ${KB.yellow}` }}>{b.summary}</div>}
+                ) : <FocusNote style={{ fontSize: 17 }}>{b.summary}</FocusNote>}
                 <SubHead style={{ marginTop: 18 }}>관찰 포인트</SubHead>
                 {points.length ? (
                   <Bullets items={points.map((w, i) => (
@@ -423,30 +397,30 @@ function BriefScreen({ b, market, briefIndex, onSelectDate, live, liveAt, liveBu
               </Section>
               <div style={grid}>
                 {col(<>
-                  <Section no={2} title="국내증시" sub="누르면 5년 추이"><MarketTable rows={b.kr} live={lv} onPick={onPick} /></Section>
-                  <Section no={3} title="해외증시"><MarketTable rows={b.global} live={lv} onPick={onPick} /></Section>
-                  <Section no={4} title="환율"><MarketTable rows={b.fx} live={lv} onPick={onPick} digits={4} /></Section>
-                  <Section no={5} title="원자재" sub="USD"><MarketTable rows={b.commodity} live={lv} onPick={onPick} /></Section>
-                  <Section no={6} title="크립토" sub="USD · 실시간"><MarketTable rows={b.crypto} live={lv} onPick={onPick} /></Section>
+                  <Section title="국내증시"><MarketTable rows={b.kr} live={lv} onPick={onPick} /></Section>
+                  <Section title="해외증시"><MarketTable rows={b.global} live={lv} onPick={onPick} /></Section>
+                  <Section title="환율"><MarketTable rows={b.fx} live={lv} onPick={onPick} digits={4} /></Section>
+                  <Section title="원자재" sub="USD"><MarketTable rows={b.commodity} live={lv} onPick={onPick} /></Section>
+                  <Section title="크립토" sub="USD · 실시간"><MarketTable rows={b.crypto} live={lv} onPick={onPick} /></Section>
                 </>)}
                 {col(<>
-                  <Section no={7} title="기준금리">
+                  <Section title="기준금리">
                     <RateLine first label="한국 (한국은행)" value={b.rates && b.rates.kr && b.rates.kr.rate != null ? `${b.rates.kr.rate.toFixed(2)}%` : ''} sub={b.rates && b.rates.kr ? `${b.rates.kr.asOf || ''} · ${b.rates.kr.src || '한국은행'}` : '이번 회차 수집 실패'} href={b.rates && b.rates.kr && b.rates.kr.url} />
                     <RateLine label="미국 (FOMC 목표범위)" value={b.rates && b.rates.us ? (b.rates.us.target || `${(b.rates.us.effr || 0).toFixed(2)}%`) : ''} sub={b.rates && b.rates.us ? `EFFR ${b.rates.us.effr != null ? b.rates.us.effr.toFixed(2) + '%' : '–'} · ${b.rates.us.asOf || ''} · New York Fed` : '이번 회차 수집 실패'} />
                     {U && U.last != null && (
                       <div onClick={() => onPick(b.ust[0])} style={{ cursor: 'pointer' }}>
-                        <RateLine label={U.name} value={`${U.last.toFixed(2)}%`} sub={`전일 대비 ${U.chg >= 0 ? '+' : '−'}${Math.abs(U.chg * 100).toFixed(0)}bp · 누르면 5년 추이`} />
+                        <RateLine label={U.name} value={`${U.last.toFixed(2)}%`} sub={`전일 대비 ${U.chg >= 0 ? '+' : '−'}${Math.abs(U.chg * 100).toFixed(0)}bp`} />
                       </div>
                     )}
                   </Section>
-                  <Section no={8} title="SOFR · SONIA · EURIBOR · TONA" sub="실무 주요 테너">
+                  <Section title="SOFR · SONIA · EURIBOR · TONA" sub="실무 주요 테너">
                     {rateGroups.length ? rateGroups.map(([g, rows], gi) => (
                       <div key={g} style={{ marginTop: gi ? 14 : 0 }}>
-                        <div style={{ display: 'flex', alignItems: 'baseline', font: F(700, 14), color: KB.blue, paddingBottom: 6, borderBottom: `1px solid ${KB.line}` }}>
+                        <div style={{ display: 'flex', alignItems: 'baseline', font: F(700, 14), color: KB.ink, paddingBottom: 6, borderBottom: `1px solid ${KB.line}` }}>
                           <span>{g}</span><span style={{ marginLeft: 'auto', font: F(500, 11.5), color: KB.mute }}>{rows[0].src}</span>
                         </div>
                         {rows.map((r, i) => (
-                          <div key={r.tenor + i} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '10px 0', borderTop: i ? `1px solid ${KB.line2}` : 'none' }}>
+                          <div key={r.tenor + i} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '10px 0', borderTop: i ? `1px solid ${KB.line}` : 'none' }}>
                             <span style={{ flex: 1, font: F(500, 14.5), color: KB.ink }}>{r.tenor}</span>
                             <span style={{ font: F(700, 15), color: KB.ink }}>{r.rate.toFixed(3)}%</span>
                             <span style={{ font: F(500, 11.5), color: KB.mute, minWidth: 78, textAlign: 'right' }}>{r.asOf}</span>
@@ -455,14 +429,14 @@ function BriefScreen({ b, market, briefIndex, onSelectDate, live, liveAt, liveBu
                       </div>
                     )) : <Empty compact title="금리 데이터를 받지 못했음" />}
                   </Section>
-                  <Section no={9} title="환헤지 비용 · 스왑포인트"><HedgeBlock hedge={b.hedge} /></Section>
+                  <Section title="환헤지 비용 · 스왑포인트"><HedgeBlock hedge={b.hedge} /></Section>
                 </>)}
               </div>
-              <Section no={10} title="그 밖의 시황 뉴스">
+              <Section title="그 밖의 시황 뉴스">
                 {rest.length ? (
-                  <div style={desktop ? { display: 'grid', gridTemplateColumns: '1fr 1fr', columnGap: 24 } : {}}>
+                  <div style={desktop ? { display: 'grid', gridTemplateColumns: '1fr 1fr', columnGap: 56 } : {}}>
                     {rest.map((it, i) => (
-                      <a key={i} href={it.url} target="_blank" rel="noopener noreferrer" style={{ display: 'block', textDecoration: 'none', color: 'inherit', padding: '13px 0', borderTop: `1px solid ${KB.line2}` }}>
+                      <a key={i} href={it.url} target="_blank" rel="noopener noreferrer" style={{ display: 'block', textDecoration: 'none', color: 'inherit', padding: '13px 0', borderTop: `1px solid ${KB.line}` }}>
                         <div style={{ font: F(500, 14.5, 1.5), color: KB.ink }}>{nm(stripMedia(it.title, it.source))}</div>
                         <div style={{ font: F(500, 12), color: KB.mute, marginTop: 5 }}>{it.source}</div>
                       </a>
@@ -477,8 +451,7 @@ function BriefScreen({ b, market, briefIndex, onSelectDate, live, liveAt, liveBu
               </Section>
             </>
           )}
-        </div>
-      </div>
+      </Page>
     </div>
   );
 }
@@ -488,6 +461,7 @@ const briefDay = (k) => { const m = String(k || '').match(/^(\d{4})(\d{2})(\d{2}
 // 홈 상단 요약 카드 — 오늘의 시황 한눈에
 // 홈 '오늘의 해외대체' — 매일 아침 Claude 가 최근 기사로 쓴 핵심 3~5줄(alt-brief.json). 출처를 누르면 근거 기사로 연다.
 function AltDigest({ alt, onOpenArticle }) {
+  const pad = usePad();
   if (!alt || !Array.isArray(alt.points) || !alt.points.length) return null;
   if (Date.now() - Date.parse(alt.generatedAt || 0) > 3 * 864e5) return null;   // 사흘 넘은 브리핑은 숨김
   const refs = alt.refs || {};
@@ -495,37 +469,29 @@ function AltDigest({ alt, onOpenArticle }) {
     <SrcLink key={id} name={refs[id].s} onClick={(e) => { e.stopPropagation(); onOpenArticle(id, { url: refs[id].u }); }} />
   ));
   return (
-    <div style={{ margin: '10px 16px 4px', padding: '14px 16px', border: `1px solid ${KB.line}`, background: KB.bg }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 7, paddingBottom: 7, borderBottom: `1.5px solid ${KB.warm}` }}>
-        <span style={{ width: 4, height: 15, background: KB.yellow, flexShrink: 0 }}></span>
-        <span style={{ font: F(700, 14.5), color: KB.ink }}>오늘의 해외대체</span>
-        <span style={{ font: F(500, 12), color: KB.mute }}>{briefDay(String(alt.date || '').replace(/-/g, ''))} · Claude 요약</span>
-      </div>
+    <div style={{ padding: `24px ${pad}px 0` }}>
+      <div className="k-sh"><h3>오늘의 해외대체</h3><small>{briefDay(String(alt.date || '').replace(/-/g, ''))} · Claude 요약</small></div>
       {alt.headline && <div style={{ font: F(700, 14.5, 1.55), color: KB.ink, marginTop: 9, wordBreak: 'keep-all' }}>{nm(alt.headline)}</div>}
       <Bullets style={{ marginTop: 4 }} items={alt.points.map((p, i) => <span key={i} style={{ wordBreak: 'keep-all' }}>{nm(p.text)}{src(p.ids || [])}</span>)} />
-      {alt.korea && <FocusNote style={{ marginTop: 8, font: F(500, 13.5, 1.6) }}><span style={{ font: F(700, 13.5), color: KB.yellowText, marginRight: 6 }}>국내 기관 관점</span>{nm(alt.korea)}</FocusNote>}
+      {alt.korea && <FocusNote style={{ marginTop: 10, font: F(500, 14, 1.65) }}><b style={{ marginRight: 6 }}>국내 기관 관점</b>{nm(alt.korea)}</FocusNote>}
     </div>
   );
 }
 
 function BriefDigest({ market, onOpen, live, liveAt }) {
+  const pad = usePad();
   if (!market || !Array.isArray(market.kr)) return null;
   const pickRow = (list, name) => { const r = (list || []).find((x) => x.name === name); return r && live && live[r.symbol] ? { ...r, ...live[r.symbol], live: true } : r; };
   const rows = [pickRow(market.kr, '코스피'), pickRow(market.global, 'S&P 500'), pickRow(market.global, '나스닥'), pickRow(market.fx, '달러/원')].filter(Boolean);
   return (
-    <div onClick={onOpen} style={{ margin: '14px 16px 4px', padding: '14px 16px', borderRadius: 2, border: `1px solid ${KB.line}`, background: KB.bg, cursor: 'pointer' }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-        <span style={{ font: F(700, 14.5), color: KB.ink }}>오늘의 시황</span>
-        <span style={{ font: F(500, 12), color: KB.mute }}>{briefDay(market.dateKey)}</span>
-        {liveAt && rows.some((r) => r.live) && <span style={{ font: F(600, 11.5), color: KB.gold, display: 'inline-flex', alignItems: 'center', gap: 4 }}><span style={{ width: 6, height: 6, borderRadius: 3, background: KB.yellow }}></span>시세 실시간 {liveAt}</span>}
-        <span style={{ marginLeft: 'auto', color: KB.faint }}><Ico n="chevron" size={17} sw={2} /></span>
-      </div>
-      <div style={{ font: F(600, 14.5, 1.5), color: KB.ink, marginTop: 6, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{nm(stripMedia((marketHeadlines(market.issues)[0] || {}).title, (marketHeadlines(market.issues)[0] || {}).source)) || market.summary}</div>
+    <div onClick={onOpen} style={{ padding: `16px ${pad}px 0`, cursor: 'pointer' }}>
+      <div className="k-sh"><h3>오늘의 시황</h3><small>{briefDay(market.dateKey)}{liveAt && rows.some((r) => r.live) ? ` · 시세 실시간 ${liveAt}` : ''}</small></div>
+      <div style={{ font: F(700, 14.5, 1.55), color: KB.ink, marginTop: 8, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{nm(stripMedia((marketHeadlines(market.issues)[0] || {}).title, (marketHeadlines(market.issues)[0] || {}).source)) || market.summary}</div>
       <div style={{ display: 'grid', gridTemplateColumns: `repeat(${rows.length}, 1fr)`, gap: 8, marginTop: 10 }}>
         {rows.map((r) => (
           <div key={r.name} style={{ minWidth: 0 }}>
             <div style={{ font: F(500, 11.5), color: KB.mute, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{r.name}</div>
-            <div style={{ font: F(700, 13.5), color: KB.ink, marginTop: 2 }}>{r.last == null ? '–' : r.last.toLocaleString('ko-KR', { maximumFractionDigits: 2 })}</div>
+            <div style={{ font: F(700, 15), color: KB.ink, marginTop: 1 }}>{r.last == null ? '–' : r.last.toLocaleString('ko-KR', { maximumFractionDigits: 2 })}</div>
             <Delta v={r.chgPct} size={11.5} />
           </div>
         ))}

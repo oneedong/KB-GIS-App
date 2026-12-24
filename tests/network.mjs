@@ -27,7 +27,7 @@ await new Promise((ok) => server.listen(0, ok));
 const url = `http://localhost:${server.address().port}/`;
 let failed = 0;
 const ok = (c, m) => { console.log(`${c ? 'ok  ' : 'FAIL'} ${m}`); if (!c) failed++; };
-const browser = await chromium.launch();
+const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
 const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
 const open = async (set, limit) => {
   Object.assign(net, { stall: false, noJs: false, delay: 0, log: [] }, set);

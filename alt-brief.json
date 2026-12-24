@@ -1,114 +1,121 @@
 {
- "date": "2026-12-24",
- "generatedAt": "2026-12-23T21:14:43.007Z",
+ "date": "2026-12-25",
+ "generatedAt": "2026-12-24T21:15:19.843Z",
  "via": "claude:claude-sonnet-5-5",
  "hours": 30,
- "headline": "Brookfield 대형 자산 매각 잇따르고 사모펀드 펀드레이징 마감 이어짐",
+ "headline": "Ares의 XPLR 인수 등 대형 딜 이어지고, 국민연금은 국내주식 허용범위 ±4%p로 축소",
  "points": [
   {
-   "text": "Brookfield가 펜실베이니아 714MW 수력발전 포트폴리오(가치 약 34억 달러) 지분 65%를 ArcLight Capital Partners 운용 차량(North Carolina Investment Authority 대행)에 매각함. Brookfield Renewable을 통해 10%를 보유하며 운영은 지속함.",
+   "text": "Ares Infrastructure Equity 펀드가 XPLR Infrastructure LP를 약 10억 달러에 인수하기로 합의함. 유닛당 현금 11달러로 직전 종가 5.51달러의 약 2배 수준이며, 기사에 따라 거래 규모는 10.4억 달러로 표기됨.",
    "ids": [
-    "g1b6hdh4",
-    "g1pqhx3g",
-    "gcwk5ex"
+    "g18pmc94",
+    "g1cnhk18",
+    "gc5dusc"
    ]
   },
   {
-   "text": "Brookfield Infrastructure Partners가 호주 철도사업 Arc Infrastructure를 서호주 주정부에 A31억 달러(부채 포함 약 20억 달러)에 매각하기로 합의함. Brookfield의 지분 회수액은 약 9억 5000만 달러로 예상됨.",
+   "text": "Ares Credit 펀드가 Grant Thornton Advisors의 Cbiz 인수를 지원하는 14억 달러 규모 선순위 우선주 금융을 주도함.",
    "ids": [
-    "ge3phel",
-    "gdvfh7e"
+    "gwonu71",
+    "g1kkdxa4"
    ]
   },
   {
-   "text": "Arctos American Football Fund가 34억 달러로 최종 마감함. Artemis Healthcare Fund III도 25억 달러 최종 마감, 연계 차량 포함 총 34억 달러를 확보함.",
+   "text": "Goldman Sachs가 티맵모빌리티 지분 81.5%를 약 4억4,900만 달러(약 6,000억 원)에 인수하기로 함. 10년 만의 국내 바이아웃 성사로 SK스퀘어는 10%를 보유한 2대 주주로 남음.",
    "ids": [
-    "g100ile6",
-    "g15jevmc"
+    "gfnspy1",
+    "g1tnusf7",
+    "gdus5nh"
    ]
   },
   {
-   "text": "Butterfly가 Ares 주도로 Actus Nutrition 단일자산 컨티뉴에이션 펀드 21억 달러를 결성함. Advent는 첫 미드마켓 전용 펀드를 35억 달러로 클로징함.",
+   "text": "I Squared Capital이 Brookfield로부터 콜롬비아 가스 유통사 Vanti 지분 75%를 인수하기로 함. Brookfield는 Google 연계 수력발전 지분 약 30억 달러 규모를 ArcLight Capital Partners 운용 투자기구에 매각함.",
    "ids": [
-    "ge3g66e",
-    "g1iuv9c2"
+    "g19qq32k",
+    "g9abc3g"
    ]
   },
   {
-   "text": "Sixth Street가 Monument Re 경영권 지분 인수를 완료함. Apollo 운용 펀드들은 Shell이 보유한 Silicon Ranch 지분을 14억 6000만 달러에 인수하기로 합의했으며 종결은 2027년 상반기 예상임.",
+   "text": "Advent가 첫 미드마켓 전용 펀드를 35억 달러로 클로징함. Hamilton Lane은 토큰화 피더펀드 HLSCOPE를 Injective에서 출시함.",
    "ids": [
-    "g15e3bd4",
-    "g1penmpw"
+    "g1iuv9c2",
+    "g1hfh4hx"
    ]
   }
  ],
- "korea": "정부가 23일 2차 공공기관 지방이전 계획을 발표해 KIC와 9대 공제회 등 국내 기관투자자가 전북 이전 대상에 포함됐고, 노조가 원점 재검토를 촉구하며 반발 중이라 향후 조직·운용 환경 변화를 점검할 필요가 있음. 미래에셋자산운용이 BlackRock Infrastructure Lending Fund에 3,600억 원을 출자해 국내 자금의 해외 인프라 대출 펀드 참여가 확인됨.",
+ "korea": "국민연금이 내년 1월부터 국내주식 SAA 허용범위를 ±4%p로 줄이고 환헤지를 내년 말까지 연장해 국내 기관의 자산배분·헤지 운용에 참고할 만함. 공제회 등 출자기관이 지방이전 대상에 포함되고 국민연금이 전주 거점 운용사에 가점을 주는 점은 운용사 선정과 인력 운용에 변수임.",
  "refs": {
+  "g18pmc94": {
+   "t": "Ares 펀드, 친환경 에너지 투자사 XPLR을 10억 달러에 인수",
+   "s": "Bloomberg",
+   "u": "https://www.bloomberg.com/news/articles/2026-12-24/ares-fund-to-acquire-green-energy-investor-xplr-for-1-billion",
+   "d": "2026-12-24"
+  },
+  "g1cnhk18": {
+   "t": "Ares 펀드, XPLR Infrastructure 인수 합의…",
+   "s": "Pluang",
+   "u": "https://pluang.com/en/news-feed/ares-akuisisi-xplr-infrastructure-11-dolar-per-unit",
+   "d": "2026-12-24"
+  },
+  "gc5dusc": {
+   "t": "Ares, XPLR Infrastructure를 주당 11달러에 인수",
+   "s": "Pulse 2.0",
+   "u": "https://pulse2.com/ares-to-acquire-xplr-infrastructure-for-11-per-unit/",
+   "d": "2026-12-24"
+  },
+  "g1tnusf7": {
+   "t": "Goldman Sachs, 티맵 경영권 6,000억 원에 인수",
+   "s": "조선일보",
+   "u": "https://www.chosun.com/english/industry-en/2026/12/24/CUUCK77KSVBHPK2RVZP7J6REWI/",
+   "d": "2026-12-24"
+  },
+  "gfnspy1": {
+   "t": "Goldman Sachs, 한국 TMAP Mobility 지분 81.5%를 4억4,900만 달러에 인수",
+   "s": "TradingView",
+   "u": "https://www.tradingview.com/news/seekingalpha:f19dbaa3a094b:0-goldman-sachs-to-buy-81-5-stake-in-south-korea-s-tmap-mobility-in-449m-deal/",
+   "d": "2026-12-24"
+  },
+  "g1kkdxa4": {
+   "t": "Ares, Grant Thornton의 CBIZ 인수 건에 10억9,000만 파운드 금융 주도",
+   "s": "Dealroom",
+   "u": "https://app.dealroom.co/news/note/ares-leads-1-09-billion-financing-for-grant-thornton-s-cbiz-deal",
+   "d": "2026-12-24"
+  },
+  "gwonu71": {
+   "t": "Ares, Grant Thornton Advisors의 Cbiz 인수 건에 14억 달러 금융 주도",
+   "s": "Alternative Credit Investor",
+   "u": "https://alternativecreditinvestor.com/2026/12/24/ares-leads-1-4bn-financing-for-grant-thornton-advisors-cbiz-deal/",
+   "d": "2026-12-24"
+  },
+  "gdus5nh": {
+   "t": "골드만삭스, 티맵모빌리티 경영권 인수…10년 만에 韓 바이아웃 성사",
+   "s": "인베스트조선",
+   "u": "https://www.investchosun.com/m/article.html?contid=2026122480151",
+   "d": "2026-12-24"
+  },
+  "g19qq32k": {
+   "t": "I Squared Capital, Vanti 인수",
+   "s": "LatinFinance",
+   "u": "https://latinfinance.com/daily-brief/2026/12/23/i-squared-capital-buys-vanti/",
+   "d": "2026-12-24"
+  },
+  "g9abc3g": {
+   "t": "Brookfield, Google 연계 수력발전 지분 매각",
+   "s": "KLSE Screener",
+   "u": "https://www.klsescreener.com/v2/news/view/1845270/Brookfield_sells_Google_linked_hydro_stake",
+   "d": "2026-12-23"
+  },
+  "g1hfh4hx": {
+   "t": "Hamilton Lane의 토큰화 피더펀드 HLSCOPE, Injective(INJ)에서 출시",
+   "s": "Blockchain News",
+   "u": "https://blockchain.news/news/hamilton-lane-hlscope-launches-on-injective",
+   "d": "2026-12-23"
+  },
   "g1iuv9c2": {
    "t": "Advent, 첫 미드마켓 펀드 35억 달러로 클로징",
    "s": "Connect Money",
    "u": "https://www.connectmoney.com/stories/advent-closes-first-mid-market-fund-at-3-5b/",
    "d": "2026-12-23"
-  },
-  "g15e3bd4": {
-   "t": "Sixth Street, Monument Re 경영권 지분 인수 성사",
-   "s": "Alternative Credit Investor",
-   "u": "https://alternativecreditinvestor.com/2026/12/23/sixth-street-seals-majority-stake-in-monument-re/",
-   "d": "2026-12-23"
-  },
-  "g1b6hdh4": {
-   "t": "Brookfield, 34억 달러 규모 수력발전 포트폴리오 지분 매각",
-   "s": "Private Equity Wire",
-   "u": "https://privateequitywire.com/news/brookfield-sells-stake-in-3-4bn-hydropower-portfolio",
-   "d": "2026-12-23"
-  },
-  "g1penmpw": {
-   "t": "[ESG특집] 아폴로, 셸의 실리콘랜치 지분 인수 합의…한국 기업이 볼 것은 ‘전력 계약’",
-   "s": "데일리연합",
-   "u": "https://dailyan.com/news/article.html?no=788365",
-   "d": "2026-12-23"
-  },
-  "gdvfh7e": {
-   "t": "브룩필드, 아크 인프라를 서호주에 20억 달러에 매각키로",
-   "s": "TradingView",
-   "u": "https://www.tradingview.com/news/reuters.com,2026:newsml_L4N47Y07N:0/",
-   "d": "2026-12-23"
-  },
-  "ge3phel": {
-   "t": "Brookfield Infrastructure Partners, 호주 철도 사업부문 Arc를 웨스턴호주주 정부에 매각하는 계약 체결 발표",
-   "s": "Quiver Quantitative",
-   "u": "https://www.quiverquant.com/news/Brookfield+Infrastructure+Partners+Announces+Agreement+to+Sell+Australian+Rail+Business+Arc+to+State+of+Western+Australia",
-   "d": "2026-12-23"
-  },
-  "gcwk5ex": {
-   "t": "Brookfield, 펜실베이니아 수력발전 포트폴리오 지분 65% 매각",
-   "s": "TOKENPOST",
-   "u": "https://www.tokenpost.com/news/business/80888",
-   "d": "2026-12-23"
-  },
-  "g1pqhx3g": {
-   "t": "브룩필드 에셋 매니지먼트, 기업가치 34억 달러 미국 수력발전 포트폴리오 지분 65% 매각",
-   "s": "데이터투자",
-   "u": "https://www.datatooza.com/article/20261223070254778152ef30cfd6_80",
-   "d": "2026-12-22"
-  },
-  "ge3g66e": {
-   "t": "Butterfly, Ares 주도 21억 달러 규모 Actus Nutrition 컨티뉴에이션 펀드 결성",
-   "s": "Pulse 2.0",
-   "u": "https://pulse2.com/butterfly-closes-2-1-billion-actus-nutrition-continuation-fund-led-by-ares/",
-   "d": "2026-12-22"
-  },
-  "g100ile6": {
-   "t": "Arctos, 미식축구 펀드 34억 달러 규모로 마감",
-   "s": "Private Equity Professional",
-   "u": "https://peprofessional.com/2026/12/arctos-closes-american-football-fund-at-3-4-billion/",
-   "d": "2026-12-22"
-  },
-  "g15jevmc": {
-   "t": "Artemis Real Estate Partners, 연계 차량을 포함해 총 34억 달러 규모의 Healthcare Fund III 마감",
-   "s": "Institutional Real Estate, Inc.",
-   "u": "https://irei.com/publications/article/artemis-real-estate-partners-closes-healthcare-fund-iii-totaling-3-4b-with-associated-vehicles/",
-   "d": "2026-12-22"
   }
  },
  "droppedSentences": 0

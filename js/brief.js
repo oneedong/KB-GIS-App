@@ -121,13 +121,14 @@ function TrendModal({ series, name, unit, onClose }) {
                     Math.abs(chg).toFixed(2),
                     "%")
                 : React.createElement("span", { style: { font: F(600, 13.5), color: hChg >= 0 ? KB.up : KB.down } },
-                    fmtD(hd),
-                    " \u00B7 \uAD6C\uAC04 \uC2DC\uC791 \uB300\uBE44 ",
-                    hChg >= 0 ? '+' : '−',
-                    Math.abs(hChg).toFixed(2),
-                    "%")),
+                    React.createElement(Mt, null,
+                        fmtD(hd),
+                        " \u00B7 \uAD6C\uAC04 \uC2DC\uC791 \uB300\uBE44 ",
+                        hChg >= 0 ? '+' : '−',
+                        Math.abs(hChg).toFixed(2),
+                        "%"))),
         React.createElement(Opts, { style: { margin: '8px 0' } }, ['1M', '6M', '1Y', '5Y'].map((r) => React.createElement(Chip, { key: r, active: range === r, onClick: () => { setRange(r); setHover(null); } }, r))),
-        React.createElement("svg", { ref: svgRef, viewBox: `0 0 ${W} ${H}`, style: { width: '100%', height: 'auto', display: 'block', touchAction: 'none', cursor: 'crosshair' }, onMouseMove: pick, onMouseLeave: () => setHover(null), onTouchStart: (e) => { e.preventDefault(); pick(e); }, onTouchMove: (e) => { e.preventDefault(); pick(e); }, onTouchEnd: () => setHover(null) },
+        React.createElement("svg", { "aria-hidden": "true", ref: svgRef, viewBox: `0 0 ${W} ${H}`, style: { width: '100%', height: 'auto', display: 'block', touchAction: 'none', cursor: 'crosshair' }, onMouseMove: pick, onMouseLeave: () => setHover(null), onTouchStart: (e) => { e.preventDefault(); pick(e); }, onTouchMove: (e) => { e.preventDefault(); pick(e); }, onTouchEnd: () => setHover(null) },
             React.createElement("defs", null,
                 React.createElement("linearGradient", { id: "tmFill", x1: "0", y1: "0", x2: "0", y2: "1" },
                     React.createElement("stop", { offset: "0%", stopColor: col, stopOpacity: "0.12" }),
@@ -149,9 +150,10 @@ function TrendModal({ series, name, unit, onClose }) {
                     React.createElement("text", { x: "70", y: "37", textAnchor: "middle", fontSize: "16", fill: "#fff", fontWeight: "700", fontFamily: FONT_STACK }, fmtV(hv))))),
             [0, Math.floor((d.length - 1) / 4), Math.floor((d.length - 1) / 2), Math.floor((d.length - 1) * 3 / 4), d.length - 1].map((i, k) => (desktop || k % 2 === 0) && (React.createElement("text", { key: k, x: x(i), y: H - 12, textAnchor: k === 0 ? 'start' : k === 4 ? 'end' : 'middle', fontSize: "14", fill: KB.mute, fontFamily: FONT_STACK }, fmtDs(d[i]))))),
         React.createElement("div", { style: { font: F(500, 11.5), color: KB.mute, marginTop: 8 } },
-            "\uC77C\uBCC4 \uC885\uAC00 \u00B7 \uCD9C\uCC98 Yahoo Finance \u00B7 ",
-            d.length,
-            "\uAC70\uB798\uC77C")));
+            React.createElement(Mt, null,
+                "\uC77C\uBCC4 \uC885\uAC00 \u00B7 \uCD9C\uCC98 Yahoo Finance \u00B7 ",
+                d.length,
+                "\uAC70\uB798\uC77C"))));
 }
 // ─── 지표 표 (지수·환율·원자재·크립토) ───────────────────────
 function MarketTable({ rows, live, onPick, digits }) {
@@ -186,7 +188,7 @@ function RateLine({ label, value, sub, href, first }) {
     return (React.createElement(Tag2, { ...(href ? { href, target: '_blank', rel: 'noopener noreferrer' } : {}), style: { display: 'flex', alignItems: 'center', gap: 10, padding: '13px 0', borderTop: first ? 'none' : `1px solid ${KB.line}`, textDecoration: 'none', color: 'inherit' } },
         React.createElement("div", { style: { flex: 1, minWidth: 0 } },
             React.createElement("div", { style: { font: F(500, 15), color: KB.ink } }, label),
-            sub && React.createElement("div", { style: { font: F(500, 12), color: KB.mute, marginTop: 3 } }, sub)),
+            sub && React.createElement("div", { style: { font: F(500, 12), color: KB.mute, marginTop: 3 } }, mt(sub))),
         React.createElement("div", { style: { font: F(700, 15.5), color: value ? KB.ink : KB.faint, whiteSpace: 'nowrap' } }, value || '–')));
 }
 // ─── 환헤지 비용 · 스왑포인트 ────────────────────────────────
@@ -396,7 +398,7 @@ function BriefScreen({ b, market, briefIndex, onSelectDate, live, liveAt, liveBu
                             React.createElement(RateLine, { label: "\uBBF8\uAD6D (FOMC \uBAA9\uD45C\uBC94\uC704)", value: b.rates && b.rates.us ? (b.rates.us.target || `${(b.rates.us.effr || 0).toFixed(2)}%`) : '', sub: b.rates && b.rates.us ? `EFFR ${b.rates.us.effr != null ? b.rates.us.effr.toFixed(2) + '%' : '–'} · ${b.rates.us.asOf || ''} · New York Fed` : '이번 회차 수집 실패' }),
                             U && U.last != null && (React.createElement("div", { onClick: () => onPick(b.ust[0]), style: { cursor: 'pointer' } },
                                 React.createElement(RateLine, { label: U.name, value: `${U.last.toFixed(2)}%`, sub: `전일 대비 ${U.chg >= 0 ? '+' : '−'}${Math.abs(U.chg * 100).toFixed(0)}bp` })))),
-                        React.createElement(Section, { title: "SOFR \u00B7 SONIA \u00B7 EURIBOR \u00B7 TONA", sub: "\uC2E4\uBB34 \uC8FC\uC694 \uD14C\uB108" }, rateGroups.length ? rateGroups.map(([g, rows], gi) => (React.createElement("div", { key: g, style: { marginTop: gi ? 14 : 0 } },
+                        React.createElement(Section, { title: "SOFR, SONIA, EURIBOR, TONA", sub: "\uC2E4\uBB34 \uC8FC\uC694 \uD14C\uB108" }, rateGroups.length ? rateGroups.map(([g, rows], gi) => (React.createElement("div", { key: g, style: { marginTop: gi ? 14 : 0 } },
                             React.createElement("div", { style: { display: 'flex', alignItems: 'baseline', font: F(700, 14), color: KB.ink, paddingBottom: 6, borderBottom: `1px solid ${KB.line}` } },
                                 React.createElement("span", null, g),
                                 React.createElement("span", { style: { marginLeft: 'auto', font: F(500, 11.5), color: KB.mute } }, rows[0].src)),
@@ -406,7 +408,7 @@ function BriefScreen({ b, market, briefIndex, onSelectDate, live, liveAt, liveBu
                                     r.rate.toFixed(3),
                                     "%"),
                                 React.createElement("span", { style: { font: F(500, 11.5), color: KB.mute, minWidth: 78, textAlign: 'right' } }, r.asOf))))))) : React.createElement(Empty, { compact: true, title: "\uAE08\uB9AC \uB370\uC774\uD130\uB97C \uBC1B\uC9C0 \uBABB\uD588\uC74C" })),
-                        React.createElement(Section, { title: "\uD658\uD5E4\uC9C0 \uBE44\uC6A9 \u00B7 \uC2A4\uC651\uD3EC\uC778\uD2B8" },
+                        React.createElement(Section, { title: "\uD658\uD5E4\uC9C0 \uBE44\uC6A9\uACFC \uC2A4\uC651\uD3EC\uC778\uD2B8" },
                             React.createElement(HedgeBlock, { hedge: b.hedge }))))),
                 React.createElement(Section, { title: "\uADF8 \uBC16\uC758 \uC2DC\uD669 \uB274\uC2A4" },
                     rest.length ? (React.createElement("div", { style: desktop ? { display: 'grid', gridTemplateColumns: '1fr 1fr', columnGap: 56 } : {} }, rest.map((it, i) => (React.createElement("a", { key: i, href: it.url, target: "_blank", rel: "noopener noreferrer", style: { display: 'block', textDecoration: 'none', color: 'inherit', padding: '13px 0', borderTop: `1px solid ${KB.line}` } },
@@ -416,7 +418,9 @@ function BriefScreen({ b, market, briefIndex, onSelectDate, live, liveAt, liveBu
                         "\u203B \uBC1B\uC9C0 \uBABB\uD55C \uD56D\uBAA9 ",
                         b.errors.length,
                         "\uAC74 \u2014 \uAC12\uC744 \uCD94\uC815\uD558\uC9C0 \uC54A\uACE0 \uBE44\uC6CC \uB480\uC74C"),
-                    React.createElement("div", { style: { font: F(400, 12, 1.8), color: KB.mute, marginTop: 14, paddingTop: 12, borderTop: `1px solid ${KB.line}` } }, "\uCD9C\uCC98 \u00B7 \uC9C0\uC218\u00B7\uD658\uC728\u00B7\uC6D0\uC790\uC7AC\u00B7\uCD94\uC774 Yahoo Finance(\uD3F4\uBC31 Stooq) \u00B7 \uD06C\uB9BD\uD1A0 Binance(\uD3F4\uBC31 Coinbase) \u00B7 SOFR/EFFR\u00B7FOMC New York Fed \u00B7 SONIA\u00B7\uC601\uAD6D \uC815\uCC45\uAE08\uB9AC Bank of England \u00B7 \u20ACSTR ECB \u00B7 EURIBOR \uC77C\uBCC4 \uACF5\uD45C \u00B7 TONA \uC77C\uBCF8\uC740\uD589 \u00B7 \uD55C\uAD6D \uAE30\uC900\uAE08\uB9AC \uD55C\uAD6D\uC740\uD589 \u00B7 \uB274\uC2A4 \uAD6C\uAE00 \uB274\uC2A4 \u00B7 \uD658\uD5E4\uC9C0\uB294 \uC704 \uAE08\uB9AC\uB85C \uAE08\uB9AC\uD3C9\uD615 \uACC4\uC0B0")))))));
+                    React.createElement("div", { style: { font: F(400, 12, 1.8), color: KB.mute, marginTop: 14, paddingTop: 12, borderTop: `1px solid ${KB.line}` } },
+                        React.createElement("b", { style: { display: 'block', fontWeight: 600 } }, "\uCD9C\uCC98"),
+                        React.createElement(Mt, null, ['지수·환율·원자재·추이 Yahoo Finance(폴백 Stooq)', '크립토 Binance(폴백 Coinbase)', 'SOFR·EFFR·FOMC New York Fed', 'SONIA·영국 정책금리 Bank of England', '€STR ECB', 'EURIBOR 일별 공표', 'TONA 일본은행', '한국 기준금리 한국은행', '뉴스 구글 뉴스', '환헤지 위 금리로 금리평형 계산'].join(' · ')))))))));
 }
 // '20260927' → '9월 27일'
 const briefDay = (k) => { const m = String(k || '').match(/^(\d{4})(\d{2})(\d{2})$/); return m ? `${+m[2]}월 ${+m[3]}일` : String(k || ''); };
@@ -434,8 +438,9 @@ function AltDigest({ alt, onOpenArticle }) {
         React.createElement("div", { className: "k-sh" },
             React.createElement("h3", null, "\uC624\uB298\uC758 \uD574\uC678\uB300\uCCB4"),
             React.createElement("small", null,
-                briefDay(String(alt.date || '').replace(/-/g, '')),
-                " \u00B7 Claude \uC694\uC57D")),
+                React.createElement(Mt, null,
+                    briefDay(String(alt.date || '').replace(/-/g, '')),
+                    " \u00B7 Claude \uC694\uC57D"))),
         alt.headline && React.createElement("div", { style: { font: F(700, 14.5, 1.55), color: KB.ink, marginTop: 9, wordBreak: 'keep-all' } }, nm(alt.headline)),
         React.createElement(Bullets, { style: { marginTop: 4 }, items: alt.points.map((p, i) => React.createElement("span", { key: i, style: { wordBreak: 'keep-all' } },
                 nm(p.text),
@@ -454,8 +459,9 @@ function BriefDigest({ market, onOpen, live, liveAt }) {
         React.createElement("div", { className: "k-sh" },
             React.createElement("h3", null, "\uC624\uB298\uC758 \uC2DC\uD669"),
             React.createElement("small", null,
-                briefDay(market.dateKey),
-                liveAt && rows.some((r) => r.live) ? ` · 시세 실시간 ${liveAt}` : '')),
+                React.createElement(Mt, null,
+                    briefDay(market.dateKey),
+                    liveAt && rows.some((r) => r.live) ? ` · 시세 실시간 ${liveAt}` : ''))),
         React.createElement("div", { style: { font: F(700, 14.5, 1.55), color: KB.ink, marginTop: 8, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' } }, nm(stripMedia((marketHeadlines(market.issues)[0] || {}).title, (marketHeadlines(market.issues)[0] || {}).source)) || market.summary),
         React.createElement("div", { style: { display: 'grid', gridTemplateColumns: `repeat(${rows.length}, 1fr)`, gap: 8, marginTop: 10 } }, rows.map((r) => (React.createElement("div", { key: r.name, style: { minWidth: 0 } },
             React.createElement("div", { style: { font: F(500, 11.5), color: KB.mute, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' } }, r.name),

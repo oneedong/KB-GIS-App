@@ -292,7 +292,8 @@ function App() {
             regionLabel: REGION[it.region] || '글로벌',
             catLabel: CAT_LABEL[it.cat] || '시장',
             instGroup: grp(it.instType),
-            instLabel: it.cat === '마켓' ? '시장 동향' : it.cat === '인사' ? `${inst} · 인사` : it.cat === '이전' ? `${inst} · 지방이전` : inst,
+            instLabel: it.cat === '마켓' ? '시장 동향' : inst,
+            tagLabel: it.cat === '인사' ? '인사' : it.cat === '이전' ? '지방이전' : '',
             bookmarked: !!bm[it.id],
         };
     }), [articles, bm]);
@@ -485,10 +486,11 @@ function App() {
                 ? (homeQuery.trim() ? React.createElement(Empty, { compact: true, title: "\uAC80\uC0C9 \uACB0\uACFC\uAC00 \uC5C6\uC2B5\uB2C8\uB2E4", desc: "\uB2E4\uB978 \uB2E8\uC5B4\uB85C \uAC80\uC0C9\uD558\uAC70\uB098 \uC0C1\uB2E8 \uAC80\uC0C9\uC5D0\uC11C \uC804\uCCB4 \uAE30\uC0AC\uB97C \uCC3E\uC544\uBCF4\uC138\uC694." }) : React.createElement(Empty, { title: `${filterLabel} 관련 최근 기사가 없습니다`, desc: "\uC0C8 \uAE30\uC0AC\uAC00 \uC218\uC9D1\uB418\uBA74 \uC790\uB3D9\uC73C\uB85C \uD45C\uC2DC\uB429\uB2C8\uB2E4." }))
                 : feedList(feedItems),
             React.createElement("div", { style: { padding: `14px ${pad}px 26px`, font: F(400, 12.5, 1.7), color: KB.mute } },
-                "\uAE30\uC0AC ",
-                items.length.toLocaleString('ko-KR'),
-                "\uAC74 \u00B7 \uAD6D\uBB38\u00B7\uC601\uBB38 \uB274\uC2A4 \uAC80\uC0C9\uC73C\uB85C 3\uC2DC\uAC04\uB9C8\uB2E4 \uC218\uC9D1",
-                latestAt ? ` · 최근 ${latestAt}` : ''))));
+                React.createElement(Mt, null,
+                    "\uAE30\uC0AC ",
+                    items.length.toLocaleString('ko-KR'),
+                    "\uAC74 \u00B7 \uAD6D\uBB38\u00B7\uC601\uBB38 \uB274\uC2A4 \uAC80\uC0C9\uC73C\uB85C 3\uC2DC\uAC04\uB9C8\uB2E4 \uC218\uC9D1",
+                    latestAt ? ` · 최근 ${latestAt}` : '')))));
     const briefView = (!briefSel || (market && market.dateKey === briefSel)) ? market : (briefCache[briefSel] || null);
     const briefScreen = (React.createElement(BriefScreen, { b: briefView, market: market, briefIndex: briefIndex, onSelectDate: setBriefSel, live: liveQuotes, liveAt: liveAt, liveBusy: liveBusy, onRefreshLive: refreshLive, onPick: openTrend }));
     // Korea LP
@@ -525,7 +527,8 @@ function App() {
                     React.createElement(Opts, { style: { margin: '12px 0 4px' } }, ['전체', ...GROUPS].map((g) => React.createElement(Chip, { key: g, active: lpGroup === g, onClick: () => setLpGroup(g), count: g === '전체' ? lpRows.length : lpRows.filter((r) => r.group === g).length }, g))),
                     !roster ? React.createElement(Empty, { compact: true, title: "\uAE30\uAD00 \uBAA9\uB85D\uC744 \uBD88\uB7EC\uC624\uB294 \uC911\uC785\uB2C8\uB2E4" }) : rows.length === 0 ? React.createElement(Empty, { compact: true, title: "\uCC3E\uB294 \uAE30\uAD00\uC774 \uC5C6\uC2B5\uB2C8\uB2E4" }) : React.createElement(TwoCol, null, rows.map((r, i) => (React.createElement(ListRow, { key: r.name, first: i < (isDesktop ? 2 : 1), onClick: () => setLpSel(r.name) },
                         React.createElement("div", { style: { font: F(600, 15.5), color: KB.ink } }, r.name),
-                        React.createElement("div", { style: { font: F(400, 13), color: KB.mute, marginTop: 3 } }, [r.group, r.curated ? '검증 프로필' : '', r.aum ? `AUM ${fmtJo(r.aum)}` : '', r.arts ? `기사 ${r.arts}` : '', r.deals ? `투자내역 ${r.deals}${r.ov ? `(해외 ${r.ov})` : ''}` : ''].filter(Boolean).join(' · ')))))))),
+                        React.createElement("div", { style: { font: F(400, 13), color: KB.mute, marginTop: 3 } },
+                            React.createElement(Mt, null, [r.group, r.curated ? '검증 프로필' : '', r.aum ? `AUM ${fmtJo(r.aum)}` : '', r.arts ? `기사 ${r.arts}` : '', r.deals ? `투자내역 ${r.deals}${r.ov ? `(해외 ${r.ov})` : ''}` : ''].filter(Boolean).join(' · '))))))))),
                 lpTab === 'deals' && (React.createElement(React.Fragment, null,
                     dealBar('기관', '기관·상대방·거래 검색 (예: 국민연금, 인수)'),
                     React.createElement(DealList, { events: lpDeals, query: dealQuery, onOpen: openDeal, onInst: openInst, showInst: true, grouped: dealView, limit: dealView === 'date' ? 40 : null, emptyTitle: "\uC544\uC9C1 \uC218\uC9D1\uB41C \uAD6D\uB0B4 LP \uD22C\uC790\uB0B4\uC5ED\uC774 \uC5C6\uC2B5\uB2C8\uB2E4", emptyDesc: "\uAE30\uAD00\uC758 \uCD9C\uC790\u00B7\uC778\uC218\u00B7\uC704\uD0C1\uC6B4\uC6A9\uC0AC \uC120\uC815 \uAE30\uC0AC\uAC00 \uB098\uC624\uBA74 \uC790\uB3D9\uC73C\uB85C \uC313\uC785\uB2C8\uB2E4." }))),
@@ -587,7 +590,8 @@ function App() {
                             React.createElement("span", { style: { font: F(500, 13), color: KB.mute, width: 24 } }, r.aum != null ? gpRows.indexOf(r) + 1 : '–'),
                             React.createElement("span", { style: { font: F(600, 15.5), color: KB.ink, flex: 1, minWidth: 0 } }, r.name),
                             React.createElement("span", { style: { font: F(700, 14), color: KB.ink } }, r.p.aum || '–')),
-                        React.createElement("div", { style: { font: F(400, 13), color: KB.mute, marginTop: 3, paddingLeft: 32 } }, [(r.p.strengths || []).slice(0, 3).map((s) => (s.k && ASSET[s.k] ? ASSET[s.k].label : s.label)).filter(Boolean).join('·'), r.arts ? `기사 ${r.arts}` : '', r.deals ? `딜 ${r.deals}` : ''].filter(Boolean).join(' · ')))))))),
+                        React.createElement("div", { style: { font: F(400, 13), color: KB.mute, marginTop: 3, paddingLeft: 32 } },
+                            React.createElement(Mt, null, [(r.p.strengths || []).slice(0, 3).map((s) => (s.k && ASSET[s.k] ? ASSET[s.k].label : s.label)).filter(Boolean).join('·'), r.arts ? `기사 ${r.arts}` : '', r.deals ? `딜 ${r.deals}` : ''].filter(Boolean).join(' · '))))))))),
                 gpTab === 'deals' && (React.createElement(React.Fragment, null,
                     dealBar('운용사', '운용사·자산·거래 검색 (예: Blackstone, 매각)'),
                     React.createElement(DealList, { events: gpDeals, query: dealQuery, onOpen: openDeal, onInst: openInst, showInst: true, grouped: dealView, limit: dealView === 'date' ? 40 : null }))),
@@ -688,7 +692,8 @@ function App() {
                             React.createElement(More, { onClick: () => openGpKorea({ q: query.trim() }) }, "\uC704\uACC4\uB3C4\uC5D0\uC11C \uBCF4\uAE30"))),
                     gpk.slice(0, 5).map(({ f, p }, i) => (React.createElement(ListRow, { key: f.n + p.n, first: i === 0, onClick: () => openGpKorea({ firm: f.n }), pad: "12px 0" },
                         React.createElement("span", { style: { font: F(600, 15), color: KB.ink } }, p.n),
-                        React.createElement("span", { style: { font: F(500, 12.5), color: KB.mute, marginLeft: 8 } }, [f.n, p.u, p.gone ? `전 ${p.t} · ${p.k}` : p.t].filter(Boolean).join(' · '))))))),
+                        React.createElement("span", { style: { font: F(500, 12.5), color: KB.mute, marginLeft: 8 } },
+                            React.createElement(Mt, null, [f.n, p.u, p.gone ? `전 ${p.t} · ${p.k}` : p.t].filter(Boolean).join(' · ')))))))),
                 (relo.length > 0 || (relocation && /지방\s*이전|이전\s*기관|공공기관/.test(query))) && (React.createElement("div", { style: { padding: `14px ${pad}px 4px` } },
                     React.createElement("div", { className: "k-sh" },
                         React.createElement("h3", null, "\uC9C0\uBC29\uC774\uC804"),

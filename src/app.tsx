@@ -259,7 +259,8 @@ function App() {
       regionLabel: REGION[it.region] || '글로벌',
       catLabel: CAT_LABEL[it.cat] || '시장',
       instGroup: grp(it.instType),
-      instLabel: it.cat === '마켓' ? '시장 동향' : it.cat === '인사' ? `${inst} · 인사` : it.cat === '이전' ? `${inst} · 지방이전` : inst,
+      instLabel: it.cat === '마켓' ? '시장 동향' : inst,
+      tagLabel: it.cat === '인사' ? '인사' : it.cat === '이전' ? '지방이전' : '',
       bookmarked: !!bm[it.id],
     };
   }), [articles, bm]);
@@ -415,7 +416,7 @@ function App() {
           ? (homeQuery.trim() ? <Empty compact title="검색 결과가 없습니다" desc="다른 단어로 검색하거나 상단 검색에서 전체 기사를 찾아보세요." /> : <Empty title={`${filterLabel} 관련 최근 기사가 없습니다`} desc="새 기사가 수집되면 자동으로 표시됩니다." />)
           : feedList(feedItems)}
         <div style={{ padding: `14px ${pad}px 26px`, font: F(400, 12.5, 1.7), color: KB.mute }}>
-          기사 {items.length.toLocaleString('ko-KR')}건 · 국문·영문 뉴스 검색으로 3시간마다 수집{latestAt ? ` · 최근 ${latestAt}` : ''}
+          <Mt>기사 {items.length.toLocaleString('ko-KR')}건 · 국문·영문 뉴스 검색으로 3시간마다 수집{latestAt ? ` · 최근 ${latestAt}` : ''}</Mt>
         </div>
       </div>
     </div>
@@ -473,7 +474,7 @@ function App() {
                   <ListRow key={r.name} first={i < (isDesktop ? 2 : 1)} onClick={() => setLpSel(r.name)}>
                     <div style={{ font: F(600, 15.5), color: KB.ink }}>{r.name}</div>
                     <div style={{ font: F(400, 13), color: KB.mute, marginTop: 3 }}>
-                      {[r.group, r.curated ? '검증 프로필' : '', r.aum ? `AUM ${fmtJo(r.aum)}` : '', r.arts ? `기사 ${r.arts}` : '', r.deals ? `투자내역 ${r.deals}${r.ov ? `(해외 ${r.ov})` : ''}` : ''].filter(Boolean).join(' · ')}
+                      <Mt>{[r.group, r.curated ? '검증 프로필' : '', r.aum ? `AUM ${fmtJo(r.aum)}` : '', r.arts ? `기사 ${r.arts}` : '', r.deals ? `투자내역 ${r.deals}${r.ov ? `(해외 ${r.ov})` : ''}` : ''].filter(Boolean).join(' · ')}</Mt>
                     </div>
                   </ListRow>
                 ))}</TwoCol>}
@@ -568,7 +569,7 @@ function App() {
                       <span style={{ font: F(700, 14), color: KB.ink }}>{r.p.aum || '–'}</span>
                     </div>
                     <div style={{ font: F(400, 13), color: KB.mute, marginTop: 3, paddingLeft: 32 }}>
-                      {[(r.p.strengths || []).slice(0, 3).map((s) => (s.k && ASSET[s.k] ? ASSET[s.k].label : s.label)).filter(Boolean).join('·'), r.arts ? `기사 ${r.arts}` : '', r.deals ? `딜 ${r.deals}` : ''].filter(Boolean).join(' · ')}
+                      <Mt>{[(r.p.strengths || []).slice(0, 3).map((s) => (s.k && ASSET[s.k] ? ASSET[s.k].label : s.label)).filter(Boolean).join('·'), r.arts ? `기사 ${r.arts}` : '', r.deals ? `딜 ${r.deals}` : ''].filter(Boolean).join(' · ')}</Mt>
                     </div>
                   </ListRow>
                 ))}</TwoCol>}
@@ -728,7 +729,7 @@ function App() {
                   {gpk.slice(0, 5).map(({ f, p }, i) => (
                     <ListRow key={f.n + p.n} first={i === 0} onClick={() => openGpKorea({ firm: f.n })} pad="12px 0">
                       <span style={{ font: F(600, 15), color: KB.ink }}>{p.n}</span>
-                      <span style={{ font: F(500, 12.5), color: KB.mute, marginLeft: 8 }}>{[f.n, p.u, p.gone ? `전 ${p.t} · ${p.k}` : p.t].filter(Boolean).join(' · ')}</span>
+                      <span style={{ font: F(500, 12.5), color: KB.mute, marginLeft: 8 }}><Mt>{[f.n, p.u, p.gone ? `전 ${p.t} · ${p.k}` : p.t].filter(Boolean).join(' · ')}</Mt></span>
                     </ListRow>
                   ))}
                 </div>

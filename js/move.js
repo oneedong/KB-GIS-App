@@ -43,8 +43,9 @@ function MoveLink({ data, onClick, flush }) {
         React.createElement(Ico, { n: "pin", size: 19, color: KB.mute }),
         React.createElement("span", { className: "k-btn" }, "\uC774\uC804 \uC9C0\uC5ED \uC9C0\uB3C4"),
         React.createElement("span", { className: "k-meta" },
-            data.regions.length,
-            "\uAC1C \uC9C0\uC5ED \u00B7 ",
-            data.total,
-            "\uACF3")));
+            React.createElement(Mt, null,
+                data.regions.length,
+                "\uAC1C \uC9C0\uC5ED \u00B7 ",
+                data.total,
+                "\uACF3"))));
 }

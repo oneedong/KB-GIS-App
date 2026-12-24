@@ -124,7 +124,7 @@ function TopBar({ title, sub, onBack, backLabel, right, big, pick }) {
       <header className="k-hd" style={{ flexShrink: 0, margin: 0, padding: desktop ? '22px 24px 12px' : '14px 16px 8px' }}>
         <div>
           <div className="k-hl"><h2>{title}</h2>{pick}</div>
-          {sub && <p className="k-lead">{sub}</p>}
+          {sub && <p className="k-lead">{mt(sub)}</p>}
         </div>
         {right && <div className="k-act">{right}</div>}
       </header>
@@ -193,10 +193,22 @@ const Opts = ({ children, style }) => <div className="k-opts" style={style}>{chi
 // 작은 이름표. tone: base(옅은 글자) | yellow·dark·up·down·pos(작은 네모 + 글자) | outline(빈 네모 + 글자)
 function Tag({ children, tone = 'base', style }) {
   const c = { yellow: KB.yellow, dark: KB.gray, up: KB.up, down: KB.down, pos: KB.pos }[tone];
-  if (tone === 'base') return <span className="k-meta" style={{ whiteSpace: 'nowrap', ...(style || {}) }}>{children}</span>;
+  if (tone === 'base') return <span className="k-meta" style={{ whiteSpace: 'nowrap', ...(style || {}) }}><Mt>{children}</Mt></span>;
   return <span className={'k-sq' + (c ? '' : ' off')} style={{ font: F(600, 12.5, 1.6), ...(c ? { '--c': c } : {}), ...(style || {}) }}>{children}</span>;
 }
-// 가운뎃점으로 나눈 이름표 줄
+// 이름표 여럿을 가는 세로선으로 — 글자 속 ' · ' 자리마다 나눈다(글자 자체는 남아 복사·화면 읽기는 그대로)
+function Mt({ children }) {
+  const seg = [[]];
+  React.Children.toArray(children).forEach((c) => {
+    if (typeof c !== 'string') { seg[seg.length - 1].push(c); return; }
+    c.split(' · ').forEach((t, i) => { if (i) seg.push([]); if (t) seg[seg.length - 1].push(t); });
+  });
+  const L = seg.filter((s) => s.length);
+  if (L.length < 2) return <>{L[0] || null}</>;
+  return <span className="k-mt">{L.map((s, i) => <span key={i}>{i > 0 && <i className="k-dv"> · </i>}{s.map((x, k) => <React.Fragment key={k}>{x}</React.Fragment>)}</span>)}</span>;
+}
+const mt = (x) => (typeof x === 'string' && x.includes(' · ') ? <Mt>{x}</Mt> : x);
+// 이름표 줄(배열)
 const Dots = ({ items, style }) => <div className="k-tags" style={style}>{items.filter(Boolean).map((x, i) => <span key={i}>{x}</span>)}</div>;
 
 // 섹션 — 굵은 제목 + 진한 선. 휴대폰에서는 좌우 16px 여백을 스스로 둔다(pad)
@@ -204,7 +216,7 @@ function Section({ title, sub, right, children, first, pad = true, id }) {
   const desktop = useDesktop();
   return (
     <section id={id} className="k-sec" style={{ padding: pad && !desktop ? '0 16px' : 0, marginTop: first ? (desktop ? 0 : 14) : 34 }}>
-      {(title || right) && <div className="k-sh"><h3>{title}</h3>{sub && <small>{sub}</small>}{right && <span className="r">{right}</span>}</div>}
+      {(title || right) && <div className="k-sh"><h3>{title}</h3>{sub && <small>{mt(sub)}</small>}{right && <span className="r">{right}</span>}</div>}
       <div style={{ paddingTop: 6 }}>{children}</div>
     </section>
   );
@@ -227,7 +239,7 @@ const TwoCol = ({ children }) => (useDesktop() ? <div className="k-two">{childre
 
 // 핵심 수치 — 이름 · 큰 숫자 · 덧말, 아래 가는 선
 function Metric({ value, label, note, onClick }) {
-  return <div className="k-num" onClick={onClick} style={{ borderBottom: `1px solid ${KB.line}`, cursor: onClick ? 'pointer' : 'default' }}><span>{label}</span><b>{value}</b>{note && <small>{note}</small>}</div>;
+  return <div className="k-num" onClick={onClick} style={{ borderBottom: `1px solid ${KB.line}`, cursor: onClick ? 'pointer' : 'default' }}><span>{label}</span><b>{value}</b>{note && <small>{mt(note)}</small>}</div>;
 }
 
 // 빈 상태

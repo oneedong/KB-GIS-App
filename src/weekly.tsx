@@ -123,7 +123,7 @@ function WkAsset({ A, rep, onOpen, q }) {
         {gpIssues.length ? (
           <table style={GRID.table}>
             <colgroup><col style={{ width: desktop ? 150 : 84 }} /><col /></colgroup>
-            <thead><tr><th style={GRID.th}>운용사</th><th style={GRID.th}>이번 주 이슈 · 근거 기사</th></tr></thead>
+            <thead><tr><th style={GRID.th}>운용사</th><th style={GRID.th}>이번 주 이슈와 근거 기사</th></tr></thead>
             <tbody>
               {gpIssues.map((g, i) => (
                 <tr key={g.gp + i}>
@@ -150,7 +150,7 @@ function WkAsset({ A, rep, onOpen, q }) {
       </Section>
 
       {themes.length > 0 && (
-        <Section title="테마별 보도 추이" sub="이번 주 · 직전 주 · 국내 보도">
+        <Section title="테마별 보도 추이" sub="이번 주와 직전 주, 국내 보도">
           <div>
             <table style={GRID.table}>
               <colgroup><col /><col style={{ width: desktop ? 80 : 52 }} /><col style={{ width: desktop ? 80 : 52 }} /><col style={{ width: desktop ? 90 : 58 }} /><col style={{ width: desktop ? 70 : 44 }} /></colgroup>
@@ -211,7 +211,7 @@ function WkOverview({ rep, onAsset, onOpen, q }) {
                 <div style={{ width: `${(x.articles / maxKr) * 100}%`, background: KB.yellow }}></div>
                 <div style={{ width: `${(x.deals / maxKr) * 100}%`, background: KB.gray }}></div>
               </div>
-              <span style={{ width: 86, textAlign: 'right', font: F(600, 12.5), color: KB.sub, whiteSpace: 'nowrap' }}>{x.articles}건 · 딜 {x.deals}</span>
+              <span style={{ width: 86, textAlign: 'right', font: F(600, 12.5), color: KB.sub, whiteSpace: 'nowrap' }}><Mt>{x.articles}건 · 딜 {x.deals}</Mt></span>
             </div>
           ))}
           <div style={{ display: 'flex', gap: 12, marginTop: 6, font: F(500, 11.5), color: KB.mute }}>
@@ -230,7 +230,7 @@ function WkOverview({ rep, onAsset, onOpen, q }) {
                 <span style={{ font: F(700, 15), color: KB.ink }}>{label}</span>
                 <span style={{ font: F(500, 12), color: KB.sub }}>보도 {S.articles || 0}건</span>
                 <WkDelta cur={S.articles || 0} prev={S.prevArticles} />
-                <span style={{ font: F(500, 12), color: KB.sub }}>· 딜 {S.deals || 0} · 파이널 {S.finals || 0}</span>
+                <span style={{ font: F(500, 12), color: KB.sub }}><Mt>딜 {S.deals || 0} · 파이널 {S.finals || 0}</Mt></span>
                 
               </div>
               {A.summary && <div style={{ font: F(400, 13.5, 1.65), color: KB.ink2, marginTop: 5, display: '-webkit-box', WebkitLineClamp: 3, WebkitBoxOrient: 'vertical', overflow: 'hidden', wordBreak: 'keep-all' }}>{nm(A.summary)}</div>}

@@ -29,14 +29,8 @@ function DealRow({ c, onOpen, showInst, onInst, first, compact }) {
   }
   return (
     <div onClick={() => onOpen && onOpen(e)} style={{ padding: '14px 0', borderTop: first ? 'none' : `1px solid ${KB.line}`, cursor: onOpen ? 'pointer' : 'default' }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
-        <Tag tone={/출자|결성|선정|출자사업/.test(e.kind) ? 'yellow' : 'base'}>{e.kind}</Tag>
-        {pending && <Tag tone="outline">{e.status}</Tag>}
-        {c.overseas && <span style={{ font: F(500, 12), color: KB.mute }}>해외</span>}
-        <span style={{ marginLeft: 'auto', font: F(500, 12), color: KB.mute }}>{shortWhen(e)}</span>
-      </div>
       {(showInst || e.amount) && (
-        <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, marginTop: 8, flexWrap: 'wrap' }}>
+        <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, marginBottom: 3, flexWrap: 'wrap' }}>
           {showInst && (
             <span onClick={(ev) => { if (onInst) { ev.stopPropagation(); onInst(e); } }} style={{ font: F(700, 15), color: KB.ink, textDecoration: onInst ? 'underline' : 'none', textDecorationColor: KB.line, textUnderlineOffset: 3 }}>{e.inst}</span>
           )}
@@ -44,9 +38,10 @@ function DealRow({ c, onOpen, showInst, onInst, first, compact }) {
           {e.counterpart && <span style={{ font: F(500, 13), color: KB.sub }}>{e.role === 'LP' ? '운용사 ' : 'LP '}{e.counterpart}</span>}
         </div>
       )}
-      <div style={{ font: F(500, 14.5, 1.5), color: KB.ink2, marginTop: 6, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{nm(e.title)}</div>
-      <div style={{ font: F(500, 12), color: KB.mute, marginTop: 5 }}>
-        {e.source}{c.items.length > 1 ? ` 외 ${c.items.length - 1}건 보도` : ''}
+      <div style={{ font: F(500, 14.5, 1.5), color: KB.ink2, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{nm(e.title)}</div>
+      <div style={{ display: 'flex', alignItems: 'baseline', gap: 12, marginTop: 5 }}>
+        <div style={{ flex: 1, minWidth: 0 }}><Dots items={[<Tag tone={/출자|결성|선정|출자사업/.test(e.kind) ? 'yellow' : 'base'}>{e.kind}</Tag>, pending && <Tag tone="outline">{e.status}</Tag>, c.overseas && '해외', `${e.source}${c.items.length > 1 ? ` 외 ${c.items.length - 1}건 보도` : ''}`]} /></div>
+        <span className="k-meta" style={{ whiteSpace: 'nowrap' }}>{shortWhen(e)}</span>
       </div>
     </div>
   );
@@ -84,7 +79,7 @@ function DealList({ events, onOpen, onInst, showInst, limit, emptyTitle, emptyDe
     body = insts.map((name, i) => (
       <div key={name} style={{ marginTop: i ? 22 : 4 }}>
         <div className="k-sh" onClick={() => onInst && onInst(by[name][0].lead)} style={{ cursor: onInst ? 'pointer' : 'default' }}>
-          <h3>{name}</h3><small>{by[name][0].role === 'GP' ? '해외 GP' : '국내 LP'} · {by[name].length}건</small>
+          <h3>{name}</h3><small><Mt>{by[name][0].role === 'GP' ? '해외 GP' : '국내 LP'} · {by[name].length}건</Mt></small>
         </div>
         {by[name].slice(0, 4).map((c, j) => <DealRow key={c.key + j} c={c} first={j === 0} onOpen={onOpen} />)}
         {by[name].length > 4 && <div onClick={() => onInst && onInst(by[name][0].lead)} style={{ font: F(600, 13), color: KB.sub, padding: '10px 0 0', cursor: 'pointer' }}>{name} 투자내역 {by[name].length}건 모두 보기</div>}
@@ -150,7 +145,7 @@ function DealBreakdown({ name, type, rows, onOpen, onJump, onClose }) {
       </div>
       {years.map((g) => (
         <div key={g.y}>
-          <div style={{ font: F(700, 13), color: KB.ink, padding: '12px 0 2px' }}>{g.y}년 · {yearTotal(g.y)}건</div>
+          <div style={{ font: F(700, 13), color: KB.ink, padding: '12px 0 2px' }}><Mt>{g.y}년 · {yearTotal(g.y)}건</Mt></div>
           {g.list.map((c, i) => {
             const e = c.lead;
             const t = dealType(e.kind);
@@ -169,7 +164,7 @@ function DealBreakdown({ name, type, rows, onOpen, onJump, onClose }) {
                   <span style={{ marginLeft: 'auto', font: F(700, 13), color: e.amount ? KB.ink : KB.faint, whiteSpace: 'nowrap' }}>{e.amount || '금액 미공개'}</span>
                 </div>
                 <div style={{ font: F(500, 13.5, 1.5), color: KB.ink, marginTop: 4, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden', wordBreak: 'keep-all' }}>{nm(e.title)}</div>
-                <div style={{ font: F(500, 11.5, 1.5), color: KB.mute, marginTop: 2 }}>{meta}</div>
+                <div style={{ font: F(500, 12, 1.5), color: KB.mute, marginTop: 2 }}>{mt(meta)}</div>
               </div>
             );
           })}
@@ -259,7 +254,7 @@ function DealTable({ clusters, onOpen, onInst }) {
         return (
           <div key={name} id={anchor(name)} style={{ marginTop: 34, scrollMarginTop: 12 }}>
             <div className="k-sh" onClick={() => onInst && onInst(rows[0].lead)} style={{ cursor: onInst ? 'pointer' : 'default' }}>
-              <h3>{name}</h3><small>{role === 'GP' ? '해외 GP' : '국내 LP'} · {rows.length}건</small>
+              <h3>{name}</h3><small><Mt>{role === 'GP' ? '해외 GP' : '국내 LP'} · {rows.length}건</Mt></small>
             </div>
             <div style={{ overflowX: 'auto' }}>
               <table style={{ borderCollapse: 'collapse', width: '100%', tableLayout: 'fixed', minWidth: desktop ? 0 : 520 }}>
@@ -278,7 +273,7 @@ function DealTable({ clusters, onOpen, onInst }) {
                         <td style={TD}>
                           <div style={{ display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{nm(e.title)}</div>
                           <div style={{ font: F(500, 11.5), color: KB.mute, marginTop: 3 }}>
-                            {[e.status && e.status !== '확정' ? e.status : '', e.counterpart ? (e.role === 'LP' ? `운용사 ${e.counterpart}` : `LP ${e.counterpart}`) : '', c.overseas ? '해외' : '', e.source].filter(Boolean).join(' · ')}
+                            <Mt>{[e.status && e.status !== '확정' ? e.status : '', e.counterpart ? (e.role === 'LP' ? `운용사 ${e.counterpart}` : `LP ${e.counterpart}`) : '', c.overseas ? '해외' : '', e.source].filter(Boolean).join(' · ')}</Mt>
                           </div>
                         </td>
                         <td style={{ ...TD, textAlign: 'right', paddingRight: 0, font: F(700, 13.5, 1.55), color: e.amount ? KB.ink : KB.faint }}>{e.amount || '–'}</td>
@@ -301,7 +296,7 @@ function MiniArticle({ a, onOpen, first }) {
     <div onClick={() => onOpen(a.id)} style={{ padding: '13px 0', borderTop: first ? 'none' : `1px solid ${KB.line}`, cursor: 'pointer' }}>
       <div style={{ font: F(500, 14.5, 1.5), color: KB.ink }}>{nm(a.ko)}</div>
       <div style={{ font: F(500, 12), color: KB.mute, marginTop: 5 }}>
-        {a.source} · {shortWhen(a)}{a.cat === '인사' ? ' · 인사' : a.cat === '이전' ? ' · 지방이전' : ''}
+        <Mt>{a.source} · {shortWhen(a)}{a.cat === '인사' ? ' · 인사' : a.cat === '이전' ? ' · 지방이전' : ''}</Mt>
       </div>
     </div>
   );
@@ -338,7 +333,7 @@ function AltTrend({ trend }) {
   const y = (p) => TP + (1 - (p - lo) / span) * (H - TP - B);
   const pts = trend.map((t, i) => `${x(i)},${y(t.altPct)}`).join(' ');
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', maxWidth: 420, height: 'auto', display: 'block' }}>
+    <svg aria-hidden="true" viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', maxWidth: 420, height: 'auto', display: 'block' }}>
       {[lo, lo + span / 2, hi].map((g, i) => (
         <g key={i}>
           <line x1={L} y1={y(g)} x2={W - R} y2={y(g)} stroke={KB.line2} strokeWidth="1" />
@@ -375,10 +370,10 @@ function ProfileHead({ kicker, name, sub, tags, meta, updated }) {
     <div style={{ padding: desktop ? '0 0 4px' : '0 16px 4px' }}>
       <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', gap: '0 12px' }}>
         <h2 style={{ margin: 0, font: F(800, desktop ? 28 : 24, 1.35), color: KB.ink }}>{name}</h2>
-        <span className="k-meta">{kicker}</span>
+        <span className="k-meta">{mt(kicker)}</span>
       </div>
       <Dots style={{ marginTop: 3 }} items={[sub, ...(meta || [])]} />
-      {tags && tags.length > 0 && <div className="k-meta" style={{ marginTop: 2 }}>{tags.join(' · ')}</div>}
+      {tags && tags.length > 0 && <div className="k-meta" style={{ marginTop: 2 }}><Mt>{tags.join(' · ')}</Mt></div>}
       {updated && <div className="k-meta" style={{ marginTop: 2 }}>{updated}</div>}
     </div>
   );
@@ -467,11 +462,11 @@ function LpProfile({ name, group, profile, alloc, cio, execs, aumNews, move, ret
           {cioIsNewer && (
             <ExtLink first href={cio.url}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                <Tag tone="yellow">CIO · 기사 기준 최신</Tag>
+                <Tag tone="yellow">CIO</Tag>
                 <span style={{ font: F(700, 15.5), color: KB.ink }}>{cio.person}</span>
                 {cio.background && <span style={{ font: F(500, 13), color: KB.sub }}>{cio.background === '내부' ? '내부 출신' : `전 ${cio.background}`}</span>}
               </div>
-              <div style={{ font: F(500, 12), color: KB.mute, marginTop: 6 }}>{cio.date} · {cio.source}</div>
+              <div style={{ font: F(500, 12), color: KB.mute, marginTop: 6 }}><Mt>{cio.date} · {cio.source}</Mt></div>
             </ExtLink>
           )}
           {[['대표', L.ceo], ['CIO', cioIsNewer ? null : L.cio]].filter(([, x]) => x).map(([badge, x], i) => (
@@ -487,7 +482,7 @@ function LpProfile({ name, group, profile, alloc, cio, execs, aumNews, move, ret
           {cioFresh && !cioIsNewer && !(L.cio && L.cio.name && cio.person === L.cio.name && cio.status === '선임') && (
             <ExtLink href={cio.url}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}><Tag tone="outline">CIO 인선</Tag><span style={{ font: F(600, 14), color: KB.ink }}>{cio.note}</span></div>
-              <div style={{ font: F(500, 12), color: KB.mute, marginTop: 6 }}>{cio.date} · {cio.source}</div>
+              <div style={{ font: F(500, 12), color: KB.mute, marginTop: 6 }}><Mt>{cio.date} · {cio.source}</Mt></div>
             </ExtLink>
           )}
         </Section>
@@ -503,7 +498,7 @@ function LpProfile({ name, group, profile, alloc, cio, execs, aumNews, move, ret
                 <Tag tone="outline">{e.action}</Tag>
               </div>
               {e.prev && <div style={{ font: F(500, 12.5), color: KB.sub, marginTop: 4 }}>전 {e.prev}</div>}
-              <div style={{ font: F(500, 12), color: KB.mute, marginTop: 5 }}>{e.date} · {e.source}</div>
+              <div style={{ font: F(500, 12), color: KB.mute, marginTop: 5 }}><Mt>{e.date} · {e.source}</Mt></div>
             </ExtLink>
           ))}
         </Section>
@@ -514,7 +509,7 @@ function LpProfile({ name, group, profile, alloc, cio, execs, aumNews, move, ret
           <ExtLink first href={move.url}>
             <Tag tone="outline">{move.stage}</Tag>
             <div style={{ font: F(500, 14.5, 1.5), color: KB.ink, marginTop: 8 }}>{nm(move.title)}</div>
-            <div style={{ font: F(500, 12), color: KB.mute, marginTop: 5 }}>{move.date} · {move.source}</div>
+            <div style={{ font: F(500, 12), color: KB.mute, marginTop: 5 }}><Mt>{move.date} · {move.source}</Mt></div>
           </ExtLink>
         </Section>
       )}
@@ -630,7 +625,7 @@ function GpProfile({ name, profile, articles, deals, lpLinks, frEvents, aumNews,
       )}
 
       {((p.people && p.people.length) || p.note) && (
-        <Section title="핵심 인물 · 커버리지">
+        <Section title="핵심 인물과 커버리지">
           {(p.people || []).map((pp, i) => (
             <div key={pp.name + i} style={{ padding: '13px 0', borderTop: i ? `1px solid ${KB.line}` : 'none' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
@@ -737,7 +732,7 @@ function AllocView({ alloc, insights, onOpenLp }) {
         {rows.length ? <AllocBars rows={rows} sel={cur && cur.name} onSelect={setSel} /> : <Empty compact title="일치하는 기관이 없습니다" />}
         {cur && (
           <div style={desktop ? { position: 'sticky', top: 8 } : { marginTop: 26 }}>
-            <div className="k-sh"><h3>{cur.name}</h3><small>{cur.group} · {cur.verified ? '공시 확정' : cur.basis === 'press' ? `보도 기준 ${cur.asOf || ''}` : '공시 추정치'}</small></div>
+            <div className="k-sh"><h3>{cur.name}</h3><small><Mt>{cur.group} · {cur.verified ? '공시 확정' : cur.basis === 'press' ? `보도 기준 ${cur.asOf || ''}` : '공시 추정치'}</Mt></small></div>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0 24px', paddingTop: 4 }}>
               <Metric label="운용자산(AUM)" value={fmtJo(cur.aum)} />
               <Metric label="대체투자 금액" value={fmtJo(cur.altAmount)} />
@@ -747,7 +742,7 @@ function AllocView({ alloc, insights, onOpenLp }) {
             {(cur.sourceNote || cur.source) && (
               <div style={{ font: F(400, 12.5, 1.65), color: KB.sub, marginTop: 10 }}>
                 {cur.sourceNote && <div>{cur.sourceNote}</div>}
-                {cur.source && <div style={{ marginTop: 4, color: KB.mute }}>출처 {cur.sourceUrl ? <a href={cur.sourceUrl} target="_blank" rel="noopener noreferrer" style={{ color: KB.sub }}>{cur.source}</a> : cur.source}{cur.checkedAt ? ` · ${cur.checkedAt} 확인` : ''}</div>}
+                {cur.source && <div style={{ marginTop: 4, color: KB.mute }}><Mt>출처 {cur.sourceUrl ? <a href={cur.sourceUrl} target="_blank" rel="noopener noreferrer" style={{ color: KB.sub }}>{cur.source}</a> : cur.source}{cur.checkedAt ? ` · ${cur.checkedAt} 확인` : ''}</Mt></div>}
               </div>
             )}
             <div style={{ marginTop: 12 }}><Btn kind="text" onClick={() => onOpenLp(cur.name)}>{cur.name} 프로필</Btn></div>
@@ -765,7 +760,7 @@ function AllocView({ alloc, insights, onOpenLp }) {
               <Tag tone={c.status === '선임' ? 'yellow' : 'outline'}>{c.status}</Tag>
             </div>
             <div style={{ font: F(500, 13.5), color: KB.ink2, marginTop: 5 }}>{c.note}</div>
-            <div style={{ font: F(500, 12), color: KB.mute, marginTop: 4 }}>{c.date} · {c.source}</div>
+            <div style={{ font: F(500, 12), color: KB.mute, marginTop: 4 }}><Mt>{c.date} · {c.source}</Mt></div>
           </ListRow>
         )) : <Empty compact title="기사에서 확인된 CIO 인선 소식이 없습니다" />}
       </Section>
@@ -777,8 +772,8 @@ function AllocView({ alloc, insights, onOpenLp }) {
               <span style={{ font: F(700, 15), color: KB.ink }}>{e.inst}</span>
               <span style={{ font: F(500, 13.5), color: KB.sub }}>{nm(e.title)}</span>
             </div>
-            <div style={{ font: F(500, 13.5), color: KB.ink2, marginTop: 5 }}>{e.person} {e.action}{e.prev ? ` · 전 ${e.prev}` : ''}</div>
-            <div style={{ font: F(500, 12), color: KB.mute, marginTop: 4 }}>{e.date} · {e.source}</div>
+            <div style={{ font: F(500, 13.5), color: KB.ink2, marginTop: 5 }}><Mt>{e.person} {e.action}{e.prev ? ` · 전 ${e.prev}` : ''}</Mt></div>
+            <div style={{ font: F(500, 12), color: KB.mute, marginTop: 4 }}><Mt>{e.date} · {e.source}</Mt></div>
           </ListRow>
         )) : <Empty compact title="기사에서 확인된 실무 인사가 없습니다" />}
       </Section>
@@ -790,7 +785,7 @@ function AllocView({ alloc, insights, onOpenLp }) {
               <span style={{ flex: 1, font: F(500, 15), color: KB.ink }}>{x.inst}</span>
               <span style={{ font: F(700, 15), color: KB.ink }}>{x.display}</span>
             </div>
-            <div style={{ font: F(500, 12), color: KB.mute, marginTop: 4 }}>{x.date} · {x.source}{x.ref ? ` · 공시 ${Math.round(x.ref / 10000).toLocaleString('ko-KR')}조원` : ''}</div>
+            <div style={{ font: F(500, 12), color: KB.mute, marginTop: 4 }}><Mt>{x.date} · {x.source}{x.ref ? ` · 공시 ${Math.round(x.ref / 10000).toLocaleString('ko-KR')}조원` : ''}</Mt></div>
           </ListRow>
         )) : <Empty compact title="기사에서 확인된 AUM 수치가 없습니다" />}
         <div style={{ font: F(400, 12, 1.65), color: KB.mute, marginTop: 10 }}>‘운용자산·기금 규모·적립금’ 문구와 함께 쓰인 수치만 반영하고, 공시 AUM과 규모가 크게 다른 수치(하위 포트폴리오 금액 등)는 제외합니다.</div>
@@ -801,7 +796,7 @@ function AllocView({ alloc, insights, onOpenLp }) {
           {ins.assetReturns.map((r, i) => (
             <ExtLink key={r.asset + i} first={i === 0} href={r.url}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                <span style={{ flex: 1, font: F(500, 15), color: KB.ink }}>{r.label}{r.inst ? <span style={{ color: KB.mute }}> · {r.inst}</span> : null}</span>
+                <span style={{ flex: 1, font: F(500, 15), color: KB.ink }}>{r.label}{r.inst ? <span style={{ color: KB.mute, marginLeft: 8 }}>{r.inst}</span> : null}</span>
                 <Delta v={r.value} digits={1} size={15} />
                 <span style={{ font: F(500, 12), color: KB.mute }}>{r.date}</span>
               </div>
@@ -818,7 +813,7 @@ const FR_STEPS = ['모집 중', '1차 클로즈', '중간 클로즈', '클로즈
 const FR_LABEL = { '모집 중': '모집 개시', '1차 클로즈': '1차 클로즈', '중간 클로즈': '중간 클로즈', '클로즈': '클로즈(단계 미상)', '파이널 클로즈': '파이널 클로즈' };
 const frTone = (st) => (st === '파이널 클로즈' ? 'dark' : st === '모집 중' ? 'outline' : 'yellow');
 const stratOf = (f) => f.strategy || (ASSET[f.asset] && ASSET[f.asset].label) || 'Alternatives';
-const fundTitle = (f) => f.fund || (/\bfund$|펀드$/i.test(f.gp) ? f.gp : `${f.gp} · ${stratOf(f)}`);
+const fundTitle = (f) => f.fund || (/\bfund$|펀드$/i.test(f.gp) ? f.gp : `${f.gp} ${stratOf(f)}`);
 // 공식 펀드명을 못 찾은 경우 이름처럼 보이지 않게 표시
 const Unnamed = ({ f }) => (f.fund ? null : <span style={{ font: F(500, 12), color: KB.mute, marginLeft: 6, whiteSpace: 'nowrap' }}>펀드명 미확인</span>);
 const frDate = (s) => (s && s.ts ? fmtDate(itemMs(s)) : '');
@@ -845,7 +840,7 @@ function FundTimeline({ f, onOpenStage }) {
                 <span style={{ font: F(600, 13), color: KB.sub }}>{frDate(s)}{s.dated ? '' : ' 보도'}</span>
                 {s.size && <span style={{ font: F(700, 13.5), color: KB.ink }}>{s.size}</span>}
               </div>
-              <div style={{ font: F(500, 12.5, 1.45), color: KB.mute, marginTop: 2, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{s.source}{s.reports > 1 ? ` 외 ${s.reports - 1}건` : ''} · {nm(s.tko || s.title)}</div>
+              <div style={{ font: F(500, 12.5, 1.45), color: KB.mute, marginTop: 2, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{s.source}{s.reports > 1 ? ` 외 ${s.reports - 1}건` : ''}<i className="k-dv"> · </i>{nm(s.tko || s.title)}</div>
             </div>
           </div>
         );
@@ -862,12 +857,12 @@ function FundTimeline({ f, onOpenStage }) {
 function FundCard({ f, onOpenStage, onGp, first }) {
   return (
     <div style={{ padding: '16px 0', borderTop: first ? 'none' : `1px solid ${KB.line}` }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+      <div style={{ font: F(700, 16.5, 1.4), color: KB.ink, wordBreak: 'keep-all' }}>{fundTitle(f)}</div>
+      <div style={{ display: 'flex', alignItems: 'baseline', gap: '0 14px', flexWrap: 'wrap', marginTop: 4 }}>
         <Tag tone={frTone(f.status)}>{f.status}</Tag>
         <Tag>{stratOf(f)}</Tag>
         {!f.fund && <span style={{ font: F(500, 12), color: KB.mute }}>공식 펀드명 미확인</span>}
       </div>
-      <div style={{ font: F(700, 16.5, 1.4), color: KB.ink, marginTop: 4, wordBreak: 'keep-all' }}>{fundTitle(f)}</div>
       <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginTop: 4, font: F(500, 13), color: KB.sub }}>
         <span onClick={() => onGp && onGp(f.gp)} style={{ font: F(600, 13), color: KB.ink, cursor: onGp ? 'pointer' : 'default' }}>{f.gp}</span>
         {f.target && <span>목표 {f.target}</span>}
@@ -896,7 +891,7 @@ function FundLine({ f, onOpenStage, first }) {
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', marginTop: 6 }}>
           <Tag tone={frTone(f.status)}>{f.status}</Tag>
           {amt && <span style={{ font: F(700, 14), color: KB.ink, whiteSpace: 'nowrap' }}>{amt}</span>}
-          {meta && <span style={{ font: F(500, 12.5, 1.5), color: KB.mute }}>{meta}</span>}
+          {meta && <span style={{ font: F(500, 12.5, 1.5), color: KB.mute }}>{mt(meta)}</span>}
         </div>
       </div>
       {open && <div style={{ paddingBottom: 12 }}><FundTimeline f={f} onOpenStage={onOpenStage} /></div>}
@@ -980,7 +975,7 @@ function FrCalendar({ funds, onOpenStage, onGp }) {
                   {e.st.size && <span style={{ font: F(700, 14), color: KB.ink }}>{e.st.size}</span>}
                 </div>
                 <div style={{ font: F(600, 14, 1.45), color: e.f.fund ? KB.ink : KB.ink2, marginTop: 4, wordBreak: 'keep-all' }}>{fundTitle(e.f)}<Unnamed f={e.f} /></div>
-                <div style={{ font: F(500, 12), color: KB.mute, marginTop: 3 }}>{e.st.dated ? '본문 기재일' : '첫 보도일'} · {e.st.source}{e.st.reports > 1 ? ` 외 ${e.st.reports - 1}건` : ''}</div>
+                <div style={{ font: F(500, 12), color: KB.mute, marginTop: 3 }}><Mt>{e.st.dated ? '본문 기재일' : '첫 보도일'} · {e.st.source}{e.st.reports > 1 ? ` 외 ${e.st.reports - 1}건` : ''}</Mt></div>
               </div>
             </div>
           </React.Fragment>
@@ -1057,7 +1052,7 @@ function FundraisingView({ data, onOpen, onGp }) {
             return (
               <div key={g} style={{ marginTop: gi < (desktop ? 2 : 1) ? 6 : 30 }}>
                 <div className="k-sh" onClick={() => onGp && onGp(g)} style={{ cursor: 'pointer' }}>
-                  <h3>{g}</h3><small>{[open.length > 0 && `모집 중 ${open.length}`, closed.length > 0 && `클로즈 ${closed.length}`].filter(Boolean).join(' · ')}</small>
+                  <h3>{g}</h3><small><Mt>{[open.length > 0 && `모집 중 ${open.length}`, closed.length > 0 && `클로즈 ${closed.length}`].filter(Boolean).join(' · ')}</Mt></small>
                 </div>
                 {open.length > 0 && (
                   <>

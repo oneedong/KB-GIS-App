@@ -26,7 +26,7 @@
 <style>
   * { box-sizing: border-box; }
   ::-webkit-scrollbar { width: 0; height: 0; }
-  html, body { margin: 0; height: 100%; }
+  html, body { margin: 0; height: 100%; overflow-x: clip; }
   body {
     background: var(--bg);
     color: var(--fg);
@@ -39,20 +39,20 @@
   input::placeholder { color: var(--muted); }
   :focus-visible { outline: 2px solid var(--kb-yellow); outline-offset: 2px; }
   a { -webkit-tap-highlight-color: transparent; }
-  ::selection { background: rgba(255, 188, 0, .35); }
+  ::selection { background: color-mix(in srgb, var(--kb-yellow) 35%, transparent); }
   /* 앱 마크 — 열거나 새로고침할 때 가운데 보였다가 옅어지며 사라진다(사용자 요청 2026-12-23). 켜고 끄기 = src/app.tsx appMark().
      .veil = 새로고침 단추(보던 화면 위에 옅게), .out = 사라짐(바탕이 먼저 걷히고 마크가 천천히 — 그동안에도 화면을 누를 수 있다).
      8초 넘게 못 열면 흰 화면으로 두지 않고 이유를 보여 준다. */
-  #mark { position: fixed; inset: 0; z-index: 90; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; background: #FFFFFF; }
+  #mark { position: fixed; inset: 0; z-index: 90; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; background: var(--bg); }
   #mark img { width: 88px; height: 88px; }
   #mark span { height: 0; opacity: 0; visibility: hidden; text-align: center; font-size: 14px; line-height: 1.7; color: var(--muted); animation: markslow .3s 8s forwards; }
   #mark a { display: inline-block; margin-top: 10px; color: var(--fg); font-weight: 700; }
   @keyframes markslow { to { opacity: 1; visibility: visible; } }
   #mark.veil, #mark.out { pointer-events: none; }
   #mark.veil span, #mark.out span { display: none; }
-  #mark.veil { background: rgba(255,255,255,.6); transition: background-color .15s; }
+  #mark.veil { background: color-mix(in srgb, var(--bg) 60%, transparent); transition: background-color .15s; }
   #mark.veil img { opacity: .8; transition: opacity .15s; }
-  #mark.out { background: rgba(255,255,255,0); visibility: hidden; transition: background-color .35s ease-out, visibility 0s 1s; }
+  #mark.out { background: transparent; visibility: hidden; transition: background-color .35s ease-out, visibility 0s 1s; }
   #mark.out img { opacity: 0; transform: scale(1.06); transition: opacity .9s ease-out, transform .9s ease-out; }
   @media (prefers-reduced-motion: reduce) { #mark.out img { transform: none; } }
   @media print { #mark { display: none; } }

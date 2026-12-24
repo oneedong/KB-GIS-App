@@ -345,7 +345,7 @@ const Box = (x, y, w, h, o = {}) => React.createElement("rect", { x: x, y: y, wi
 const Ln = (x1, y1, x2, y2, id, o = {}) => React.createElement("line", { x1: x1, y1: y1, x2: x2, y2: y2, stroke: o.c || D.g, strokeWidth: o.w || 1.5, strokeDasharray: o.dash, markerEnd: id ? `url(#${id})` : undefined });
 const DIAGRAMS = {
     // 1) 펀드 구조
-    structure: { title: '사모펀드의 기본 구조', cap: 'LP는 돈을 대고(①), GP는 운용한다(②). 투자한 자산을 팔아 회수하면(③·④) 약속한 순서(워터폴)대로 LP에게 분배한다(⑤).', render: (k) => (React.createElement("svg", { viewBox: "0 0 360 312", width: "100%" },
+    structure: { title: '사모펀드의 기본 구조', cap: 'LP는 돈을 대고(①), GP는 운용한다(②). 투자한 자산을 팔아 회수하면(③·④) 약속한 순서(워터폴)대로 LP에게 분배한다(⑤).', render: (k) => (React.createElement("svg", { "aria-hidden": "true", viewBox: "0 0 360 312", width: "100%" },
             React.createElement(Arrow, { id: k }),
             Box(16, 14, 140, 58, { f: D.yt, s: D.y }),
             T(86, 38, 'LP (투자자)', { w: 700 }),
@@ -390,7 +390,7 @@ const DIAGRAMS = {
             const tick = (v) => React.createElement("g", { key: 'y' + v },
                 React.createElement("line", { x1: "46", y1: Y(v), x2: "348", y2: Y(v), stroke: v === 0 ? D.g : D.line, strokeWidth: v === 0 ? 1.2 : 1, strokeDasharray: v === 0 ? undefined : '3 3' }),
                 T(40, Y(v) + 4, v > 0 ? '+' + v : v === 0 ? '0' : '−' + (-v), { size: 10, c: D.sub, a: 'end' }));
-            return (React.createElement("svg", { viewBox: "0 0 360 300", width: "100%" },
+            return (React.createElement("svg", { "aria-hidden": "true", viewBox: "0 0 360 300", width: "100%" },
                 React.createElement("rect", { x: "16", y: "10", width: "11", height: "11", rx: "2", fill: "#B5B7B9" }),
                 T(32, 20, '캐피탈콜(납입)', { size: 10.5, a: 'start', c: D.sub }),
                 React.createElement("rect", { x: "122", y: "10", width: "11", height: "11", rx: "2", fill: D.y }),
@@ -415,7 +415,7 @@ const DIAGRAMS = {
                 T(180, 290, '초기 마이너스는 관리보수·투자 집행 때문 — 성과가 나빠서가 아니다', { size: 10, c: D.sub })));
         } },
     // 3) 워터폴
-    waterfall: { title: '분배 워터폴 (유럽식 예시)', cap: '회수한 돈은 위에서부터 차례로 채워진다. 윗단이 다 채워져야 아랫단으로 흘러간다.', render: (k) => (React.createElement("svg", { viewBox: "0 0 360 318", width: "100%" },
+    waterfall: { title: '분배 워터폴 (유럽식 예시)', cap: '회수한 돈은 위에서부터 차례로 채워진다. 윗단이 다 채워져야 아랫단으로 흘러간다.', render: (k) => (React.createElement("svg", { "aria-hidden": "true", viewBox: "0 0 360 318", width: "100%" },
             React.createElement(Arrow, { id: k }),
             [
                 ['① 원금 반환', 'LP가 낸 돈을 100% 먼저 돌려준다', 'LP 100%', D.yt, D.y],
@@ -429,7 +429,7 @@ const DIAGRAMS = {
                 T(326 - i * 12, 48 + i * 74, sp, { a: 'end', w: 700, size: 11.5, c: D.g }),
                 i < 3 && Ln(180, 70 + i * 74, 180, 86 + i * 74, k)))))) },
     // 4) 자본 구조
-    stack: { title: '자본 구조 (캐피털 스택)', cap: '아래일수록 먼저 돌려받아 안전하고 금리가 낮다. 위로 갈수록 위험과 기대수익이 커진다.', render: (k) => (React.createElement("svg", { viewBox: "0 0 360 290", width: "100%" },
+    stack: { title: '자본 구조 (캐피털 스택)', cap: '아래일수록 먼저 돌려받아 안전하고 금리가 낮다. 위로 갈수록 위험과 기대수익이 커진다.', render: (k) => (React.createElement("svg", { "aria-hidden": "true", viewBox: "0 0 360 290", width: "100%" },
             React.createElement(Arrow, { id: k }),
             [
                 ['보통주 (에쿼티)', '가장 마지막에 받음 · 상승 여력 무제한', '20%+', D.card, D.g],
@@ -446,7 +446,7 @@ const DIAGRAMS = {
             T(322, 156, '수익↑', { a: 'start', size: 11, w: 700, c: D.g }),
             T(180, 282, '기대수익률은 이해를 돕기 위한 대략적 예시', { size: 10, c: D.sub }))) },
     // 5) 전략 스펙트럼
-    spectrum: { title: '부동산·인프라 전략 스펙트럼', cap: '오른쪽으로 갈수록 가치를 ‘만들어서’ 버는 비중이 커지고, 위험과 목표수익도 높아진다. (수익률은 일반적 범위 예시)', render: (k) => (React.createElement("svg", { viewBox: "0 0 360 230", width: "100%" },
+    spectrum: { title: '부동산·인프라 전략 스펙트럼', cap: '오른쪽으로 갈수록 가치를 ‘만들어서’ 버는 비중이 커지고, 위험과 목표수익도 높아진다. (수익률은 일반적 범위 예시)', render: (k) => (React.createElement("svg", { "aria-hidden": "true", viewBox: "0 0 360 230", width: "100%" },
             React.createElement(Arrow, { id: k }),
             Ln(24, 196, 344, 196, k, { w: 1.6 }),
             Ln(24, 196, 24, 18, k, { w: 1.6 }),
@@ -463,7 +463,7 @@ const DIAGRAMS = {
                 T(x, y + 14, r, { size: 10.5, c: D.g, w: 600 }),
                 T(x, y + 44 + i * 3, d, { size: 10, c: D.sub })))))) },
     // 6) 세컨더리
-    secondary: { title: '세컨더리 거래의 두 가지 유형', cap: 'LP 주도: 투자자가 지분을 판다 · GP 주도: 운용사가 자산을 새 펀드(컨티뉴에이션)로 옮긴다.', render: (k) => (React.createElement("svg", { viewBox: "0 0 360 300", width: "100%" },
+    secondary: { title: '세컨더리 거래의 두 가지 유형', cap: 'LP 주도: 투자자가 지분을 판다 · GP 주도: 운용사가 자산을 새 펀드(컨티뉴에이션)로 옮긴다.', render: (k) => (React.createElement("svg", { "aria-hidden": "true", viewBox: "0 0 360 300", width: "100%" },
             React.createElement(Arrow, { id: k }),
             T(20, 20, 'LP 주도 (LP-led)', { a: 'start', w: 700, size: 12.5 }),
             Box(20, 32, 130, 50, { f: D.yt, s: D.y }),
@@ -492,7 +492,7 @@ const DIAGRAMS = {
             Box(210, 246, 130, 40, { f: D.yt, s: D.y }),
             T(275, 271, '신규 투자자 자금', { w: 700, size: 11.5 }))) },
     // 7) 성과 배수
-    multiples: { title: 'TVPI = DPI + RVPI', cap: '같은 TVPI 1.5배라도 DPI가 높을수록 이미 현금으로 돌려받은 몫이 크다. (가상의 예시)', render: (k) => (React.createElement("svg", { viewBox: "0 0 360 220", width: "100%" },
+    multiples: { title: 'TVPI = DPI + RVPI', cap: '같은 TVPI 1.5배라도 DPI가 높을수록 이미 현금으로 돌려받은 몫이 크다. (가상의 예시)', render: (k) => (React.createElement("svg", { "aria-hidden": "true", viewBox: "0 0 360 220", width: "100%" },
             Ln(40, 176, 340, 176, null, { c: D.line, w: 1 }),
             [
                 ['펀드 A', 0.3, 1.2],
@@ -512,7 +512,7 @@ const DIAGRAMS = {
             React.createElement("rect", { x: "186", y: "8", width: "10", height: "10", fill: "#D3C6A6" }),
             T(202, 17, 'RVPI 남은 평가가치', { size: 10.5, a: 'start', c: D.sub }))) },
     // 8) ABS/ABF 구조
-    abs: { title: '자산 유동화 구조 (ABS·ABF)', cap: '자산에서 나온 현금은 선순위부터 채우고(위→아래), 손실은 에쿼티부터 떠안는다(아래→위).', render: (k) => (React.createElement("svg", { viewBox: "0 0 360 290", width: "100%" },
+    abs: { title: '자산 유동화 구조 (ABS·ABF)', cap: '자산에서 나온 현금은 선순위부터 채우고(위→아래), 손실은 에쿼티부터 떠안는다(아래→위).', render: (k) => (React.createElement("svg", { "aria-hidden": "true", viewBox: "0 0 360 290", width: "100%" },
             React.createElement(Arrow, { id: k }),
             Box(14, 20, 100, 110, { f: D.box }),
             T(64, 44, '자산 풀', { w: 700 }),
@@ -544,7 +544,7 @@ const DIAGRAMS = {
                 React.createElement("rect", { x: X(a), y: y, width: X(b) - X(a), height: h, rx: 4, fill: f, stroke: s }),
                 T((X(a) + X(b)) / 2, y + (d ? 16 : h / 2 + 4), t, { w: 700, size: X(b) - X(a) < 60 ? 10.5 : 12 }),
                 d && T((X(a) + X(b)) / 2, y + 31, d, { size: 9.5, c: D.sub })));
-            return (React.createElement("svg", { viewBox: "0 0 360 186", width: "100%" },
+            return (React.createElement("svg", { "aria-hidden": "true", viewBox: "0 0 360 186", width: "100%" },
                 React.createElement(Arrow, { id: k }),
                 [0, 1.25].map((v) => React.createElement("line", { key: v, x1: X(v), y1: 50, x2: X(v), y2: 134, stroke: D.faint, strokeWidth: "1", strokeDasharray: "3 3" })),
                 bar(-1, 1.25, 20, 30, D.box, D.line, '모집', null, 'f'),
@@ -562,7 +562,7 @@ const DIAGRAMS = {
                 T(X(10), 156, '만기 (10년)', { size: 10, c: D.ink, w: 600 })));
         } },
     // 10) 환헤지
-    hedge: { title: '환헤지와 스왑포인트', cap: '원화 금리가 달러 금리보다 낮으면 미래 환율(선물환)이 현물보다 낮게 정해져, 헤지할 때 그 차이만큼 비용이 된다. (가상의 숫자)', render: (k) => (React.createElement("svg", { viewBox: "0 0 360 230", width: "100%" },
+    hedge: { title: '환헤지와 스왑포인트', cap: '원화 금리가 달러 금리보다 낮으면 미래 환율(선물환)이 현물보다 낮게 정해져, 헤지할 때 그 차이만큼 비용이 된다. (가상의 숫자)', render: (k) => (React.createElement("svg", { "aria-hidden": "true", viewBox: "0 0 360 230", width: "100%" },
             React.createElement(Arrow, { id: k }),
             Box(20, 20, 140, 64, { f: D.yt, s: D.y }),
             T(90, 44, '지금 (현물)', { w: 700 }),
@@ -578,7 +578,7 @@ const DIAGRAMS = {
             T(180, 190, '원화 투자자가 달러 자산을 헤지하면', { size: 11, c: D.sub }),
             T(180, 207, '연 약 0.85% 비용 (원화 금리가 낮을 때)', { w: 700, size: 12, c: KB.up }))) },
     // 11) 펀드 파이낸스
-    fundfinance: { title: '펀드 파이낸스: 서브스크립션 라인 vs NAV 대출', cap: '초기엔 LP의 남은 약정을, 후기엔 보유 자산 가치를 담보로 돈을 빌린다.', render: (k) => (React.createElement("svg", { viewBox: "0 0 360 230", width: "100%" },
+    fundfinance: { title: '펀드 파이낸스: 서브스크립션 라인 vs NAV 대출', cap: '초기엔 LP의 남은 약정을, 후기엔 보유 자산 가치를 담보로 돈을 빌린다.', render: (k) => (React.createElement("svg", { "aria-hidden": "true", viewBox: "0 0 360 230", width: "100%" },
             React.createElement(Arrow, { id: k }),
             Ln(20, 108, 344, 108, k, { w: 1.6 }),
             T(20, 128, '펀드 초기', { a: 'start', size: 10.5, c: D.sub }),
@@ -596,7 +596,7 @@ const DIAGRAMS = {
             T(180, 188, '서브라인은 IRR을 높여 보이게 할 수 있고', { size: 11, c: D.sub }),
             T(180, 205, 'NAV 대출은 펀드 전체의 레버리지를 늘린다', { size: 11, c: D.sub }))) },
     // 12) 항공기 리스
-    lease: { title: '운용리스 vs 금융리스', cap: '핵심 차이는 ‘비행기의 미래 가치(잔존가치) 위험을 누가 지느냐’이다.', render: (k) => (React.createElement("svg", { viewBox: "0 0 360 250", width: "100%" },
+    lease: { title: '운용리스 vs 금융리스', cap: '핵심 차이는 ‘비행기의 미래 가치(잔존가치) 위험을 누가 지느냐’이다.', render: (k) => (React.createElement("svg", { "aria-hidden": "true", viewBox: "0 0 360 250", width: "100%" },
             React.createElement(Arrow, { id: k }),
             Box(20, 16, 150, 36, { f: D.yt, s: D.y }),
             T(95, 39, '운용리스', { w: 700, size: 13 }),

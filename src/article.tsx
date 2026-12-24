@@ -25,15 +25,12 @@ function FeedItem({ item, more = [], onOpen, onOpenOther, onPress, onBookmark, i
     <div className="k-hit" style={{ borderBottom: `1px solid ${KB.line}`, ...(selected ? { background: KB.yellowTint } : {}) }}>
       <div onClick={onOpen} onPointerDown={onPress} style={{ display: 'flex', gap: 12, padding: more.length ? `14px ${pad}px 4px` : `14px ${pad}px` }}>
         <div style={{ flex: 1, minWidth: 0 }}>
-          <div style={{ display: 'flex', alignItems: 'baseline', gap: 6, font: F(500, 12.5, 1.5), color: KB.mute, minWidth: 0 }}>
-            {isNew && <span title="새 기사" style={{ width: 7, height: 7, background: KB.yellow, flexShrink: 0, alignSelf: 'center' }}></span>}
-            <span style={{ fontWeight: 600, color: KB.ink, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{item.instLabel}</span>
-            {item.assetLabel && <span style={{ whiteSpace: 'nowrap' }}>{item.assetLabel}</span>}
-            <span style={{ marginLeft: 'auto', whiteSpace: 'nowrap' }}>{shortWhen(item)}</span>
-          </div>
-          <div style={{ font: F(600, 16, 1.45), color: KB.ink, marginTop: 3, wordBreak: 'keep-all', overflowWrap: 'anywhere', display: '-webkit-box', WebkitLineClamp: 3, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{item.ko}</div>
+          <div style={{ font: F(600, 16, 1.45), color: KB.ink, wordBreak: 'keep-all', overflowWrap: 'anywhere', display: '-webkit-box', WebkitLineClamp: 3, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{isNew && <span title="새 기사" style={{ display: 'inline-block', width: 8, height: 8, background: KB.yellow, marginRight: 8, verticalAlign: '1.5px' }}></span>}{item.ko}</div>
           {item.tko && <div style={{ font: F(400, 14.5, 1.5), color: KB.ko, marginTop: 2, wordBreak: 'keep-all', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{item.tko}</div>}
-          <Dots style={{ marginTop: 4 }} items={[item.source, item.b ? '전문' : '', item.lang === 'en' ? 'EN' : '']} />
+          <div style={{ display: 'flex', alignItems: 'baseline', gap: 12, marginTop: 5 }}>
+            <div style={{ flex: 1, minWidth: 0 }}><Dots items={[<b style={{ fontWeight: 600, color: KB.ink }}>{item.instLabel}</b>, item.tagLabel, item.assetLabel, item.source, item.b ? '전문' : '', item.lang === 'en' ? 'EN' : '']} /></div>
+            <span className="k-meta" style={{ whiteSpace: 'nowrap' }}>{shortWhen(item)}</span>
+          </div>
         </div>
         <div onClick={onBookmark} role="button" aria-label="북마크" style={{ alignSelf: 'flex-start', padding: 6, margin: '16px -8px 0 0', cursor: 'pointer' }}>
           <Ico n="bookmark" size={19} sw={1.6} fill={item.bookmarked ? KB.yellow : 'none'} color={item.bookmarked ? KB.ink : KB.faint} />
@@ -195,10 +192,10 @@ function ArticleDetail({ sel, bookmarked, onToggleBm, onShare, onBack, showBack,
         </>} />
       <div ref={scrollRef} style={{ flex: 1, minHeight: 0, overflowY: 'auto' }}>
         <article style={{ maxWidth: 720, margin: '0 auto', padding: desktop ? '6px 32px 48px' : '4px 16px 40px' }}>
-          <Dots style={{ fontSize: 13 }} items={[sel.cat !== '마켓' && sel.inst ? (onOpenInst ? <button type="button" className="k-go" style={{ fontWeight: 600 }} onClick={() => onOpenInst(sel)}>{sel.inst}</button> : <b>{sel.inst}</b>) : '', sel.catLabel, sel.assetLabel, sel.regionLabel]} />
-          <h1 style={{ font: F(800, desktop ? 26 : 22, 1.4), color: KB.ink, margin: '6px 0 0', wordBreak: 'keep-all', overflowWrap: 'anywhere' }}>{sel.ko}</h1>
+          <h1 style={{ font: F(800, desktop ? 26 : 22, 1.4), color: KB.ink, margin: 0, wordBreak: 'keep-all', overflowWrap: 'anywhere' }}>{sel.ko}</h1>
           {sel.tko && <div style={{ font: F(600, isEn ? 19 : 17, 1.45), color: KB.ko, marginTop: 8, wordBreak: 'keep-all' }}>{sel.tko}</div>}
-          <div style={{ font: F(500, 13), color: KB.mute, marginTop: 12, paddingBottom: 18, borderBottom: `1px solid ${KB.line}` }}>{sel.source} · {when}</div>
+          <Dots style={{ fontSize: 13, marginTop: 12 }} items={[sel.cat !== '마켓' && sel.inst ? (onOpenInst ? <button type="button" className="k-go" style={{ fontWeight: 600 }} onClick={() => onOpenInst(sel)}>{sel.inst}</button> : <b>{sel.inst}</b>) : '', sel.catLabel, sel.assetLabel, sel.regionLabel, sel.source, when]} />
+          <div style={{ height: 16, borderBottom: `1px solid ${KB.line}` }}></div>
 
           {isEn && (
             <div style={{ margin: '16px 0 0' }}>
@@ -207,7 +204,7 @@ function ArticleDetail({ sel, bookmarked, onToggleBm, onShare, onBack, showBack,
               ) : (!loading && paragraphs.length > 0 && (
                 <div style={{ font: F(500, 12.5, 1.6), color: KB.mute }}>본문 번역은 수집할 때 최신 기사부터 차례로 반영됩니다. 아직 번역되지 않아 영문으로 표시합니다.</div>
               ))}
-              {ko && <div style={{ font: F(500, 12, 1.6), color: KB.mute, marginTop: 8 }}><span style={{ color: KB.ko, fontWeight: 600 }}>옅은 글씨</span>는 한국어 번역입니다{ko.src === 'gt' ? '(구글 자동 번역 — 용어만 업계 표현으로 정리)' : ''}{ko.n && ko.n < paragraphs.length ? ` · 앞 ${ko.n}개 문단 번역` : ''}.</div>}
+              {ko && <div style={{ font: F(500, 12, 1.6), color: KB.mute, marginTop: 8 }}><span style={{ color: KB.ko, fontWeight: 600 }}>옅은 글씨</span>는 한국어 번역입니다{ko.src === 'gt' ? '(구글 자동 번역 — 용어만 업계 표현으로 정리)' : ''}{ko.n && ko.n < paragraphs.length ? `(앞 ${ko.n}개 문단)` : ''}.</div>}
             </div>
           )}
           <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap', margin: '18px 0 16px', font: F(500, 12.5), color: KB.mute }}>

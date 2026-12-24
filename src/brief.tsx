@@ -104,12 +104,12 @@ function TrendModal({ series, name, unit, onClose }) {
         <span style={{ font: F(700, 24), color: KB.ink, letterSpacing: '-.02em' }}>{fmtV(hv != null ? hv : c[c.length - 1])}<span style={{ font: F(500, 14), color: KB.sub }}>{unitTxt}</span></span>
         {hi == null
           ? <span style={{ font: F(600, 13.5), color: col }}>{range} {chg >= 0 ? '▲' : '▼'} {Math.abs(chg).toFixed(2)}%</span>
-          : <span style={{ font: F(600, 13.5), color: hChg >= 0 ? KB.up : KB.down }}>{fmtD(hd)} · 구간 시작 대비 {hChg >= 0 ? '+' : '−'}{Math.abs(hChg).toFixed(2)}%</span>}
+          : <span style={{ font: F(600, 13.5), color: hChg >= 0 ? KB.up : KB.down }}><Mt>{fmtD(hd)} · 구간 시작 대비 {hChg >= 0 ? '+' : '−'}{Math.abs(hChg).toFixed(2)}%</Mt></span>}
       </div>
       <Opts style={{ margin: '8px 0' }}>
         {['1M', '6M', '1Y', '5Y'].map((r) => <Chip key={r} active={range === r} onClick={() => { setRange(r); setHover(null); }}>{r}</Chip>)}
       </Opts>
-      <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', cursor: 'crosshair' }}
+      <svg aria-hidden="true" ref={svgRef} viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', cursor: 'crosshair' }}
            onMouseMove={pick} onMouseLeave={() => setHover(null)}
            onTouchStart={(e) => { e.preventDefault(); pick(e); }} onTouchMove={(e) => { e.preventDefault(); pick(e); }} onTouchEnd={() => setHover(null)}>
         <defs>
@@ -143,7 +143,7 @@ function TrendModal({ series, name, unit, onClose }) {
           <text key={k} x={x(i)} y={H - 12} textAnchor={k === 0 ? 'start' : k === 4 ? 'end' : 'middle'} fontSize="14" fill={KB.mute} fontFamily={FONT_STACK}>{fmtDs(d[i])}</text>
         ))}
       </svg>
-      <div style={{ font: F(500, 11.5), color: KB.mute, marginTop: 8 }}>일별 종가 · 출처 Yahoo Finance · {d.length}거래일</div>
+      <div style={{ font: F(500, 11.5), color: KB.mute, marginTop: 8 }}><Mt>일별 종가 · 출처 Yahoo Finance · {d.length}거래일</Mt></div>
     </Sheet>
   );
 }
@@ -187,7 +187,7 @@ function RateLine({ label, value, sub, href, first }) {
           style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '13px 0', borderTop: first ? 'none' : `1px solid ${KB.line}`, textDecoration: 'none', color: 'inherit' }}>
       <div style={{ flex: 1, minWidth: 0 }}>
         <div style={{ font: F(500, 15), color: KB.ink }}>{label}</div>
-        {sub && <div style={{ font: F(500, 12), color: KB.mute, marginTop: 3 }}>{sub}</div>}
+        {sub && <div style={{ font: F(500, 12), color: KB.mute, marginTop: 3 }}>{mt(sub)}</div>}
       </div>
       <div style={{ font: F(700, 15.5), color: value ? KB.ink : KB.faint, whiteSpace: 'nowrap' }}>{value || '–'}</div>
     </Tag2>
@@ -413,7 +413,7 @@ function BriefScreen({ b, market, briefIndex, onSelectDate, live, liveAt, liveBu
                       </div>
                     )}
                   </Section>
-                  <Section title="SOFR · SONIA · EURIBOR · TONA" sub="실무 주요 테너">
+                  <Section title="SOFR, SONIA, EURIBOR, TONA" sub="실무 주요 테너">
                     {rateGroups.length ? rateGroups.map(([g, rows], gi) => (
                       <div key={g} style={{ marginTop: gi ? 14 : 0 }}>
                         <div style={{ display: 'flex', alignItems: 'baseline', font: F(700, 14), color: KB.ink, paddingBottom: 6, borderBottom: `1px solid ${KB.line}` }}>
@@ -429,7 +429,7 @@ function BriefScreen({ b, market, briefIndex, onSelectDate, live, liveAt, liveBu
                       </div>
                     )) : <Empty compact title="금리 데이터를 받지 못했음" />}
                   </Section>
-                  <Section title="환헤지 비용 · 스왑포인트"><HedgeBlock hedge={b.hedge} /></Section>
+                  <Section title="환헤지 비용과 스왑포인트"><HedgeBlock hedge={b.hedge} /></Section>
                 </>)}
               </div>
               <Section title="그 밖의 시황 뉴스">
@@ -445,8 +445,8 @@ function BriefScreen({ b, market, briefIndex, onSelectDate, live, liveAt, liveBu
                 ) : <div style={{ font: F(400, 13.5), color: KB.mute }}>위 핵심 뉴스 외 추가 기사 없음</div>}
                 {(b.errors && b.errors.length > 0) && <div style={{ font: F(500, 12, 1.6), color: KB.mute, marginTop: 12 }}>※ 받지 못한 항목 {b.errors.length}건 — 값을 추정하지 않고 비워 뒀음</div>}
                 <div style={{ font: F(400, 12, 1.8), color: KB.mute, marginTop: 14, paddingTop: 12, borderTop: `1px solid ${KB.line}` }}>
-                  출처 · 지수·환율·원자재·추이 Yahoo Finance(폴백 Stooq) · 크립토 Binance(폴백 Coinbase) · SOFR/EFFR·FOMC New York Fed · SONIA·영국 정책금리 Bank of England ·
-                  €STR ECB · EURIBOR 일별 공표 · TONA 일본은행 · 한국 기준금리 한국은행 · 뉴스 구글 뉴스 · 환헤지는 위 금리로 금리평형 계산
+                  <b style={{ display: 'block', fontWeight: 600 }}>출처</b>
+                  <Mt>{['지수·환율·원자재·추이 Yahoo Finance(폴백 Stooq)', '크립토 Binance(폴백 Coinbase)', 'SOFR·EFFR·FOMC New York Fed', 'SONIA·영국 정책금리 Bank of England', '€STR ECB', 'EURIBOR 일별 공표', 'TONA 일본은행', '한국 기준금리 한국은행', '뉴스 구글 뉴스', '환헤지 위 금리로 금리평형 계산'].join(' · ')}</Mt>
                 </div>
               </Section>
             </>
@@ -470,7 +470,7 @@ function AltDigest({ alt, onOpenArticle }) {
   ));
   return (
     <div style={{ padding: `24px ${pad}px 0` }}>
-      <div className="k-sh"><h3>오늘의 해외대체</h3><small>{briefDay(String(alt.date || '').replace(/-/g, ''))} · Claude 요약</small></div>
+      <div className="k-sh"><h3>오늘의 해외대체</h3><small><Mt>{briefDay(String(alt.date || '').replace(/-/g, ''))} · Claude 요약</Mt></small></div>
       {alt.headline && <div style={{ font: F(700, 14.5, 1.55), color: KB.ink, marginTop: 9, wordBreak: 'keep-all' }}>{nm(alt.headline)}</div>}
       <Bullets style={{ marginTop: 4 }} items={alt.points.map((p, i) => <span key={i} style={{ wordBreak: 'keep-all' }}>{nm(p.text)}{src(p.ids || [])}</span>)} />
       {alt.korea && <FocusNote style={{ marginTop: 10, font: F(500, 14, 1.65) }}><b style={{ marginRight: 6 }}>국내 기관 관점</b>{nm(alt.korea)}</FocusNote>}
@@ -485,7 +485,7 @@ function BriefDigest({ market, onOpen, live, liveAt }) {
   const rows = [pickRow(market.kr, '코스피'), pickRow(market.global, 'S&P 500'), pickRow(market.global, '나스닥'), pickRow(market.fx, '달러/원')].filter(Boolean);
   return (
     <div onClick={onOpen} style={{ padding: `16px ${pad}px 0`, cursor: 'pointer' }}>
-      <div className="k-sh"><h3>오늘의 시황</h3><small>{briefDay(market.dateKey)}{liveAt && rows.some((r) => r.live) ? ` · 시세 실시간 ${liveAt}` : ''}</small></div>
+      <div className="k-sh"><h3>오늘의 시황</h3><small><Mt>{briefDay(market.dateKey)}{liveAt && rows.some((r) => r.live) ? ` · 시세 실시간 ${liveAt}` : ''}</Mt></small></div>
       <div style={{ font: F(700, 14.5, 1.55), color: KB.ink, marginTop: 8, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{nm(stripMedia((marketHeadlines(market.issues)[0] || {}).title, (marketHeadlines(market.issues)[0] || {}).source)) || market.summary}</div>
       <div style={{ display: 'grid', gridTemplateColumns: `repeat(${rows.length}, 1fr)`, gap: 8, marginTop: 10 }}>
         {rows.map((r) => (

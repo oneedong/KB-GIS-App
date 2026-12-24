@@ -119,7 +119,7 @@ function TopBar({ title, sub, onBack, backLabel, right, big, pick }) {
                 React.createElement("div", { className: "k-hl" },
                     React.createElement("h2", null, title),
                     pick),
-                sub && React.createElement("p", { className: "k-lead" }, sub)),
+                sub && React.createElement("p", { className: "k-lead" }, mt(sub))),
             right && React.createElement("div", { className: "k-act" }, right)));
     }
     return (React.createElement("div", { style: { flexShrink: 0 } },
@@ -167,10 +167,31 @@ const Opts = ({ children, style }) => React.createElement("div", { className: "k
 function Tag({ children, tone = 'base', style }) {
     const c = { yellow: KB.yellow, dark: KB.gray, up: KB.up, down: KB.down, pos: KB.pos }[tone];
     if (tone === 'base')
-        return React.createElement("span", { className: "k-meta", style: { whiteSpace: 'nowrap', ...(style || {}) } }, children);
+        return React.createElement("span", { className: "k-meta", style: { whiteSpace: 'nowrap', ...(style || {}) } },
+            React.createElement(Mt, null, children));
     return React.createElement("span", { className: 'k-sq' + (c ? '' : ' off'), style: { font: F(600, 12.5, 1.6), ...(c ? { '--c': c } : {}), ...(style || {}) } }, children);
 }
-// 가운뎃점으로 나눈 이름표 줄
+// 이름표 여럿을 가는 세로선으로 — 글자 속 ' · ' 자리마다 나눈다(글자 자체는 남아 복사·화면 읽기는 그대로)
+function Mt({ children }) {
+    const seg = [[]];
+    React.Children.toArray(children).forEach((c) => {
+        if (typeof c !== 'string') {
+            seg[seg.length - 1].push(c);
+            return;
+        }
+        c.split(' · ').forEach((t, i) => { if (i)
+            seg.push([]); if (t)
+            seg[seg.length - 1].push(t); });
+    });
+    const L = seg.filter((s) => s.length);
+    if (L.length < 2)
+        return React.createElement(React.Fragment, null, L[0] || null);
+    return React.createElement("span", { className: "k-mt" }, L.map((s, i) => React.createElement("span", { key: i },
+        i > 0 && React.createElement("i", { className: "k-dv" }, " \u00B7 "),
+        s.map((x, k) => React.createElement(React.Fragment, { key: k }, x)))));
+}
+const mt = (x) => (typeof x === 'string' && x.includes(' · ') ? React.createElement(Mt, null, x) : x);
+// 이름표 줄(배열)
 const Dots = ({ items, style }) => React.createElement("div", { className: "k-tags", style: style }, items.filter(Boolean).map((x, i) => React.createElement("span", { key: i }, x)));
 // 섹션 — 굵은 제목 + 진한 선. 휴대폰에서는 좌우 16px 여백을 스스로 둔다(pad)
 function Section({ title, sub, right, children, first, pad = true, id }) {
@@ -178,7 +199,7 @@ function Section({ title, sub, right, children, first, pad = true, id }) {
     return (React.createElement("section", { id: id, className: "k-sec", style: { padding: pad && !desktop ? '0 16px' : 0, marginTop: first ? (desktop ? 0 : 14) : 34 } },
         (title || right) && React.createElement("div", { className: "k-sh" },
             React.createElement("h3", null, title),
-            sub && React.createElement("small", null, sub),
+            sub && React.createElement("small", null, mt(sub)),
             right && React.createElement("span", { className: "r" }, right)),
         React.createElement("div", { style: { paddingTop: 6 } }, children)));
 }
@@ -201,7 +222,7 @@ function Metric({ value, label, note, onClick }) {
     return React.createElement("div", { className: "k-num", onClick: onClick, style: { borderBottom: `1px solid ${KB.line}`, cursor: onClick ? 'pointer' : 'default' } },
         React.createElement("span", null, label),
         React.createElement("b", null, value),
-        note && React.createElement("small", null, note));
+        note && React.createElement("small", null, mt(note)));
 }
 // 빈 상태
 function Empty({ title, desc, compact }) {

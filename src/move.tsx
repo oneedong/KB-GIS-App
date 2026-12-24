@@ -50,7 +50,7 @@ function MoveLink({ data, onClick, flush }) {
     <div onClick={onClick} role="button" className="k-hit" style={{ display: 'flex', alignItems: 'center', gap: 10, padding: `10px ${pad}px`, borderBottom: `1px solid ${KB.line}` }}>
       <Ico n="pin" size={19} color={KB.mute} />
       <span className="k-btn">이전 지역 지도</span>
-      <span className="k-meta">{data.regions.length}개 지역 · {data.total}곳</span>
+      <span className="k-meta"><Mt>{data.regions.length}개 지역 · {data.total}곳</Mt></span>
     </div>
   );
 }

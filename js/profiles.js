@@ -102,9 +102,10 @@ function DealList({ events, onOpen, onInst, showInst, limit, emptyTitle, emptyDe
         body = shown.map((c, i) => React.createElement(DealRow, { key: c.key + i, c: c, first: i === 0, onOpen: onOpen, onInst: onInst, showInst: showInst }));
     }
     return (React.createElement("div", null,
-        React.createElement(Opts, { style: { paddingBottom: 8 } },
-            React.createElement(Chip, { toggle: true, active: ov, onClick: () => setOv((v) => !v), count: ovCount }, "\uD574\uC678\uB9CC"),
-            DEAL_FILTERS.map(([k, label], i) => (counts[i][1] > 0 || k === 'all') && React.createElement(Chip, { key: k, active: fk === k, onClick: () => setFk(k), count: counts[i][1] }, label))),
+        React.createElement(Opts, { style: { margin: '14px 0 14px' } },
+            DEAL_FILTERS.map(([k, label], i) => (counts[i][1] > 0 || k === 'all') && React.createElement(Chip, { key: k, active: fk === k, onClick: () => setFk(k), count: counts[i][1] }, label)),
+            React.createElement("span", { style: { marginLeft: 14 } },
+                React.createElement(Chip, { toggle: true, active: ov, onClick: () => setOv((v) => !v), count: ovCount }, "\uD574\uC678\uB9CC"))),
         body,
         limit && !more && clusters.length > limit && grouped !== 'inst' && (React.createElement("div", { style: { paddingTop: 10, borderTop: `1px solid ${KB.line}` } },
             React.createElement(Btn, { kind: "text", onClick: () => setMore(true) },

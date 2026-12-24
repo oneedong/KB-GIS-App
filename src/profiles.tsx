@@ -98,9 +98,9 @@ function DealList({ events, onOpen, onInst, showInst, limit, emptyTitle, emptyDe
   }
   return (
     <div>
-      <Opts style={{ paddingBottom: 8 }}>
-        <Chip toggle active={ov} onClick={() => setOv((v) => !v)} count={ovCount}>해외만</Chip>
+      <Opts style={{ margin: '14px 0 14px' }}>
         {DEAL_FILTERS.map(([k, label], i) => (counts[i][1] > 0 || k === 'all') && <Chip key={k} active={fk === k} onClick={() => setFk(k)} count={counts[i][1]}>{label}</Chip>)}
+        <span style={{ marginLeft: 14 }}><Chip toggle active={ov} onClick={() => setOv((v) => !v)} count={ovCount}>해외만</Chip></span>
       </Opts>
       {body}
       {limit && !more && clusters.length > limit && grouped !== 'inst' && (

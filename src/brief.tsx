@@ -380,8 +380,8 @@ function BriefScreen({ b, market, briefIndex, onSelectDate, live, liveAt, liveBu
             <>
               <Section first title="한줄 요약">
                 {top ? (
-                  <a href={top.url} target="_blank" rel="noopener noreferrer" className="k-key" style={{ textDecoration: 'none', padding: '6px 0 2px' }}><span>
-                    <span style={{ display: 'block', font: F(700, 19, 1.5), color: KB.ink, wordBreak: 'keep-all' }}>{nm(stripMedia(top.title, top.source))}</span>
+                  <a href={top.url} target="_blank" rel="noopener noreferrer" className="k-key" style={{ display: 'block', textDecoration: 'none' }}><span>
+                    <span style={{ display: 'block', font: F(700, 18, 1.5), color: KB.ink, wordBreak: 'keep-all' }}>{nm(stripMedia(top.title, top.source))}</span>
                     <span className="k-meta">{top.source}</span></span>
                   </a>
                 ) : <FocusNote style={{ fontSize: 17 }}>{b.summary}</FocusNote>}

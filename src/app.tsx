@@ -40,7 +40,7 @@ function BottomNav({ active, onGo, badge }) {
 function Sidebar({ active, onGo, badge, onRefresh }) {
   return (
     <aside className="k-side">
-      <Logo onClick={onRefresh} />
+      <Logo white onClick={onRefresh} />
       {SIDE.map(([k, ic, label, gap]) => (
         <button key={k} type="button" onClick={() => onGo(k)} className={[active === k && 'on', gap].filter(Boolean).join(' ')}>
           <Ico n={ic} size={20} sw={active === k ? 2 : 1.7} /><b className="k-tw" data-b={label}>{label}</b>{k === 'home' && newN(badge)}
@@ -381,7 +381,7 @@ function App() {
     return out;
   };
 
-  const pad = isDesktop ? 24 : 16;
+  const pad = isDesktop ? 28 : 16;
   const homeScreen = (
     <div style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', background: KB.bg }}>
       <div style={{ flexShrink: 0, paddingTop: isDesktop ? 14 : 4 }}>
@@ -505,7 +505,7 @@ function App() {
                   {moves.length > 6 && <Btn kind="text" onClick={() => setMoveAll((v) => !v)} style={{ marginTop: 8 }}>{moveAll ? '접기' : `기관 ${moves.length - 6}곳 더 보기`}</Btn>}
                 </Section>
                 <Section title="관련 기사" sub={`${moveNews.length}건 · 최신순`} pad={false}>
-                  {moveNews.length ? <div style={{ margin: isDesktop ? '0 -24px' : 0 }}>{feedList(moveNews, { all: true, flat: isDesktop })}</div> : <Empty compact title="최근 수집된 지방이전 기사가 없습니다" />}
+                  {moveNews.length ? <div style={{ margin: isDesktop ? '0 -28px' : 0 }}>{feedList(moveNews, { all: true, flat: isDesktop })}</div> : <Empty compact title="최근 수집된 지방이전 기사가 없습니다" />}
                 </Section>
               </>
             )}
@@ -807,7 +807,7 @@ function App() {
         <div style={{ flex: 1, minWidth: 0, minHeight: 0, display: 'flex', flexDirection: 'column' }}>
           {(isDesktop || !inside) && bar}
           <div style={{ flex: 1, minWidth: 0, minHeight: 0, display: 'flex' }}>
-            {master && <div style={{ width: 460, flexShrink: 0, minHeight: 0, display: 'flex', flexDirection: 'column', borderRight: `1px solid ${KB.line}` }}>{screens[screen]}</div>}
+            {master && <div className="k-pane" style={{ width: 'clamp(380px, 28vw, 480px)', flexShrink: 0, minHeight: 0, display: 'flex', flexDirection: 'column' }}>{screens[screen]}</div>}
             <div style={{ flex: 1, minWidth: 0, minHeight: 0, display: 'flex', flexDirection: 'column' }}>
               {screen === 'detail' ? detail(true) : master ? (detail(false) || <ArticleDetail sel={null} />) : (screens[screen] || homeScreen)}
             </div>

@@ -6,7 +6,7 @@ name: App check (배포 전 점검)
 on:
   push:
     branches: [ main ]
-    paths: [ 'src/**', 'js/**', 'index.html', '*.css', '*.js', 'vendor/**', 'icons/**', 'scripts/sw-version.mjs', 'manifest.webmanifest', 'tests/**', 'package.json', '.github/workflows/app-check.yml' ]
+    paths: [ 'src/**', 'js/**', 'index.html', '*.css', '*.js', 'vendor/**', 'icons/**', 'fonts/**', 'scripts/sw-version.mjs', 'manifest.webmanifest', 'tests/**', 'package.json', '.github/workflows/app-check.yml' ]
   workflow_dispatch: {}
   schedule:
     - cron: '37 22 * * *'   # 매일 07:37 KST — 데이터 갱신으로 화면이 깨지지 않았는지도 확인

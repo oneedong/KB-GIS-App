@@ -39,7 +39,7 @@ function BottomNav({ active, onGo, badge }) {
 }
 function Sidebar({ active, onGo, badge, onRefresh }) {
     return (React.createElement("aside", { className: "k-side" },
-        React.createElement(Logo, { onClick: onRefresh }),
+        React.createElement(Logo, { white: true, onClick: onRefresh }),
         SIDE.map(([k, ic, label, gap]) => (React.createElement("button", { key: k, type: "button", onClick: () => onGo(k), className: [active === k && 'on', gap].filter(Boolean).join(' ') },
             React.createElement(Ico, { n: ic, size: 20, sw: active === k ? 2 : 1.7 }),
             React.createElement("b", { className: "k-tw", "data-b": label }, label),
@@ -453,7 +453,7 @@ function App() {
         }
         return out;
     };
-    const pad = isDesktop ? 24 : 16;
+    const pad = isDesktop ? 28 : 16;
     const homeScreen = (React.createElement("div", { style: { flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', background: KB.bg } },
         React.createElement("div", { style: { flexShrink: 0, paddingTop: isDesktop ? 14 : 4 } },
             React.createElement(Tabs, { grid: 5, items: HOME_TABS.map(([k, l]) => [k, l]), value: isHomeTab ? filter : '', onChange: (k) => { setFilter(k); setLimit(PAGE); if (homeScroll.current)
@@ -543,7 +543,7 @@ function App() {
                                 React.createElement("span", { className: "k-meta", style: { marginLeft: 'auto', whiteSpace: 'nowrap' } }, m.date)),
                             React.createElement("div", { style: { font: F(400, 13.5, 1.5), color: KB.sub, marginTop: 3, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' } }, nm(m.title)))))) : React.createElement(Empty, { compact: true, title: "\uC218\uC9D1\uB41C \uC9C0\uBC29\uC774\uC804 \uC774\uC288\uAC00 \uC5C6\uC2B5\uB2C8\uB2E4" }),
                         moves.length > 6 && React.createElement(Btn, { kind: "text", onClick: () => setMoveAll((v) => !v), style: { marginTop: 8 } }, moveAll ? '접기' : `기관 ${moves.length - 6}곳 더 보기`)),
-                    React.createElement(Section, { title: "\uAD00\uB828 \uAE30\uC0AC", sub: `${moveNews.length}건 · 최신순`, pad: false }, moveNews.length ? React.createElement("div", { style: { margin: isDesktop ? '0 -24px' : 0 } }, feedList(moveNews, { all: true, flat: isDesktop })) : React.createElement(Empty, { compact: true, title: "\uCD5C\uADFC \uC218\uC9D1\uB41C \uC9C0\uBC29\uC774\uC804 \uAE30\uC0AC\uAC00 \uC5C6\uC2B5\uB2C8\uB2E4" })))))));
+                    React.createElement(Section, { title: "\uAD00\uB828 \uAE30\uC0AC", sub: `${moveNews.length}건 · 최신순`, pad: false }, moveNews.length ? React.createElement("div", { style: { margin: isDesktop ? '0 -28px' : 0 } }, feedList(moveNews, { all: true, flat: isDesktop })) : React.createElement(Empty, { compact: true, title: "\uCD5C\uADFC \uC218\uC9D1\uB41C \uC9C0\uBC29\uC774\uC804 \uAE30\uC0AC\uAC00 \uC5C6\uC2B5\uB2C8\uB2E4" })))))));
     })();
     // Global GP
     const gpNames = gpProfiles ? Object.keys(gpProfiles) : [];
@@ -748,7 +748,7 @@ function App() {
             React.createElement("div", { style: { flex: 1, minWidth: 0, minHeight: 0, display: 'flex', flexDirection: 'column' } },
                 (isDesktop || !inside) && bar,
                 React.createElement("div", { style: { flex: 1, minWidth: 0, minHeight: 0, display: 'flex' } },
-                    master && React.createElement("div", { style: { width: 460, flexShrink: 0, minHeight: 0, display: 'flex', flexDirection: 'column', borderRight: `1px solid ${KB.line}` } }, screens[screen]),
+                    master && React.createElement("div", { className: "k-pane", style: { width: 'clamp(380px, 28vw, 480px)', flexShrink: 0, minHeight: 0, display: 'flex', flexDirection: 'column' } }, screens[screen]),
                     React.createElement("div", { style: { flex: 1, minWidth: 0, minHeight: 0, display: 'flex', flexDirection: 'column' } }, screen === 'detail' ? detail(true) : master ? (detail(false) || React.createElement(ArticleDetail, { sel: null })) : (screens[screen] || homeScreen))),
                 !isDesktop && screen !== 'detail' && React.createElement(BottomNav, { active: bottomActive, onGo: go, badge: newCount })),
             trendSel && React.createElement(TrendModal, { series: histSeries && histSeries[trendSel.symbol], name: trendSel.name, unit: trendSel.unit, onClose: () => setTrendSel(null) }),

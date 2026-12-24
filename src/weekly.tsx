@@ -59,7 +59,7 @@ function WkAsset({ A, rep, onOpen, q }) {
   return (
     <>
       <Section first title={`${A.label} 요약`}>
-        {A.summary ? <FocusNote style={{ font: F(600, 16, 1.7), padding: '6px 0 0' }}>{nm(A.summary)}</FocusNote> : <Empty compact title="이번 주 요약이 없습니다" />}
+        {A.summary ? <FocusNote style={{ font: F(600, 16, 1.7) }}>{nm(A.summary)}</FocusNote> : <Empty compact title="이번 주 요약이 없습니다" />}
       </Section>
 
       <Section title="시장 현황" sub="이번 주 수집 기준">
@@ -193,7 +193,7 @@ function WkOverview({ rep, onAsset, onOpen, q }) {
   return (
     <>
       <Section first title="이번 주 한 줄">
-        <FocusNote style={{ font: F(700, 19, 1.5), padding: '6px 0 0' }}>{nm(rep.headline || '')}</FocusNote>
+        <FocusNote style={{ font: F(700, 18, 1.5) }}>{nm(rep.headline || '')}</FocusNote>
         <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap', marginTop: 10, font: F(500, 12.5), color: KB.sub }}>
           <span>보도 {rep.totals ? rep.totals.articles : 0}건 <WkDelta cur={rep.totals ? rep.totals.articles : 0} prev={rep.totals ? rep.totals.prevArticles : null} /></span>
           <span>딜 {rep.totals ? rep.totals.deals : 0}건</span>

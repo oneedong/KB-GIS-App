@@ -5,7 +5,7 @@
  *
  * 모양은 kb.css(KB GIS 와 두 저장소에 글자까지 같은 파일)의 .k-* 가 정하고, 여기서는 그 이름을 붙이기만 한다.
  * 색·글꼴도 kb.css 의 변수를 그대로 쓰므로 디자인은 kb.css 한 곳에서 고치면 두 앱에 함께 반영된다(사용자 요청 2026-12-24).
- * 원칙: 흰 지면 한 장, 상자·그림자·색 바탕 없이 여백과 가는 선. 노랑은 고른 것·중요한 것에만.
+ * 원칙: 어두운 메뉴 | 목록 면 | 흰 내용 — 면으로 나누고, 상자·그림자·장식 선은 쓰지 않는다. 노랑은 고른 것·중요한 것에만.
  * 상승/하락은 국내 관행대로 빨강/파랑.
  *
  * 이 파일은 app.tsx 보다 먼저 로드되는 일반 스크립트다(index.html 참고).
@@ -26,18 +26,19 @@ const KB = {
     line2: 'var(--line)',
     rule: 'var(--rule)', // 제목 아래 진한 선
     soft: 'var(--soft)', // 막대그래프 바탕·자리표시
-    bg: 'var(--bg)',
+    bg: 'var(--page, var(--bg))', // 목록 면(.k-pane) 안에서는 그 바탕
     up: '#D2382F', // 상승(시세 관례)
     down: '#2A62C4', // 하락(시세 관례)
     pos: 'var(--s-go)',
 };
-// 폰트 단축: F(굵기, 크기, 행간) — 12px 보다 작은 글자는 쓰지 않는다
+// 폰트 단축: F(굵기, 크기, 행간) — 글자 크기는 13·14·15·16·18·26 여섯뿐(kb.css 와 같음). 사이 값은 가까운 쪽으로 맞춘다
 const FONT_STACK = 'var(--f-body)';
-const F = (w, size, lh) => `${w} ${Math.max(size, 12)}px${lh ? '/' + lh : ''} ${FONT_STACK}`;
+const STEP = (s) => (s <= 13 ? 13 : s <= 14 ? 14 : s <= 15 ? 15 : s <= 16.5 ? 16 : s <= 20 ? 18 : 26);
+const F = (w, size, lh) => `${w === 500 ? 400 : w} ${STEP(size)}px${lh ? '/' + lh : ''} ${FONT_STACK}`;
 // 화면 모드(모바일/데스크톱)를 하위 컴포넌트가 알 수 있게
 const UICtx = React.createContext({ desktop: false });
 const useDesktop = () => React.useContext(UICtx).desktop;
-const usePad = () => (useDesktop() ? 24 : 16); // 화면 좌우 여백 — 머리·탭·내용이 같은 왼쪽 선에서 시작한다
+const usePad = () => (useDesktop() ? 28 : 16); // 화면 좌우 여백 — 머리·탭·내용이 같은 왼쪽 선에서 시작한다
 // ─── 아이콘 (24×24 선 아이콘, 이모지·유니코드 기호 대신) ─────────
 const ICON_PATHS = {
     home: 'M3.5 10.2 12 3.5l8.5 6.7V19a1.5 1.5 0 0 1-1.5 1.5h-4.5v-6h-5v6H5A1.5 1.5 0 0 1 3.5 19z',
@@ -77,17 +78,17 @@ function Ico({ n, size = 22, color = 'currentColor', sw = 1.7, fill = 'none', st
         React.createElement("path", { d: d })));
 }
 // ─── 로고 — KB증권 로고 + GIS (누르면 새로고침, KB GIS 와 같음) ─────────────
-function Logo({ onClick }) {
+function Logo({ onClick, white }) {
     return (React.createElement("div", { onClick: onClick, role: "button", title: "\uC0C8\uB85C\uACE0\uCE68", className: "k-logo" },
-        React.createElement("img", { src: "./icons/kb-logo.svg", alt: "KB\uC99D\uAD8C" }),
+        React.createElement("img", { src: white ? './icons/kb-logo-w.svg' : './icons/kb-logo.svg', alt: "KB\uC99D\uAD8C" }),
         React.createElement("span", null, "GIS")));
 }
 // ─── 표 — 테두리·바탕색 없이 줄마다 가는 선(kb.css .k-t 와 같은 모양) ───────────
 const GRID = {
     table: { width: '100%', borderCollapse: 'collapse', tableLayout: 'fixed' },
-    th: { borderBottom: `1px solid ${KB.rule}`, font: F(600, 12.5, 1.5), color: KB.mute, textAlign: 'left', padding: '8px 12px 7px 0', whiteSpace: 'nowrap', verticalAlign: 'bottom' },
-    td: { borderBottom: `1px solid ${KB.line}`, font: F(400, 13.5, 1.55), color: KB.ink, padding: '9px 12px 9px 0', verticalAlign: 'top' },
-    tag: { borderBottom: `1px solid ${KB.line}`, font: F(600, 13.5, 1.55), color: KB.ink, textAlign: 'left', padding: '9px 12px 9px 0', verticalAlign: 'top' },
+    th: { borderBottom: `1px solid ${KB.rule}`, font: F(600, 13, 1.5), color: KB.mute, textAlign: 'left', padding: '8px 14px 8px 0', whiteSpace: 'nowrap', verticalAlign: 'bottom' },
+    td: { borderBottom: `1px solid ${KB.line}`, font: F(400, 14, 1.55), color: KB.ink, padding: '10px 14px 10px 0', verticalAlign: 'top' },
+    tag: { borderBottom: `1px solid ${KB.line}`, font: F(600, 14, 1.55), color: KB.ink, textAlign: 'left', padding: '10px 14px 10px 0', verticalAlign: 'top' },
 };
 // 출처 이름 줄이기 — "THE ELEC, Korea Electronics Industry Media" → "THE ELEC" (좁은 화면에서 넘치지 않게)
 const srcShort = (s) => { const t = String(s || '').split(/,\s|\s[-|–]\s/)[0].trim(); return !t ? '기사' : t.length > 22 ? t.slice(0, 21) + '…' : t; };
@@ -102,9 +103,9 @@ function Bullets({ items, sub, style }) {
     const list = (items || []).filter(Boolean);
     if (!list.length)
         return null;
-    return React.createElement("ul", { className: 'k-ul' + (sub ? ' sub' : ''), style: { font: F(400, sub ? 13.5 : 14.5), ...(style || {}) } }, list.map((x, i) => React.createElement("li", { key: i }, x)));
+    return React.createElement("ul", { className: 'k-ul' + (sub ? ' sub' : ''), style: { font: F(400, sub ? 14 : 15), ...(style || {}) } }, list.map((x, i) => React.createElement("li", { key: i }, x)));
 }
-// 꼭 볼 한 줄 — 노랑 네모 + 굵은 글자
+// 꼭 볼 한 줄 — 노랑 세로 막대 + 굵은 글자
 function FocusNote({ children, style }) {
     return React.createElement("div", { className: "k-key", style: style },
         React.createElement("div", { style: { minWidth: 0 } }, children));
@@ -114,7 +115,7 @@ function FocusNote({ children, style }) {
 function TopBar({ title, sub, onBack, backLabel, right, big, pick }) {
     const desktop = useDesktop();
     if (big) {
-        return (React.createElement("header", { className: "k-hd", style: { flexShrink: 0, margin: 0, padding: desktop ? '22px 24px 12px' : '14px 16px 8px' } },
+        return (React.createElement("header", { className: "k-hd", style: { flexShrink: 0, margin: 0, padding: desktop ? '26px 28px 14px' : '16px 16px 8px' } },
             React.createElement("div", null,
                 React.createElement("div", { className: "k-hl" },
                     React.createElement("h2", null, title),
@@ -124,7 +125,7 @@ function TopBar({ title, sub, onBack, backLabel, right, big, pick }) {
     }
     return (React.createElement("div", { style: { flexShrink: 0 } },
         !desktop && React.createElement("div", { style: { height: 'env(safe-area-inset-top)' } }),
-        React.createElement("div", { style: { minHeight: 52, display: 'flex', alignItems: 'center', gap: 6, padding: desktop ? '0 16px 0 24px' : '0 8px 0 16px' } },
+        React.createElement("div", { style: { minHeight: 52, display: 'flex', alignItems: 'center', gap: 6, padding: desktop ? '0 20px 0 28px' : '0 8px 0 16px' } },
             onBack && (React.createElement("div", { onClick: onBack, role: "button", "aria-label": "\uB4A4\uB85C", style: { display: 'flex', alignItems: 'center', gap: 6, cursor: 'pointer', color: KB.ink, marginLeft: -7, minHeight: 44 } },
                 React.createElement(Ico, { n: "back", size: 22, sw: 1.9 }),
                 React.createElement("span", { style: { font: F(600, 14.5) } }, backLabel || '뒤로'))),
@@ -135,7 +136,7 @@ function TopBar({ title, sub, onBack, backLabel, right, big, pick }) {
 function Page({ children, max = 1680, flush, boxRef }) {
     const desktop = useDesktop();
     return (React.createElement("div", { ref: boxRef, style: { flex: 1, minHeight: 0, overflowY: 'auto', position: 'relative' } },
-        React.createElement("div", { style: { maxWidth: desktop ? max + 48 : 'none', padding: desktop ? '16px 24px 48px' : flush ? '0 0 32px' : '12px 16px 32px' } }, children)));
+        React.createElement("div", { style: { maxWidth: desktop ? max + 56 : 'none', padding: desktop ? '20px 28px 56px' : flush ? '0 0 32px' : '12px 16px 32px' } }, children)));
 }
 // 상단바 아이콘 버튼
 function IconBtn({ n, onClick, label, active, size = 21 }) {
@@ -151,7 +152,7 @@ function Tabs({ items, value, onChange, grid, sm, flush }) {
             React.createElement("b", { className: "k-tw", "data-b": label }, label),
             count != null && React.createElement("small", null, count)))))));
 }
-// 고르기 — active 가 있으면 여럿 중 하나(노랑 밑줄), toggle 이면 켜고 끄기(작은 네모), 없으면 누르는 글자
+// 고르기 — active 가 있으면 여럿 중 하나, toggle 이면 켜고 끄기(옅은 바탕). 고른 것 = 어두운 바탕. 없으면 누르는 글자
 function Chip({ active, onClick, children, count, toggle }) {
     const n = count != null && React.createElement("small", null, count);
     if (active === undefined)
@@ -163,15 +164,18 @@ function Chip({ active, onClick, children, count, toggle }) {
         n);
 }
 const Opts = ({ children, style }) => React.createElement("div", { className: "k-opts", style: style }, children);
-// 작은 이름표. tone: base(옅은 글자) | yellow·dark·up·down·pos(작은 네모 + 글자) | outline(빈 네모 + 글자)
+// 작은 이름표. tone: base(옅은 글자) | dark·yellow·outline(상태 — 노랑의 진하기로) | up·down·pos(색 글자)
+const TAG_V = { dark: 1, yellow: 2, outline: 4 };
 function Tag({ children, tone = 'base', style }) {
-    const c = { yellow: KB.yellow, dark: KB.gray, up: KB.up, down: KB.down, pos: KB.pos }[tone];
-    if (tone === 'base')
-        return React.createElement("span", { className: "k-meta", style: { whiteSpace: 'nowrap', ...(style || {}) } },
-            React.createElement(Mt, null, children));
-    return React.createElement("span", { className: 'k-sq' + (c ? '' : ' off'), style: { font: F(600, 12.5, 1.6), ...(c ? { '--c': c } : {}), ...(style || {}) } }, children);
+    const v = TAG_V[tone], c = { up: KB.up, down: KB.down, pos: KB.pos }[tone];
+    if (v)
+        return React.createElement("span", { className: "k-v", style: { '--v': `var(--v${v})`, '--vt': v === 4 ? 'var(--v4t)' : v === 1 ? 'var(--v1t)' : 'var(--fg)', ...(style || {}) } }, children);
+    if (c)
+        return React.createElement("span", { className: "k-sq", style: { font: F(600, 13, 1.6), '--c': c, ...(style || {}) } }, children);
+    return React.createElement("span", { className: "k-meta", style: { whiteSpace: 'nowrap', ...(style || {}) } },
+        React.createElement(Mt, null, children));
 }
-// 이름표 여럿을 가는 세로선으로 — 글자 속 ' · ' 자리마다 나눈다(글자 자체는 남아 복사·화면 읽기는 그대로)
+// 이름표 여럿을 넉넉한 간격으로 — 글자 속 ' · ' 자리마다 나눈다(글자 자체는 남아 복사·화면 읽기는 그대로)
 function Mt({ children }) {
     const seg = [[]];
     React.Children.toArray(children).forEach((c) => {
@@ -193,15 +197,15 @@ function Mt({ children }) {
 const mt = (x) => (typeof x === 'string' && x.includes(' · ') ? React.createElement(Mt, null, x) : x);
 // 이름표 줄(배열)
 const Dots = ({ items, style }) => React.createElement("div", { className: "k-tags", style: style }, items.filter(Boolean).map((x, i) => React.createElement("span", { key: i }, x)));
-// 섹션 — 굵은 제목 + 진한 선. 휴대폰에서는 좌우 16px 여백을 스스로 둔다(pad)
+// 섹션 — 큰 제목 + 여백. 휴대폰에서는 좌우 16px 여백을 스스로 둔다(pad)
 function Section({ title, sub, right, children, first, pad = true, id }) {
     const desktop = useDesktop();
-    return (React.createElement("section", { id: id, className: "k-sec", style: { padding: pad && !desktop ? '0 16px' : 0, marginTop: first ? (desktop ? 0 : 14) : 34 } },
+    return (React.createElement("section", { id: id, className: "k-sec", style: { padding: pad && !desktop ? '0 16px' : 0, marginTop: first ? (desktop ? 0 : 14) : desktop ? 48 : 38 } },
         (title || right) && React.createElement("div", { className: "k-sh" },
             React.createElement("h3", null, title),
             sub && React.createElement("small", null, mt(sub)),
             right && React.createElement("span", { className: "r" }, right)),
-        React.createElement("div", { style: { paddingTop: 6 } }, children)));
+        children));
 }
 // 소제목
 function SubHead({ children, style }) {
@@ -217,9 +221,9 @@ function ListRow({ children, onClick, first, pad = '12px 0', style }) {
 }
 // 목록을 넓은 화면에서 두 칸으로
 const TwoCol = ({ children }) => (useDesktop() ? React.createElement("div", { className: "k-two" }, children) : React.createElement(React.Fragment, null, children));
-// 핵심 수치 — 이름 · 큰 숫자 · 덧말, 아래 가는 선
+// 핵심 수치 — 이름 · 큰 숫자 · 덧말
 function Metric({ value, label, note, onClick }) {
-    return React.createElement("div", { className: "k-num", onClick: onClick, style: { borderBottom: `1px solid ${KB.line}`, cursor: onClick ? 'pointer' : 'default' } },
+    return React.createElement("div", { className: "k-num", onClick: onClick, style: { cursor: onClick ? 'pointer' : 'default' } },
         React.createElement("span", null, label),
         React.createElement("b", null, value),
         note && React.createElement("small", null, mt(note)));
@@ -230,7 +234,7 @@ function Empty({ title, desc, compact }) {
         title && React.createElement("div", { style: { font: F(500, 14, 1.6) } }, title),
         desc && React.createElement("div", { style: { font: F(400, 13, 1.6), marginTop: 2 } }, desc)));
 }
-// 단추 — primary = 화면에 하나뿐인 노랑 단추, 나머지는 밑줄 글자
+// 단추 — primary = 화면에 하나뿐인 노랑 단추, 나머지는 굵은 글자
 function Btn({ children, onClick, kind = 'primary', href, style }) {
     const cls = 'k-btn' + (kind === 'primary' ? ' main' : '');
     return href

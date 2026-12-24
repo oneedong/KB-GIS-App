@@ -980,7 +980,7 @@ const GLOSSARY_CALC = {
 function CalcBlock({ c }) {
   return (
     <div style={{ marginTop: 18, maxWidth: 720 }}>
-      <div className="k-sh"><h3 style={{ fontSize: 14.5 }}>숫자로 따라가기</h3></div>
+      <div className="k-sh"><h3 style={{ fontSize: 15 }}>숫자로 따라가기</h3></div>
       <div style={{ font: F(500, 13.5, 1.6), padding: '8px 0 6px' }}>{c.title}</div>
       {c.rows.map(([k, f, r], i) => (
         <div key={i} style={{ display: 'grid', gridTemplateColumns: 'minmax(84px, 26%) 1fr', gap: '2px 14px', padding: '8px 0', borderTop: `1px solid ${/^합계|^TVPI|^MOIC$|^성과$|^NAV$/.test(k) ? KB.rule : KB.line}` }}>
@@ -1068,11 +1068,11 @@ function LearnScreen({ focus, onFocusDone }) {
               {!ql && cat === 'all' && (
                 <div style={{ marginTop: 20 }}>
                   <div className="k-sh" style={{ marginBottom: 8 }}><h3>처음이라면 이 순서로</h3></div>
-                  <Opts>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', gap: '4px 22px' }}>
                     {LEARN_PATH.map((id, i) => GLOSSARY_BY_ID[id] && (
                       <span key={id} style={{ whiteSpace: 'nowrap' }}><span className="k-meta" style={{ marginRight: 5 }}>{i + 1}</span><button type="button" className="k-btn" onClick={() => jump(id)}>{GLOSSARY_BY_ID[id].term.split(' (')[0]}</button></span>
                     ))}
-                  </Opts>
+                  </div>
                 </div>
               )}
               <Opts style={{ margin: '18px 0 8px' }}>

@@ -74,11 +74,11 @@ await run('mobile', { width: 390, height: 844 }, [
   }],
   ['기사 열기', async (p) => { await nav('홈')(p); const it = p.locator('text=/전문|EN/'); if (await it.count()) await it.first().click(); await p.waitForTimeout(1200); }],
 ]);
-// 틀의 치수 = KB GIS 의 app.css 와 같은 값(왼쪽 메뉴 220 · 머리줄 64 · 아래 메뉴 58, 고른 것 = 노랑 막대). 디자인을 바꾸면 두 앱을 함께
+// 틀의 치수 = KB GIS 의 app.css 와 같은 값(왼쪽 메뉴 232 · 머리줄 64 · 아래 메뉴 58, 고른 것 = 노랑 막대). 디자인을 바꾸면 두 앱을 함께
 await run('design', { width: 1440, height: 900 }, [['KB GIS 와 같은 틀(넓은 화면)', async (p) => {
   const d = await p.evaluate(() => { const r = (q) => document.querySelector(q).getBoundingClientRect(), on = document.querySelector('.k-side .on');
     return [r('.k-side').width, r('.k-top').height, r('.k-side .on').height, getComputedStyle(on, '::before').backgroundColor, getComputedStyle(document.body).backgroundColor].join(' '); });
-  if (d !== '220 64 42 rgb(255, 188, 0) rgb(255, 255, 255)') throw new Error(d);
+  if (d !== '232 64 42 rgb(255, 188, 0) rgb(255, 255, 255)') throw new Error(d);
 }]]);
 await run('design', { width: 390, height: 844 }, [['KB GIS 와 같은 틀(휴대폰)', async (p) => {
   const d = await p.evaluate(() => [document.querySelector('.k-bn>div').getBoundingClientRect().height, document.querySelectorAll('.k-bn>div').length, getComputedStyle(document.querySelector('.k-bn>div')).fontSize].join(' '));

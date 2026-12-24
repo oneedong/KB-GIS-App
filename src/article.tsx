@@ -22,10 +22,10 @@ function FeedItem({ item, more = [], onOpen, onOpenOther, onPress, onBookmark, i
   const srcs = [...new Set(more.map((m) => m.source))];
   const pad = usePad();
   return (
-    <div className="k-hit" style={{ borderBottom: `1px solid ${KB.line}`, ...(selected ? { background: KB.yellowTint } : {}) }}>
+    <div className={'k-hit' + (selected ? ' on' : '')} style={{ borderBottom: `1px solid ${KB.line}` }}>
       <div onClick={onOpen} onPointerDown={onPress} style={{ display: 'flex', gap: 12, padding: more.length ? `14px ${pad}px 4px` : `14px ${pad}px` }}>
         <div style={{ flex: 1, minWidth: 0 }}>
-          <div style={{ font: F(600, 16, 1.45), color: KB.ink, wordBreak: 'keep-all', overflowWrap: 'anywhere', display: '-webkit-box', WebkitLineClamp: 3, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{isNew && <span title="새 기사" style={{ display: 'inline-block', width: 8, height: 8, background: KB.yellow, marginRight: 8, verticalAlign: '1.5px' }}></span>}{item.ko}</div>
+          <div style={{ font: F(600, 16, 1.45), color: KB.ink, wordBreak: 'keep-all', overflowWrap: 'anywhere', display: '-webkit-box', WebkitLineClamp: 3, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{isNew && <span title="새 기사" style={{ display: 'inline-block', width: 7, height: 7, borderRadius: '50%', background: KB.yellow, marginRight: 8, verticalAlign: '2.5px' }}></span>}{item.ko}</div>
           {item.tko && <div style={{ font: F(400, 14.5, 1.5), color: KB.ko, marginTop: 2, wordBreak: 'keep-all', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{item.tko}</div>}
           <div style={{ display: 'flex', alignItems: 'baseline', gap: 12, marginTop: 5 }}>
             <div style={{ flex: 1, minWidth: 0 }}><Dots items={[<b style={{ fontWeight: 600, color: KB.ink }}>{item.instLabel}</b>, item.tagLabel, item.assetLabel, item.source, item.b ? '전문' : '', item.lang === 'en' ? 'EN' : '']} /></div>
@@ -56,7 +56,7 @@ function DayHeader({ label, count }) {
   const pad = usePad();
   return (
     <div style={{ position: 'sticky', top: 0, zIndex: 1, background: KB.bg, padding: `18px ${pad}px 0` }}>
-      <div className="k-sh" style={{ margin: 0 }}><h3 style={{ fontSize: 14.5 }}>{label}</h3>{count != null && <small>{count}건</small>}</div>
+      <div className="k-sh" style={{ margin: 0 }}><h3 style={{ fontSize: 15 }}>{label}</h3>{count != null && <small>{count}건</small>}</div>
     </div>
   );
 }

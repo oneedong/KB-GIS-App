@@ -960,7 +960,7 @@ const GLOSSARY_CALC = {
 function CalcBlock({ c }) {
     return (React.createElement("div", { style: { marginTop: 18, maxWidth: 720 } },
         React.createElement("div", { className: "k-sh" },
-            React.createElement("h3", { style: { fontSize: 14.5 } }, "\uC22B\uC790\uB85C \uB530\uB77C\uAC00\uAE30")),
+            React.createElement("h3", { style: { fontSize: 15 } }, "\uC22B\uC790\uB85C \uB530\uB77C\uAC00\uAE30")),
         React.createElement("div", { style: { font: F(500, 13.5, 1.6), padding: '8px 0 6px' } }, c.title),
         c.rows.map(([k, f, r], i) => (React.createElement("div", { key: i, style: { display: 'grid', gridTemplateColumns: 'minmax(84px, 26%) 1fr', gap: '2px 14px', padding: '8px 0', borderTop: `1px solid ${/^합계|^TVPI|^MOIC$|^성과$|^NAV$/.test(k) ? KB.rule : KB.line}` } },
             React.createElement("div", { style: { font: F(600, 13, 1.55) } }, k),
@@ -1030,7 +1030,7 @@ function LearnScreen({ focus, onFocusDone }) {
             !ql && cat === 'all' && (React.createElement("div", { style: { marginTop: 20 } },
                 React.createElement("div", { className: "k-sh", style: { marginBottom: 8 } },
                     React.createElement("h3", null, "\uCC98\uC74C\uC774\uB77C\uBA74 \uC774 \uC21C\uC11C\uB85C")),
-                React.createElement(Opts, null, LEARN_PATH.map((id, i) => GLOSSARY_BY_ID[id] && (React.createElement("span", { key: id, style: { whiteSpace: 'nowrap' } },
+                React.createElement("div", { style: { display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', gap: '4px 22px' } }, LEARN_PATH.map((id, i) => GLOSSARY_BY_ID[id] && (React.createElement("span", { key: id, style: { whiteSpace: 'nowrap' } },
                     React.createElement("span", { className: "k-meta", style: { marginRight: 5 } }, i + 1),
                     React.createElement("button", { type: "button", className: "k-btn", onClick: () => jump(id) }, GLOSSARY_BY_ID[id].term.split(' (')[0]))))))),
             React.createElement(Opts, { style: { margin: '18px 0 8px' } },

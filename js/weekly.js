@@ -56,7 +56,7 @@ function WkAsset({ A, rep, onOpen, q }) {
     const grid = desktop ? { display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '0 32px' } : { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0 16px' };
     const P = ({ children }) => React.createElement("div", { style: { font: F(400, 14.5, 1.8), color: KB.ink2, wordBreak: 'keep-all' } }, children);
     return (React.createElement(React.Fragment, null,
-        React.createElement(Section, { first: true, title: `${A.label} 요약` }, A.summary ? React.createElement(FocusNote, { style: { font: F(600, 16, 1.7), padding: '6px 0 0' } }, nm(A.summary)) : React.createElement(Empty, { compact: true, title: "\uC774\uBC88 \uC8FC \uC694\uC57D\uC774 \uC5C6\uC2B5\uB2C8\uB2E4" })),
+        React.createElement(Section, { first: true, title: `${A.label} 요약` }, A.summary ? React.createElement(FocusNote, { style: { font: F(600, 16, 1.7) } }, nm(A.summary)) : React.createElement(Empty, { compact: true, title: "\uC774\uBC88 \uC8FC \uC694\uC57D\uC774 \uC5C6\uC2B5\uB2C8\uB2E4" })),
         React.createElement(Section, { title: "\uC2DC\uC7A5 \uD604\uD669", sub: "\uC774\uBC88 \uC8FC \uC218\uC9D1 \uAE30\uC900" },
             React.createElement("div", { style: grid },
                 React.createElement(Metric, { label: "\uAD00\uB828 \uBCF4\uB3C4", value: `${S.articles || 0}건`, note: React.createElement(WkDelta, { cur: S.articles || 0, prev: S.prevArticles }) }),
@@ -148,7 +148,7 @@ function WkOverview({ rep, onAsset, onOpen, q }) {
     const rows = WK_ASSETS.map(([k, label]) => ({ k, label, A: (rep.assets || {})[k] || {} })).filter(({ label, A }) => hit(`${label} ${A.summary || ''} ${A.korea || ''} ${(A.gpIssues || []).map((g) => g.gp + ' ' + g.issue).join(' ')}`));
     return (React.createElement(React.Fragment, null,
         React.createElement(Section, { first: true, title: "\uC774\uBC88 \uC8FC \uD55C \uC904" },
-            React.createElement(FocusNote, { style: { font: F(700, 19, 1.5), padding: '6px 0 0' } }, nm(rep.headline || '')),
+            React.createElement(FocusNote, { style: { font: F(700, 18, 1.5) } }, nm(rep.headline || '')),
             React.createElement("div", { style: { display: 'flex', gap: 14, flexWrap: 'wrap', marginTop: 10, font: F(500, 12.5), color: KB.sub } },
                 React.createElement("span", null,
                     "\uBCF4\uB3C4 ",

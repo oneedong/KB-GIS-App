@@ -1,60 +1,78 @@
 {
- "date": "2026-12-25",
- "generatedAt": "2026-12-24T21:15:19.843Z",
+ "date": "2026-12-26",
+ "generatedAt": "2026-12-25T21:15:46.597Z",
  "via": "claude:claude-sonnet-5-5",
  "hours": 30,
- "headline": "Ares의 XPLR 인수 등 대형 딜 이어지고, 국민연금은 국내주식 허용범위 ±4%p로 축소",
+ "headline": "Ares의 XPLR 인수 등 인프라 딜 부각 속 국내 연기금 이슈 집중",
  "points": [
   {
-   "text": "Ares Infrastructure Equity 펀드가 XPLR Infrastructure LP를 약 10억 달러에 인수하기로 합의함. 유닛당 현금 11달러로 직전 종가 5.51달러의 약 2배 수준이며, 기사에 따라 거래 규모는 10.4억 달러로 표기됨.",
+   "text": "Ares Infrastructure Equity 펀드가 XPLR Infrastructure를 주당 11달러 현금, 약 10억4,000만 달러에 인수키로 함. 직전 종가 5.51달러의 약 두 배 가격이며 주가는 24일 95.6% 급등한 10.78달러에 마감함.",
    "ids": [
-    "g18pmc94",
-    "g1cnhk18",
-    "gc5dusc"
+    "g19zena1",
+    "gc5dusc",
+    "g10tji5p"
    ]
   },
   {
-   "text": "Ares Credit 펀드가 Grant Thornton Advisors의 Cbiz 인수를 지원하는 14억 달러 규모 선순위 우선주 금융을 주도함.",
+   "text": "거래 후에도 NextEra Energy는 XPLR 지분 약 30%를 유지하며 자산 운영을 계속함. AI 데이터센터 전력 수요로 재생에너지 인프라 가치가 재평가된다는 해석이 나옴.",
    "ids": [
-    "gwonu71",
-    "g1kkdxa4"
+    "goixoau",
+    "g10lc2vs",
+    "gierssu"
    ]
   },
   {
-   "text": "Goldman Sachs가 티맵모빌리티 지분 81.5%를 약 4억4,900만 달러(약 6,000억 원)에 인수하기로 함. 10년 만의 국내 바이아웃 성사로 SK스퀘어는 10%를 보유한 2대 주주로 남음.",
+   "text": "Blackstone은 글로벌 사모시장 세컨더리 연간 거래액이 2030년까지 4,000억 달러를 넘어설 것으로 전망함. 또 2027년 투자 전망에서 AI 투자 확대의 최대 제약이 자본이라고 진단함.",
    "ids": [
-    "gfnspy1",
-    "g1tnusf7",
-    "gdus5nh"
+    "gmshsjo",
+    "g1vhnd6n"
    ]
   },
   {
-   "text": "I Squared Capital이 Brookfield로부터 콜롬비아 가스 유통사 Vanti 지분 75%를 인수하기로 함. Brookfield는 Google 연계 수력발전 지분 약 30억 달러 규모를 ArcLight Capital Partners 운용 투자기구에 매각함.",
+   "text": "Goldman Sachs Alternatives가 한국 TMAP Mobility 지분 81.5%를 약 6000억원에 인수하기로 함.",
    "ids": [
-    "g19qq32k",
-    "g9abc3g"
+    "gl8hhdp",
+    "g1n3tdlv"
    ]
   },
   {
-   "text": "Advent가 첫 미드마켓 전용 펀드를 35억 달러로 클로징함. Hamilton Lane은 토큰화 피더펀드 HLSCOPE를 Injective에서 출시함.",
+   "text": "MBK Partners가 골프존카운티 매각 종결을 앞두고 중간배당(기준일 29일)을 추진함. 2024년 중간배당 890억원에 이어 추가 회수가 예상되며 차입 부담은 1조원에 육박함.",
    "ids": [
-    "g1iuv9c2",
-    "g1hfh4hx"
+    "g1lw0oqk",
+    "gfgd74"
    ]
   }
  ],
- "korea": "국민연금이 내년 1월부터 국내주식 SAA 허용범위를 ±4%p로 줄이고 환헤지를 내년 말까지 연장해 국내 기관의 자산배분·헤지 운용에 참고할 만함. 공제회 등 출자기관이 지방이전 대상에 포함되고 국민연금이 전주 거점 운용사에 가점을 주는 점은 운용사 선정과 인력 운용에 변수임.",
+ "korea": "국민연금이 내년부터 국내주식 SAA 허용범위를 ±4%P로 축소하고 환 헤지 조치는 내년 말까지 연장하기로 한 점은 국내 기관의 자산배분 점검 요인임. 교직원공제회 등 공제회·KIC 지방이전 논란은 기관 운영 환경의 불확실성으로, 영업 일정과 접점 관리에 유의할 필요가 있음.",
  "refs": {
-  "g18pmc94": {
-   "t": "Ares 펀드, 친환경 에너지 투자사 XPLR을 10억 달러에 인수",
-   "s": "Bloomberg",
-   "u": "https://www.bloomberg.com/news/articles/2026-12-24/ares-fund-to-acquire-green-energy-investor-xplr-for-1-billion",
+  "gl8hhdp": {
+   "t": "Goldman Sachs Alternatives, 한국 TMAP Mobility 경영권 인수 추진",
+   "s": "Profit by Pakistan Today",
+   "u": "https://profit.pakistantoday.com.pk/2026/12/25/goldman-sachs-alternatives-to-acquire-control-of-south-koreas-tmap-mobility",
+   "d": "2026-12-25"
+  },
+  "g1lw0oqk": {
+   "t": "현금흐름 줄고 이자 부담 늘었는데… MBK, 골프존카운티 매각 전 추가 배당 추진",
+   "s": "비즈트리뷴",
+   "u": "https://www.biztribune.co.kr/news/articleView.html?idxno=365139",
+   "d": "2026-12-25"
+  },
+  "gfgd74": {
+   "t": "MBK, 골프존카운티 매각 앞두고 또 배당 추진…빚 부담은 여전",
+   "s": "서울경제TV",
+   "u": "https://www.sentv.co.kr/article/view/sentv202612240213",
+   "d": "2026-12-25"
+  },
+  "g1n3tdlv": {
+   "t": "골드만삭스, 6000억원에 티맵모빌리티 지분 81.5% 인수",
+   "s": "재경일보",
+   "u": "https://news.jkn.co.kr/post/1194782",
    "d": "2026-12-24"
   },
-  "g1cnhk18": {
-   "t": "Ares 펀드, XPLR Infrastructure 인수 합의…",
-   "s": "Pluang",
-   "u": "https://pluang.com/en/news-feed/ares-akuisisi-xplr-infrastructure-11-dolar-per-unit",
+  "g19zena1": {
+   "t": "Ares Management 펀드, XPLR Infrastructure를 약 10억4,000만 달러 현금에 인수 추진",
+   "s": "WEEX",
+   "u": "https://www.weex.com/news/detail/ares-management-fund-plans-to-acquire-xplr-infrastructure-for-about-104-billion-in-cash-x4zt0trg9h1gkxegcyo5jfya",
    "d": "2026-12-24"
   },
   "gc5dusc": {
@@ -63,59 +81,41 @@
    "u": "https://pulse2.com/ares-to-acquire-xplr-infrastructure-for-11-per-unit/",
    "d": "2026-12-24"
   },
-  "g1tnusf7": {
-   "t": "Goldman Sachs, 티맵 경영권 6,000억 원에 인수",
-   "s": "조선일보",
-   "u": "https://www.chosun.com/english/industry-en/2026/12/24/CUUCK77KSVBHPK2RVZP7J6REWI/",
+  "goixoau": {
+   "t": "NextEra, Ares의 XPLR 주당 11달러 인수에서 조용한 승자로",
+   "s": "TIKR.com",
+   "u": "https://www.tikr.com/blog/nextera-is-the-quiet-winner-in-ares-11-a-unit-xplr-buyout?ref=yahoofinance&tlnk=yf-261225-pmhm7792",
+   "d": "2026-12-25"
+  },
+  "gmshsjo": {
+   "t": "Blackstone, 2026년 2,500억 달러 페이스 이어 2030년까지 사모시장 세컨더리 거래 규모 4,000억 달러 넘어설 것으로 전망",
+   "s": "HedgeCo.Net",
+   "u": "https://hedgeco.net/news/12/2026/blackstone-projects-private-markets-secondaries-volume-to-top-400-billion-by-2030-after-250-billion-2026-pace.html",
+   "d": "2026-12-25"
+  },
+  "g1vhnd6n": {
+   "t": "Blackstone의 2027년 투자 전망: AI 확장이 자본 두고 경쟁, 자본이 최대 병목으로, 조달 비용은 더 오래 높은 수준 유지할 수도",
+   "s": "BigGo Finance",
+   "u": "https://finance.biggo.com/news/5b6bcdf7-fa39-488d-8c18-554110a96759",
    "d": "2026-12-24"
   },
-  "gfnspy1": {
-   "t": "Goldman Sachs, 한국 TMAP Mobility 지분 81.5%를 4억4,900만 달러에 인수",
-   "s": "TradingView",
-   "u": "https://www.tradingview.com/news/seekingalpha:f19dbaa3a094b:0-goldman-sachs-to-buy-81-5-stake-in-south-korea-s-tmap-mobility-in-449m-deal/",
+  "g10tji5p": {
+   "t": "[뉴욕 특징주] XPLR 인프라, 아레스 피인수에 96% 폭등…AI 전력 수요에 재생에너지 ‘몸값’ 귀해지나",
+   "s": "moneystorm.kr",
+   "u": "https://www.moneystorm.kr/news/articleView.html?idxno=10039",
+   "d": "2026-12-25"
+  },
+  "gierssu": {
+   "t": "미국 재생에너지 자산에 사모펀드 뭉칫돈…전력주도 들썩일까",
+   "s": "핀포인트뉴스",
+   "u": "https://www.pinpointnews.co.kr/news/articleView.html?idxno=517892",
    "d": "2026-12-24"
   },
-  "g1kkdxa4": {
-   "t": "Ares, Grant Thornton의 CBIZ 인수 건에 10억9,000만 파운드 금융 주도",
-   "s": "Dealroom",
-   "u": "https://app.dealroom.co/news/note/ares-leads-1-09-billion-financing-for-grant-thornton-s-cbiz-deal",
+  "g10lc2vs": {
+   "t": "NextEra Energy(NEE), 10억4천만 달러 규모 거래 후에도 XPLR Infrastructure 지분 30% 유지",
+   "s": "Yahoo Finance",
+   "u": "https://finance.yahoo.com/energy/articles/nextera-energy-nee-keep-30-201737777.html",
    "d": "2026-12-24"
-  },
-  "gwonu71": {
-   "t": "Ares, Grant Thornton Advisors의 Cbiz 인수 건에 14억 달러 금융 주도",
-   "s": "Alternative Credit Investor",
-   "u": "https://alternativecreditinvestor.com/2026/12/24/ares-leads-1-4bn-financing-for-grant-thornton-advisors-cbiz-deal/",
-   "d": "2026-12-24"
-  },
-  "gdus5nh": {
-   "t": "골드만삭스, 티맵모빌리티 경영권 인수…10년 만에 韓 바이아웃 성사",
-   "s": "인베스트조선",
-   "u": "https://www.investchosun.com/m/article.html?contid=2026122480151",
-   "d": "2026-12-24"
-  },
-  "g19qq32k": {
-   "t": "I Squared Capital, Vanti 인수",
-   "s": "LatinFinance",
-   "u": "https://latinfinance.com/daily-brief/2026/12/23/i-squared-capital-buys-vanti/",
-   "d": "2026-12-24"
-  },
-  "g9abc3g": {
-   "t": "Brookfield, Google 연계 수력발전 지분 매각",
-   "s": "KLSE Screener",
-   "u": "https://www.klsescreener.com/v2/news/view/1845270/Brookfield_sells_Google_linked_hydro_stake",
-   "d": "2026-12-23"
-  },
-  "g1hfh4hx": {
-   "t": "Hamilton Lane의 토큰화 피더펀드 HLSCOPE, Injective(INJ)에서 출시",
-   "s": "Blockchain News",
-   "u": "https://blockchain.news/news/hamilton-lane-hlscope-launches-on-injective",
-   "d": "2026-12-23"
-  },
-  "g1iuv9c2": {
-   "t": "Advent, 첫 미드마켓 펀드 35억 달러로 클로징",
-   "s": "Connect Money",
-   "u": "https://www.connectmoney.com/stories/advent-closes-first-mid-market-fund-at-3-5b/",
-   "d": "2026-12-23"
   }
  },
  "droppedSentences": 0

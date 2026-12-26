@@ -1,90 +1,73 @@
 {
- "date": "2026-12-26",
- "generatedAt": "2026-12-25T21:15:46.597Z",
+ "date": "2026-12-27",
+ "generatedAt": "2026-12-26T21:04:13.456Z",
  "via": "claude:claude-sonnet-5-5",
  "hours": 30,
- "headline": "Ares의 XPLR 인수 등 인프라 딜 부각 속 국내 연기금 이슈 집중",
+ "headline": "인프라·부동산 대형 거래 속 사모대출 차주 부담 확대, 국내 기관은 지방이전 변수 부상",
  "points": [
   {
-   "text": "Ares Infrastructure Equity 펀드가 XPLR Infrastructure를 주당 11달러 현금, 약 10억4,000만 달러에 인수키로 함. 직전 종가 5.51달러의 약 두 배 가격이며 주가는 24일 95.6% 급등한 10.78달러에 마감함.",
+   "text": "Ares가 인프라 펀드를 통해 XPLR Infrastructure의 전체 공모 유닛을 단위당 11.00달러 현금으로 인수하기로 합의함. 발표 당일(12/24) 유닛은 약 96% 급등했고 NextEra의 지분율은 약 30%로 낮아짐.",
    "ids": [
-    "g19zena1",
-    "gc5dusc",
-    "g10tji5p"
+    "g1ub7zy6",
+    "g1e4mprl"
    ]
   },
   {
-   "text": "거래 후에도 NextEra Energy는 XPLR 지분 약 30%를 유지하며 자산 운영을 계속함. AI 데이터센터 전력 수요로 재생에너지 인프라 가치가 재평가된다는 해석이 나옴.",
+   "text": "Brookfield가 Arc Infrastructure 지분 100%를 서호주 정부에 기업가치 31억 호주달러에 매각하기로 함. 지분 매각대금은 약 9.5억 달러 수준으로 예상됨.",
    "ids": [
-    "goixoau",
-    "g10lc2vs",
-    "gierssu"
+    "gd7fp5l"
    ]
   },
   {
-   "text": "Blackstone은 글로벌 사모시장 세컨더리 연간 거래액이 2030년까지 4,000억 달러를 넘어설 것으로 전망함. 또 2027년 투자 전망에서 AI 투자 확대의 최대 제약이 자본이라고 진단함.",
+   "text": "ArcLight와 노스캐롤라이나주 투자청(NCIA)이 Brookfield의 714MW 펜실베이니아 수력 포트폴리오 지분 65% 인수를 완료함.",
+   "ids": [
+    "g15dwy5t"
+   ]
+  },
+  {
+   "text": "사모대출은 환매 대기 압력이 안정되는 가운데 차주 부담이 커지는 양상임. 약 1.8조 달러 시장에서 3분기 PIK 대출이 2배로 늘고 구조조정이 27억3000만 달러로 급증함.",
+   "ids": [
+    "gufnipp"
+   ]
+  },
+  {
+   "text": "Blackstone은 2030년까지 사모시장 세컨더리 연간 거래 규모가 4,000억 달러를 넘을 것으로 전망함. Hamilton Lane의 사모대출 전략(SCOPE) 토큰화 피더펀드는 Injective에 출시됨.",
    "ids": [
     "gmshsjo",
-    "g1vhnd6n"
-   ]
-  },
-  {
-   "text": "Goldman Sachs Alternatives가 한국 TMAP Mobility 지분 81.5%를 약 6000억원에 인수하기로 함.",
-   "ids": [
-    "gl8hhdp",
-    "g1n3tdlv"
-   ]
-  },
-  {
-   "text": "MBK Partners가 골프존카운티 매각 종결을 앞두고 중간배당(기준일 29일)을 추진함. 2024년 중간배당 890억원에 이어 추가 회수가 예상되며 차입 부담은 1조원에 육박함.",
-   "ids": [
-    "g1lw0oqk",
-    "gfgd74"
+    "g1003t8y"
    ]
   }
  ],
- "korea": "국민연금이 내년부터 국내주식 SAA 허용범위를 ±4%P로 축소하고 환 헤지 조치는 내년 말까지 연장하기로 한 점은 국내 기관의 자산배분 점검 요인임. 교직원공제회 등 공제회·KIC 지방이전 논란은 기관 운영 환경의 불확실성으로, 영업 일정과 접점 관리에 유의할 필요가 있음.",
+ "korea": "국민연금이 내년부터 국내주식 투자 허용범위를 기존 체계로 되돌리기로 했고, 한국교직원공제회는 제2차 공공기관 지방이전 대상(전북 자산운용 분야)에 포함되어 노조가 반발 중임. Goldman Sachs Alternatives의 TMAP Mobility 81.5% 인수 추진(약 6,000억 원)은 국내 자산 대상 해외 운용사 딜 사례임.",
  "refs": {
-  "gl8hhdp": {
-   "t": "Goldman Sachs Alternatives, 한국 TMAP Mobility 경영권 인수 추진",
-   "s": "Profit by Pakistan Today",
-   "u": "https://profit.pakistantoday.com.pk/2026/12/25/goldman-sachs-alternatives-to-acquire-control-of-south-koreas-tmap-mobility",
-   "d": "2026-12-25"
-  },
-  "g1lw0oqk": {
-   "t": "현금흐름 줄고 이자 부담 늘었는데… MBK, 골프존카운티 매각 전 추가 배당 추진",
-   "s": "비즈트리뷴",
-   "u": "https://www.biztribune.co.kr/news/articleView.html?idxno=365139",
-   "d": "2026-12-25"
-  },
-  "gfgd74": {
-   "t": "MBK, 골프존카운티 매각 앞두고 또 배당 추진…빚 부담은 여전",
-   "s": "서울경제TV",
-   "u": "https://www.sentv.co.kr/article/view/sentv202612240213",
-   "d": "2026-12-25"
-  },
-  "g1n3tdlv": {
-   "t": "골드만삭스, 6000억원에 티맵모빌리티 지분 81.5% 인수",
-   "s": "재경일보",
-   "u": "https://news.jkn.co.kr/post/1194782",
-   "d": "2026-12-24"
-  },
-  "g19zena1": {
-   "t": "Ares Management 펀드, XPLR Infrastructure를 약 10억4,000만 달러 현금에 인수 추진",
-   "s": "WEEX",
-   "u": "https://www.weex.com/news/detail/ares-management-fund-plans-to-acquire-xplr-infrastructure-for-about-104-billion-in-cash-x4zt0trg9h1gkxegcyo5jfya",
-   "d": "2026-12-24"
-  },
-  "gc5dusc": {
-   "t": "Ares, XPLR Infrastructure를 주당 11달러에 인수",
+  "gd7fp5l": {
+   "t": "Brookfield, Arc Infrastructure를 31억 호주달러에 서호주 정부에 매각",
    "s": "Pulse 2.0",
-   "u": "https://pulse2.com/ares-to-acquire-xplr-infrastructure-for-11-per-unit/",
-   "d": "2026-12-24"
+   "u": "https://pulse2.com/brookfield-to-sell-arc-infrastructure-to-western-australia-for-a3-1-billion/",
+   "d": "2026-12-25"
   },
-  "goixoau": {
-   "t": "NextEra, Ares의 XPLR 주당 11달러 인수에서 조용한 승자로",
+  "g1003t8y": {
+   "t": "Hamilton Lane의 HLSCOPE 펀드, Injective에서 출시",
+   "s": "Cryptonews.net",
+   "u": "https://cryptonews.net/news/blockchain/33945286/",
+   "d": "2026-12-25"
+  },
+  "g15dwy5t": {
+   "t": "ArcLight와 노스캐롤라이나주 투자청, Brookfield의 수력 포트폴리오 지분 65% 인수",
+   "s": "Pulse 2.0",
+   "u": "https://pulse2.com/arclight-and-north-carolina-investment-authority-acquire-65-of-brookfields-hydro-portfolio/",
+   "d": "2026-12-26"
+  },
+  "g1ub7zy6": {
+   "t": "XPLR Infrastructure, Ares 펀드의 단위당 11.00달러 인수 제안에 합의",
+   "s": "Solarbytes",
+   "u": "https://solarbytes.info/americas/xplr-infrastructure-ares-fund-merger-agreement-11-dollars-per-unit-10-gw-us-portfolio-12950383",
+   "d": "2026-12-26"
+  },
+  "g1e4mprl": {
+   "t": "NextEra, Ares의 XPLR 유닛당 11달러 인수에서 조용한 승자로",
    "s": "TIKR.com",
-   "u": "https://www.tikr.com/blog/nextera-is-the-quiet-winner-in-ares-11-a-unit-xplr-buyout?ref=yahoofinance&tlnk=yf-261225-pmhm7792",
+   "u": "https://www.tikr.com/blog/nextera-is-the-quiet-winner-in-ares-11-a-unit-xplr-buyout",
    "d": "2026-12-25"
   },
   "gmshsjo": {
@@ -93,29 +76,11 @@
    "u": "https://hedgeco.net/news/12/2026/blackstone-projects-private-markets-secondaries-volume-to-top-400-billion-by-2030-after-250-billion-2026-pace.html",
    "d": "2026-12-25"
   },
-  "g1vhnd6n": {
-   "t": "Blackstone의 2027년 투자 전망: AI 확장이 자본 두고 경쟁, 자본이 최대 병목으로, 조달 비용은 더 오래 높은 수준 유지할 수도",
-   "s": "BigGo Finance",
-   "u": "https://finance.biggo.com/news/5b6bcdf7-fa39-488d-8c18-554110a96759",
-   "d": "2026-12-24"
-  },
-  "g10tji5p": {
-   "t": "[뉴욕 특징주] XPLR 인프라, 아레스 피인수에 96% 폭등…AI 전력 수요에 재생에너지 ‘몸값’ 귀해지나",
-   "s": "moneystorm.kr",
-   "u": "https://www.moneystorm.kr/news/articleView.html?idxno=10039",
+  "gufnipp": {
+   "t": "2026년 마무리하는 사모대출, 환매 압력 완화 속 3분기 PIK 대출 2배로 늘고 구조조정 27억3000만 달러로 급증",
+   "s": "HedgeCo.Net",
+   "u": "https://hedgeco.net/news/12/2026/private-credit-closes-2026-with-easing-redemptions-as-q3-pik-loans-double-and-restructurings-surge-to-2-73-billion.html",
    "d": "2026-12-25"
-  },
-  "gierssu": {
-   "t": "미국 재생에너지 자산에 사모펀드 뭉칫돈…전력주도 들썩일까",
-   "s": "핀포인트뉴스",
-   "u": "https://www.pinpointnews.co.kr/news/articleView.html?idxno=517892",
-   "d": "2026-12-24"
-  },
-  "g10lc2vs": {
-   "t": "NextEra Energy(NEE), 10억4천만 달러 규모 거래 후에도 XPLR Infrastructure 지분 30% 유지",
-   "s": "Yahoo Finance",
-   "u": "https://finance.yahoo.com/energy/articles/nextera-energy-nee-keep-30-201737777.html",
-   "d": "2026-12-24"
   }
  },
  "droppedSentences": 0

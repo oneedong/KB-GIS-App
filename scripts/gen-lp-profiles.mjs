@@ -9,7 +9,8 @@
  *
  *   node scripts/gen-lp-profiles.mjs
  *
- * 프로필 내용을 바꿨을 때만 다시 실행해 updatedAt 을 갱신한다(매일 자동 실행 X).
+ * 매주(lp-refresh 워크플로) 실행한다. 운용자산은 allocations.json 의 최신 확인값으로 덮고, updatedAt 은 그 확인일이다
+ * — 글(운용 개요 등)을 다시 검증한 날은 textAt 에 따로 남긴다.
  */
 import { readFile, writeFile } from 'fs/promises';
 
@@ -403,6 +404,17 @@ function attachLeadership(p, name) {
   }
   return p;
 }
+const ALLOC = await readFile(new URL('../allocations.json', import.meta.url), 'utf8').then(JSON.parse).catch(() => ({ institutions: [] }));
+const dot = (d) => String(d || '').replace(/-/g, '.');
+// 운용자산을 최신 확인값으로 — 비중 표(institutions)가 있으면 그 값, 없으면 총자산 기사(aums)
+function attachAum(p, name) {
+  const a = (ALLOC.institutions || []).find((x) => x.name === name), b = (ALLOC.aums || {})[name];
+  if (a && a.aum != null) { p.aum = a.aum; p.aumAsOf = a.aumAsOf || a.asOf || p.aumAsOf; }
+  else if (b && b.aum != null) { p.aum = b.aum; p.aumAsOf = b.asOf; p.aumSrc = { name: b.source, url: b.sourceUrl, s: b.s }; }
+  const at = [a && a.checkedAt, b && b.checkedAt].filter(Boolean).map(dot).sort().pop();
+  if (at) p.updatedAt = at;
+  return p;
+}
 const INSIGHTS = await readFile(new URL('../insights.json', import.meta.url), 'utf8').then(JSON.parse).catch(() => ({}));
 
 for (const inst of roster) {
@@ -417,8 +429,10 @@ for (const inst of roster) {
       ...cur,
       curated: true,
       updatedAt: CURATED_DATES[name] || UPDATED,
-      asOf: cur.aumAsOf ? `${cur.aumAsOf} 공시·기관 자료 기준` : '기관 공시·연차보고서 기준',
+      textAt: CURATED_DATES[name] || UPDATED,
     };
+    attachAum(p, name);
+    p.asOf = p.aumAsOf ? `${p.aumAsOf} 공시·보도 기준` : '기관 공시·연차보고서 기준';
   } else {
     const t = TYPE_TEMPLATE[type] || TYPE_TEMPLATE['자산운용사'];
     p = {
@@ -436,12 +450,13 @@ for (const inst of roster) {
   profiles[name] = attachLeadership(p, name);
 }
 
+const updatedAt = dot(ALLOC.checkedAt) || UPDATED;
 const data = {
-  updatedAt: UPDATED,
+  updatedAt,
   note: 'Placement agent 관점의 국내 LP 프로필. 주요 LP 는 검증된 상세 프로필(curated:true), 그 외는 업권 유형 기준 일반 프로필(curated:false). 설립연도·운용 성격은 공개 자료 기준이며, AUM·CIO·대체투자 배분·관련 기사는 앱에서 뉴스·공시(insights.json·allocations.json·news.json)로 자동 반영됩니다. 각 프로필의 updatedAt(갱신일)·asOf(정보 기준)를 함께 표기합니다.',
   count: Object.keys(profiles).length,
   curatedCount,
   profiles,
 };
 await writeFile(new URL('../lp-profiles.json', import.meta.url), JSON.stringify(data, null, 0));
-console.log(`lp-profiles.json: ${data.count} profiles (${curatedCount} curated, ${data.count - curatedCount} type-based), updatedAt ${UPDATED}`);
+console.log(`lp-profiles.json: ${data.count} profiles (${curatedCount} curated, ${data.count - curatedCount} type-based), updatedAt ${updatedAt}`);

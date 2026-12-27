@@ -86,9 +86,9 @@ export const GPS = {
   'PJT Park Hill': G('PJT Park Hill|Park Hill', { skipAum: true }),
   'Campbell Lutyens': G('Campbell Lutyens', { skipAum: true }),
   Evercore: G('Evercore', { skipAum: true }),
-  Apax: G('Apax(?: Partners)?', { q: 'Apax Partners', sub: 'Global|Digital', page: 'https://www.apax.com/about-us/' }),
+  Apax: G('Apax(?: Partners)?', { cum: true, label: '누적 약정 ', q: 'Apax Partners', sub: 'Global|Digital', page: 'https://www.apax.com/about-us/' }),
   Clearlake: G('Clearlake(?: Capital(?: Group)?)?', { q: 'Clearlake Capital', sub: 'Credit', page: 'https://clearlake.com/about/' }),
-  'Francisco Partners': G('Francisco Partners', { page: 'https://www.franciscopartners.com/about' }),
+  'Francisco Partners': G('Francisco Partners', { cum: true, label: '누적 조달 ', page: 'https://www.franciscopartners.com/about' }),
   'Insight Partners': G('Insight Partners', { q: '"Insight Partners" software investor', page: 'https://www.insightpartners.com/about-us/' }),
   'Platinum Equity': G('Platinum Equity', { page: 'https://www.platinumequity.com/about-us' }),
   'L Catterton': G('L Catterton', { page: 'https://www.lcatterton.com/About.html' }),
@@ -135,7 +135,7 @@ export function aumFrom(sent, gp, { own = false, prev = '', pub = '' } = {}) {
   const c = GPS[gp]; if (!c) return null;
   const s = String(sent || '').replace(/\s+/g, ' ');
   const pats = [
-    new RegExp(`${NUM}((?:\\s+(?:in|of|total|combined|global|client|private|market|markets|alternative|firmwide|firm-wide|across|its)){0,4})\\s+${CUE}`, 'gi'),
+    new RegExp(`${NUM}(?:\\s*\\([^)]{0,44}\\))?((?:\\s+(?:in|of|total|combined|global|client|private|market|markets|alternative|firmwide|firm-wide|across|its)){0,4})\\s+${CUE}`, 'gi'),
     new RegExp(`${CUE}(?:\\s*\\((?:AUM|"AUM"|“AUM”)\\))?((?:\\s+(?:of|was|were|is|are|totall?ed|totall?ing|reached|stood|at|to|rose|grew|climbed|grows|rises|climbs|hits|tops|now|exceeds?|exceeding|exceeded|surpass(?:es|ed|ing)|total|totals|approximately|about|around|roughly|over|more|than|nearly|some)){1,6})\\s+${NUM}`, 'gi'),
   ];
   const others = Object.entries(GPS).filter(([n]) => n !== gp);
@@ -163,6 +163,10 @@ export function aumFrom(sent, gp, { own = false, prev = '', pub = '' } = {}) {
     const qual = /(?:more than|over|exceed\w*|in excess of|surpass\w*|above|upwards of)\s*(?:US)?\s*$/i.test(q.trimEnd()) ? '+' : /(?:approximately|about|around|roughly|nearly|almost|some|circa|c\.)\s*$/i.test(q.trimEnd()) ? '~' : '';
     return { bn: v, cur: sym(curr), qual, strict, asOf: asOfEn(s, pub), adv: /advisement|advisory|advised|supervision/i.test(around) };
   }
+  // 누적 조달·약정액만 공개하는 곳(Apax·Francisco Partners) — 표기에 '누적'을 붙인다
+  const z = c.cum && s.match(new RegExp(`(?:aggregate commitments of|raised|with|over|more than|approximately)[^$€£]{0,30}${NUM}(?=(?:\\s+(?:of|in))?\\s+(?:capital raised|capital raised to date)|[.,]|$)`, 'i'));
+  if (z && /aggregate commitments|capital raised|raised (?:over|more than|approximately)/i.test(s) && (own || new RegExp(`(?<![A-Za-z])(?:${c.al})(?![A-Za-z])`).test(s)))
+    return { bn: Number(z[2].replace(/,/g, '')) * (/^t/i.test(z[3]) ? 1000 : 1), cur: sym(z[1]), qual: /over|more than/i.test(z[0]) ? '+' : /approximately/i.test(z[0]) ? '~' : '', strict: true, asOf: asOfEn(s, pub), adv: false };
   // 국문 — "MBK파트너스 … 운용자산은 약 340억 달러"
   const k = s.match(/운용\s?자산(?:\(AUM\))?(?:\s?규모)?(?:은|는|이|가|만)?\s*(약|총)?\s*(?:(\d+)조\s*)?(?:([\d,]+)억)?\s*(달러|유로)/);
   if (k && (k[2] || k[3]) && new RegExp(`(?:${c.al})`).test(s.slice(0, k.index)) && !/목표|전망|계획/.test(s)) {
@@ -265,6 +269,10 @@ function selftest() {
     ['PATRIZIA', 'PATRIZIA has EUR 55bn in assets under management (AUM) and employs around 800 professionals.', 55],
     ['KKR', 'KKR and Stonepeak, which has approximately $98 billion of assets under management, agreed the deal.', null],
     ['Blackstone', 'Blackstone aims to reach $2 trillion in assets under management by 2030.', null],
+    ['Cinven', 'For Cinven a London-based private equity firm with approximately €44 billion (approximately $52.4 billion) in assets under management the acquisition continues.', 44],
+    ['Francisco Partners', 'With more than $75 billion of capital raised, Francisco Partners is one of the largest technology-focused private equity firms.', 75],
+    ['Apax', 'With more than 50 years of private equity experience in operational value creation, Apax has raised and advised funds with aggregate commitments of approximately $80 billion.', 80],
+    ['Apax', 'Apax has agreed to sell the company in a deal worth over $3 billion.', null],
     ['MBK Partners', 'MBK파트너스의 운용자산은 약 340억 달러로 동북아 최대다.', 34],
   ];
   let ok = true;
@@ -317,7 +325,13 @@ async function main() {
       if (c.ko) qs.push([`${c.ko} 운용자산 when:200d`, 'ko', 'KR', 'KR:ko']);
       for (const [query, hl, gl, ceid] of qs) {
         try {
-          const r = await fetch(`https://news.google.com/rss/search?q=${encodeURIComponent(query)}&hl=${hl}&gl=${gl}&ceid=${ceid}`, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(15000) });
+          let r = null;
+          for (const wait of [0, 6000, 20000]) {                    // 검색이 몰리면 구글이 429 를 준다 — 잠시 뒤 다시
+            if (wait) await new Promise((x) => setTimeout(x, wait));
+            r = await fetch(`https://news.google.com/rss/search?q=${encodeURIComponent(query)}&hl=${hl}&gl=${gl}&ceid=${ceid}`, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(15000) });
+            if (r.status !== 429 && r.status !== 503) break;
+          }
+          if (!r.ok) log += ` · 검색 HTTP ${r.status}`;
           const L = r.ok ? net.parseFeed(await r.text()) : [];
           items.push(L.filter((x) => !seen.has(x.title) && seen.add(x.title)).sort((a, b) => (Date.parse(b.pub) || 0) - (Date.parse(a.pub) || 0)));
         } catch (e) { log += ` · 검색 ${e.name}`; }
@@ -342,7 +356,8 @@ async function main() {
     const uniq = cl.flatMap((x) => [x.best, ...x.all.filter((y) => y !== x.best).slice(0, 1)]).slice(0, 10);
     if (uniq.length && budget) {
       const i = await pick(budget, gp, uniq);
-      if (i != null && i >= 0 && uniq[i]) { const w = cl.find((x) => x.all.includes(uniq[i])); if (w && (w.ok || (w.hosts >= 2 && !w.far) || (w.strict && !w.far))) win = w; }
+      if (i === -1) win = cl.find((x) => x.ok && x.hosts >= 2) || null;      // 두 곳 이상이 같은 값을 쓴 문장은 규칙만으로도 받는다
+      else if (i != null && i >= 0 && uniq[i]) { const w = cl.find((x) => x.all.includes(uniq[i])); if (w && (w.ok || (w.hosts >= 2 && !w.far) || (w.strict && !w.far))) win = w; }
       else if (i == null) win = cl.find((x) => x.ok) || null;
     } else win = cl.find((x) => x.ok) || null;
     let b = win && win.best, line = b ? `${(c.label || '')}${showAum(b)}` : '', duo = false;

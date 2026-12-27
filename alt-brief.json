@@ -1,61 +1,108 @@
 {
- "date": "2026-12-27",
- "generatedAt": "2026-12-26T21:04:13.456Z",
+ "date": "2026-12-28",
+ "generatedAt": "2026-12-27T21:31:22.648Z",
  "via": "claude:claude-sonnet-5-5",
- "hours": 30,
- "headline": "인프라·부동산 대형 거래 속 사모대출 차주 부담 확대, 국내 기관은 지방이전 변수 부상",
+ "hours": 72,
+ "headline": "Ares의 XPLR 인수 등 글로벌 대형 딜 이어지고, 국내선 MBK 배당과 공제회 지방이전 이슈 부각",
  "points": [
   {
-   "text": "Ares가 인프라 펀드를 통해 XPLR Infrastructure의 전체 공모 유닛을 단위당 11.00달러 현금으로 인수하기로 합의함. 발표 당일(12/24) 유닛은 약 96% 급등했고 NextEra의 지분율은 약 30%로 낮아짐.",
+   "text": "Ares 인프라 펀드가 XPLR Infrastructure 공개 유닛 전량을 단위당 11달러 현금에 인수하기로 합의함. 약 100% 프리미엄이며 Ares는 15억 달러 에쿼티를 투입해 자본재조정을 지원함.",
    "ids": [
+    "g1z0cdck",
     "g1ub7zy6",
     "g1e4mprl"
    ]
   },
   {
-   "text": "Brookfield가 Arc Infrastructure 지분 100%를 서호주 정부에 기업가치 31억 호주달러에 매각하기로 함. 지분 매각대금은 약 9.5억 달러 수준으로 예상됨.",
+   "text": "MBK Partners가 골프존카운티 매각 종결(내년 2월 말 목표)을 두 달가량 앞두고 중간배당 기준일을 29일로 정함. 2024년 중간배당 890억원에 이어 또 투자금을 회수하는 셈이며 차입 부담은 1조원에 육박함.",
+   "ids": [
+    "g73fn1e",
+    "g3ac7a1",
+    "g1lw0oqk"
+   ]
+  },
+  {
+   "text": "Goldman Sachs Alternatives가 SK스퀘어의 티맵모빌리티 지분 81.5%를 약 6000억원에 인수하는 SPA를 체결함.",
+   "ids": [
+    "g1jvp1pe",
+    "gl8hhdp",
+    "g1n3tdlv"
+   ]
+  },
+  {
+   "text": "Brookfield가 Arc Infrastructure 100%를 기업가치 31억 호주달러에 서호주 정부에 매각하기로 함. 지분 매각대금은 약 9억 5천만 달러로 예상됨.",
    "ids": [
     "gd7fp5l"
    ]
   },
   {
-   "text": "ArcLight와 노스캐롤라이나주 투자청(NCIA)이 Brookfield의 714MW 펜실베이니아 수력 포트폴리오 지분 65% 인수를 완료함.",
+   "text": "Sixth Street 운용 비히클이 Monument Re 지분 과반 인수를 완료함. GTCR는 Hellman & Friedman으로부터 Applied Systems 지분 과반 인수에 합의함.",
    "ids": [
-    "g15dwy5t"
-   ]
-  },
-  {
-   "text": "사모대출은 환매 대기 압력이 안정되는 가운데 차주 부담이 커지는 양상임. 약 1.8조 달러 시장에서 3분기 PIK 대출이 2배로 늘고 구조조정이 27억3000만 달러로 급증함.",
-   "ids": [
-    "gufnipp"
-   ]
-  },
-  {
-   "text": "Blackstone은 2030년까지 사모시장 세컨더리 연간 거래 규모가 4,000억 달러를 넘을 것으로 전망함. Hamilton Lane의 사모대출 전략(SCOPE) 토큰화 피더펀드는 Injective에 출시됨.",
-   "ids": [
-    "gmshsjo",
-    "g1003t8y"
+    "gcvkftz",
+    "gr2a6kv"
    ]
   }
  ],
- "korea": "국민연금이 내년부터 국내주식 투자 허용범위를 기존 체계로 되돌리기로 했고, 한국교직원공제회는 제2차 공공기관 지방이전 대상(전북 자산운용 분야)에 포함되어 노조가 반발 중임. Goldman Sachs Alternatives의 TMAP Mobility 81.5% 인수 추진(약 6,000억 원)은 국내 자산 대상 해외 운용사 딜 사례임.",
+ "korea": "국민연금은 내년부터 국내주식 SAA 허용범위를 ±4%P로 되돌리고 한시적 환헤지는 내년 말까지 연장하기로 해 자산배분 점검이 필요함. 한국교직원공제회 등 공제회·기관의 전북 이전 계획(2027년 하반기 착수)에 노사 반발이 이어지고 있어 향후 일정과 운용 조직 변화를 확인할 필요가 있음.",
  "refs": {
+  "g73fn1e": {
+   "t": "MBK, 2년 전 890억 받았는데…골프존 매각 앞두고 또 중간배당",
+   "s": "한국경제",
+   "u": "https://www.hankyung.com/article/202612274412g",
+   "d": "2026-12-27"
+  },
+  "g3ac7a1": {
+   "t": "빚 1조 육박·현금창출력 뒷걸음질…MBK, 골프존카운티 매각 전 또 배당",
+   "s": "뉴스락",
+   "u": "http://www.newslock.co.kr/news/articleView.html?idxno=143475",
+   "d": "2026-12-27"
+  },
+  "g1jvp1pe": {
+   "t": "SK스퀘어, 티맵모빌리티 경영권 골드만삭스에 6000억원 매각…AI·반도체 집중",
+   "s": "더퍼블릭",
+   "u": "https://www.thepublic.kr/news/articleView.html?idxno=333201",
+   "d": "2026-12-26"
+  },
   "gd7fp5l": {
    "t": "Brookfield, Arc Infrastructure를 31억 호주달러에 서호주 정부에 매각",
    "s": "Pulse 2.0",
    "u": "https://pulse2.com/brookfield-to-sell-arc-infrastructure-to-western-australia-for-a3-1-billion/",
    "d": "2026-12-25"
   },
-  "g1003t8y": {
-   "t": "Hamilton Lane의 HLSCOPE 펀드, Injective에서 출시",
-   "s": "Cryptonews.net",
-   "u": "https://cryptonews.net/news/blockchain/33945286/",
+  "gr2a6kv": {
+   "t": "GTCR, Hellman & Friedman으로부터 Applied Systems 지분 과반 인수 합의",
+   "s": "Pulse 2.0",
+   "u": "https://pulse2.com/gtcr-agrees-to-acquire-majority-stake-in-applied-systems-from-hellman-friedman/",
    "d": "2026-12-25"
   },
-  "g15dwy5t": {
-   "t": "ArcLight와 노스캐롤라이나주 투자청, Brookfield의 수력 포트폴리오 지분 65% 인수",
+  "gl8hhdp": {
+   "t": "Goldman Sachs Alternatives, 한국 TMAP Mobility 경영권 인수 추진",
+   "s": "Profit by Pakistan Today",
+   "u": "https://profit.pakistantoday.com.pk/2026/12/25/goldman-sachs-alternatives-to-acquire-control-of-south-koreas-tmap-mobility",
+   "d": "2026-12-25"
+  },
+  "g1lw0oqk": {
+   "t": "현금흐름 줄고 이자 부담 늘었는데… MBK, 골프존카운티 매각 전 추가 배당 추진",
+   "s": "비즈트리뷴",
+   "u": "https://www.biztribune.co.kr/news/articleView.html?idxno=365139",
+   "d": "2026-12-25"
+  },
+  "g1n3tdlv": {
+   "t": "골드만삭스, 6000억원에 티맵모빌리티 지분 81.5% 인수",
+   "s": "재경일보",
+   "u": "https://news.jkn.co.kr/post/1194782",
+   "d": "2026-12-24"
+  },
+  "g1z0cdck": {
+   "t": "Ares Management Corporation(ARES) 주가 상승…XPLR 인수 제안, 100% 프리미엄",
+   "s": "Blockonomi",
+   "u": "https://blockonomi.com/ares-management-corporation-ares-stock-rises-as-xplr-buyout-offers-100-premium/",
+   "d": "2026-12-26"
+  },
+  "gcvkftz": {
+   "t": "Sixth Street, Monument Re의 지분 과반 인수 완료",
    "s": "Pulse 2.0",
-   "u": "https://pulse2.com/arclight-and-north-carolina-investment-authority-acquire-65-of-brookfields-hydro-portfolio/",
+   "u": "https://pulse2.com/sixth-street-completes-majority-stake-acquisition-in-monument-re/",
    "d": "2026-12-26"
   },
   "g1ub7zy6": {
@@ -68,18 +115,6 @@
    "t": "NextEra, Ares의 XPLR 유닛당 11달러 인수에서 조용한 승자로",
    "s": "TIKR.com",
    "u": "https://www.tikr.com/blog/nextera-is-the-quiet-winner-in-ares-11-a-unit-xplr-buyout",
-   "d": "2026-12-25"
-  },
-  "gmshsjo": {
-   "t": "Blackstone, 2026년 2,500억 달러 페이스 이어 2030년까지 사모시장 세컨더리 거래 규모 4,000억 달러 넘어설 것으로 전망",
-   "s": "HedgeCo.Net",
-   "u": "https://hedgeco.net/news/12/2026/blackstone-projects-private-markets-secondaries-volume-to-top-400-billion-by-2030-after-250-billion-2026-pace.html",
-   "d": "2026-12-25"
-  },
-  "gufnipp": {
-   "t": "2026년 마무리하는 사모대출, 환매 압력 완화 속 3분기 PIK 대출 2배로 늘고 구조조정 27억3000만 달러로 급증",
-   "s": "HedgeCo.Net",
-   "u": "https://hedgeco.net/news/12/2026/private-credit-closes-2026-with-easing-redemptions-as-q3-pik-loans-double-and-restructurings-surge-to-2-73-billion.html",
    "d": "2026-12-25"
   }
  },

@@ -388,6 +388,15 @@ function ProfileFrame({ backLabel, onBack, children }) {
   );
 }
 
+// 기준 시점 표기 — '2026-08-07 보도' → '2026.08.07 보도'
+const asOfTxt = (s) => String(s || '').replace(/(\d{4})-(\d{2})-(\d{2})(?= 보도)/g, '$1.$2.$3');
+// 수치의 출처 한 줄
+const SourceLine = ({ name, url }) => (
+  <div style={{ font: F(500, 12), color: KB.mute, marginTop: 8 }}>
+    출처 {url ? <a href={url} target="_blank" rel="noopener noreferrer" style={{ color: KB.sub }}>{name}</a> : name}
+  </div>
+);
+
 // ─── 국내 LP 프로필 ──────────────────────────────────────────
 function LpProfile({ name, group, profile, alloc, cio, execs, aumNews, move, returns, articles, deals, invUpdatedAt, insUpdatedAt, onBack, onOpenArticle, onOpenDeal, onOpenInst }) {
   const desktop = useDesktop();
@@ -419,19 +428,16 @@ function LpProfile({ name, group, profile, alloc, cio, execs, aumNews, move, ret
     <ProfileFrame backLabel="Korea LP" onBack={onBack} title={name}>
       {head}
 
-      <Section title="핵심 지표" sub={aumAsOf}>
+      <Section title="핵심 지표" sub={asOfTxt(aumAsOf)}>
         <div style={{ display: 'grid', gridTemplateColumns: desktop ? 'repeat(4, 1fr)' : '1fr 1fr', gap: desktop ? '0 32px' : '0 16px' }}>
-          <Metric label="운용자산(AUM)" value={aum == null ? '–' : (alloc && alloc.aum != null ? '' : '약 ') + fmtJo(aum)} note={aumNews && aumNews.display ? `기사 기준 ${aumNews.display} (${aumNews.date})` : ''} />
+          <Metric label="운용자산(AUM)" value={aum == null ? '–' : (alloc && alloc.aum != null ? '' : '약 ') + fmtJo(aum)} note={aum == null && aumNews && aumNews.display ? `기사 기준 ${aumNews.display} (${aumNews.date})` : ''} />
           <Metric label="대체투자 비중" value={alloc && alloc.altPct != null ? fmtPct(alloc.altPct) : '–'} />
           <Metric label="대체투자 금액" value={alloc && alloc.altAmount != null ? fmtJo(alloc.altAmount) : '–'} />
           <Metric label="대체투자 중 해외" value={alloc && alloc.overseasAltPct != null ? fmtPct(alloc.overseasAltPct) : '–'} />
         </div>
         {alloc && alloc.sourceNote && <div style={{ font: F(400, 12.5, 1.65), color: KB.sub, marginTop: 12 }}>{alloc.sourceNote}</div>}
-        {alloc && alloc.source && (
-          <div style={{ font: F(500, 12), color: KB.mute, marginTop: 8 }}>
-            출처 {alloc.sourceUrl ? <a href={alloc.sourceUrl} target="_blank" rel="noopener noreferrer" style={{ color: KB.sub }}>{alloc.source}</a> : alloc.source}
-          </div>
-        )}
+        {alloc && alloc.source ? <SourceLine name={alloc.source} url={alloc.sourceUrl} />
+          : p.aumSrc && <SourceLine name={`${p.aumSrc.name} 보도`} url={p.aumSrc.url} />}
       </Section>
 
       <Section title="투자내역" sub={`해외 ${ovDeals} · 전체 ${deals.length}건`}>
@@ -538,7 +544,7 @@ function LpProfile({ name, group, profile, alloc, cio, execs, aumNews, move, ret
         {articles.length ? articles.slice(0, 30).map((a, i) => <MiniArticle key={a.id} a={a} first={i === 0} onOpen={onOpenArticle} />)
           : <Empty compact title={`최근 3개월 ${name} 관련 기사가 없습니다`} />}
         <div style={{ font: F(400, 12, 1.7), color: KB.mute, marginTop: 16 }}>
-          {p.asOf ? `기준 정보 ${p.asOf}. ` : ''}투자내역·인사·AUM·관련 기사는 3시간마다 기사에서 자동 갱신되며, 각 항목은 근거 기사로 연결됩니다.
+          운용자산·대체투자 비중은 매주 월요일 확인합니다{p.updatedAt && !/^2026\.07\.06$/.test(p.updatedAt) ? `(최근 확인 ${p.updatedAt})` : ''}. 투자내역·인사·관련 기사는 3시간마다 기사에서 갱신되며, 각 항목은 근거 기사로 연결됩니다.
         </div>
       </Section>
     </ProfileFrame>
@@ -550,6 +556,8 @@ function GpProfile({ name, profile, articles, deals, lpLinks, frEvents, aumNews,
   const desktop = useDesktop();
   const p = profile || {};
   const latest = articles[0];
+  // 가장 최근에 결성한 펀드 — 플래그십 줄에 이미 적힌 금액이면 되풀이하지 않는다
+  const close = p.lastClose && !String(p.flagship || '').includes(p.lastClose.size) ? p.lastClose : null;
   const head = (
     <ProfileHead
       kicker={['Global GP', p.listed].filter(Boolean).join(' · ')}
@@ -584,11 +592,12 @@ function GpProfile({ name, profile, articles, deals, lpLinks, frEvents, aumNews,
       <Section title="핵심 지표">
         <div style={{ display: 'grid', gridTemplateColumns: desktop ? 'repeat(3, 1fr)' : '1fr 1fr', gap: desktop ? '0 32px' : '0 16px' }}>
           <Metric label="운용자산(AUM)" value={p.aum || '–'} note={p.aumAsOf || ''} />
-          {aumNews && aumNews.display
+          {!p.aumSrc && aumNews && aumNews.display
             ? <Metric label="기사 기준 AUM" value={aumNews.display} note={`${aumNews.date} · ${aumNews.source}`} />
             : <Metric label="투자내역(누적)" value={`${deals.length}건`} />}
           <Metric label="최근 30일 기사" value={`${articles.filter((a) => Date.now() - itemMs(a) < 30 * 86400000).length}건`} />
         </div>
+        {p.aumSrc && <SourceLine name={p.aumSrc.name} url={p.aumSrc.url} />}
       </Section>
 
       <Section title="딜·투자 내역" sub={`${deals.length}건 · 인수·매각·펀드 결성·출자 유치`}>
@@ -644,12 +653,13 @@ function GpProfile({ name, profile, articles, deals, lpLinks, frEvents, aumNews,
         </Section>
       )}
 
-      {(p.flagship || (p.strengths && p.strengths.length)) && (
+      {(p.flagship || p.lastClose || (p.strengths && p.strengths.length)) && (
         <Section title="강점 전략">
           {p.flagship && (
             <div style={{ padding: '10px 0 14px' }}>
               <div style={{ font: F(700, 15), color: KB.ink }}>플래그십 펀드</div>
               <div style={{ font: F(400, 13.5, 1.65), color: KB.sub, marginTop: 4 }}>{p.flagship}</div>
+              {close && <div style={{ font: F(400, 13.5, 1.65), color: KB.sub, marginTop: 2 }}>최근 결성 {close.fund} — {close.size}({close.ts.slice(0, 7).replace('-0', '.').replace('-', '.')})</div>}
             </div>
           )}
           {(p.strengths || []).map((st, i) => (
@@ -669,7 +679,7 @@ function GpProfile({ name, profile, articles, deals, lpLinks, frEvents, aumNews,
         {articles.length ? articles.slice(0, 30).map((a, i) => <MiniArticle key={a.id} a={a} first={i === 0} onOpen={onOpenArticle} />)
           : <Empty compact title={`최근 3개월 ${name} 관련 기사가 없습니다`} />}
         <div style={{ font: F(400, 12, 1.7), color: KB.mute, marginTop: 16 }}>
-          기준 정보는 공개 자료(연차보고서·공시·주요 보도) 기준이며 AUM은 근사치입니다. 딜·펀드레이징·기사·기사 기준 AUM은 3시간마다 자동 갱신됩니다.
+          운용자산은 매주 월요일 확인합니다{p.checkedAt ? `(최근 확인 ${p.checkedAt.replace(/-/g, '.')})` : ''}. 딜·펀드레이징·기사는 3시간마다 갱신됩니다.
         </div>
       </Section>
     </ProfileFrame>

@@ -355,6 +355,12 @@ function ProfileFrame({ backLabel, onBack, children }) {
         React.createElement(TopBar, { onBack: onBack, backLabel: backLabel }),
         React.createElement(Page, { flush: true, max: 1240 }, children)));
 }
+// 기준 시점 표기 — '2026-08-07 보도' → '2026.08.07 보도'
+const asOfTxt = (s) => String(s || '').replace(/(\d{4})-(\d{2})-(\d{2})(?= 보도)/g, '$1.$2.$3');
+// 수치의 출처 한 줄
+const SourceLine = ({ name, url }) => (React.createElement("div", { style: { font: F(500, 12), color: KB.mute, marginTop: 8 } },
+    "\uCD9C\uCC98 ",
+    url ? React.createElement("a", { href: url, target: "_blank", rel: "noopener noreferrer", style: { color: KB.sub } }, name) : name));
 // ─── 국내 LP 프로필 ──────────────────────────────────────────
 function LpProfile({ name, group, profile, alloc, cio, execs, aumNews, move, returns, articles, deals, invUpdatedAt, insUpdatedAt, onBack, onOpenArticle, onOpenDeal, onOpenInst }) {
     const desktop = useDesktop();
@@ -375,16 +381,15 @@ function LpProfile({ name, group, profile, alloc, cio, execs, aumNews, move, ret
     const head = (React.createElement(ProfileHead, { kicker: `${group || '국내 LP'} · ${p.curated ? '검증 프로필' : '업권 일반 정보'}`, name: name, sub: p.eng, meta: [p.founded ? `설립 ${p.founded}년` : '', p.hq || '', p.mandate ? `출자 방식 ${p.mandate}` : ''], tags: p.tags, updated: `최근 갱신 ${[invUpdatedAt, insUpdatedAt].filter(Boolean).sort().pop() || '-'}` }));
     return (React.createElement(ProfileFrame, { backLabel: "Korea LP", onBack: onBack, title: name },
         head,
-        React.createElement(Section, { title: "\uD575\uC2EC \uC9C0\uD45C", sub: aumAsOf },
+        React.createElement(Section, { title: "\uD575\uC2EC \uC9C0\uD45C", sub: asOfTxt(aumAsOf) },
             React.createElement("div", { style: { display: 'grid', gridTemplateColumns: desktop ? 'repeat(4, 1fr)' : '1fr 1fr', gap: desktop ? '0 32px' : '0 16px' } },
-                React.createElement(Metric, { label: "\uC6B4\uC6A9\uC790\uC0B0(AUM)", value: aum == null ? '–' : (alloc && alloc.aum != null ? '' : '약 ') + fmtJo(aum), note: aumNews && aumNews.display ? `기사 기준 ${aumNews.display} (${aumNews.date})` : '' }),
+                React.createElement(Metric, { label: "\uC6B4\uC6A9\uC790\uC0B0(AUM)", value: aum == null ? '–' : (alloc && alloc.aum != null ? '' : '약 ') + fmtJo(aum), note: aum == null && aumNews && aumNews.display ? `기사 기준 ${aumNews.display} (${aumNews.date})` : '' }),
                 React.createElement(Metric, { label: "\uB300\uCCB4\uD22C\uC790 \uBE44\uC911", value: alloc && alloc.altPct != null ? fmtPct(alloc.altPct) : '–' }),
                 React.createElement(Metric, { label: "\uB300\uCCB4\uD22C\uC790 \uAE08\uC561", value: alloc && alloc.altAmount != null ? fmtJo(alloc.altAmount) : '–' }),
                 React.createElement(Metric, { label: "\uB300\uCCB4\uD22C\uC790 \uC911 \uD574\uC678", value: alloc && alloc.overseasAltPct != null ? fmtPct(alloc.overseasAltPct) : '–' })),
             alloc && alloc.sourceNote && React.createElement("div", { style: { font: F(400, 12.5, 1.65), color: KB.sub, marginTop: 12 } }, alloc.sourceNote),
-            alloc && alloc.source && (React.createElement("div", { style: { font: F(500, 12), color: KB.mute, marginTop: 8 } },
-                "\uCD9C\uCC98 ",
-                alloc.sourceUrl ? React.createElement("a", { href: alloc.sourceUrl, target: "_blank", rel: "noopener noreferrer", style: { color: KB.sub } }, alloc.source) : alloc.source))),
+            alloc && alloc.source ? React.createElement(SourceLine, { name: alloc.source, url: alloc.sourceUrl })
+                : p.aumSrc && React.createElement(SourceLine, { name: `${p.aumSrc.name} 보도`, url: p.aumSrc.url })),
         React.createElement(Section, { title: "\uD22C\uC790\uB0B4\uC5ED", sub: `해외 ${ovDeals} · 전체 ${deals.length}건` },
             React.createElement(DealList, { events: deals, onOpen: onOpenDeal, onInst: onOpenInst, limit: 6, defaultOverseas: false, emptyTitle: "\uC544\uC9C1 \uC218\uC9D1\uB41C \uD22C\uC790\uB0B4\uC5ED\uC774 \uC5C6\uC2B5\uB2C8\uB2E4", emptyDesc: "\uAE30\uC0AC \uC81C\uBAA9\uC5D0 \uCD9C\uC790\u00B7\uC778\uC218\u00B7\uD22C\uC790\u00B7\uC704\uD0C1\uC6B4\uC6A9\uC0AC \uC120\uC815 \uB4F1\uC774 \uB098\uC624\uBA74 \uADFC\uAC70 \uAE30\uC0AC\uC640 \uD568\uAED8 \uC790\uB3D9\uC73C\uB85C \uC313\uC785\uB2C8\uB2E4." })),
         React.createElement(Section, { title: "\uCD5C\uADFC \uB3D9\uD5A5", right: latest && React.createElement(More, { onClick: () => onOpenArticle(latest.id) }, "\uCD5C\uC2E0 \uAE30\uC0AC") },
@@ -456,14 +461,17 @@ function LpProfile({ name, group, profile, alloc, cio, execs, aumNews, move, ret
             articles.length ? articles.slice(0, 30).map((a, i) => React.createElement(MiniArticle, { key: a.id, a: a, first: i === 0, onOpen: onOpenArticle }))
                 : React.createElement(Empty, { compact: true, title: `최근 3개월 ${name} 관련 기사가 없습니다` }),
             React.createElement("div", { style: { font: F(400, 12, 1.7), color: KB.mute, marginTop: 16 } },
-                p.asOf ? `기준 정보 ${p.asOf}. ` : '',
-                "\uD22C\uC790\uB0B4\uC5ED\u00B7\uC778\uC0AC\u00B7AUM\u00B7\uAD00\uB828 \uAE30\uC0AC\uB294 3\uC2DC\uAC04\uB9C8\uB2E4 \uAE30\uC0AC\uC5D0\uC11C \uC790\uB3D9 \uAC31\uC2E0\uB418\uBA70, \uAC01 \uD56D\uBAA9\uC740 \uADFC\uAC70 \uAE30\uC0AC\uB85C \uC5F0\uACB0\uB429\uB2C8\uB2E4."))));
+                "\uC6B4\uC6A9\uC790\uC0B0\u00B7\uB300\uCCB4\uD22C\uC790 \uBE44\uC911\uC740 \uB9E4\uC8FC \uC6D4\uC694\uC77C \uD655\uC778\uD569\uB2C8\uB2E4",
+                p.updatedAt && !/^2026\.07\.06$/.test(p.updatedAt) ? `(최근 확인 ${p.updatedAt})` : '',
+                ". \uD22C\uC790\uB0B4\uC5ED\u00B7\uC778\uC0AC\u00B7\uAD00\uB828 \uAE30\uC0AC\uB294 3\uC2DC\uAC04\uB9C8\uB2E4 \uAE30\uC0AC\uC5D0\uC11C \uAC31\uC2E0\uB418\uBA70, \uAC01 \uD56D\uBAA9\uC740 \uADFC\uAC70 \uAE30\uC0AC\uB85C \uC5F0\uACB0\uB429\uB2C8\uB2E4."))));
 }
 // ─── 해외 GP 프로필 ──────────────────────────────────────────
 function GpProfile({ name, profile, articles, deals, lpLinks, frEvents, aumNews, invUpdatedAt, brief, briefRefs, korea, onKorea, onBack, onOpenArticle, onOpenDeal, onOpenInst }) {
     const desktop = useDesktop();
     const p = profile || {};
     const latest = articles[0];
+    // 가장 최근에 결성한 펀드 — 플래그십 줄에 이미 적힌 금액이면 되풀이하지 않는다
+    const close = p.lastClose && !String(p.flagship || '').includes(p.lastClose.size) ? p.lastClose : null;
     const head = (React.createElement(ProfileHead, { kicker: ['Global GP', p.listed].filter(Boolean).join(' · '), name: name, meta: [p.founded ? `설립 ${p.founded}년` : '', p.hq || ''], tags: p.tags, updated: `최근 갱신 ${invUpdatedAt || '-'}` }));
     return (React.createElement(ProfileFrame, { backLabel: "Global GP", onBack: onBack, title: name },
         head,
@@ -477,10 +485,11 @@ function GpProfile({ name, profile, articles, deals, lpLinks, frEvents, aumNews,
         React.createElement(Section, { title: "\uD575\uC2EC \uC9C0\uD45C" },
             React.createElement("div", { style: { display: 'grid', gridTemplateColumns: desktop ? 'repeat(3, 1fr)' : '1fr 1fr', gap: desktop ? '0 32px' : '0 16px' } },
                 React.createElement(Metric, { label: "\uC6B4\uC6A9\uC790\uC0B0(AUM)", value: p.aum || '–', note: p.aumAsOf || '' }),
-                aumNews && aumNews.display
+                !p.aumSrc && aumNews && aumNews.display
                     ? React.createElement(Metric, { label: "\uAE30\uC0AC \uAE30\uC900 AUM", value: aumNews.display, note: `${aumNews.date} · ${aumNews.source}` })
                     : React.createElement(Metric, { label: "\uD22C\uC790\uB0B4\uC5ED(\uB204\uC801)", value: `${deals.length}건` }),
-                React.createElement(Metric, { label: "\uCD5C\uADFC 30\uC77C \uAE30\uC0AC", value: `${articles.filter((a) => Date.now() - itemMs(a) < 30 * 86400000).length}건` }))),
+                React.createElement(Metric, { label: "\uCD5C\uADFC 30\uC77C \uAE30\uC0AC", value: `${articles.filter((a) => Date.now() - itemMs(a) < 30 * 86400000).length}건` })),
+            p.aumSrc && React.createElement(SourceLine, { name: p.aumSrc.name, url: p.aumSrc.url })),
         React.createElement(Section, { title: "\uB51C\u00B7\uD22C\uC790 \uB0B4\uC5ED", sub: `${deals.length}건 · 인수·매각·펀드 결성·출자 유치` },
             React.createElement(DealList, { events: deals, onOpen: onOpenDeal, limit: 8, emptyTitle: "\uC544\uC9C1 \uC218\uC9D1\uB41C \uB51C\uC774 \uC5C6\uC2B5\uB2C8\uB2E4", emptyDesc: "\uAE30\uC0AC \uC81C\uBAA9\uC5D0 \uC778\uC218\u00B7\uB9E4\uAC01\u00B7\uD380\uB4DC \uACB0\uC131 \uB4F1\uC774 \uB098\uC624\uBA74 \uADFC\uAC70 \uAE30\uC0AC\uC640 \uD568\uAED8 \uC790\uB3D9\uC73C\uB85C \uC313\uC785\uB2C8\uB2E4." })),
         lpLinks && lpLinks.length > 0 && (React.createElement(Section, { title: "\uAD6D\uB0B4 LP\uC640\uC758 \uAC70\uB798", sub: "\uAE30\uC0AC\uC5D0\uC11C \uD568\uAED8 \uD655\uC778\uB41C \uAE30\uAD00" },
@@ -502,10 +511,18 @@ function GpProfile({ name, profile, articles, deals, lpLinks, frEvents, aumNews,
             p.note && (React.createElement("div", { style: { marginTop: p.people && p.people.length ? 12 : 0 } },
                 React.createElement(SubHead, null, "\uCEE4\uBC84\uB9AC\uC9C0 \uB178\uD2B8"),
                 React.createElement("div", { style: { font: F(400, 14.5, 1.75), color: KB.ink } }, p.note))))),
-        (p.flagship || (p.strengths && p.strengths.length)) && (React.createElement(Section, { title: "\uAC15\uC810 \uC804\uB7B5" },
+        (p.flagship || p.lastClose || (p.strengths && p.strengths.length)) && (React.createElement(Section, { title: "\uAC15\uC810 \uC804\uB7B5" },
             p.flagship && (React.createElement("div", { style: { padding: '10px 0 14px' } },
                 React.createElement("div", { style: { font: F(700, 15), color: KB.ink } }, "\uD50C\uB798\uADF8\uC2ED \uD380\uB4DC"),
-                React.createElement("div", { style: { font: F(400, 13.5, 1.65), color: KB.sub, marginTop: 4 } }, p.flagship))),
+                React.createElement("div", { style: { font: F(400, 13.5, 1.65), color: KB.sub, marginTop: 4 } }, p.flagship),
+                close && React.createElement("div", { style: { font: F(400, 13.5, 1.65), color: KB.sub, marginTop: 2 } },
+                    "\uCD5C\uADFC \uACB0\uC131 ",
+                    close.fund,
+                    " \u2014 ",
+                    close.size,
+                    "(",
+                    close.ts.slice(0, 7).replace('-0', '.').replace('-', '.'),
+                    ")"))),
             (p.strengths || []).map((st, i) => (React.createElement("div", { key: i, style: { padding: '13px 0', borderTop: i || p.flagship ? `1px solid ${KB.line}` : 'none' } },
                 React.createElement("div", { style: { font: F(700, 15), color: KB.ink } }, st.k && ASSET[st.k] ? ASSET[st.k].label : (st.label || '전략')),
                 st.note && React.createElement("div", { style: { font: F(400, 13.5, 1.65), color: KB.sub, marginTop: 4 } }, st.note)))))),
@@ -514,7 +531,10 @@ function GpProfile({ name, profile, articles, deals, lpLinks, frEvents, aumNews,
         React.createElement(Section, { title: "\uAD00\uB828 \uAE30\uC0AC", sub: `${articles.length}건` },
             articles.length ? articles.slice(0, 30).map((a, i) => React.createElement(MiniArticle, { key: a.id, a: a, first: i === 0, onOpen: onOpenArticle }))
                 : React.createElement(Empty, { compact: true, title: `최근 3개월 ${name} 관련 기사가 없습니다` }),
-            React.createElement("div", { style: { font: F(400, 12, 1.7), color: KB.mute, marginTop: 16 } }, "\uAE30\uC900 \uC815\uBCF4\uB294 \uACF5\uAC1C \uC790\uB8CC(\uC5F0\uCC28\uBCF4\uACE0\uC11C\u00B7\uACF5\uC2DC\u00B7\uC8FC\uC694 \uBCF4\uB3C4) \uAE30\uC900\uC774\uBA70 AUM\uC740 \uADFC\uC0AC\uCE58\uC785\uB2C8\uB2E4. \uB51C\u00B7\uD380\uB4DC\uB808\uC774\uC9D5\u00B7\uAE30\uC0AC\u00B7\uAE30\uC0AC \uAE30\uC900 AUM\uC740 3\uC2DC\uAC04\uB9C8\uB2E4 \uC790\uB3D9 \uAC31\uC2E0\uB429\uB2C8\uB2E4."))));
+            React.createElement("div", { style: { font: F(400, 12, 1.7), color: KB.mute, marginTop: 16 } },
+                "\uC6B4\uC6A9\uC790\uC0B0\uC740 \uB9E4\uC8FC \uC6D4\uC694\uC77C \uD655\uC778\uD569\uB2C8\uB2E4",
+                p.checkedAt ? `(최근 확인 ${p.checkedAt.replace(/-/g, '.')})` : '',
+                ". \uB51C\u00B7\uD380\uB4DC\uB808\uC774\uC9D5\u00B7\uAE30\uC0AC\uB294 3\uC2DC\uAC04\uB9C8\uB2E4 \uAC31\uC2E0\uB429\uB2C8\uB2E4."))));
 }
 // ─── 대체투자 배분 비교 (Korea LP › 배분·인사) ───────────────────
 function AllocBars({ rows, sel, onSelect }) {

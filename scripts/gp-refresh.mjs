@@ -39,7 +39,7 @@ export const GPS = {
   CVC: G('CVC(?: Capital Partners)?', { q: 'CVC Capital Partners', sub: 'Credit|Secondary|Secondaries|DIF|Asia|Infrastructure|Income|Strategic', page: 'https://www.cvc.com/about/' }),
   EQT: G('EQT', { q: '"EQT" private equity firm', sub: 'Corporation|Infrastructure|Real|Exeter|Life|Ventures|Foundation|Nexus|Private Capital|Growth|Resources', page: 'https://eqtgroup.com/about' }),
   Advent: G('Advent(?: International)?', { q: 'Advent International', sub: 'Health|Technologies', page: 'https://www.adventinternational.com/about/' }),
-  Permira: G('Permira', { sub: 'Credit', page: 'https://www.permira.com/about' }),
+  Permira: G('Permira', { sub: 'Credit', cum: true, label: '누적 약정 ', page: 'https://www.permira.com/about/permira-today' }),
   'Warburg Pincus': G('Warburg Pincus', { sub: 'Capital', page: 'https://warburgpincus.com/firm/' }),
   'Vista Equity': G('Vista(?: Equity(?: Partners)?)', { q: 'Vista Equity Partners', page: 'https://www.vistaequitypartners.com/about/' }),
   'Silver Lake': G('Silver Lake', { q: '"Silver Lake" technology investment', page: 'https://www.silverlake.com/about/' }),
@@ -61,7 +61,7 @@ export const GPS = {
   Stonepeak: G('Stonepeak', { sub: 'Infrastructure|Credit|Asia', page: 'https://stonepeak.com/about' }),
   'I Squared': G('I Squared(?: Capital)?|ISQ', { q: 'I Squared Capital', page: 'https://isquaredcapital.com/about-us/' }),
   DigitalBridge: G('DigitalBridge(?: Group)?', { q: 'DigitalBridge', page: 'https://www.digitalbridge.com/' }),
-  Macquarie: G('Macquarie Asset Management|MAM', { q: 'Macquarie Asset Management', label: 'MAM ', page: 'https://www.macquarie.com/au/en/about/company/macquarie-asset-management.html' }),
+  Macquarie: G('Macquarie Asset Management|MAM', { q: 'Macquarie Asset Management', cur: 'A$', label: 'MAM ', page: 'https://www.macquarie.com/au/en/about/company/macquarie-asset-management.html' }),
   Actis: G('Actis', { q: '"Actis" infrastructure investor', page: 'https://www.act.is/about-us/' }),
   Starwood: G('Starwood Capital(?: Group)?', { q: 'Starwood Capital Group', page: 'https://www.starwoodcapital.com/about/' }),
   Hines: G('Hines', { q: '"Hines" real estate', sub: 'Global|Private|U\\.S\\.|European', page: 'https://www.hines.com/about' }),
@@ -147,9 +147,9 @@ export function aumFrom(sent, gp, { own = false, prev = '', pub = '' } = {}) {
     if (PARTIAL.test(m[0]) || PARTIAL_PRE.test(before.slice(-45)) || FUTURE.test(before.slice(-60))) continue;
     if (/^\s*(?:across|within|in|for) (?:its|the|our) [A-Za-z ]{0,40}(?:platform|business|strategy|division|arm|segment|group|funds?)\b/i.test(s.slice(m.index + m[0].length))) continue;
     // 주어 — 수치 바로 앞에서 마지막으로 나온 운용사가 이 회사여야 한다(부문 이름이 이어지면 제외)
-    const lastOf = (al) => { let i = -1, tail = ''; for (const x of before.matchAll(new RegExp(`(?<![A-Za-z&가-힣])(?:${al})(?![A-Za-z가-힣])`, 'g'))) { i = x.index; tail = before.slice(x.index + x[0].length); } return [i, tail]; };
+    const lastOf = (al, own2 = true) => { let i = -1, tail = ''; for (const x of before.matchAll(new RegExp(`(?<![A-Za-z&가-힣])(?:${al})(?![A-Za-z가-힣])`, 'g'))) { if (!own2 && /(?:owned by|part of|subsidiary of|unit of|division of|arm of|backed by)[^,.]{0,60}$/i.test(before.slice(0, x.index))) continue; i = x.index; tail = before.slice(x.index + x[0].length); } return [i, tail]; };
     const [at, tail] = lastOf(c.al);
-    const rival = Math.max(-1, ...others.map(([, o]) => lastOf(o.al)[0]));
+    const rival = Math.max(-1, ...others.map(([, o]) => lastOf(o.al, false)[0]));       // 'Vontobel 이 소유한 …'처럼 모회사로만 나온 이름은 다른 회사로 치지 않는다
     let strict = own || (at >= 0 && at >= rival);
     if (!own && c.ban && new RegExp(c.ban).test(before)) strict = false;
     if (at >= 0 && c.sub && new RegExp(`^(?:'s|’s)?\\s+(?:${c.sub})\\b`).test(tail)) {
@@ -161,11 +161,11 @@ export function aumFrom(sent, gp, { own = false, prev = '', pub = '' } = {}) {
     if (!strict && (rival > at || !new RegExp(`(?<![A-Za-z&])(?:${c.al})(?![A-Za-z])`).test(prev))) continue;   // 다른 회사 이야기
     const q = `${before.slice(-28)} ${k === 1 ? m[1] : ''}`;
     const qual = /(?:more than|over|exceed\w*|in excess of|surpass\w*|above|upwards of)\s*(?:US)?\s*$/i.test(q.trimEnd()) ? '+' : /(?:approximately|about|around|roughly|nearly|almost|some|circa|c\.)\s*$/i.test(q.trimEnd()) ? '~' : '';
-    return { bn: v, cur: sym(curr), qual, strict, asOf: asOfEn(s, pub), adv: /advisement|advisory|advised|supervision/i.test(around) };
+    return { bn: v, cur: c.cur && sym(curr) === '$' ? c.cur : sym(curr), qual, strict, asOf: asOfEn(s, pub), adv: /advisement|advisory|advised|supervision/i.test(around) };
   }
-  // 누적 조달·약정액만 공개하는 곳(Apax·Francisco Partners) — 표기에 '누적'을 붙인다
-  const z = c.cum && s.match(new RegExp(`(?:aggregate commitments of|raised|with|over|more than|approximately)[^$€£]{0,30}${NUM}(?=(?:\\s+(?:of|in))?\\s+(?:capital raised|capital raised to date)|[.,]|$)`, 'i'));
-  if (z && /aggregate commitments|capital raised|raised (?:over|more than|approximately)/i.test(s) && (own || new RegExp(`(?<![A-Za-z])(?:${c.al})(?![A-Za-z])`).test(s)))
+  // 누적 조달·약정액만 공개하는 곳(Apax·Permira·Francisco Partners) — 표기에 '누적'을 붙인다
+  const z = c.cum && s.match(new RegExp(`(?:aggregate commitments of|committed capital of|raised|with|over|more than|approximately)[^$€£]{0,30}${NUM}(?=(?:\\s+(?:of|in))?\\s+(?:capital raised|capital raised to date)|[.,]|$)`, 'i'));
+  if (z && /aggregate commitments|committed capital|capital raised|raised (?:over|more than|approximately)/i.test(s) && (own || new RegExp(`(?<![A-Za-z])(?:${c.al})(?![A-Za-z])`).test(s)))
     return { bn: Number(z[2].replace(/,/g, '')) * (/^t/i.test(z[3]) ? 1000 : 1), cur: sym(z[1]), qual: /over|more than/i.test(z[0]) ? '+' : /approximately/i.test(z[0]) ? '~' : '', strict: true, asOf: asOfEn(s, pub), adv: false };
   // 국문 — "MBK파트너스 … 운용자산은 약 340억 달러"
   const k = s.match(/운용\s?자산(?:\(AUM\))?(?:\s?규모)?(?:은|는|이|가|만)?\s*(약|총)?\s*(?:(\d+)조\s*)?(?:([\d,]+)억)?\s*(달러|유로)/);
@@ -182,7 +182,7 @@ export function scanText(text, gp, meta, opt = {}) {
   return out;
 }
 const near = (a, b) => a.cur === b.cur && Math.abs(a.bn - b.bn) / Math.max(a.bn, b.bn) <= 0.03;
-const when = (x) => (x.asOf ? x.asOf.y * 12 + x.asOf.m : x.pub ? +x.pub.slice(0, 4) * 12 + +x.pub.slice(5, 7) - 2 : +today().slice(0, 4) * 12 + +today().slice(5, 7) - 4);   // 기준일이 없으면 보도 두 달 전으로 본다
+const when = (x) => (x.asOf ? x.asOf.y * 12 + x.asOf.m : x.pub ? +x.pub.slice(0, 4) * 12 + +x.pub.slice(5, 7) - 4 : +today().slice(0, 4) * 12 + +today().slice(5, 7) - 4);   // 기준일이 없는 소개 문구는 몇 달 전 수치일 때가 많아 보도 넉 달 전으로 본다
 // 같은 값끼리 묶고, 받아들일 수 있는 묶음만 최신순으로
 export function clusters(cands, prevBn = null) {
   const cl = [];
@@ -230,6 +230,7 @@ export function recentClose(gp, items, now = Date.now()) {
   for (const e of items) {
     if (e.gp !== gp || !/^(?:파이널 클로즈|클로즈)$/.test(e.stage) || !e.fund || !e.size || !(now - Date.parse(e.ts) < 540 * 864e5)) continue;
     if (!new RegExp(`(?:${c.al})`, 'i').test(e.title)) continue;
+    if (/\b(?:ETF|Bond|Fixed Maturity|Income Fund|Liquidity|Index|ELTIF)\b/i.test(e.fund)) continue;                     // 공모·채권형 상품은 결성 소식이 아니다
     const v = moneyOf(e.size); if (!v) continue;
     const k = e.fundKey; if (!by.has(k)) by.set(k, []); by.get(k).push({ ...e, v });
   }
@@ -247,6 +248,9 @@ function moneyOf(s) {
   const m = String(s).match(/(US\$|USD|\$|€|EUR|£|GBP)\s?([\d,.]+)\s?(billion|million|bn|mn|m|b)\b/i); if (!m) return null;
   return { cur: sym(m[1]), bn: Math.round(Number(m[2].replace(/,/g, '')) * (/^b/i.test(m[3]) ? 1 : 0.001) * 1000) / 1000 };
 }
+
+// 운용사마다 한 줄 — 내려받는 크기는 작게, 무엇이 바뀌었는지는 줄 단위로 보이게
+export const toLines = (f) => { const { profiles, ...head } = f; return `${JSON.stringify(head).slice(0, -1)},"profiles":{\n${Object.entries(profiles).map(([n, p]) => `${JSON.stringify(n)}:${JSON.stringify(p)}`).join(',\n')}\n}}\n`; };
 
 function selftest() {
   const T = [
@@ -272,7 +276,10 @@ function selftest() {
     ['Cinven', 'For Cinven a London-based private equity firm with approximately €44 billion (approximately $52.4 billion) in assets under management the acquisition continues.', 44],
     ['Francisco Partners', 'With more than $75 billion of capital raised, Francisco Partners is one of the largest technology-focused private equity firms.', 75],
     ['Apax', 'With more than 50 years of private equity experience in operational value creation, Apax has raised and advised funds with aggregate commitments of approximately $80 billion.', 80],
+    ['Permira', 'Permira: Our Buyout, Growth Equity and Credit funds have total committed capital of over €90bn.', 90],
     ['Apax', 'Apax has agreed to sell the company in a deal worth over $3 billion.', null],
+    ['KKR', 'KKR: $804 Billion In Assets Under Management And $1.6 Billion Q3 Adjusted Net Income', 804],
+    ['TwentyFour Asset Management', 'There are two investment trusts run by TwentyFour Asset Management, a fixed income specialist owned by the Swiss asset management group Vontobel that looks after £24 billion in assets under management.', 24],
     ['MBK Partners', 'MBK파트너스의 운용자산은 약 340억 달러로 동북아 최대다.', 34],
   ];
   let ok = true;
@@ -286,7 +293,7 @@ function selftest() {
   eq(prevOf('전체 ~$12T · 대체 ~$600B'), { cur: '$', bn: 12000 }, 'prev'); eq(prevOf('~CHF 241B'), { cur: 'CHF ', bn: 241 }, 'prev chf');
   eq(asOfEn('in assets under management as of Sept. 30 in its filing', '2026-12-01'), { y: 2026, m: 9 }, 'asOf 4');
   const c = clusters([{ bn: 106, cur: '$', strict: true, host: 'a', pub: '2026-12-01' }, { bn: 109, cur: '$', strict: true, asOf: { y: 2026, m: 6 }, host: 'b', pub: '2026-12-01' }, { bn: 5, cur: '$', strict: true, asOf: { y: 2026, m: 9 }, host: 'c', pub: '2026-12-01' }], 90);
-  eq(c.map((x) => [x.x.bn, x.ok]), [[106, true], [5, false]].map((x) => x), 'cluster');
+  eq(c.map((x) => [x.x.bn, x.ok]), [[5, false], [106, true]], 'cluster');
   console.log(ok ? 'SELFTEST PASS' : 'SELFTEST FAIL'); if (!ok) process.exit(1);
 }
 
@@ -321,7 +328,7 @@ async function main() {
     if (net && !enough()) {
       const nm = c.q || gp, q = nm.includes('"') ? nm : `"${nm}"`;
       const seen = new Set(), items = [];
-      const qs = [[`${q} "assets under management" when:100d`, 'en-US', 'US', 'US:en'], [`${q} (site:businesswire.com OR site:prnewswire.com OR site:globenewswire.com) when:200d`, 'en-US', 'US', 'US:en']];
+      const qs = [[`${q} "assets under management" when:100d`, 'en-US', 'US', 'US:en'], ...(P[gp].listed ? [[`${q} AUM quarter results billion when:120d`, 'en-US', 'US', 'US:en']] : []), [`${q} (site:businesswire.com OR site:prnewswire.com OR site:globenewswire.com) when:200d`, 'en-US', 'US', 'US:en']];
       if (c.ko) qs.push([`${c.ko} 운용자산 when:200d`, 'ko', 'KR', 'KR:ko']);
       for (const [query, hl, gl, ceid] of qs) {
         try {
@@ -336,6 +343,8 @@ async function main() {
           items.push(L.filter((x) => !seen.has(x.title) && seen.add(x.title)).sort((a, b) => (Date.parse(b.pub) || 0) - (Date.parse(a.pub) || 0)));
         } catch (e) { log += ` · 검색 ${e.name}`; }
       }
+      // 제목에 적힌 수치("KKR: $804 Billion In Assets Under Management")도 후보로 쓴다
+      for (const it of items.flat()) { const pub = Date.parse(it.pub) ? new Date(Date.parse(it.pub) + 9 * 3600e3).toISOString().slice(0, 10) : ''; add(scanText(it.title, gp, { host: it.source, source: it.source, url: it.link, pub })); }
       // 두 검색을 번갈아, 이름이 제목에 있는 것 먼저
       const order = []; for (let i = 0; i < 14; i++) for (const L of items) if (L[i]) order.push(L[i]);
       order.sort((a, b) => (new RegExp(c.al).test(b.title) ? 1 : 0) - (new RegExp(c.al).test(a.title) ? 1 : 0));
@@ -356,19 +365,21 @@ async function main() {
     const uniq = cl.flatMap((x) => [x.best, ...x.all.filter((y) => y !== x.best).slice(0, 1)]).slice(0, 10);
     if (uniq.length && budget) {
       const i = await pick(budget, gp, uniq);
-      if (i === -1) win = cl.find((x) => x.ok && x.hosts >= 2) || null;      // 두 곳 이상이 같은 값을 쓴 문장은 규칙만으로도 받는다
-      else if (i != null && i >= 0 && uniq[i]) { const w = cl.find((x) => x.all.includes(uniq[i])); if (w && (w.ok || (w.hosts >= 2 && !w.far) || (w.strict && !w.far))) win = w; }
+      if (i != null && i >= 0 && uniq[i]) { const w = cl.find((x) => x.all.includes(uniq[i])); if (w && (w.ok || (w.hosts >= 2 && !w.far) || (w.strict && !w.far))) win = w; }
       else if (i == null) win = cl.find((x) => x.ok) || null;
+      if (!win) win = cl.find((x) => x.ok && !x.far && (x.hosts >= 2 || x.best.own)) || null;   // 두 곳 이상이 같은 값을 쓰거나 회사 사이트에 적힌 값은 규칙만으로도 받는다
     } else win = cl.find((x) => x.ok) || null;
     let b = win && win.best, line = b ? `${(c.label || '')}${showAum(b)}` : '', duo = false;
     // 솔루션 운용사(Hamilton Lane·StepStone)는 운용액과 자문액을 나눠 적는다
     if (b && c.duo) { const z = win.all.find((x) => c.duo[0].test(x.s) && c.duo[1].test(x.s)); if (z) { b = z; line = c.duo[2](z.s.match(c.duo[0])[1], z.s.match(c.duo[1])[1]); duo = true; } }
+    // 종합운용사 — 따로 적어 둔 대체투자 부분은 여섯 달 안의 것만 이어 붙인다
+    if (b && p.altAum && when(b) - p.altAum.when <= 6) line += ` · ${p.altAum.v}`;
     console.log(`${gp}: ${p.aum || '-'} (${p.aumAsOf || '-'}) → ${b ? `${line} [${b.asOf ? `${b.asOf.y}.${b.asOf.m}말` : `${b.pub || day} ${b.own ? '회사 홈페이지' : '보도'}`}, ${b.source || b.host}, 매체 ${win.hosts}곳${win.far ? ', 변동 큼' : ''}]` : '찾지 못함'} · 후보 ${cl.map((x) => `${showAum(x.x)}×${x.hosts}${x.ok ? '' : '?'}`).join(' ') || '없음'}${log}`);
     if (b) console.log(`   "${b.s.slice(0, 260)}"`);
     else { for (const x of cands.slice(0, 5)) console.log(`   ? ${x.strict ? '' : '(주어 불분명) '}${x.host} ${x.pub}: ${x.s.slice(0, 260)}`); for (const x of [...miss].slice(0, 7)) console.log(`   · ${x}`); }
     p.checkedAt = day;
     if (!b) { stat.none.push(gp); return; }
-    const w0 = p.aumWhen || 0, w1 = Math.max(...win.all.map(when));
+    const w0 = p.aumWhen || 0, w1 = when(b);
     if (w1 < w0) { stat.same.push(gp); return; }                       // 지금 값이 더 최근 것이면 그대로
     const asOf = b.asOf ? `${b.asOf.y}년 ${b.asOf.m}월 말` : `${(b.pub || day).slice(0, 7).replace('-', '.')} ${b.own ? '회사 홈페이지' : '보도'}`;
     (p.aum === line ? stat.same : stat.upd).push(gp);
@@ -377,12 +388,12 @@ async function main() {
   const queue = names.slice(); await Promise.all(Array.from({ length: offline ? 1 : 5 }, async () => { while (queue.length) await work(queue.shift()); }));
   // 2) 최근 결성 펀드
   const fr = (await readJson('fundraising.json', {})).items || []; let nc = 0;
-  for (const gp of names) { if (!GPS[gp]) continue; const x = recentClose(gp, fr); if (x) { P[gp].lastClose = x; nc++; if (dry) console.log(`   결성 ${gp}: ${x.fund} ${x.size} (${x.ts}, ${x.n}건)`); } }
+  for (const gp of names) { if (!GPS[gp]) continue; const x = recentClose(gp, fr); if (!x && P[gp].lastClose && Date.now() - Date.parse(P[gp].lastClose.ts) > 540 * 864e5) delete P[gp].lastClose; if (x) { P[gp].lastClose = x; nc++; if (dry) console.log(`   결성 ${gp}: ${x.fund} ${x.size} (${x.ts}, ${x.n}건)`); } }
   console.log(`gp-refresh: 새 값 ${stat.upd.length} · 그대로 ${stat.same.length} · 찾지 못함 ${stat.none.length}${stat.none.length ? ` (${stat.none.join(', ')})` : ''} · 회사 페이지에서 확인 ${stat.page} · 최근 결성 ${nc}`);
   if (budget) { await budget.save(); console.log(budget.summary()); }
   if (dry) return;
   if (!offline && !only) file.updatedAt = day.replace(/-/g, '.');
-  await writeFile(new URL('gp-profiles.json', ROOT), JSON.stringify(file, null, 1) + '\n');
+  await writeFile(new URL('gp-profiles.json', ROOT), toLines(file));
 }
 
 if (process.argv[1] && process.argv[1].endsWith('gp-refresh.mjs')) main().catch((e) => { console.error(e); process.exit(1); });

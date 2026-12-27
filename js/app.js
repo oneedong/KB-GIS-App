@@ -519,7 +519,7 @@ function App() {
         const ql = lpQuery.trim();
         const rows = lpRows.filter((r) => (lpGroup === '전체' || r.group === lpGroup) && (!ql || r.name.includes(ql)));
         return (React.createElement("div", { style: { flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', background: KB.bg } },
-            React.createElement(TopBar, { big: true, title: "Korea LP", sub: `국내 기관 ${(roster || []).length}곳 · 기관 개요 ${profilesAt || '-'} 검증` }),
+            React.createElement(TopBar, { big: true, title: "Korea LP", sub: `국내 기관 ${(roster || []).length}곳 · 기준 정보 ${profilesAt || '-'} 확인` }),
             React.createElement(Tabs, { items: [['inst', '기관', (roster || []).length], ['deals', '투자내역', lpDeals.length], ['alloc', '배분·인사'], ['move', '지방이전', moveNews.length]], value: lpTab, onChange: setLpTab }),
             React.createElement(Page, { flush: lpTab === 'alloc' || lpTab === 'move' },
                 lpTab === 'inst' && (React.createElement(React.Fragment, null,
@@ -550,12 +550,12 @@ function App() {
     // AUM(달러 환산, 십억 달러) 큰 순 — 프로필 AUM 이 없으면 기사 기준 AUM
     const aumB = (txt) => {
         const t = String(txt || '').replace(/,/g, '');
-        // "전체 ~$12T · 대체 ~$600B" 처럼 대체투자 AUM 이 따로 있으면 그것으로 줄 세운다(대체투자 운용사 목록이므로)
-        const m = t.match(/대체\s*~?\s*([$€£])?\s*([\d.]+)\s*([TtBbMm])/) || t.match(/([$€£])?\s*([\d.]+)\s*([TtBbMm])/);
+        // "전체 $15.5T · 사모시장 $336B" 처럼 대체투자 AUM 이 따로 있으면 그것으로 줄 세운다(대체투자 운용사 목록이므로)
+        const m = t.match(/(?:대체|사모시장)\s*~?\s*([$€£])?\s*([\d.]+)\s*([TtBbMm])/) || t.match(/(A\$|CHF|[$€£])?\s*([\d.]+)\s*([TtBbMm])/);
         if (!m)
             return null;
         const v = parseFloat(m[2]) * ({ t: 1000, b: 1, m: 0.001 }[m[3].toLowerCase()]);
-        return v * ({ '€': 1.08, '£': 1.27 }[m[1]] || 1);
+        return v * ({ '€': 1.15, '£': 1.3, 'A$': 0.66, CHF: 1.2 }[m[1]] || 1);
     };
     const gpRows = useMemo(() => gpNames.map((n) => {
         const d = dealsByInst[n] || [];
@@ -563,7 +563,7 @@ function App() {
         const news = ((insights && insights.aums) || []).find((x) => x.inst === n);
         const aum = aumB(p.aum) != null ? aumB(p.aum) : (news ? aumB(news.display) : null);
         // 대체투자 AUM 을 알 수 없는 종합운용사(전체 AUM 만 공개: PIMCO·PGIM 등)는 대체 전업사 뒤에 둔다
-        const grp = aum == null ? 2 : (/전체/.test(p.aum || '') && !/대체/.test(p.aum || '') ? 1 : 0);
+        const grp = aum == null ? 2 : (/전체/.test(p.aum || '') && !/대체|사모시장/.test(p.aum || '') ? 1 : 0);
         return { name: n, p, aum, grp, arts: (artsByInst[n] || []).length, deals: d.length };
     }).sort((a, b) => a.grp - b.grp || (b.aum || 0) - (a.aum || 0) || b.arts - a.arts), [gpProfiles, dealsByInst, artsByInst, insights]);
     const gpDeals = invItems.filter((e) => e.role === 'GP');
@@ -577,7 +577,7 @@ function App() {
         const rows = gpRows.filter((r) => !ql || r.name.toLowerCase().includes(ql));
         const frItems = (fundraising && fundraising.items) || [];
         return (React.createElement("div", { style: { flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', background: KB.bg } },
-            React.createElement(TopBar, { big: true, title: "Global GP", sub: `해외 운용사 ${gpNames.length}곳 · 대체투자 AUM 순 · ${gpProfilesAt || '-'} 기준` }),
+            React.createElement(TopBar, { big: true, title: "Global GP", sub: `해외 운용사 ${gpNames.length}곳 · 대체투자 AUM 순 · ${gpProfilesAt || '-'} 확인` }),
             React.createElement(Tabs, { items: [['list', '운용사', gpNames.length], ['deals', '딜', gpDeals.length], ['korea', '한국 오피스', gpKorea ? gpKorea.firms.length : null]], value: gpTab === 'fr' ? 'list' : gpTab, onChange: setGpTab }),
             React.createElement(Page, null,
                 gpTab === 'korea' && (gpKorea
@@ -639,7 +639,7 @@ function App() {
                 ['기사', `국문·영문 뉴스 검색 결과를 3시간마다 수집합니다. 현재 ${items.length.toLocaleString('ko-KR')}건${latestAt ? `, 최근 ${latestAt}` : ''}.`],
                 ['기사 전문', '수집할 때 원문에서 본문을 추출해 두고, 광고·관련기사·기자 정보 등은 제외합니다. 유료·차단 매체는 앞부분만 제공됩니다.'],
                 ['투자내역·인사·AUM', '기사 제목과 본문에서 자동으로 뽑아 누적하며, 모든 항목은 근거 기사로 연결됩니다.'],
-                ['기관 기준 정보', `공시·연차보고서 기준입니다(국내 LP ${profilesAt || '-'}, 해외 GP ${gpProfilesAt || '-'}).`],
+                ['기관 기준 정보', `운용자산·대체투자 비중·기관장을 공시와 보도로 매주 월요일 확인하며, 수치마다 기준 시점을 적습니다. 최근 확인 국내 LP ${profilesAt || '-'}, 해외 GP ${gpProfilesAt || '-'}.`],
                 ['데일리 시황', '매일 08:00(KST)에 전일 시장을 정리합니다. 지표는 누르면 5년 추이를 볼 수 있습니다.'],
             ].map(([k, v], i) => (React.createElement("div", { key: k, style: { padding: '12px 0', borderTop: i ? `1px solid ${KB.line2}` : 'none' } },
                 React.createElement("div", { style: { font: F(600, 14), color: KB.ink } }, k),

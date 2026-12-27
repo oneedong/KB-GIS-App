@@ -27,10 +27,11 @@ export const TARGETS = [
   ['농업협동조합중앙회', ['농협중앙회']], ['신용협동조합중앙회', ['신협중앙회']],
 ];
 
-// 운용자산(총자산)만 확인하는 기관 — 대체투자 비중이 기사로 잘 나오지 않는 곳
+// 운용자산(총자산)만 확인하는 기관 — 대체투자 비중이 기사로 잘 나오지 않는 곳. 셋째 값은 이보다 작으면 받지 않는 하한(조원) —
+// 해외법인·개별 펀드 규모가 회사 전체로 잡히지 않게(2026-12: 교보생명 미국법인 '운용자산 약 2조원')
 export const AUM_ONLY = [
-  ['수산업협동조합중앙회', ['수협중앙회']], ['교보생명보험', ['교보생명']], ['한화생명보험', ['한화생명']], ['삼성생명보험', ['삼성생명']],
-  ['삼성화재해상보험', ['삼성화재']], ['미래에셋자산운용', ['미래에셋자산운용']], ['이지스자산운용', ['이지스자산운용']],
+  ['수산업협동조합중앙회', ['수협중앙회'], 10], ['교보생명보험', ['교보생명'], 80], ['한화생명보험', ['한화생명'], 80], ['삼성생명보험', ['삼성생명'], 200],
+  ['삼성화재해상보험', ['삼성화재'], 50], ['미래에셋자산운용', ['미래에셋자산운용'], 200], ['이지스자산운용', ['이지스자산운용'], 40],
 ];
 
 const num = (s) => Number(String(s).replace(/,/g, ''));
@@ -47,7 +48,7 @@ export function asOfOf(s, pubYear) {
   m = s.match(/(20\d{2})년\s*(?:말|연말)/); if (m) return `${m[1]}년 말`;
   m = s.match(/(20\d{2})년\s*(?:상반기|1분기|2분기|3분기)\s*말?/); if (m) return m[0].replace(/\s+/g, ' ').trim();
   if (/지난해\s*말|작년\s*말|전년\s*말/.test(s) && pubYear) return `${pubYear - 1}년 말`;
-  if (/(?:지난해|작년)\s*총\s*자산/.test(s) && pubYear) return `${pubYear - 1}년 말`;
+  if (/(?:지난해|작년)\s*(?:[가-힣]+\s*)?(?:총\s*자산|자산\s*규모)/.test(s) && pubYear) return `${pubYear - 1}년 말`;
   if (/올해\s*상반기\s*말|상반기\s*말\s*기준/.test(s) && pubYear) return `${pubYear}년 6월 말`;
   m = s.match(/올해\s*(\d{1,2})월\s*말/); if (m && pubYear) return `${pubYear}년 ${m[1]}월 말`;
   m = s.match(/(\d{1,2})월\s*말\s*기준/); if (m && pubYear) return `${pubYear}년 ${m[1]}월 말`;
@@ -108,7 +109,8 @@ export function extractFigures(sent, pubYear = null) {
   const a = s.match(/(?:총\s*자산|(?<!대체\s?투자\s?|대체\s?자산\s?|해외\s?투자\s?|주식\s?|채권\s?)(?:운용\s*자산|운용\s*규모)|기금\s*(?:규모|적립금)|(?<!대체\s?)자산\s*규모|금융\s*자산|(?<!대체)투자\s*자산|AUM)\s*(?:은|는|이|가|을|를)?\s*(?:약\s*)?(\d[\d,]*(?:\.\d+)?\s*조\s*(?:\d[\d,]*\s*억)?)\s*원/)
     || s.match(/(?:총\s*)?(?:약\s*)?(\d[\d,]*(?:\.\d+)?\s*조\s*(?:\d[\d,]*\s*억)?)\s*원\s*규모의\s*(?:기금|자산)/);
   // '20조원 이상'·'23조원 육박' 같은 어림값은 정확한 운용자산이 아니므로 쓰지 않는다
-  if (a && !/^\s*(?:이상|넘|돌파|육박|안팎|가량|대로|까지)/.test(s.slice(a.index + a[0].length, a.index + a[0].length + 5))) { const v = joOf(a[1]); if (v && v >= 1 && v <= 2500) out.aum = v; }
+  // 전국 조합을 합친 총자산(신협 866개 조합 152조원)은 중앙회 운용자산이 아니다
+  if (a && !/개\s*조합|조합원/.test(s) && !/^\s*(?:이상|넘|돌파|육박|안팎|가량|대로|까지)/.test(s.slice(a.index + a[0].length, a.index + a[0].length + 5))) { const v = joOf(a[1]); if (v && v >= 1 && v <= 2500) out.aum = v; }
   return Object.keys(out).filter((k) => k !== 'asOf').length ? out : null;
 }
 // 기사 한 건(제목+본문)에서 기관 수치 찾기 — 기관명이 문장에 있거나, 제목에 있고 문장 주어가 생략된 경우
@@ -158,6 +160,7 @@ function selftest() {
     ['전년보다 채권·단기 비중을 줄이고 주식·대체투자 비중을 3~4% 확대해 위험자산의 비중을 높인 점이 눈에 띈다.', null],
     ['행정공제회는 대체투자와 주식, 채권을 아우른 포트폴리오를 운용하며 자산 규모를 20조원 이상으로 키워왔다.', null],
     ['9일 금융투자업계에 따르면 올해 9월 기준 공무원연금의 대체투자 운용 규모는 2조5666억원으로 집계됐다.', { altAmount: 2.5666 }],
+    ['신협은 2024년 말 기준 866개 조합, 1700만명 조합원, 총 자산 152조원을 갖춘 서민금융의 중심 축으로 거듭났다.', null],
     ['경찰공제회의 AUM은 6조5000억원에 불과하지만 대체투자본부에서 총 12명이 근무 중이다.', { aum: 6.5 }],
   ];
   let ok = true;
@@ -174,6 +177,8 @@ function selftest() {
   eq(npsAlt('9월 말 기준 국민연금기금 자산 비중은 해외주식이 36.4%(604조8000억원)로 가장 컸다. 국내주식은 26.2%(435조2000억원), 국내채권 16.9%(280조4000억원), 대체투자 14.2%(237조원), 해외채권 5.8%(95조7000억원) 순이다.', 1663.7).altPct, 14.2, '국민연금 대체 비중');
   eq(npsAlt('대체투자 16.2%(247조6000억원)', 1663.7), null, '적립금과 맞지 않는 비중은 버린다');
   eq(kicOf('총운용자산(AUM)은 2320억달러(약 333조원)로, 역대 최대 규모였다. 전체 AUM에서 자산별 비중은 전통자산(주식·채권) 78.1%, 대체자산(사모주식·부동산·인프라·헤지펀드 등) 21.9%다.'), { usd: 2320, aum: 333, altPct: 21.9 }, 'KIC');
+  const p0 = pickAum([{ aum: 12.7, asOf: '', pub: '2026-12-22', sourceUrl: 'a' }, { aum: 17.2, asOf: `${new Date().getFullYear()}년 1월 말`, pub: '2026-08-11', sourceUrl: 'b' }], 17.2);
+  eq(p0 && p0.aum, 17.2, '기준일 있는 값 우선');
   const asof = [asOfOf('지난해 말 군인공제회', 2026), asOfOf('2025년 9월말 총자산', 2026), asOfOf('2024년 말 기준', 2026)];
   if (asof.join('|') !== '2025년 말|2025년 9월 말|2024년 말') { ok = false; console.log('asOf FAIL', asof); }
   const lo = extractFigures('투자자산 기준 대체투자 비중은 2022년 68.2%에서 2023년 60.2%, 2024년 53.2%, 지난해 51.0%로 3년 연속 뒷걸음질했다.', 2026);
@@ -272,10 +277,19 @@ async function official(data, today, dry) {
   } catch (e) { console.warn(`KIC 확인 실패: ${e.message}`); }
 }
 // 운용자산 후보 → 기준 시점이 가장 최근인 것. 이전 값과 크게 다르면 다른 기사 한 건이 더 같은 값을 말할 때만
+// 기준일이 적힌 값이 먼저 — '운용자산 12조7000억원 규모의 공무원연금'처럼 소개 문구에 붙은 수치는 몇 해 전 것일 때가 있다
+const NOW_M = () => { const t = new Date(Date.now() + 9 * 3600e3); return t.getUTCFullYear() * 12 + t.getUTCMonth() + 1; };
+const dated = (asOf) => /20\d{2}년/.test(String(asOf || ''));
+export function newer(a, b) {                                      // a 가 b 를 대신할 만한가
+  if (!b || !b.aum) return true;
+  if (!dated(a.asOf) && dated(b.asOf) && NOW_M() - monthOf(b.asOf) <= 14) return false;
+  return monthOf(a.asOf, a.pub) >= monthOf(b.asOf, b.pub);
+}
+const fresh = (x) => (dated(x.asOf) && NOW_M() - monthOf(x.asOf) <= 14 ? 1 : 0);
 export function pickAum(list, prev) {
   const near = (a, b) => Math.abs(a - b) / Math.max(a, b) <= 0.05;
   return list.filter((x) => !prev || (x.aum / prev >= 0.6 && x.aum / prev <= 1.9) || list.some((y) => y.sourceUrl !== x.sourceUrl && near(x.aum, y.aum)))
-    .sort((a, b) => monthOf(b.asOf, b.pub) - monthOf(a.asOf, a.pub) || (b.asOf ? 1 : 0) - (a.asOf ? 1 : 0) || b.pub.localeCompare(a.pub))[0] || null;
+    .sort((a, b) => fresh(b) - fresh(a) || monthOf(b.asOf, b.pub) - monthOf(a.asOf, a.pub) || (b.asOf ? 1 : 0) - (a.asOf ? 1 : 0) || b.pub.localeCompare(a.pub))[0] || null;
 }
 
 async function search(q) {
@@ -351,7 +365,8 @@ async function main() {
       }
     }
     const known = data.aums[name] || {}, cur = data.institutions.find((x) => x.name === name);
-    const bestAum = pickAum(aumList, (cur && cur.aum) || known.aum || (prof[name] && prof[name].aum) || null);
+    const floor = (AUM_ONLY.find(([n]) => n === name) || [])[2] || 0;
+    const bestAum = pickAum(aumList.filter((x) => x.aum >= floor), (cur && cur.aum) || known.aum || (prof[name] && prof[name].aum) || null);
     console.log(`${name}: 비중 ${bestPct ? `${bestPct.altPct}% (${bestPct.asOf || '보도 ' + bestPct.pub}, ${bestPct.source})` : '-'} · 운용자산 ${bestAum ? `${bestAum.aum.toFixed(1)}조 (${bestAum.asOf || '보도 ' + bestAum.pub}, ${bestAum.source})` : '-'}`);
     console.log(`   (후보 기사 ${cands.length}건 · 본문 확보 ${opened}건)`);
     if (bestPct) console.log(`   └ 비중: "${bestPct.sentence}"`);
@@ -364,14 +379,15 @@ async function main() {
     if (dry && !bestPct) for (const x of near) console.log(`   · 미추출 후보: ${x.s}`);
     if (dry) continue;
     // 운용자산은 비중과 따로 적는다 — 비중 기사가 없어도 총자산 발표는 반영한다
-    if (bestAum && monthOf(bestAum.asOf, bestAum.pub) >= monthOf(known.asOf, known.pub)) {
+    const old = known.aum ? known : cur && cur.aum && !cur.verified ? { aum: cur.aum, asOf: cur.aumAsOf } : null;
+    if (bestAum && newer(bestAum, old)) {
       if (!known.aum || Math.abs(known.aum - bestAum.aum) > 0.05) aumChanged++;
       data.aums[name] = { aum: Math.round(bestAum.aum * 10) / 10, asOf: bestAum.asOf || `${bestAum.pub} 보도`, pub: bestAum.pub, source: bestAum.source, sourceUrl: bestAum.sourceUrl, s: bestAum.sentence.slice(0, 200) };
     }
     if (opened || cands.length) data.aums[name] = { ...(data.aums[name] || {}), checkedAt: today };
     const rec = data.aums[name];
     let inst = data.institutions.find((x) => x.name === name);
-    if (inst && !inst.verified && rec && rec.aum && monthOf(rec.asOf, rec.pub) > monthOf(inst.aumAsOf) && !(inst.altAmount > rec.aum)) {
+    if (inst && !inst.verified && rec && rec.aum && monthOf(rec.asOf, rec.pub) > monthOf(inst.aumAsOf) && newer(rec, { aum: inst.aum, asOf: inst.aumAsOf }) && !(inst.altAmount > rec.aum)) {
       inst.aum = rec.aum; inst.aumAsOf = rec.asOf;
       inst.sourceNote = `${String(inst.sourceNote || '').split(' · 운용자산:')[0]} · 운용자산: “${rec.s}”(${rec.source})`;
     }

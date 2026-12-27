@@ -346,8 +346,8 @@ const LEADERSHIP = {
     cio: { title: '기금이사(CIO)', name: '이규홍', note: '2026.9.15 취임(임기 2년). 직전 사학연금 자금운용 총괄 — Mingtiandi·국내 보도 기준.' },
   },
   '한국교직원공제회': {
-    asOf: '2026.06',
-    ceo: { title: '이사장', name: '정갑윤', born: 1950, bio: '울산대 화학공학 졸업, 16~20대 국회의원·19대 국회부의장. 2023.12 제23대 이사장 취임.' },
+    asOf: '2026.11',
+    ceo: { title: '이사장', name: '정갑윤', born: 1950, bio: '울산대 화학공학 졸업, 16~20대 국회의원·19대 국회부의장. 2023.12 제23대 이사장 취임, 임기 2026.12.17 만료 — 제24대 이사장 선임 절차 진행(2026.11 MTN 보도).' },
     cio: { title: '기금운용총괄이사(CIO)', name: '고재택', born: 1968, bio: '교직원공제회 주식운용팀장·대체투자2팀장·기금운용전략실장 역임. 2025.2 선임(임기 3년).' },
   },
   '대한지방행정공제회': {
@@ -356,24 +356,35 @@ const LEADERSHIP = {
     cio: { title: '사업이사(CIO)', name: '허장', bio: '서울대 경영학 학·석사. 삼성생명 증권사업부장·DB손해보험 투자사업본부장 역임. 2022.2 취임, 2025.4 연임.' },
   },
   '군인공제회': {
+    asOf: '2026.11',
+    ceo: { title: '이사장', name: '', note: '정재관 전 이사장 2026.8 퇴임, 후임 인선 진행(2026.11 딜사이트 보도).' },
+  },
+  '공무원연금공단': {
+    asOf: '2026.10',
+    ceo: { title: '이사장', name: '김우호', note: '2026.10 취임.' },
+  },
+  '중소기업중앙회': {
     asOf: '2026.06',
-    ceo: { title: '이사장', name: '정재관', born: 1961, bio: '예비역 육군 준장(육사 38기), 국방부 국회협력단장 역임. 2023.1 제16대 이사장 취임.' },
+    cio: { title: '노란우산 자산운용본부장(CIO)', name: '노철규', bio: '한화생명 증권운용·대체투자사업, 한화자산운용 실물대체운용본부장 역임. 2026.6 내정(임기 2년).' },
   },
   '과학기술인공제회': {
-    asOf: '2026.06',
+    asOf: '2026.08',
+    ceo: { title: '이사장', name: '황판식', note: '2026.8 딜사이트 보도 기준.' },
     cio: { title: 'CIO(자산운용본부장)', name: '강문필', bio: '서울대 경제학과 졸업, 우리자산운용 거쳐 과기공 기업투자실장·세마인베스트먼트 대표 역임. 2026.6 선임.' },
   },
   '사립학교교직원연금공단': {
-    asOf: '2026.06',
-    ceo: { title: '이사장', name: '송하중', bio: '재정 안정·고객 혁신을 과제로 임기 수행 중.' },
+    asOf: '2026.09',
+    ceo: { title: '이사장', name: '김창수', bio: '중앙대 경영학부 교수·총장 역임, 사학연금 자산운용위원회 위원 역임. 2026.9.28 제21대 이사장 취임(임기 3년).' },
+    cio: { title: '자금운용관리단장(CIO)', name: '백주현', bio: '전 공무원연금공단 자금운용단장. 2026.7 내정.' },
   },
   '한국투자공사': {
     asOf: '2026.07',
+    ceo: { title: '사장', name: '박일영', note: '2026.2 실적 발표 기준.' },
     cio: { title: '투자운용본부장(CIO)', name: '이훈', born: 1969, bio: '서강대 경제·버클리 MBA, 2022.8 취임. 설립 후 첫 CIO 공개모집이 무산(2026.7)되며 이훈 체제가 당분간 유지 — 재공모 수순 전망.' },
   },
   '새마을금고중앙회': {
     asOf: '2026.06',
-    ceo: { title: '중앙회장', name: '김인', born: 1952, bio: '경복고·서울대 사범대 졸업, 남대문새마을금고 이사장·중앙회 부회장 역임. 2023.12 회장 당선.' },
+    ceo: { title: '중앙회장', name: '김인', born: 1952, bio: '경복고·서울대 사범대 졸업, 남대문새마을금고 이사장·중앙회 부회장 역임. 2023.12 회장 당선, 2025.12 제20대 회장 재선(임기 2026.3~2030.3).' },
     cio: { title: '자금운용부문장(CIO)', name: '윤지선', bio: '사학연금 출신. 약 100조원 자금운용을 총괄, 연임 유력.' },
   },
   '경찰공제회': {
@@ -386,21 +397,40 @@ const LEADERSHIP = {
 const roster = JSON.parse(await readFile(new URL('../institutions.json', import.meta.url), 'utf8')).institutions;
 const profiles = {};
 let curatedCount = 0;
+// 기관장(이사장·회장·사장) 취임·퇴임 보도(insights.execs 의 HEAD)를 리더십에 반영한다. 2026-12: 사학연금 김창수·공무원연금 김우호 이사장
+// 취임이 인사 목록에는 있는데 프로필에는 옛 이름이 남아 있었다. 인사 목록은 오래된 것부터 빠지므로, 한 번 반영한 것은 지난 프로필에서 이어받는다.
+function applyHead(p, name) {
+  const base = p.leadership || null, old = PREV[name] && PREV[name].leadership && PREV[name].leadership.ceo;
+  const L = (INSIGHTS.execs || []).filter((x) => x.inst === name && x.role === 'HEAD' && !/^부|본부장|부문장|관리대표/.test(x.title)).sort((a, b) => String(b.ts).localeCompare(String(a.ts)));
+  const IN = /선임|연임|내정|영입|이동|승진/, at = (x) => String(x.ts || '').slice(0, 7).replace('-', '.');
+  const inn = L.find((x) => IN.test(x.action) && !/직무대행/.test(x.title)), out = L.find((x) => x.action === '퇴임');
+  const since = (base && base.ceoAt) || (base && base.ceo && base.asOf) || '';
+  let ceo = null;
+  if (inn && at(inn) >= since) ceo = { title: inn.title.replace(/^제\d+대\s*/, ''), name: inn.person, note: `${at(inn)} ${inn.action} — 기사 기준(${inn.source || '뉴스'})${inn.prev ? ` · 전 ${inn.prev}` : ''}`, auto: true, at: at(inn) };
+  else if (out && at(out) >= since && base && base.ceo && base.ceo.name === out.person) ceo = { title: base.ceo.title, name: '', note: `${out.person} 전 ${base.ceo.title.replace(/^신임\s*/, '')} ${at(out)} 퇴임 — 기사 기준(${out.source || '뉴스'})`, auto: true, at: at(out) };
+  else if (old && old.auto && old.at >= since) ceo = old;
+  if (!ceo || (base && base.ceo && ceo.name && base.ceo.name === ceo.name)) return;
+  p.leadership = { ...(base || { cio: null }), asOf: base && base.asOf > ceo.at ? base.asOf : ceo.at, ceo };
+}
 // 리더십(이사장/CEO·CIO) 구조를 프로필에 붙인다.
 function attachLeadership(p, name) {
   const L = LEADERSHIP[name];
-  if (L) p.leadership = { asOf: L.asOf || UPDATED, ceo: L.ceo || null, cio: L.cio || null };
+  if (L) p.leadership = { asOf: L.asOf || UPDATED, ceo: L.ceo || null, cio: L.cio || null, ...(L.ceoAt ? { ceoAt: L.ceoAt } : {}) };
   // 기사에서 확인된 CIO 선임(insights.json)이 프로필과 다르면 자동 반영 — 수집기가 3시간마다, 이 생성기가
   // 매주(lp-refresh) 돈다. 사람이 검증한 이름과 같으면 그대로 두고, 다르면 '기사 기준'으로 표시해 덮는다.
   // 기사 기준 CIO 는 인사 기사 판독(lp-people.mjs → insights.peopleAt) 결과만 쓴다 — 예전 정규식 추출은 이전 직장을 새 기관으로
   // 잡아(2026-11: KIC 신임 CIO 신민식이 한화생명·국민연금 CIO 로, 전 KIC CIO 이훈이 수출입은행 CIO 로) 검증된 이름을 덮었다.
   // 기사 달이 검증 기준일(asOf)보다 이르면 검증 쪽이 더 새 정보이므로 덮지 않는다(과거 1년 보강분 대비).
+  applyHead(p, name);
   const c = INSIGHTS.peopleAt ? (INSIGHTS.cios || []).find((x) => x.inst === name && x.status === '선임' && x.person) : null;
   const ym = c ? String(c.ts || '').slice(0, 7).replace('-', '.') : '';
-  if (c && ym && !(p.leadership && p.leadership.asOf && ym < p.leadership.asOf) && (!p.leadership || !p.leadership.cio || p.leadership.cio.name !== c.person)) {
+  const oldCio = PREV[name] && PREV[name].leadership && PREV[name].leadership.cio;
+  const cioAt = L && L.cio ? L.asOf : '';                              // 대표 인사만 새로 반영해 asOf 가 올라간 경우에도 CIO 는 자기 기준일로 견준다
+  if (!c && oldCio && oldCio.auto && oldCio.at && oldCio.at >= cioAt && (!L || !L.cio || L.cio.name !== oldCio.name)) p.leadership = { ...(p.leadership || { ceo: null, asOf: oldCio.at }), cio: oldCio };
+  if (c && ym && !(cioAt && ym < cioAt) && (!p.leadership || !p.leadership.cio || p.leadership.cio.name !== c.person)) {
     const bg = c.background ? (c.background === '내부' ? ' · 내부 출신' : ` · 전 ${c.background}`) : '';
-    p.leadership = { ...(p.leadership || { ceo: null }), asOf: ym,
-      cio: { title: (p.leadership && p.leadership.cio && p.leadership.cio.title) || c.title || 'CIO', name: c.person, note: `${ym} 선임 — 기사 기준(${c.source || '뉴스'})${bg}`, auto: true } };
+    p.leadership = { ...(p.leadership || { ceo: null }), asOf: p.leadership && p.leadership.asOf > ym ? p.leadership.asOf : ym,
+      cio: { title: (p.leadership && p.leadership.cio && p.leadership.cio.title) || c.title || 'CIO', name: c.person, note: `${ym} 선임 — 기사 기준(${c.source || '뉴스'})${bg}`, auto: true, at: ym } };
   }
   return p;
 }
@@ -415,6 +445,7 @@ function attachAum(p, name) {
   if (at) p.updatedAt = at;
   return p;
 }
+const PREV = await readFile(new URL('../lp-profiles.json', import.meta.url), 'utf8').then((t) => JSON.parse(t).profiles).catch(() => ({}));
 const INSIGHTS = await readFile(new URL('../insights.json', import.meta.url), 'utf8').then(JSON.parse).catch(() => ({}));
 
 for (const inst of roster) {

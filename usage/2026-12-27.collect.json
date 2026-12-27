@@ -1,17 +1,17 @@
 {
  "day": "2026-12-27",
  "job": "collect",
- "cost": 0.596328,
- "calls": 24,
+ "cost": 0.764556,
+ "calls": 32,
  "skipped": 0,
  "tokens": {
-  "in": 60234,
-  "out": 47586,
+  "in": 81773,
+  "out": 60101,
   "cacheRead": 0,
   "cacheWrite": 0
  },
  "byModel": {
-  "claude-sonnet-5-5": 0.596328
+  "claude-sonnet-5-5": 0.764556
  },
- "updatedAt": "2026-12-27T01:05:47.387Z"
+ "updatedAt": "2026-12-27T05:23:20.319Z"
 }

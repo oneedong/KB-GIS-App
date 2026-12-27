@@ -144,6 +144,24 @@
       "trend": []
     },
     {
+      "name": "건설근로자공제회",
+      "group": "공제회",
+      "altPct": 32.2,
+      "altAmount": null,
+      "aum": 5.5,
+      "overseasAltPct": null,
+      "verified": false,
+      "basis": "press",
+      "asOf": "2025년 말",
+      "pub": "2026-12-22",
+      "aumAsOf": "2025년 말",
+      "source": "이데일리 보도",
+      "sourceUrl": "https://www.edaily.co.kr/News/Read?newsId=05195526645681144&mediaCodeNo=257",
+      "sourceNote": "“자산군별로는 채권 비중이 50.8%로 가장 크고, 대체투자 32.2%, 주식 11.5%, 단기자산 5.5% 순이다.” · 운용자산: “건근공은 작년 말 기준 5조4631억원 규모 자산을 운용하고 있다.”(이데일리)",
+      "checkedAt": "2026-12-28",
+      "trend": []
+    },
+    {
       "name": "사립학교교직원연금공단",
       "group": "연기금",
       "altPct": 25.5,
@@ -296,7 +314,13 @@
       "checkedAt": "2026-12-27"
     },
     "건설근로자공제회": {
-      "checkedAt": "2026-12-27"
+      "aum": 5.5,
+      "asOf": "2025년 말",
+      "pub": "2026-12-22",
+      "source": "이데일리",
+      "sourceUrl": "https://www.edaily.co.kr/News/Read?newsId=05195526645681144&mediaCodeNo=257",
+      "s": "건근공은 작년 말 기준 5조4631억원 규모 자산을 운용하고 있다.",
+      "checkedAt": "2026-12-28"
     },
     "수산업협동조합중앙회": {
       "checkedAt": "2026-12-27"

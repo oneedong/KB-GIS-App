@@ -3,7 +3,7 @@
  "job": "weekly",
  "cost": 0.18273,
  "calls": 1,
- "skipped": 0,
+ "skipped": 1,
  "tokens": {
   "in": 54800,
   "out": 7313,
@@ -13,5 +13,5 @@
  "byModel": {
   "claude-sonnet-5-5": 0.18273
  },
- "updatedAt": "2026-12-27T23:53:37.310Z"
+ "updatedAt": "2026-12-27T23:56:35.272Z"
 }

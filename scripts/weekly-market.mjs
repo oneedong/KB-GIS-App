@@ -448,6 +448,9 @@ async function main() {
   let parsed = ans && parseObj(ans.text);
   if (!(parsed && parsed.assets) && !arg('--answer')) {           // Claude 가 없거나 읽을 수 없으면 Gemini
     if (ans) console.warn('Claude 응답을 읽지 못해 Gemini 로 넘김');
+    // 다시 만들 때 Claude 하루 예산이 모자라면 Gemini 판이 이미 있는 Claude 판을 덮어썼다(2026-12-28) — 있던 보고서를 그대로 둔다
+    const had = await readJson(path.join(OUT_DIR, `${ctx.reportDay.replace(/-/g, '')}.json`), null);
+    if (had && /^claude/.test(had.via || '')) { console.log(`${ctx.reportDay}: Claude 로 만든 보고서가 이미 있어 그대로 둠`); return; }
     ans = await callGemini(prompt); parsed = ans && parseObj(ans.text);
   }
   if (parsed && parsed.assets) {

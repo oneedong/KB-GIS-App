@@ -19,6 +19,7 @@
  */
 import { readFile, writeFile, readdir } from 'node:fs/promises';
 import { openBudget, ask, claudeReady, MODELS } from './claude.mjs';
+import { newsFeed } from './lp-refresh.mjs';
 
 const ROOT = new URL('../', import.meta.url);
 const readJson = async (f, d) => { try { return JSON.parse(await readFile(new URL(f, ROOT), 'utf8')); } catch { return d; } };
@@ -312,14 +313,14 @@ async function main() {
   }
   const net = offline ? null : await import('./collect-news.mjs');
   const budget = claudeReady() ? await openBudget('lp') : null;
-  const stat = { upd: [], same: [], none: [], page: 0 };
+  const stat = { done: 0, upd: [], same: [], none: [], page: 0 };
   const work = async (gp) => {
     const c = GPS[gp], p = P[gp]; if (!c || c.skipAum) return;
     const prev = prevOf(p.aum), cands = [];
     const add = (L) => { for (const x of L) if (!prev || x.cur === prev.cur || x.cur === '$' || x.cur === '€') cands.push(x); };
     for (const t of stored) if (new RegExp(`(?:${c.al})`).test(t.text)) add(scanText(t.text, gp, { host: t.host, source: t.source, url: t.url, pub: t.pub }));
     const enough = () => clusters(cands, prev && prev.bn).some((x) => x.ok && x.hosts >= 2 && x.best.asOf);
-    let log = ''; const miss = new Set();
+    let log = '', asked = 0; const miss = new Set();
     const missed = (t, from) => { if (dry) for (const s of sentences(t)) if (new RegExp(`(?:${c.al})|^(?:The|Our|We|With|Its?|Today)\\b`).test(s) && new RegExp(NUM).test(s) && /manage|AUM|capital|commitments|assets/i.test(s)) miss.add(`${from}: ${s.slice(0, 260)}`); };
     if (net && !enough() && c.page) {
       const r = await page(c.page), L = scanText(r.text, gp, { host: hostOf(c.page), source: `${gp} 홈페이지`, url: c.page, pub: day }, { own: true }).map((x) => ({ ...x, own: true, pub: '' }));
@@ -332,13 +333,8 @@ async function main() {
       if (c.ko) qs.push([`${c.ko} 운용자산 when:200d`, 'ko', 'KR', 'KR:ko']);
       for (const [query, hl, gl, ceid] of qs) {
         try {
-          let r = null;
-          for (const wait of [0, 6000, 20000]) {                    // 검색이 몰리면 구글이 429 를 준다 — 잠시 뒤 다시
-            if (wait) await new Promise((x) => setTimeout(x, wait));
-            r = await fetch(`https://news.google.com/rss/search?q=${encodeURIComponent(query)}&hl=${hl}&gl=${gl}&ceid=${ceid}`, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(15000) });
-            if (r.status !== 429 && r.status !== 503) break;
-          }
-          if (!r.ok) log += ` · 검색 HTTP ${r.status}`;
+          const r = await newsFeed(`https://news.google.com/rss/search?q=${encodeURIComponent(query)}&hl=${hl}&gl=${gl}&ceid=${ceid}`, { 'User-Agent': UA });
+          if (r.ok) asked++; else log += ` · 검색 HTTP ${r.status}`;
           const L = r.ok ? net.parseFeed(await r.text()) : [];
           items.push(L.filter((x) => !seen.has(x.title) && seen.add(x.title)).sort((a, b) => (Date.parse(b.pub) || 0) - (Date.parse(a.pub) || 0)));
         } catch (e) { log += ` · 검색 ${e.name}`; }
@@ -377,7 +373,7 @@ async function main() {
     console.log(`${gp}: ${p.aum || '-'} (${p.aumAsOf || '-'}) → ${b ? `${line} [${b.asOf ? `${b.asOf.y}.${b.asOf.m}말` : `${b.pub || day} ${b.own ? '회사 홈페이지' : '보도'}`}, ${b.source || b.host}, 매체 ${win.hosts}곳${win.far ? ', 변동 큼' : ''}]` : '찾지 못함'} · 후보 ${cl.map((x) => `${showAum(x.x)}×${x.hosts}${x.ok ? '' : '?'}`).join(' ') || '없음'}${log}`);
     if (b) console.log(`   "${b.s.slice(0, 260)}"`);
     else { for (const x of cands.slice(0, 5)) console.log(`   ? ${x.strict ? '' : '(주어 불분명) '}${x.host} ${x.pub}: ${x.s.slice(0, 260)}`); for (const x of [...miss].slice(0, 7)) console.log(`   · ${x}`); }
-    p.checkedAt = day;
+    if (b || asked) { p.checkedAt = day; stat.done++; }                  // 검색이 막혔고 모아 둔 기사에도 없으면 확인한 것이 아니다
     if (!b) { stat.none.push(gp); return; }
     const w0 = p.aumWhen || 0, w1 = when(b);
     if (w1 < w0) { stat.same.push(gp); return; }                       // 지금 값이 더 최근 것이면 그대로
@@ -389,10 +385,10 @@ async function main() {
   // 2) 최근 결성 펀드
   const fr = (await readJson('fundraising.json', {})).items || []; let nc = 0;
   for (const gp of names) { if (!GPS[gp]) continue; const x = recentClose(gp, fr); if (!x && P[gp].lastClose && Date.now() - Date.parse(P[gp].lastClose.ts) > 540 * 864e5) delete P[gp].lastClose; if (x) { P[gp].lastClose = x; nc++; if (dry) console.log(`   결성 ${gp}: ${x.fund} ${x.size} (${x.ts}, ${x.n}건)`); } }
-  console.log(`gp-refresh: 새 값 ${stat.upd.length} · 그대로 ${stat.same.length} · 찾지 못함 ${stat.none.length}${stat.none.length ? ` (${stat.none.join(', ')})` : ''} · 회사 페이지에서 확인 ${stat.page} · 최근 결성 ${nc}`);
+  console.log(`gp-refresh: 확인 ${stat.done}곳 · 새 값 ${stat.upd.length} · 그대로 ${stat.same.length} · 찾지 못함 ${stat.none.length}${stat.none.length ? ` (${stat.none.join(', ')})` : ''} · 회사 페이지에서 확인 ${stat.page} · 최근 결성 ${nc}`);
   if (budget) { await budget.save(); console.log(budget.summary()); }
   if (dry) return;
-  if (!offline && !only) file.updatedAt = day.replace(/-/g, '.');
+  if (!offline && !only && stat.done >= names.length / 2) file.updatedAt = day.replace(/-/g, '.');
   await writeFile(new URL('gp-profiles.json', ROOT), toLines(file));
 }
 

@@ -9,7 +9,7 @@ GitHub Pages(main 브랜치)로 배포되는 PWA입니다. 데이터는 GitHub A
 | 기사 수집 | `collect-news.yml` | 시간마다 깨움(시간별로 예약 줄을 따로 둠) → 마지막 수집 후 2시간 40분 지났을 때만 수집. 구글 뉴스가 막으면 저장 없이 끝내고 다른 서버에서 재실행(최대 2회) | 기사·본문·번역·투자내역·펀드레이징·인사이트, 앱용 경량 피드(`feed/`) |
 | 데일리 시황 | `daily-brief.yml` | 새벽 02:33~04:03 · 06:23 · 07:13 · 08:03 에 깨움 → 06시 이후 첫 회차가 만들고, 오전 중 90분 뒤 회차가 최신 시세로 다시 덮음. 수집이 깨어날 때도 오늘 것이 없으면 실행 | 전일 마감 기준 시황(`market.json`, `briefs/`) |
 | 주간 시장현황 | `weekly-market.yml` | 월 05:23 · 08:43 · 12:13, 화 07:13 | 지난주 월~일 보고서(월요일 05:00 이후에만 생성) |
-| 국내 LP 배분 | `lp-refresh.yml` | 매주 월 07:23 | 기관별 대체투자 비중·운용자산(보도 기준) |
+| 기관 기준 정보 | `lp-refresh.yml` | 매주 월 07:23 | 국내 LP 운용자산·대체투자 비중(국민연금·KIC 는 공시·실적 발표, 그 밖은 보도), 기관장·CIO, 해외 GP 운용자산·최근 결성 펀드(`allocations.json`, `lp-profiles.json`, `gp-profiles.json`) |
 | 배포 전 점검 | `app-check.yml` | 매일 07:37 · 코드 변경 시 | 빌드 비교 + 화면 스모크 테스트 |
 
 GitHub 예약 실행은 늦거나 빠지는 일이 잦습니다(2026-10~11 실측: 예약마다 3~4시간 늦게 실행되고, 같은 예약 식의 밀린 회차는 하나로 합쳐져 '30분마다' 한 줄은 하루 4~5번만 실행).
@@ -52,5 +52,6 @@ npm run build                          # src/*.tsx → js/*.js
 node scripts/collect-news.mjs --selftest
 node scripts/collect-news.mjs --feeds  # 수집 없이 앱용 경량 피드만 다시 만들기
 node scripts/lp-refresh.mjs --selftest
+node scripts/gp-refresh.mjs --selftest
 node tests/smoke.mjs                   # Playwright 화면 점검
 ```

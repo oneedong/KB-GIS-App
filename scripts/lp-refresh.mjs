@@ -292,15 +292,22 @@ export function pickAum(list, prev) {
     .sort((a, b) => fresh(b) - fresh(a) || monthOf(b.asOf, b.pub) - monthOf(a.asOf, a.pub) || (b.asOf ? 1 : 0) - (a.asOf ? 1 : 0) || b.pub.localeCompare(a.pub))[0] || null;
 }
 
+// 검색이 몰리면 구글이 429 를 준다 — 잠시 뒤 한 번 더. 연달아 막히면 더 기다리지 않고 넘어간다(2026-12: 기다리느라 실행이 20분 넘게 늘어짐)
+let blocked = 0;
+export async function newsFeed(url, headers) {
+  let res = null;
+  for (const wait of blocked >= 3 ? [0] : [0, 8000]) {
+    if (wait) await new Promise((r) => setTimeout(r, wait));
+    res = await fetch(url, { headers, signal: AbortSignal.timeout(15000) });
+    if (res.status !== 429 && res.status !== 503) break;
+  }
+  blocked = res.status === 429 || res.status === 503 ? blocked + 1 : 0;
+  return res;
+}
 async function search(q) {
   const { parseFeed } = await import('./collect-news.mjs');
   const url = `https://news.google.com/rss/search?q=${encodeURIComponent(q + ' when:365d')}&hl=ko&gl=KR&ceid=KR:ko`;
-  let res = null;
-  for (const wait of [0, 6000, 20000]) {                            // 검색이 몰리면 구글이 429 를 준다 — 잠시 뒤 다시
-    if (wait) await new Promise((r) => setTimeout(r, wait));
-    res = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0 KBGIS-lp' }, signal: AbortSignal.timeout(15000) });
-    if (res.status !== 429 && res.status !== 503) break;
-  }
+  const res = await newsFeed(url, { 'User-Agent': 'Mozilla/5.0 KBGIS-lp' });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   return parseFeed(await res.text());
 }
@@ -335,14 +342,14 @@ async function main() {
   const path = new URL('../allocations.json', import.meta.url);
   const data = JSON.parse(await readFile(path, 'utf8'));
   const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
-  let changed = 0, aumChanged = 0;
+  let changed = 0, aumChanged = 0, done = 0;
   data.aums = data.aums || {};
   const prof = JSON.parse(await readFile(new URL('../lp-profiles.json', import.meta.url), 'utf8')).profiles;
   await official(data, today, dry);
   for (const [name, aliases] of [...TARGETS, ...AUM_ONLY]) {
-    const items = [], aumOnly = AUM_ONLY.some(([n]) => n === name);
+    let asked = 0; const items = [], aumOnly = AUM_ONLY.some(([n]) => n === name);
     for (const q of aumOnly ? [`${aliases[0]} ${/운용$/.test(name) ? '운용자산' : '총자산'} 조원`] : [`${aliases[0]} 대체투자 비중`, `${aliases[0]} 대체투자`, `${aliases[0]} 운용자산 조원`, `${aliases[0]} 총자산 조원`]) {
-      try { items.push(...(await search(q))); } catch (e) { console.warn(`검색 실패 ${name}: ${e.message}`); }
+      try { items.push(...(await search(q))); asked++; } catch (e) { console.warn(`검색 실패 ${name}: ${e.message}`); }
     }
     const seen = new Set();
     const cands = items.filter((it) => aliases.some((x) => it.title.includes(x)) && /대체|자산|기금|운용|수익률/.test(it.title))
@@ -377,14 +384,15 @@ async function main() {
       if (bestPct) console.log(`   └ 비중(Haiku 판독): ${bestPct.altPct}% "${bestPct.sentence}"`);
     }
     if (dry && !bestPct) for (const x of near) console.log(`   · 미추출 후보: ${x.s}`);
-    if (dry) continue;
+    if (dry) { if (asked) done++; continue; }
     // 운용자산은 비중과 따로 적는다 — 비중 기사가 없어도 총자산 발표는 반영한다
     const old = known.aum ? known : cur && cur.aum && !cur.verified ? { aum: cur.aum, asOf: cur.aumAsOf } : null;
     if (bestAum && newer(bestAum, old)) {
       if (!known.aum || Math.abs(known.aum - bestAum.aum) > 0.05) aumChanged++;
       data.aums[name] = { aum: Math.round(bestAum.aum * 10) / 10, asOf: bestAum.asOf || `${bestAum.pub} 보도`, pub: bestAum.pub, source: bestAum.source, sourceUrl: bestAum.sourceUrl, s: bestAum.sentence.slice(0, 200) };
     }
-    if (opened || cands.length) data.aums[name] = { ...(data.aums[name] || {}), checkedAt: today };
+    if (asked) done++;                                           // 검색이 막힌 기관은 확인일을 올리지 않는다
+    if (asked) data.aums[name] = { ...(data.aums[name] || {}), checkedAt: today };
     const rec = data.aums[name];
     let inst = data.institutions.find((x) => x.name === name);
     if (inst && !inst.verified && rec && rec.aum && monthOf(rec.asOf, rec.pub) > monthOf(inst.aumAsOf) && newer(rec, { aum: inst.aum, asOf: inst.aumAsOf }) && !(inst.altAmount > rec.aum)) {
@@ -411,9 +419,11 @@ async function main() {
     if (inst) Object.assign(inst, next); else data.institutions.push({ ...next, trend: [] });
     changed++;
   }
+  const all = TARGETS.length + AUM_ONLY.length;
+  console.log(`검색이 된 기관 ${done}/${all}`);
   if (dry) return;
-  for (const x of data.institutions) if (x.basis === 'press') x.checkedAt = today;
-  data.checkedAt = today;
+  for (const x of data.institutions) if (x.basis === 'press' && (data.aums[x.name] || {}).checkedAt === today) x.checkedAt = today;
+  if (done >= all / 2) data.checkedAt = today;
   if (data.institutions.some((x) => x.basis === 'press')) data.asOf = '공시 확정치 + 보도 기준(기관별 기준 시점 표기)';
   data.note = '국민연금·KIC는 기관 공시·실적 발표 수치, 그 밖의 기관은 최근 기사에 인용된 수치(보도 기준 — 기준 시점·근거 문장·출처 링크 함께 표시)입니다. 매주 월요일 자동으로 확인합니다.';
   data.institutions.sort((a, b) => (b.verified ? 1 : 0) - (a.verified ? 1 : 0) || b.altPct - a.altPct);

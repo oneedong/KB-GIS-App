@@ -21,7 +21,7 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -29,18 +29,21 @@ jobs:
           node-version: '22'
       - run: npm ci --omit=dev --no-audit --no-fund
       - name: Refresh allocations
+        timeout-minutes: 25
         run: node scripts/lp-refresh.mjs ${{ github.event.inputs.dry == 'true' && '--dry' || '' }}
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY || secrets.CLAUDE_API_KEY }}
       - name: Refresh GP profiles
+        if: ${{ !cancelled() }}
+        timeout-minutes: 25
         run: node scripts/gp-refresh.mjs ${{ github.event.inputs.dry == 'true' && '--dry' || '' }}
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY || secrets.CLAUDE_API_KEY }}
       - name: Rebuild LP profiles
-        if: github.event.inputs.dry != 'true'
+        if: ${{ !cancelled() && github.event.inputs.dry != 'true' }}
         run: node scripts/gen-lp-profiles.mjs
       - name: Commit
-        if: github.event.inputs.dry != 'true'
+        if: ${{ !cancelled() && github.event.inputs.dry != 'true' }}
         run: |
           git config user.name  "kbgis-bot"
           git config user.email "actions@users.noreply.github.com"

@@ -136,7 +136,7 @@ async function gather(reportDay) {
   const inv = (await readJson(path.join(ROOT, 'investments.json'), { items: [] })).items || [];
   const fr = await readJson(path.join(ROOT, 'fundraising.json'), { funds: [] });
 
-  const live = (a) => !a.stale && !AC.staleTitle(a.ko, a.ts);
+  const live = (a) => !a.stale && !AC.staleTitle(a.ko, a.ts) && !AC.staleUrl(a.url, a.ts);
   const wk = news.filter((a) => inRange(tsMs(a), ...win) && live(a));
   const pw = news.filter((a) => inRange(tsMs(a), ...pwin) && live(a));
   // 직전 주 수치: 아카이브(최근 1,500건 ≈ 12일)에는 직전 주 앞부분이 이미 밀려나 있을 수 있어, 그대로 세면 직전 주가
@@ -146,7 +146,7 @@ async function gather(reportDay) {
   const oldestMs = Math.min(...news.map(tsMs).filter((x) => x > 0));
   const pwFull = oldestMs <= pwin[0];
   const prevOf = (fromRep, counted) => (fromRep != null ? fromRep : pwFull ? counted : null);
-  const wkDeals = inv.filter((e) => inRange(tsMs(e), ...win));
+  const wkDeals = inv.filter((e) => inRange(tsMs(e), ...win) && live(e));
   const stageEvents = [];
   for (const f of fr.funds || []) for (const s of f.stages || []) if (inRange(tsMs(s), ...win)) stageEvents.push({ f, s });
 

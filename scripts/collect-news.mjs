@@ -2795,7 +2795,7 @@ async function main() {
   const deadCount = all.filter(a => a.linkDead).length;
   const merged = dedupe([...all, ...prev])
     .filter(a => !a.linkDead)                          // 존재하지 않는 기사 링크(404/소프트404) 제외
-    .filter(a => !a.stale && !PEI_OLD_URL_RE.test(a.url || '') && !AC.staleTitle(a.ko, a.ts))   // 원문 발행일이 한참 전인 옛 기사(제목에 옛 거래 시점이 적힌 딜 소개 페이지 포함)
+    .filter(a => !a.stale && !PEI_OLD_URL_RE.test(a.url || '') && !AC.staleTitle(a.ko, a.ts) && !AC.staleUrl(a.url, a.ts))   // 원문 발행일이 한참 전인 옛 기사(제목에 옛 거래 시점이 적힌 딜 소개 페이지 포함)
     .filter(a => !NON_ARTICLE_URL_RE.test(a.url || '') && !NON_ARTICLE_TITLE_RE.test(a.ko || ''))   // 태그·목록·기관 소개 페이지
     .filter(a => !SOURCE_BLOCK_RE.test(a.source || '') && !SOURCE_BLOCK_RE.test(a.url || ''))  // 깨진 링크 매체 제외(기존 보관분 포함)
     .filter(inWindow)
@@ -2943,9 +2943,9 @@ async function main() {
   console.log(`insights: ${insights.cios.length} CIO, ${insights.execs.length} 실무인사, ${insights.aums.length} AUM, ${insights.relocations.length} 지방이전, ${insights.assetReturns.length} asset-returns`);
 
   // 옛 기사(발행일 재확인)·삭제된 기사·기사 아닌 페이지에서 나온 누적 항목은 트래커에서도 뺀다
-  const dropIds = new Set([...all, ...prev].filter((a) => a.stale || a.linkDead || PEI_OLD_URL_RE.test(a.url || '') || AC.staleTitle(a.ko, a.ts) || NON_ARTICLE_URL_RE.test(a.url || '') || NON_ARTICLE_TITLE_RE.test(a.ko || '')).map((a) => a.id));
+  const dropIds = new Set([...all, ...prev].filter((a) => a.stale || a.linkDead || PEI_OLD_URL_RE.test(a.url || '') || AC.staleTitle(a.ko, a.ts) || AC.staleUrl(a.url, a.ts) || NON_ARTICLE_URL_RE.test(a.url || '') || NON_ARTICLE_TITLE_RE.test(a.ko || '')).map((a) => a.id));
   // 누적 트래커 항목도 매 회차 명백한 잡음 규칙(차단 매체·제목 패턴)으로 다시 거른다 — 규칙이 생기기 전에 들어온 항목 정리
-  const keepPrev = (p) => !dropIds.has(p.id) && !PEI_OLD_URL_RE.test(p.url || '') && !NON_ARTICLE_URL_RE.test(p.url || '') && !NON_ARTICLE_TITLE_RE.test(p.title || '') && !obviousNoise(p.title || '', p.source || '');
+  const keepPrev = (p) => !dropIds.has(p.id) && !AC.staleUrl(p.url, p.ts) && !PEI_OLD_URL_RE.test(p.url || '') && !NON_ARTICLE_URL_RE.test(p.url || '') && !NON_ARTICLE_TITLE_RE.test(p.title || '') && !obviousNoise(p.title || '', p.source || '');
   // 펀드레이징 트래커(fundraising.json) — 모집·클로징 이벤트 자동 추출.
   let prevFr = [];
   try { prevFr = ((JSON.parse(await readFile(new URL('../fundraising.json', import.meta.url), 'utf8')).items) || []).filter(keepPrev); } catch {}

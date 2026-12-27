@@ -449,5 +449,14 @@
     return when < t - (days || 60) * 86400000;
   }
 
-  return { clean, cleanText, paragraphsFromNode, isSentencey, matchesTitle, titleTokens, enNames, staleTitle };
+  /*
+   * 주소에 적힌 연·월이 보도일보다 한참 이전인가 — 검색이 옛 기사를 새 날짜로 돌려줄 때(본문을 열지 못해 발행일을 확인할 수 없는 매체).
+   * 예) energynow.ca/2026/04/apollo-blackstone-and-kkr-vie-… 가 2026-12-25 기사로 들어왔다
+   */
+  function staleUrl(url, ts, days) {
+    const t = Date.parse(ts), m = String(url || '').match(/^https?:\/\/[^/]+\/(?:[^?#]*\/)?((?:19|20)\d{2})\/(0?[1-9]|1[0-2])\//);
+    return !!m && !isNaN(t) && Date.UTC(+m[1], +m[2], 1) < t - (days || 45) * 86400000;   // 그 달 말일 기준
+  }
+
+  return { clean, cleanText, paragraphsFromNode, isSentencey, matchesTitle, titleTokens, enNames, staleTitle, staleUrl };
 });

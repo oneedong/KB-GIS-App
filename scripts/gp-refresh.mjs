@@ -37,44 +37,44 @@ export const GPS = {
   'Bain Capital': G('Bain Capital', { sub: 'Specialty|Credit|Ventures|Real|Private|Double|Life|Insurance|Crypto|GSS', page: 'https://www.baincapital.com/about-us' }),
   TPG: G('TPG', { sub: 'Angelo|Real|RE|Rise|NEXT|Twin|Credit|Peppertree|Growth|GP|Telecom|Specialty', page: 'https://www.tpg.com/about-us' }),
   CVC: G('CVC(?: Capital Partners)?', { q: 'CVC Capital Partners', sub: 'Credit|Secondary|Secondaries|DIF|Asia|Infrastructure|Income|Strategic', page: 'https://www.cvc.com/about/' }),
-  EQT: G('EQT', { q: 'EQT AB private equity', sub: 'Corporation|Infrastructure|Real|Exeter|Life|Ventures|Foundation|Nexus|Private Capital|Growth|Resources', page: 'https://eqtgroup.com/about' }),
+  EQT: G('EQT', { q: '"EQT" private equity firm', sub: 'Corporation|Infrastructure|Real|Exeter|Life|Ventures|Foundation|Nexus|Private Capital|Growth|Resources', page: 'https://eqtgroup.com/about' }),
   Advent: G('Advent(?: International)?', { q: 'Advent International', sub: 'Health|Technologies', page: 'https://www.adventinternational.com/about/' }),
   Permira: G('Permira', { sub: 'Credit', page: 'https://www.permira.com/about' }),
   'Warburg Pincus': G('Warburg Pincus', { sub: 'Capital', page: 'https://warburgpincus.com/firm/' }),
   'Vista Equity': G('Vista(?: Equity(?: Partners)?)', { q: 'Vista Equity Partners', page: 'https://www.vistaequitypartners.com/about/' }),
-  'Silver Lake': G('Silver Lake', { q: 'Silver Lake technology investment', page: 'https://www.silverlake.com/about/' }),
+  'Silver Lake': G('Silver Lake', { q: '"Silver Lake" technology investment', page: 'https://www.silverlake.com/about/' }),
   'Thoma Bravo': G('Thoma Bravo', { sub: 'Credit', page: 'https://www.thomabravo.com/about' }),
   'General Atlantic': G('General Atlantic', { sub: 'Credit', page: 'https://www.generalatlantic.com/about/' }),
   'Hellman & Friedman': G('Hellman (?:&|and) Friedman|H&F', { page: 'https://hf.com/about-us/' }),
   Cinven: G('Cinven', { page: 'https://www.cinven.com/who-we-are/' }),
-  'CD&R': G('Clayton,? Dubilier (?:&|and) Rice|CD&R', { q: 'Clayton Dubilier & Rice', page: 'https://www.cdr.com/about' }),
+  'CD&R': G('Clayton,? Dubilier (?:&|and) Rice|CD&R', { q: '"Clayton Dubilier"', page: 'https://www.cdr.com/about' }),
   Oaktree: G('Oaktree(?: Capital(?: Management)?)?', { q: 'Oaktree Capital Management', sub: 'Specialty|Strategic|Real|Gardens|Acquisition|Diversified', page: 'https://www.oaktreecapital.com/about' }),
   HPS: G('HPS(?: Investment Partners)?', { q: 'HPS Investment Partners', sub: 'Corporate', page: 'https://www.hpspartners.com/' }),
   'Sixth Street': G('Sixth Street', { sub: 'Specialty|Lending|Growth', page: 'https://sixthstreet.com/about/' }),
   'Blue Owl': G('Blue Owl(?: Capital(?: Inc\\.?)?)?', { q: 'Blue Owl Capital', sub: 'Capital Corporation|Technology|Credit|Real|Digital|Capital Corp|Income', page: 'https://www.blueowl.com/about-us' }),
   'Golub Capital': G('Golub Capital', { sub: 'BDC|Direct|Private', page: 'https://golubcapital.com/about/' }),
-  ICG: G('ICG(?: plc)?|Intermediate Capital Group', { q: 'ICG alternative asset manager', sub: 'Enterprise|Longbow|Real', page: 'https://www.icgam.com/about/' }),
+  ICG: G('ICG(?: plc)?|Intermediate Capital Group', { q: '"ICG" alternative asset manager', sub: 'Enterprise|Longbow|Real', page: 'https://www.icgam.com/about/' }),
   Tikehau: G('Tikehau(?: Capital)?', { q: 'Tikehau Capital', page: 'https://www.tikehaucapital.com/en/our-group' }),
   PIMCO: G('PIMCO', { label: '전체 ', sub: 'Prime|Flexible|Dynamic|Corporate|Income|Mortgage', page: 'https://www.pimco.com/us/en/about-us' }),
   PGIM: G('PGIM', { label: '전체 ', ban: 'PGIM (?:Credit|Real Estate|Fixed Income|Private)', sub: 'Real|Credit|Fixed|Private|Investments|Quantitative|Jennison|Multi|Global|India', page: 'https://www.pgim.com/about-pgim' }),
-  GIP: G('Global Infrastructure Partners|GIP', { q: 'Global Infrastructure Partners GIP', page: 'https://www.global-infra.com/about/' }),
+  GIP: G('Global Infrastructure Partners|GIP', { q: '"Global Infrastructure Partners"', page: 'https://www.global-infra.com/about/' }),
   Stonepeak: G('Stonepeak', { sub: 'Infrastructure|Credit|Asia', page: 'https://stonepeak.com/about' }),
   'I Squared': G('I Squared(?: Capital)?|ISQ', { q: 'I Squared Capital', page: 'https://isquaredcapital.com/about-us/' }),
   DigitalBridge: G('DigitalBridge(?: Group)?', { q: 'DigitalBridge', page: 'https://www.digitalbridge.com/' }),
   Macquarie: G('Macquarie Asset Management|MAM', { q: 'Macquarie Asset Management', label: 'MAM ', page: 'https://www.macquarie.com/au/en/about/company/macquarie-asset-management.html' }),
-  Actis: G('Actis', { q: 'Actis infrastructure investor', page: 'https://www.act.is/about-us/' }),
+  Actis: G('Actis', { q: '"Actis" infrastructure investor', page: 'https://www.act.is/about-us/' }),
   Starwood: G('Starwood Capital(?: Group)?', { q: 'Starwood Capital Group', page: 'https://www.starwoodcapital.com/about/' }),
-  Hines: G('Hines', { q: 'Hines real estate', sub: 'Global|Private|U\\.S\\.|European', page: 'https://www.hines.com/about' }),
+  Hines: G('Hines', { q: '"Hines" real estate', sub: 'Global|Private|U\\.S\\.|European', page: 'https://www.hines.com/about' }),
   Greystar: G('Greystar', { sub: 'Equity', page: 'https://www.greystar.com/about-greystar' }),
   PATRIZIA: G('PATRIZIA(?: SE)?', { q: 'PATRIZIA SE', page: 'https://www.patrizia.ag/en/company/' }),
   Nuveen: G('Nuveen', { label: '전체 ', sub: 'Real|Natural|Private|Green|Churchill|Credit|Infrastructure|Leveraged|Municipal|Global Cities', page: 'https://www.nuveen.com/global/about-us' }),
   Ardian: G('Ardian', { page: 'https://www.ardian.com/about-us' }),
   'Partners Group': G('Partners Group', { page: 'https://www.partnersgroup.com/en/about-us' }),
-  'Hamilton Lane': G('Hamilton Lane', { adv: true, sub: 'Private|Global|Alternative', page: 'https://www.hamiltonlane.com/en-us/about' }),
-  StepStone: G('StepStone(?: Group)?', { q: 'StepStone Group', adv: true, sub: 'Private|Real|Infrastructure', page: 'https://www.stepstonegroup.com/about/' }),
-  'Coller Capital': G('Coller(?: Capital| EQT)', { q: 'Coller secondaries', page: 'https://www.collercapital.com/about/' }),
-  Lexington: G('Lexington Partners', { q: 'Lexington Partners secondaries', page: 'https://www.lexingtonpartners.com/about' }),
-  Pantheon: G('Pantheon', { q: 'Pantheon private markets', sub: 'Infrastructure|International|Resources', page: 'https://www.pantheon.com/about-us/' }),
+  'Hamilton Lane': G('Hamilton Lane', { duo: [/([\d.,]+) billion in discretionary assets/, /([\d.,]+) billion in non-discretionary assets/, (a, b) => `운용 $${a}B(+자문 $${b}B)`], sub: 'Private|Global|Alternative', page: 'https://www.hamiltonlane.com/en-us/about' }),
+  StepStone: G('StepStone(?: Group)?', { q: 'StepStone Group', duo: [/\$([\d.,]+) billion of assets under management/, /\$([\d.,]+) billion of total capital/, (a, b) => `운용 $${a}B(자문 포함 $${b}B)`], sub: 'Private|Real|Infrastructure', page: 'https://www.stepstonegroup.com/about/' }),
+  'Coller Capital': G('Coller(?: Capital| EQT)', { q: '"Coller" secondaries', page: 'https://www.collercapital.com/about/' }),
+  Lexington: G('Lexington Partners', { q: '"Lexington Partners"', page: 'https://www.lexingtonpartners.com/about' }),
+  Pantheon: G('Pantheon', { q: '"Pantheon" private markets', sub: 'Infrastructure|International|Resources', page: 'https://www.pantheon.com/about-us/' }),
   'Neuberger Berman': G('Neuberger(?: Berman)?', { q: 'Neuberger Berman', sub: 'Real|Municipal|High', page: 'https://www.nb.com/en/global/about-us' }),
   Fortress: G('Fortress(?: Investment Group)?', { q: 'Fortress Investment Group', sub: 'Biotech|Transportation|Real|Credit|Net', page: 'https://www.fortress.com/about' }),
   Cerberus: G('Cerberus(?: Capital Management)?', { q: 'Cerberus Capital Management', page: 'https://www.cerberus.com/about-cerberus/' }),
@@ -89,15 +89,15 @@ export const GPS = {
   Apax: G('Apax(?: Partners)?', { q: 'Apax Partners', sub: 'Global|Digital', page: 'https://www.apax.com/about-us/' }),
   Clearlake: G('Clearlake(?: Capital(?: Group)?)?', { q: 'Clearlake Capital', sub: 'Credit', page: 'https://clearlake.com/about/' }),
   'Francisco Partners': G('Francisco Partners', { page: 'https://www.franciscopartners.com/about' }),
-  'Insight Partners': G('Insight Partners', { q: 'Insight Partners software investor', page: 'https://www.insightpartners.com/about-us/' }),
+  'Insight Partners': G('Insight Partners', { q: '"Insight Partners" software investor', page: 'https://www.insightpartners.com/about-us/' }),
   'Platinum Equity': G('Platinum Equity', { page: 'https://www.platinumequity.com/about-us' }),
   'L Catterton': G('L Catterton', { page: 'https://www.lcatterton.com/About.html' }),
-  Bridgepoint: G('Bridgepoint(?: Group)?', { q: 'Bridgepoint Group private equity', sub: 'Credit|Development|Education', page: 'https://www.bridgepointgroup.com/about-us' }),
-  PAG: G('PAG', { q: 'PAG Asia investment firm', sub: 'Real|Loan|Credit|Growth|Asia Loan', page: 'https://www.pag.com/en/about/' }),
+  Bridgepoint: G('Bridgepoint(?: Group)?', { q: '"Bridgepoint" private equity', sub: 'Credit|Development|Education', page: 'https://www.bridgepointgroup.com/about-us' }),
+  PAG: G('PAG', { q: '"PAG" Asia investment firm', sub: 'Real|Loan|Credit|Growth|Asia Loan', page: 'https://www.pag.com/en/about/' }),
   'MBK Partners': G('MBK Partners|MBK파트너스', { ko: 'MBK파트너스' }),
   Hillhouse: G('Hillhouse(?: Investment| Capital)?', { q: 'Hillhouse Investment', page: 'https://www.hillhouseinvestment.com/' }),
   'Affinity Equity Partners': G('Affinity Equity Partners|어피니티', { ko: '어피니티에쿼티파트너스', page: 'https://www.affinityequity.com/' }),
-  Vontobel: G('Vontobel', { q: 'Vontobel assets under management CHF', sub: 'Fund', page: 'https://www.vontobel.com/en-ch/about-vontobel/' }),
+  Vontobel: G('Vontobel', { q: '"Vontobel" CHF', sub: 'Fund', page: 'https://www.vontobel.com/en-ch/about-vontobel/' }),
   'TwentyFour Asset Management': G('TwentyFour(?: Asset Management)?', { q: '"TwentyFour Asset Management"', page: 'https://www.twentyfouram.com/about-us' }),
 };
 
@@ -108,12 +108,12 @@ const NUM = CUR + String.raw`\s?(\d[\d,]*(?:\.\d+)?)\s?\*?\s?(trillion|billion|t
 const PARTIAL = /fee[- ](?:paying|earning|related|generating)|perpetual|evergreen|wealth|insurance|platform|strateg(?:y|ies) (?:has|had|with)|credit AUM|private credit assets|real estate assets|infrastructure assets|secondaries assets|FAUM|FPAUM|FEAUM|dry powder|increase of|grew by|inflows/i;
 // 수치 바로 앞에서는 '플랫폼'이 회사 전체를 가리키기도 한다(Ares 'global platform had …')
 const PARTIAL_PRE = new RegExp(PARTIAL.source.replace('|platform', ''), 'i');
-const FUTURE = /\b(?:target|aims?|plans? to|goal|expects?|expected|could|would|by 20[23]\d|project(?:s|ed))\b/i;
+const FUTURE = /\b(?:target(?:s|ed|ing)?|aims?|plans? to|goal|which added|expects?|expected|could|would|by 20[23]\d|project(?:s|ed))\b/i;
 const MONTHS = { january: 1, february: 2, march: 3, april: 4, may: 5, june: 6, july: 7, august: 8, september: 9, october: 10, november: 11, december: 12 };
 const MON = 'January|February|March|April|May|June|July|August|September|October|November|December';
 const sym = (c) => { const t = c.replace(/\s/g, '').toUpperCase(); return /^(?:US\$|U\.S\.\$|USD|\$)$/.test(t) ? '$' : /EUR|€/.test(t) ? '€' : /GBP|£/.test(t) ? '£' : t === 'CHF' ? 'CHF ' : 'A$'; };
 // 문장에 적힌 기준 시점 → { y, m } (없으면 null)
-export function asOfEn(s) {
+export function asOfEn(s, pub = '') {
   let m = s.match(new RegExp(String.raw`(?:as (?:of|at)|at|on|end of|ended)\s+(?:the end of\s+)?(${MON})\s*(?:\d{1,2}(?:st|nd|rd|th)?,?\s*)?,?\s*(20\d{2})`, 'i'));
   if (m) return { y: +m[2], m: MONTHS[m[1].toLowerCase()] };
   m = s.match(new RegExp(String.raw`(?:as (?:of|at)|at|on|ended)\s+\d{1,2}(?:st|nd|rd|th)?\s+(${MON}),?\s+(20\d{2})`, 'i'));
@@ -122,6 +122,8 @@ export function asOfEn(s) {
   if (m) return { y: +m[3], m: +m[1] > 12 ? +m[2] : +m[1] };
   m = s.match(/(?:as of|at)\s+(?:the end of\s+)?(?:Q([1-4])|(first|second|third|fourth) quarter(?: of)?)\s+(20\d{2})/i);
   if (m) return { y: +m[3], m: 3 * (m[1] ? +m[1] : ['first', 'second', 'third', 'fourth'].indexOf(m[2].toLowerCase()) + 1) };
+  m = s.match(/as (?:of|at)\s+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s*(\d{1,2})(?:,?\s*(20\d{2}))?(?!\d)/i);
+  if (m && (m[3] || pub)) { const mo = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'].indexOf(m[1].toLowerCase()) + 1; return { y: m[3] ? +m[3] : +pub.slice(0, 4) - (mo > +pub.slice(5, 7) ? 1 : 0), m: mo }; }
   return null;
 }
 export const showAum = (x) => {
@@ -129,7 +131,7 @@ export const showAum = (x) => {
   return `${x.qual === '~' ? '약 ' : ''}${x.cur}${n}${x.qual === '+' ? '+' : ''}`;
 };
 // 한 문장 → 회사 전체 AUM 후보. own: 회사 사이트처럼 주어가 분명한 글
-export function aumFrom(sent, gp, { own = false, prev = '' } = {}) {
+export function aumFrom(sent, gp, { own = false, prev = '', pub = '' } = {}) {
   const c = GPS[gp]; if (!c) return null;
   const s = String(sent || '').replace(/\s+/g, ' ');
   const pats = [
@@ -150,11 +152,16 @@ export function aumFrom(sent, gp, { own = false, prev = '' } = {}) {
     const rival = Math.max(-1, ...others.map(([, o]) => lastOf(o.al)[0]));
     let strict = own || (at >= 0 && at >= rival);
     if (!own && c.ban && new RegExp(c.ban).test(before)) strict = false;
-    if (at >= 0 && c.sub && new RegExp(`^(?:'s|’s)?\\s+(?:${c.sub})\\b`).test(tail)) strict = false;
+    if (at >= 0 && c.sub && new RegExp(`^(?:'s|’s)?\\s+(?:${c.sub})\\b`).test(tail)) {
+      // 부문 이름이 마지막에 나왔어도 문장 주어가 회사 자신이면(“Carlyle operates through … Carlyle AlpInvest, … with $479 billion”) 받는다
+      strict = own || (!c.ban && new RegExp(`^(?:${c.al})(?![A-Za-z])(?!(?:'s|’s)?\\s+(?:${c.sub})\\b)`).test(s));
+    }
+    // “With $479 billion of assets under management …, Carlyle's purpose is …”
+    if (!strict && at < 0 && rival < 0 && /^(?:Today,?\s+)?With\s*(?:\w+\s*){0,3}$/i.test(before) && new RegExp(`^[^.]{0,70}?[,;]\\s*(?:the\\s+)?(?:${c.al})(?![A-Za-z])`, 'i').test(s.slice(m.index + m[0].length))) strict = true;
     if (!strict && (rival > at || !new RegExp(`(?<![A-Za-z&])(?:${c.al})(?![A-Za-z])`).test(prev))) continue;   // 다른 회사 이야기
     const q = `${before.slice(-28)} ${k === 1 ? m[1] : ''}`;
     const qual = /(?:more than|over|exceed\w*|in excess of|surpass\w*|above|upwards of)\s*(?:US)?\s*$/i.test(q.trimEnd()) ? '+' : /(?:approximately|about|around|roughly|nearly|almost|some|circa|c\.)\s*$/i.test(q.trimEnd()) ? '~' : '';
-    return { bn: v, cur: sym(curr), qual, strict, asOf: asOfEn(s), adv: /advisement|advisory|advised|supervision/i.test(around) };
+    return { bn: v, cur: sym(curr), qual, strict, asOf: asOfEn(s, pub), adv: /advisement|advisory|advised|supervision/i.test(around) };
   }
   // 국문 — "MBK파트너스 … 운용자산은 약 340억 달러"
   const k = s.match(/운용\s?자산(?:\(AUM\))?(?:\s?규모)?(?:은|는|이|가|만)?\s*(약|총)?\s*(?:(\d+)조\s*)?(?:([\d,]+)억)?\s*(달러|유로)/);
@@ -167,11 +174,11 @@ export function aumFrom(sent, gp, { own = false, prev = '' } = {}) {
 export const sentences = (t) => String(t || '').split(/(?<=[.!?])\s+(?=[A-Z“"가-힣])|\n+/).map((x) => x.replace(/\s+/g, ' ').trim()).filter((x) => x.length > 20 && x.length < 900);
 export function scanText(text, gp, meta, opt = {}) {
   const out = [], ss = sentences(text);
-  ss.forEach((s, i) => { const f = aumFrom(s, gp, { ...opt, prev: `${ss[i - 2] || ''} ${ss[i - 1] || ''}` }); if (f) out.push({ ...f, s: s.slice(0, 420), prev: f.strict ? '' : (ss[i - 1] || '').slice(-160), ...meta }); });
+  ss.forEach((s, i) => { const f = aumFrom(s, gp, { ...opt, pub: meta.pub, prev: `${ss[i - 2] || ''} ${ss[i - 1] || ''}` }); if (f) out.push({ ...f, s: s.slice(0, 420), prev: f.strict ? '' : (ss[i - 1] || '').slice(-160), ...meta }); });
   return out;
 }
 const near = (a, b) => a.cur === b.cur && Math.abs(a.bn - b.bn) / Math.max(a.bn, b.bn) <= 0.03;
-const when = (x) => (x.asOf ? x.asOf.y * 12 + x.asOf.m : x.pub ? +x.pub.slice(0, 4) * 12 + +x.pub.slice(5, 7) - 2 : 0);   // 기준일이 없으면 보도 두 달 전으로 본다
+const when = (x) => (x.asOf ? x.asOf.y * 12 + x.asOf.m : x.pub ? +x.pub.slice(0, 4) * 12 + +x.pub.slice(5, 7) - 2 : +today().slice(0, 4) * 12 + +today().slice(5, 7) - 4);   // 기준일이 없으면 보도 두 달 전으로 본다
 // 같은 값끼리 묶고, 받아들일 수 있는 묶음만 최신순으로
 export function clusters(cands, prevBn = null) {
   const cl = [];
@@ -193,7 +200,7 @@ const PICK = { type: 'object', additionalProperties: false, required: ['index'],
 async function pick(budget, gp, cands) {
   const prompt = `운용사: ${gp}
 아래는 기사·보도자료에서 이 회사의 운용자산(AUM)이 적힌 것으로 보이는 문장들이다(번호. [보도일, 매체] 문장).
-${cands.map((x, i) => `${i}. [${x.pub || '-'}, ${x.host}] ${x.prev ? `(앞 문장: ${x.prev}) ` : ''}${x.s}`).join('\n')}
+${cands.map((x, i) => `${i}. [${x.pub || '게시 시점 모름'}, ${x.own ? '회사 홈페이지' : x.host}] ${x.prev ? `(앞 문장: ${x.prev}) ` : ''}${x.s}`).join('\n')}
 
 회사 '전체'의 운용자산을 사실로 적은 문장 가운데 가장 최근 시점의 것 하나의 번호를 index 로 답하라.
 특정 부문·전략·펀드·상장 자회사·수수료 기준·에버그린 상품의 운용자산, 유입액·증감액, 목표치, 다른 회사의 수치는 제외한다. 알맞은 문장이 없으면 -1.`;
@@ -239,8 +246,9 @@ function moneyOf(s) {
 
 function selftest() {
   const T = [
-    ['Carlyle', 'Carlyle operates through Global Private Equity, Global Credit and Carlyle AlpInvest, its secondaries and portfolio finance arm, with $479 billion of AUM as of September 30, 2026.', null],
-    ['Carlyle', 'Carlyle (NASDAQ: CG) is a global investment firm. With $479 billion of assets under management as of September 30, 2026, Carlyle’s purpose is to invest wisely.', 479, 'weak'],
+    ['Carlyle', 'Carlyle operates through Global Private Equity, Global Credit and Carlyle AlpInvest, its secondaries and portfolio finance arm, with $479 billion of AUM as of September 30, 2026.', 479],
+    ['Carlyle', 'Carlyle (NASDAQ: CG) is a global investment firm. With $479 billion of assets under management as of September 30, 2026, Carlyle’s purpose is to invest wisely.', 479],
+    ['KKR', 'KKR co-CEOs set for $1.4bn payday as firm targets $1tn AUM', null],
     ['Ares', "As of September 30, 2026, Ares Management Corporation's global platform had approximately $691 billion of assets under management, with operations across North America.", 691],
     ['Brookfield', 'Brookfield Infrastructure Partners is the flagship listed infrastructure platform of Brookfield Asset Management, a leading alternative asset manager, headquartered in New York with over $1 trillion of assets under management.', 1000],
     ['TPG', 'TPG is a global alternative asset manager with US$346 billion of assets under management across private equity, credit, real assets, and market solutions.', 346],
@@ -268,6 +276,7 @@ function selftest() {
   eq(asOfEn('As of September 30, 2026, Ares'), { y: 2026, m: 9 }, 'asOf 1'); eq(asOfEn('at 30 June 2026'), { y: 2026, m: 6 }, 'asOf 2'); eq(asOfEn('as of June 2026, according'), { y: 2026, m: 6 }, 'asOf 3');
   eq(showAum({ bn: 1400, cur: '$', qual: '~' }), '약 $1.4T', 'show'); eq(showAum({ bn: 106, cur: '$', qual: '+' }), '$106B+', 'show+');
   eq(prevOf('전체 ~$12T · 대체 ~$600B'), { cur: '$', bn: 12000 }, 'prev'); eq(prevOf('~CHF 241B'), { cur: 'CHF ', bn: 241 }, 'prev chf');
+  eq(asOfEn('in assets under management as of Sept. 30 in its filing', '2026-12-01'), { y: 2026, m: 9 }, 'asOf 4');
   const c = clusters([{ bn: 106, cur: '$', strict: true, host: 'a', pub: '2026-12-01' }, { bn: 109, cur: '$', strict: true, asOf: { y: 2026, m: 6 }, host: 'b', pub: '2026-12-01' }, { bn: 5, cur: '$', strict: true, asOf: { y: 2026, m: 9 }, host: 'c', pub: '2026-12-01' }], 90);
   eq(c.map((x) => [x.x.bn, x.ok]), [[106, true], [5, false]].map((x) => x), 'cluster');
   console.log(ok ? 'SELFTEST PASS' : 'SELFTEST FAIL'); if (!ok) process.exit(1);
@@ -295,13 +304,14 @@ async function main() {
     const add = (L) => { for (const x of L) if (!prev || x.cur === prev.cur || x.cur === '$' || x.cur === '€') cands.push(x); };
     for (const t of stored) if (new RegExp(`(?:${c.al})`).test(t.text)) add(scanText(t.text, gp, { host: t.host, source: t.source, url: t.url, pub: t.pub }));
     const enough = () => clusters(cands, prev && prev.bn).some((x) => x.ok && x.hosts >= 2 && x.best.asOf);
-    let log = '';
+    let log = ''; const miss = new Set();
+    const missed = (t, from) => { if (dry) for (const s of sentences(t)) if (new RegExp(`(?:${c.al})|^(?:The|Our|We|With|Its?|Today)\\b`).test(s) && new RegExp(NUM).test(s) && /manage|AUM|capital|commitments|assets/i.test(s)) miss.add(`${from}: ${s.slice(0, 260)}`); };
     if (net && !enough() && c.page) {
-      const r = await page(c.page), L = scanText(r.text, gp, { host: hostOf(c.page), source: `${gp} 홈페이지`, url: c.page, pub: day }, { own: true }).map((x) => ({ ...x, own: true }));
-      if (L.length) stat.page++; add(L); log += ` · 회사 페이지 ${r.status}/${L.length}`;
+      const r = await page(c.page), L = scanText(r.text, gp, { host: hostOf(c.page), source: `${gp} 홈페이지`, url: c.page, pub: day }, { own: true }).map((x) => ({ ...x, own: true, pub: '' }));
+      if (L.length) stat.page++; else missed(r.text, 'page'); add(L); log += ` · 회사 페이지 ${r.status}/${L.length}`;
     }
     if (net && !enough()) {
-      const nm = c.q || gp, q = nm.includes('"') ? nm : `"${nm.split(/ (?:private|real|technology|infrastructure|software|alternative|Asia|secondaries|assets)/)[0]}"`;
+      const nm = c.q || gp, q = nm.includes('"') ? nm : `"${nm}"`;
       const seen = new Set(), items = [];
       const qs = [[`${q} "assets under management" when:100d`, 'en-US', 'US', 'US:en'], [`${q} (site:businesswire.com OR site:prnewswire.com OR site:globenewswire.com) when:200d`, 'en-US', 'US', 'US:en']];
       if (c.ko) qs.push([`${c.ko} 운용자산 when:200d`, 'ko', 'KR', 'KR:ko']);
@@ -313,16 +323,16 @@ async function main() {
         } catch (e) { log += ` · 검색 ${e.name}`; }
       }
       // 두 검색을 번갈아, 이름이 제목에 있는 것 먼저
-      const order = []; for (let i = 0; i < 12; i++) for (const L of items) if (L[i]) order.push(L[i]);
+      const order = []; for (let i = 0; i < 14; i++) for (const L of items) if (L[i]) order.push(L[i]);
       order.sort((a, b) => (new RegExp(c.al).test(b.title) ? 1 : 0) - (new RegExp(c.al).test(a.title) ? 1 : 0));
       let opened = 0;
-      for (const it of order.slice(0, 9)) {
+      for (const it of order.slice(0, 12)) {
         if (enough()) break;
         let url = it.link; try { url = await net.resolveGoogleNewsUrlAsync(it.link); } catch {}
         if (/news\.google\.com/.test(url)) continue;
         const r = await page(url); if (r.text.length > 400) opened++;
         const pub = Date.parse(it.pub) ? new Date(Date.parse(it.pub) + 9 * 3600e3).toISOString().slice(0, 10) : '';
-        add(scanText(r.text, gp, { host: hostOf(url), source: it.source, url, pub }));
+        add(scanText(r.text, gp, { host: hostOf(url), source: it.source, url, pub })); missed(r.text, hostOf(url));
       }
       log += ` · 검색 ${items.map((x) => x.length).join('+')}건 중 본문 ${opened}`;
     }
@@ -335,16 +345,19 @@ async function main() {
       if (i != null && i >= 0 && uniq[i]) { const w = cl.find((x) => x.all.includes(uniq[i])); if (w && (w.ok || (w.hosts >= 2 && !w.far) || (w.strict && !w.far))) win = w; }
       else if (i == null) win = cl.find((x) => x.ok) || null;
     } else win = cl.find((x) => x.ok) || null;
-    const b = win && win.best, line = b ? `${(c.label || '')}${showAum(b)}` : '';
-    console.log(`${gp}: ${p.aum || '-'} (${p.aumAsOf || '-'}) → ${b ? `${line} [${b.asOf ? `${b.asOf.y}.${b.asOf.m}말` : `${b.pub} 보도`}, ${b.source || b.host}, 매체 ${win.hosts}곳${win.far ? ', 변동 큼' : ''}]` : '찾지 못함'} · 후보 ${cl.map((x) => `${showAum(x.x)}×${x.hosts}${x.ok ? '' : '?'}`).join(' ') || '없음'}${log}`);
+    let b = win && win.best, line = b ? `${(c.label || '')}${showAum(b)}` : '', duo = false;
+    // 솔루션 운용사(Hamilton Lane·StepStone)는 운용액과 자문액을 나눠 적는다
+    if (b && c.duo) { const z = win.all.find((x) => c.duo[0].test(x.s) && c.duo[1].test(x.s)); if (z) { b = z; line = c.duo[2](z.s.match(c.duo[0])[1], z.s.match(c.duo[1])[1]); duo = true; } }
+    console.log(`${gp}: ${p.aum || '-'} (${p.aumAsOf || '-'}) → ${b ? `${line} [${b.asOf ? `${b.asOf.y}.${b.asOf.m}말` : `${b.pub || day} ${b.own ? '회사 홈페이지' : '보도'}`}, ${b.source || b.host}, 매체 ${win.hosts}곳${win.far ? ', 변동 큼' : ''}]` : '찾지 못함'} · 후보 ${cl.map((x) => `${showAum(x.x)}×${x.hosts}${x.ok ? '' : '?'}`).join(' ') || '없음'}${log}`);
     if (b) console.log(`   "${b.s.slice(0, 260)}"`);
+    else { for (const x of cands.slice(0, 5)) console.log(`   ? ${x.strict ? '' : '(주어 불분명) '}${x.host} ${x.pub}: ${x.s.slice(0, 260)}`); for (const x of [...miss].slice(0, 7)) console.log(`   · ${x}`); }
     p.checkedAt = day;
     if (!b) { stat.none.push(gp); return; }
     const w0 = p.aumWhen || 0, w1 = Math.max(...win.all.map(when));
     if (w1 < w0) { stat.same.push(gp); return; }                       // 지금 값이 더 최근 것이면 그대로
-    const asOf = b.asOf ? `${b.asOf.y}년 ${b.asOf.m}월 말` : `${b.pub.slice(0, 7).replace('-', '.')} 보도`;
+    const asOf = b.asOf ? `${b.asOf.y}년 ${b.asOf.m}월 말` : `${(b.pub || day).slice(0, 7).replace('-', '.')} ${b.own ? '회사 홈페이지' : '보도'}`;
     (p.aum === line ? stat.same : stat.upd).push(gp);
-    Object.assign(p, { aum: line, aumAsOf: asOf + (b.adv ? ' · 자문 포함' : ''), aumWhen: w1, aumSrc: { name: b.source || b.host, url: b.url, pub: b.pub, s: b.s.slice(0, 300) } });
+    Object.assign(p, { aum: line, aumAsOf: asOf + (b.adv && !duo ? ' · 자문 포함' : ''), aumWhen: w1, aumSrc: { name: b.source || b.host, url: b.url, pub: b.pub, s: b.s.slice(0, 300) } });
   };
   const queue = names.slice(); await Promise.all(Array.from({ length: offline ? 1 : 5 }, async () => { while (queue.length) await work(queue.shift()); }));
   // 2) 최근 결성 펀드

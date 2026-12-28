@@ -1,121 +1,121 @@
 {
- "date": "2026-12-28",
- "generatedAt": "2026-12-27T21:31:22.648Z",
+ "date": "2026-12-29",
+ "generatedAt": "2026-12-28T21:41:12.445Z",
  "via": "claude:claude-sonnet-5-5",
- "hours": 72,
- "headline": "Ares의 XPLR 인수 등 글로벌 대형 딜 이어지고, 국내선 MBK 배당과 공제회 지방이전 이슈 부각",
+ "hours": 30,
+ "headline": "공제회 지방이전 반발 확산 속 국민연금 대체투자 강화·외환스와프 연장",
  "points": [
   {
-   "text": "Ares 인프라 펀드가 XPLR Infrastructure 공개 유닛 전량을 단위당 11달러 현금에 인수하기로 합의함. 약 100% 프리미엄이며 Ares는 15억 달러 에쿼티를 투입해 자본재조정을 지원함.",
+   "text": "국민연금 기금운용본부가 이규홍 CIO 체제 첫 임원 인사에서 대체투자 전문가인 최형돈 사모·벤처투자실장을 전략부문장에 선임함. 시장에서는 대체투자 부문 확대와 지난해 중단된 국내 PEF 블라인드 펀드 출자 사업 재개 여부를 주시함.",
    "ids": [
-    "g1z0cdck",
-    "g1ub7zy6",
-    "g1e4mprl"
+    "go7masv",
+    "g1m4jj7l",
+    "g1mg4d43"
    ]
   },
   {
-   "text": "MBK Partners가 골프존카운티 매각 종결(내년 2월 말 목표)을 두 달가량 앞두고 중간배당 기준일을 29일로 정함. 2024년 중간배당 890억원에 이어 또 투자금을 회수하는 셈이며 차입 부담은 1조원에 육박함.",
+   "text": "외환당국과 국민연금이 650억달러 한도 외환스와프를 2027년 말까지 1년 연장하기로 합의함. 해외투자용 달러를 시장에서 직접 사지 않아도 돼 원/달러 환율 상승 압력을 줄이는 효과가 있음.",
    "ids": [
-    "g73fn1e",
-    "g3ac7a1",
-    "g1lw0oqk"
+    "gngk2iv",
+    "g18zoezd"
    ]
   },
   {
-   "text": "Goldman Sachs Alternatives가 SK스퀘어의 티맵모빌리티 지분 81.5%를 약 6000억원에 인수하는 SPA를 체결함.",
+   "text": "한국교직원공제회 노조와 임직원 300여 명이 28일 여의도 본사 앞 집회와 국회 행진에 나섰고, 군인공제회 노조는 위원장·수석부위원장 삭발과 함께 총력투쟁 출정식을 가짐. 정부는 23일 제2차 공공기관 지방이전 계획에서 공제회 9곳과 KIC를 전북에 배치하기로 했으며, 노조는 자산운용 경쟁력 약화와 핵심 인력 이탈을 우려함.",
    "ids": [
-    "g1jvp1pe",
-    "gl8hhdp",
-    "g1n3tdlv"
+    "gbhkksi",
+    "gyyi9fv",
+    "gscpvsq"
    ]
   },
   {
-   "text": "Brookfield가 Arc Infrastructure 100%를 기업가치 31억 호주달러에 서호주 정부에 매각하기로 함. 지분 매각대금은 약 9억 5천만 달러로 예상됨.",
+   "text": "노조는 공제회 자산 90조원에 정부 지분이 없고 현행법상 지방이전 강행의 법적 근거가 없다고 주장하며 법적 대응도 불사한다는 입장임. 갈등은 당분간 이어질 전망임.",
    "ids": [
-    "gd7fp5l"
+    "g39ea1s",
+    "gvws8lr"
    ]
   },
   {
-   "text": "Sixth Street 운용 비히클이 Monument Re 지분 과반 인수를 완료함. GTCR는 Hellman & Friedman으로부터 Applied Systems 지분 과반 인수에 합의함.",
+   "text": "Ares Management가 Ares Strategic Income Fund(ASIF)의 환매를 5%로 제한해 4분기 연속 한도를 적용함. 환매 요청은 발행주식의 약 11.9%에 달해 사모대출 유동성 부담이 이어지고 있음.",
    "ids": [
-    "gcvkftz",
-    "gr2a6kv"
+    "g1wawfos",
+    "g17tgtk4"
    ]
   }
  ],
- "korea": "국민연금은 내년부터 국내주식 SAA 허용범위를 ±4%P로 되돌리고 한시적 환헤지는 내년 말까지 연장하기로 해 자산배분 점검이 필요함. 한국교직원공제회 등 공제회·기관의 전북 이전 계획(2027년 하반기 착수)에 노사 반발이 이어지고 있어 향후 일정과 운용 조직 변화를 확인할 필요가 있음.",
+ "korea": "국민연금이 대체투자 전문가를 전략부문장에 선임하고 650억달러 외환스와프를 2027년 말까지 연장해 해외 대체투자 여력이 유지됨. 반면 교직원·군인공제회 등 공제회 9곳의 전북 이전을 둘러싼 노조 반발과 법적 대응 시사로 해당 기관 의사결정 지연 가능성을 점검할 필요가 있음.",
  "refs": {
-  "g73fn1e": {
-   "t": "MBK, 2년 전 890억 받았는데…골프존 매각 앞두고 또 중간배당",
-   "s": "한국경제",
-   "u": "https://www.hankyung.com/article/202612274412g",
-   "d": "2026-12-27"
+  "go7masv": {
+   "t": "국민연금, 이규홍 체제 첫 임원 인사...전략부문장에 최형돈 [fn마켓워치]",
+   "s": "파이낸셜뉴스",
+   "u": "https://www.fnnews.com/news/202612281842300952",
+   "d": "2026-12-28"
   },
-  "g3ac7a1": {
-   "t": "빚 1조 육박·현금창출력 뒷걸음질…MBK, 골프존카운티 매각 전 또 배당",
-   "s": "뉴스락",
-   "u": "http://www.newslock.co.kr/news/articleView.html?idxno=143475",
-   "d": "2026-12-27"
+  "gbhkksi": {
+   "t": "한국교직원공제회, '전북 이전 반발' 첫 집단행동 나서 [사진잇슈]",
+   "s": "한국일보",
+   "u": "https://www.hankookilbo.com/news/article/A2026122816350000946",
+   "d": "2026-12-28"
   },
-  "g1jvp1pe": {
-   "t": "SK스퀘어, 티맵모빌리티 경영권 골드만삭스에 6000억원 매각…AI·반도체 집중",
-   "s": "더퍼블릭",
-   "u": "https://www.thepublic.kr/news/articleView.html?idxno=333201",
-   "d": "2026-12-26"
+  "g1mg4d43": {
+   "t": "국민연금, 대체투자 베테랑을 전략부문장에 선임",
+   "s": "Seoul Economic Daily",
+   "u": "https://en.sedaily.com/market/2026/12/28/nps-names-alternative-investment-veteran-to-head-strategy",
+   "d": "2026-12-28"
   },
-  "gd7fp5l": {
-   "t": "Brookfield, Arc Infrastructure를 31억 호주달러에 서호주 정부에 매각",
-   "s": "Pulse 2.0",
-   "u": "https://pulse2.com/brookfield-to-sell-arc-infrastructure-to-western-australia-for-a3-1-billion/",
-   "d": "2026-12-25"
+  "g1m4jj7l": {
+   "t": "국민연금, 기금운용본부 임원 인사 단행…전략부문장에 최형돈 [시그널]",
+   "s": "서울경제",
+   "u": "https://www.sedaily.com/article/20131727",
+   "d": "2026-12-28"
   },
-  "gr2a6kv": {
-   "t": "GTCR, Hellman & Friedman으로부터 Applied Systems 지분 과반 인수 합의",
-   "s": "Pulse 2.0",
-   "u": "https://pulse2.com/gtcr-agrees-to-acquire-majority-stake-in-applied-systems-from-hellman-friedman/",
-   "d": "2026-12-25"
+  "gscpvsq": {
+   "t": "교직원공제회 노조, 국회 향해 거리 행진…전북 이전 철회 촉구",
+   "s": "뉴스투데이",
+   "u": "https://www.news2day.co.kr/article/20261228500270",
+   "d": "2026-12-28"
   },
-  "gl8hhdp": {
-   "t": "Goldman Sachs Alternatives, 한국 TMAP Mobility 경영권 인수 추진",
-   "s": "Profit by Pakistan Today",
-   "u": "https://profit.pakistantoday.com.pk/2026/12/25/goldman-sachs-alternatives-to-acquire-control-of-south-koreas-tmap-mobility",
-   "d": "2026-12-25"
+  "gngk2iv": {
+   "t": "외환당국-국민연금, 외환스와프 거래 1년 연장…650억달러 한도",
+   "s": "헤럴드경제",
+   "u": "https://biz.heraldcorp.com/article/10981847",
+   "d": "2026-12-28"
   },
-  "g1lw0oqk": {
-   "t": "현금흐름 줄고 이자 부담 늘었는데… MBK, 골프존카운티 매각 전 추가 배당 추진",
-   "s": "비즈트리뷴",
-   "u": "https://www.biztribune.co.kr/news/articleView.html?idxno=365139",
-   "d": "2026-12-25"
+  "g18zoezd": {
+   "t": "국민연금, 외환스와프 연장 합의...'금리 상승기 안정 버팀목' 기대감, 왜?",
+   "s": "파이낸셜포스트",
+   "u": "https://www.financialpost.co.kr/news/articleView.html?idxno=309080",
+   "d": "2026-12-28"
   },
-  "g1n3tdlv": {
-   "t": "골드만삭스, 6000억원에 티맵모빌리티 지분 81.5% 인수",
-   "s": "재경일보",
-   "u": "https://news.jkn.co.kr/post/1194782",
-   "d": "2026-12-24"
+  "g39ea1s": {
+   "t": "\"법적 대응 불사\"…교사·군인공제회 지방이전 잇단 반발",
+   "s": "MTN 머니투데이방송",
+   "u": "https://news.mtn.co.kr/article/2026122811271439328",
+   "d": "2026-12-28"
   },
-  "g1z0cdck": {
-   "t": "Ares Management Corporation(ARES) 주가 상승…XPLR 인수 제안, 100% 프리미엄",
-   "s": "Blockonomi",
-   "u": "https://blockonomi.com/ares-management-corporation-ares-stock-rises-as-xplr-buyout-offers-100-premium/",
-   "d": "2026-12-26"
+  "gyyi9fv": {
+   "t": "공제회 지방이전 반발 확산…교직원·군인공제회, 장외집회·삭발",
+   "s": "뉴시스",
+   "u": "https://www.newsis.com/view/NISX20261228_0003925672",
+   "d": "2026-12-28"
   },
-  "gcvkftz": {
-   "t": "Sixth Street, Monument Re의 지분 과반 인수 완료",
-   "s": "Pulse 2.0",
-   "u": "https://pulse2.com/sixth-street-completes-majority-stake-acquisition-in-monument-re/",
-   "d": "2026-12-26"
+  "gvws8lr": {
+   "t": "\"회원 노후자산 지켜라\"…교직원·군인공제회 노조 '지방이전 반대' 공동 전선",
+   "s": "이데일리",
+   "u": "https://www.edaily.co.kr/News/Read?newsId=02653526645683112&mediaCodeNo=257",
+   "d": "2026-12-28"
   },
-  "g1ub7zy6": {
-   "t": "XPLR Infrastructure, Ares 펀드의 단위당 11.00달러 인수 제안에 합의",
-   "s": "Solarbytes",
-   "u": "https://solarbytes.info/americas/xplr-infrastructure-ares-fund-merger-agreement-11-dollars-per-unit-10-gw-us-portfolio-12950383",
-   "d": "2026-12-26"
+  "g1wawfos": {
+   "t": "Ares, 4분기 연속 사모대출 펀드 환매 제한",
+   "s": "Briefs Finance",
+   "u": "https://www.briefs.co/news/ares-limits-withdrawals-from-private-credit-fund-for-fourth/",
+   "d": "2026-12-28"
   },
-  "g1e4mprl": {
-   "t": "NextEra, Ares의 XPLR 유닛당 11달러 인수에서 조용한 승자로",
-   "s": "TIKR.com",
-   "u": "https://www.tikr.com/blog/nextera-is-the-quiet-winner-in-ares-11-a-unit-xplr-buyout",
-   "d": "2026-12-25"
+  "g17tgtk4": {
+   "t": "Ares, 환매 요청이 주식의 약 11.9%에 달하자 펀드 환매 한도 설정",
+   "s": "TOKENPOST",
+   "u": "https://www.tokenpost.com/news/business/83121",
+   "d": "2026-12-28"
   }
  },
  "droppedSentences": 0

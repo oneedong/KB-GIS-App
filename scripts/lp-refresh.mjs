@@ -55,8 +55,8 @@ export function asOfOf(s, pubYear) {
   return '';
 }
 const BAD_CTX = /수익률|수익|성과|평균|업계/;
-// 문장 전체가 계획·전망·가정이면(… 늘리겠다, … 계획에 따르면, … 했다면 … 추산) 현재 수치가 아니다
-const NOT_FACT = /겠다|계획|방침|목표|전망|예정|추산|추정|가정|라면|었다면|했다면|머물렀다면/;
+// 문장 전체가 계획·전망·가정이거나 누군가의 주장이면(… 늘리겠다, … 계획에 따르면, … 했다면 … 추산, … 예상한다, … 는 주장이다) 현재 수치가 아니다
+const NOT_FACT = /겠다|계획|방침|목표|전망|예정|추산|추정|가정|예상|주장|라면|었다면|했다면|머물렀다면/;
 const AMT = String.raw`\d[\d,]*(?:\.\d+)?\s*조\s*(?:\d[\d,]*\s*억)?\s*원?|\d[\d,]*\s*억\s*원?`;
 // 수치 바로 앞의 시점 표현(가장 가까운 것) — '2022년 68.2%에서 … 지난해 51.0%로'의 51.0 → 지난해
 function localAsOf(prefix, pubYear) {
@@ -168,6 +168,9 @@ function selftest() {
     ['행정공제회는 대체투자와 주식, 채권을 아우른 포트폴리오를 운용하며 자산 규모를 20조원 이상으로 키워왔다.', null],
     ['9일 금융투자업계에 따르면 올해 9월 기준 공무원연금의 대체투자 운용 규모는 2조5666억원으로 집계됐다.', { altAmount: 2.5666 }],
     ['신협은 2024년 말 기준 866개 조합, 1700만명 조합원, 총 자산 152조원을 갖춘 서민금융의 중심 축으로 거듭났다.', null],
+    // 2026-12-28 잘못 들어온 문장 — 노조 주장의 어림값, 상장 예상 기사
+    ['대체투자 비중(약 80%)과 해외투자 비중(약 50%)이 높은 포트폴리오 특성상 금융 중심지인 서울을 떠나면 핵심 인력 유출로 이어져 결국 회원 자산 손실이 발생한다는 주장이다.', null],
+    ['업계는 지주 전환과 함께 총자산 160조원에 달하는 대어급 IPO가 추진될 것으로 예상하고 있다.', null],
     // 2026-12-22 이데일리 — 줄임말 '건근공'과 이 두 문형을 놓치고 있었다
     ['건근공은 작년 말 기준 5조4631억원 규모 자산을 운용하고 있다.', { aum: 5.4631 }],
     ['자산군별로는 채권 비중이 50.8%로 가장 크고, 대체투자 32.2%, 주식 11.5%, 단기자산 5.5% 순이다.', { altPct: 32.2 }],
@@ -189,6 +192,9 @@ function selftest() {
   eq(kicOf('총운용자산(AUM)은 2320억달러(약 333조원)로, 역대 최대 규모였다. 전체 AUM에서 자산별 비중은 전통자산(주식·채권) 78.1%, 대체자산(사모주식·부동산·인프라·헤지펀드 등) 21.9%다.'), { usd: 2320, aum: 333, altPct: 21.9 }, 'KIC');
   const p0 = pickAum([{ aum: 12.7, asOf: '', pub: '2026-12-22', sourceUrl: 'a' }, { aum: 17.2, asOf: `${new Date().getFullYear()}년 1월 말`, pub: '2026-08-11', sourceUrl: 'b' }], 17.2);
   eq(p0 && p0.aum, 17.2, '기준일 있는 값 우선');
+  const y0 = new Date().getFullYear() - 1;
+  eq(newer({ asOf: '', pub: `${y0 + 1}-12-28` }, { aum: 1, asOf: `${y0}년 말`, pub: `${y0 + 1}-08-10` }), false, '기준일 없는 비중은 작년 말 값을 덮지 않는다');
+  eq(pickPct([{ altPct: 80, asOf: '', pub: `${y0 + 1}-12-28` }, { altPct: 74.8, asOf: `${y0}년 말`, pub: `${y0 + 1}-08-10` }]).altPct, 74.8, '기준일 있는 비중 우선');
   const asof = [asOfOf('지난해 말 군인공제회', 2026), asOfOf('2025년 9월말 총자산', 2026), asOfOf('2024년 말 기준', 2026)];
   if (asof.join('|') !== '2025년 말|2025년 9월 말|2024년 말') { ok = false; console.log('asOf FAIL', asof); }
   const lo = extractFigures('투자자산 기준 대체투자 비중은 2022년 68.2%에서 2023년 60.2%, 2024년 53.2%, 지난해 51.0%로 3년 연속 뒷걸음질했다.', 2026);
@@ -304,6 +310,11 @@ export function pickAum(list, prev) {
     .sort((a, b) => fresh(b) - fresh(a) || monthOf(b.asOf, b.pub) - monthOf(a.asOf, a.pub) || (b.asOf ? 1 : 0) - (a.asOf ? 1 : 0) || b.pub.localeCompare(a.pub))[0] || null;
 }
 
+// 비중 후보도 기준일이 적힌 최근 값이 먼저, 그다음 기준 시점·보도일이 최근인 것
+export function pickPct(list) {
+  return [...list].sort((a, b) => fresh(b) - fresh(a) || monthOf(b.asOf, b.pub) - monthOf(a.asOf, a.pub) || b.pub.localeCompare(a.pub))[0] || null;
+}
+
 // 검색이 몰리면 구글이 429 를 준다 — 잠시 뒤 한 번 더. 연달아 막히면 더 기다리지 않고 넘어간다(2026-12: 기다리느라 실행이 20분 넘게 늘어짐)
 let blocked = 0;
 export async function newsFeed(url, headers) {
@@ -341,7 +352,7 @@ ${near.map((x, i) => `${i}. [${x.pub}] ${x.s}`).join('\n')}
   if (!o || !o.found || !(o.index >= 0 && o.index < near.length)) return null;
   const x = near[o.index], v = Number(o.altPct);
   // 문장에 그 숫자가 그대로 있어야 하고(지어낸 값 방지), 계획·가정 문장이 아니어야 한다
-  if (!(v >= 3 && v <= 95) || !new RegExp(`(^|[^\\d.])${String(v).replace('.', '\\.')}(\\.0)?\\s*%`).test(x.s) || /겠다|계획|목표|전망|예정|추산|라면|다면/.test(x.s)) return null;
+  if (!(v >= 3 && v <= 95) || !new RegExp(`(^|[^\\d.])${String(v).replace('.', '\\.')}(\\.0)?\\s*%`).test(x.s) || /겠다|계획|목표|전망|예정|추산|예상|주장|라면|다면/.test(x.s)) return null;
   const asOf = /20\d{2}년/.test(o.asOf || '') ? o.asOf : asOfOf(x.s, x.pubYear);
   return { altPct: v, asOf, sentence: x.s, source: x.source, sourceUrl: x.sourceUrl, pub: x.pub, via: 'haiku' };
 }
@@ -367,7 +378,7 @@ async function main() {
     const cands = items.filter((it) => aliases.some((x) => it.title.includes(x)) && /대체|자산|기금|운용|수익률/.test(it.title))
       .filter((it) => (seen.has(it.title) ? false : seen.add(it.title)))
       .sort((x, y) => (Date.parse(y.pub) || 0) - (Date.parse(x.pub) || 0)).slice(0, 10);
-    let bestPct = null, opened = 0; const aumList = [];
+    let bestPct = null, opened = 0; const aumList = [], pctList = [];
     const near = [];                                   // 못 뽑았을 때 원인 확인용 — 대체·% 가 함께 나온 문장
     for (const it of cands) {
       const pubMs = Date.parse(it.pub) || 0, pubYear = pubMs ? new Date(pubMs).getFullYear() : null;
@@ -379,10 +390,11 @@ async function main() {
       for (const x of `${it.title}. ${body}`.split(/(?<=다\.)\s+|\n+/)) if (/대체/.test(x) && /\d\s*%/.test(x) && near.length < 10) near.push({ s: x.trim().slice(0, 220), pubYear, source: it.source || '', sourceUrl: url, pub: pubMs ? new Date(pubMs).toISOString().slice(0, 10) : '' });
       for (const f of figuresFromArticle(it.title, body || it.desc || '', aliases, pubYear)) {
         const rec = { ...f, source: it.source || '', sourceUrl: url, pub: pubMs ? new Date(pubMs).toISOString().slice(0, 10) : '' };
-        if (f.altPct != null && (!bestPct || rec.pub > bestPct.pub)) bestPct = rec;
+        if (f.altPct != null) pctList.push(rec);
         if (f.aum != null) aumList.push(rec);
       }
     }
+    bestPct = pickPct(pctList);
     const known = data.aums[name] || {}, cur = data.institutions.find((x) => x.name === name);
     const floor = (AUM_ONLY.find(([n]) => n === name) || [])[2] || 0;
     const bestAum = pickAum(aumList.filter((x) => x.aum >= floor), (cur && cur.aum) || known.aum || (prof[name] && prof[name].aum) || null);
@@ -414,6 +426,7 @@ async function main() {
     if (!bestPct) continue;
     if (inst && inst.verified) continue;                       // 공시 확정 수치는 기사로 덮지 않는다
     if (inst && inst.pub && inst.pub >= bestPct.pub) continue;  // 이미 같은/더 새 기사 반영
+    if (inst && inst.altPct && !newer(bestPct, { aum: 1, asOf: inst.asOf, pub: inst.pub })) continue;   // 기준일 없는 어림값('약 80%')이 작년 말 확정치를 덮지 않게(2026-12-28 군인공제회)
     const group = (roster.find((r) => r.name === name) || {}).group || '';
     const next = {
       name, group, altPct: bestPct.altPct,

@@ -1,233 +1,243 @@
 {
- "updatedAt": "2026-12-21",
+ "updatedAt": "2026-12-28",
  "via": "claude:claude-sonnet-5-5",
  "days": 14,
  "gps": {
   "Brookfield": {
-   "summary": "Brookfield는 최근 2주간 Naver와 추진 중인 90억 달러 규모 AI 팩토리를 중심으로 GPU 금융과 한국 시장 확장 전략을 구체화함. Sharon AI에 4억 달러 GPU 담보 부채 금융을 제공하고, 글로벌 인프라 펀드가 미국 연기금 2곳으로부터 6억 달러를 유치하는 등 AI 인프라와 펀드레이징 모멘텀이 이어짐. 2027년 투자 전망에서는 전력·인프라·공급 제약이 투자 환경을 재편한다고 진단함.",
+   "summary": "최근 2주간 Brookfield는 자산 매각이 집중됨. 펜실베이니아 수력발전 포트폴리오 지분 65%를 ArcLight 운용 비히클(North Carolina Investment Authority 참여)에 약 34억 달러 규모로 매각했고, 호주 철도사업 Arc Infrastructure는 서호주 정부에 A31억 달러에 매각하기로 합의함. 한편 Reliance Worldwide 인수(Brookfield Capital Partners)와 브라질 주거용 부동산 펀드 조성(Kinea 공동, 약 2.9억 달러) 등 신규 투자·펀드 활동도 병행함.",
    "points": [
     {
-     "text": "Sharon AI에 GPU 및 계약 고객 현금흐름을 담보로 한 4억 달러 부채 금융을 제공함.",
+     "text": "714 MW 펜실베이니아 수력발전 포트폴리오 지분 65%를 ArcLight Capital Partners 운용 비히클에 매각 완료했으며, 거래 규모는 약 34억 달러임.",
      "ids": [
-      "g1q70hrd",
-      "gna5dqs"
+      "g15dwy5t",
+      "gtvefjm"
      ]
     },
     {
-     "text": "Naver·Nvidia와 추진하는 90억 달러 규모 AI 팩토리에서 인프라 구축 법인 Green Infrastructure가 Naver 종속회사로 편입되어 역할 분담이 구체화됨.",
+     "text": "해당 수력자산은 Google과의 장기 전력공급 계약이 연계된 구조로, Brookfield는 지배지분을 넘기되 일부 지분은 유지하는 것으로 보임.",
      "ids": [
-      "g178ojq1",
-      "g17e2cfk"
+      "gk9uks9",
+      "g1eoxngu"
      ]
     },
     {
-     "text": "Naver AI 팩토리 관련 약 10조 원 인수금융에서 KB국민은행이 4조 원을 맡는 방안이 논의되고 있으며, 금리는 5%대 중반에서 협의 중임.",
+     "text": "Brookfield Infrastructure Partners가 서호주 철도사업 Arc Infrastructure 지분 100%를 서호주 정부에 기업가치 A31억 달러에 매각하기로 합의했으며, 약 9억 5000만 달러의 수익이 예상됨.",
      "ids": [
-      "gwso53z",
-      "g1h5ovji"
+      "gd7fp5l",
+      "gzcyixe"
      ]
     },
     {
-     "text": "글로벌 인프라 펀드가 미국 연기금 2곳으로부터 6억 달러를 유치했으며, 인도 투자 위임이 포함된 50억 달러 규모 신흥국 펀드도 LP를 추가 확보함.",
+     "text": "Brookfield Capital Partners가 Reliance Worldwide Corporation을 주당 US$3.38에 scheme of arrangement 방식으로 인수하기로 하였으며, 기업가치는 약 41억 달러 규모로 보도됨.",
      "ids": [
-      "g1ncb21n"
+      "g1hhohbl"
      ]
     }
    ],
-   "n": 37,
-   "asOf": "2026-12-21"
+   "n": 74,
+   "asOf": "2026-12-28"
   },
   "Blackstone": {
-   "summary": "최근 2주간 Blackstone은 인수·투자 측면에서 활발한 행보를 보임. 독일 TK Elevator 유럽 사업 인수전 참여, 인도 Patna의 City Centre Mall 인수(Nexus Select Trust), Skroutz 인수 완료, Hoffmann Bros. 3억 달러 인수 등 딜이 이어졌으며, 일부 자산 매각과 유럽 인프라 대출 책임자 퇴사 등 인사 이슈도 확인됨. OMERS가 인프라 포트폴리오 재편 과정에서 Blackstone을 기용한 점도 눈에 띔.",
+   "summary": "Blackstone은 최근 2주간 BXDC를 통한 50억 달러 규모 AWS 데이터센터 합작 지분 인수를 마무리했고, Skroutz 과반 지분 인수 등 딜 실행이 이어짐. 2027 Investment Outlook에서 AI 확장 국면의 자본 병목을 지적하고 2030년 세컨더리 시장 4,000억 달러 초과를 전망했으며, 4분기 실현 수익은 11억 7,500만 달러를 넘어설 것으로 추정됨. 사모대출 리스크를 제기하는 외부 평가와 유럽 인프라 대출 책임자 퇴사 소식도 있었음.",
    "points": [
     {
-     "text": "독일 TK Elevator 유럽 사업(약 50억 유로 평가) 인수전에 CVC, EQT, PAI Partners 등과 함께 관심을 보이며 대형 M&A 경쟁에 참여함.",
+     "text": "Blackstone Digital Infrastructure Trust가 인디애나·미시시피 AWS 데이터센터 캠퍼스 2곳(13개 건물, 647MW)의 과반 지분 투자를 50억 달러 규모로 완료함.",
      "ids": [
-      "g1ofk1jg"
+      "g1r7jwnl",
+      "g5v2ipy"
      ]
     },
     {
-     "text": "Blackstone 후원 Nexus Select Trust가 약 975억 루피(약 1억600만 달러)에 Patna의 City Centre Mall 인수를 추진하며 인도 동부 전역에 5,000억 루피 투자를 계획함.",
+     "text": "2027 Investment Outlook에서 AI·데이터센터·전력 인프라가 자본을 두고 경쟁하며 자본이 최대 병목이 되고 조달 비용이 더 오래 높게 유지될 수 있다고 진단함.",
      "ids": [
-      "gmrgtop",
-      "g3wulid"
+      "g1vhnd6n"
      ]
     },
     {
-     "text": "CVC Capital Partners Fund VII로부터 그리스 Skroutz 지분 과반 인수를 마무리했으며, 규모는 6억3,500만 유로로 추정됨.",
+     "text": "사모시장 세컨더리 거래 규모가 2030년까지 연 4,000억 달러를 넘어설 것으로 전망함.",
      "ids": [
-      "g1he53db"
+      "gmshsjo",
+      "g1j8tpm1"
      ]
     },
     {
-     "text": "신용·보험 부문 유럽 인프라 대출 헤드 Christopher Yonan(2024년 Jefferies 출신)이 퇴사 예정이며, 캘리포니아 연기금이 Blackstone Property Partners 지분 약 3,100만 달러어치를 NAV 대비 약 6% 할인가에 세컨더리로 매각 추진 중임.",
+     "text": "Blackstone 운용 PE 펀드가 CVC Capital Partners Fund VII로부터 그리스 Skroutz 지분 과반 인수를 12월 15일 완료했고, 2026년 4분기 실현 성과 보수 및 실현 자기자본 투자 수익 추정치는 11억 7,500만 달러를 초과함.",
      "ids": [
-      "gkm0gfe",
-      "gtowam9"
+      "g1eix61k",
+      "g1kfrs08"
      ]
     }
    ],
-   "n": 72,
-   "asOf": "2026-12-21"
+   "n": 68,
+   "asOf": "2026-12-28"
   },
   "BlackRock": {
-   "summary": "BlackRock의 Asia Pacific Private Credit Opportunities Fund II가 약 1년간의 투자기간 연장 중 신규 투자를 한 건도 완료하지 못했다는 Bloomberg 보도가 이어졌음. 한편 GIP를 통한 Aditya Birla Renewables 투자, HPS Corporate Lending Fund의 환매 요청 비율 하락 등 인프라·사모대출 부문 활동은 지속되었고, 토큰화 펀드(BUIDL)는 Abu Dhabi ADI Chain으로 확장됨.",
+   "summary": "BlackRock은 아시아 사모대출 펀드가 연장 투자기간 종료까지 신규 딜 없이 마무리되고 플래그십 사모대출 펀드에서 약 9.4% 환매 요청이 나오는 등 사모대출 부문에서 부진한 모습을 보임. 반면 GIP 크레딧의 Global Infrastructure Debt Fund II에는 미래에셋자산운용이 약 2억7000만 달러를 약정했고, GIP는 Aditya Birla Renewables에 투자하는 등 인프라 부문은 활발함. 미 의원들이 민간 이민자 구금 시설 투자 관련 질의서를 보내는 등 평판 이슈도 부각됨.",
    "points": [
     {
-     "text": "Asia Pacific Private Credit Opportunities Fund II가 11월 종료된 투자기간 연장 중 신규 투자를 완료하지 못했음(Bloomberg 보도).",
+     "text": "BlackRock Asia 사모대출 펀드(약 10억 달러 규모)가 연장 투자기간 종료까지 신규 딜 없이 마무리되었다고 보도됨.",
      "ids": [
-      "gf4pm5n",
-      "g1ml4rj9"
+      "g12mbe8j",
+      "g1rpfw9y"
      ]
     },
     {
-     "text": "HPS Corporate Lending Fund(HLEND, 약 220억 달러)의 4분기 tender offer 환매 요청 비율이 11.4%에서 9.4%로 하락했음.",
+     "text": "플래그십 사모대출 펀드에서 4분기 약 9.4% 환매 요청이 발생하였고, Morningstar가 절차상 우려로 180억 달러 규모 펀드 평가를 하향함.",
      "ids": [
-      "g50pq3z"
+      "g1x36vk3",
+      "gc1pk37"
      ]
     },
     {
-     "text": "Global Equity Market Neutral Select LLC를 일반 세금 손실 창출 목적의 시장중립 헤지펀드로 마케팅 중인 것으로 Bloomberg가 보도함.",
+     "text": "미래에셋자산운용이 국내 기관투자자 자금으로 BlackRock의 GID II(운용: GIP크레딧)에 약 2억7000만 달러(약 3600억원)를 약정하였으며, 미국 데이터센터·LNG 수출시설 등 인프라 대출에 투자하는 전략임.",
      "ids": [
-      "g1if737v"
+      "gn5r5js",
+      "g1q0gras"
+     ]
+    },
+    {
+     "text": "GIP는 Grasim과 함께 Aditya Birla Renewables에 약 2,100크로르 루피를 투입하여 청정에너지 확장을 지원함.",
+     "ids": [
+      "g142g7cf"
      ]
     }
    ],
-   "n": 67,
-   "asOf": "2026-12-21"
+   "n": 40,
+   "asOf": "2026-12-28"
   },
   "Ares": {
-   "summary": "Ares는 최근 2주간 Infrastructure Equity 공동 대표 선임(Steve Porto)과 Copenhagen Infrastructure Partners(CIP) 지분 인수를 통한 에너지 인프라 파트너십 구성으로 인프라 부문을 강화함. 사모대출 부문에서는 Marcura向 약 4억 5000만 달러 규모 딜이 임박했고 Ares Capital이 8억 7880만 달러 CLO 증권화를 완료함. 펀드레이징 측면에서는 IDF VI가 134억 달러로 클로즈되었고 Kern County Pension이 Ares 부동산 세컨더리 전략에 출자함.",
+   "summary": "",
    "points": [
     {
-     "text": "Steve Porto를 2027-01-01부로 Ares Infrastructure Equity 공동 대표로 선임하여 현 대표 Keith Derman과 글로벌 전략을 공동 총괄하도록 함.",
+     "text": "Ares Infrastructure Equity 펀드가 XPLR Infrastructure 공개 유닛 전량을 유닛당 11달러 현금, 총 약 10억4,000만 달러에 인수하기로 합의함.",
      "ids": [
-      "g1d2vf4m",
-      "gnpcfgg"
+      "g19zena1",
+      "g1cnhk18"
      ]
     },
     {
-     "text": "Copenhagen Infrastructure Partners 지분을 인수하고 에너지 인프라 파트너십을 구성함.",
+     "text": "제안가는 직전 종가 대비 약 100% 프리미엄이며, 발표 당일 XPLR 유닛은 한때 97.1% 상승함.",
      "ids": [
-      "g5imbb9"
+      "g1z0cdck",
+      "g15adnsn"
      ]
     },
     {
-     "text": "Dubai 소재 해운 소프트웨어 기업 Marcura에 약 4억 5000만 달러 규모 사모대출을 제공하는 계약이 임박했으며, 성사 시 UAE 내 최대 규모 다이렉트 렌딩 거래 중 하나가 될 전망임.",
+     "text": "Ares는 XPLR의 포괄적 자본재조정 지원을 위해 15억 달러 지분 투자를 약정하였고, 합의에는 재생에너지 포트폴리오 재무구조 개편이 포함됨.",
      "ids": [
-      "grlyczg"
+      "g1z0cdck",
+      "gydxpf"
      ]
     },
     {
-     "text": "Ares Capital이 Ares Direct Lending CLO 11을 통해 약 8억 7880만 달러 규모 term debt securitization을 완료하여 부채 리파이낸싱 및 투자 재원을 마련함.",
+     "text": "거래 종결에는 유닛홀더 및 규제 당국 승인이 필요하며, NextEra Energy의 파트너십 지분은 약 30%로 낮아지나 자산 운영은 계속 맡음.",
      "ids": [
-      "g64xk9r",
-      "gw9vqxi"
+      "g1ay05si",
+      "g1e4mprl"
      ]
     }
    ],
-   "n": 65,
-   "asOf": "2026-12-21"
+   "n": 63,
+   "asOf": "2026-12-28"
   },
   "TPG": {
-   "summary": "TPG는 최근 2주간 Databricks 40억 달러 라운드를 주도(기업가치 2,360억 달러)하고, Chiron Real Estate의 외래 의료시설 179곳(최대 12억 달러) 및 ParetoHealth 지분(약 65억 달러) 인수에 합의하는 등 딜 활동이 활발했음. 한편 Kakao Mobility와의 1.5조원대 국제중재가 진행 중이며, TPG 윤신원 부대표가 이사로 재선임되는 등 갈등이 이어지고 있음.",
+   "summary": "TPG는 최근 2주간 유럽 부동산(디즈니랜드 파리 인근 호텔 3곳 인수), 헬스케어(ParetoHealth 지배지분 인수), 상장 모기지 REIT 합병 완료(Cherry Hill) 등 다방면에서 딜을 진행함. 인도 Baazar Retail 지분 인수 유력 후보로 거론되고, Databricks 40억 달러 라운드를 주도하는 등 성장 투자도 활발함. 한편 IHH Healthcare가 TPG 계열 A1Health 인수 추진을 포기해 아시아 헬스케어 엑시트 경로에는 변수가 생김.",
    "points": [
     {
-     "text": "Databricks의 40억 달러 전략적 투자 라운드를 TPG가 주도했으며, 기업가치는 2,360억 달러로 평가됨.",
+     "text": "TPG AG Europe Real Estate가 QuinSpark와 함께 디즈니랜드 파리 인근 프리홀드 호텔 3곳(약 1,200실)을 인수함; 거래 규모는 약 3억 5천만 유로로 보도됨.",
      "ids": [
-      "gkny1c6",
-      "g13tbat9"
+      "g1mwxlyb",
+      "g1bfrku6"
      ]
     },
     {
-     "text": "TPG Real Estate가 Chiron Real Estate의 외래 의료시설 179곳과 메자닌 대출 2건을 최대 12억 달러에 인수하는 최종 계약을 체결함.",
+     "text": "TPG와 CPP Investments가 중소기업 대상 메디컬 스톱로스 그룹 캡티브 운용사 ParetoHealth의 지배지분 인수 계약을 체결함.",
      "ids": [
-      "gmuz3c9",
-      "g4r2hhm"
+      "ggong06"
      ]
     },
     {
-     "text": "TPG가 CPP Investments와 함께 ParetoHealth 지분 과반을 약 65억 달러에 인수하기로 합의한 것으로 보도됨.",
+     "text": "TPG Mortgage Investment Trust가 Cherry Hill Mortgage Investment Corporation 인수를 완료하고 90억 달러 규모 REIT 합병을 최종 타결함.",
      "ids": [
-      "g1jfrfya"
+      "g1dkk0r7",
+      "ge2nina"
      ]
     },
     {
-     "text": "Kakao와의 1.5조원대 국제중재 속에서 TPG 윤신원 부대표가 Kakao Mobility 이사로 재선임되었고, Kakao 이사회의 ADR 상장 반대 절차 미비가 중재에 영향을 줄 수 있다는 분석이 나옴.",
+     "text": "TPG가 40억 달러 규모 Databricks 전략 투자 라운드를 주도했으며, 기업가치는 2,360억 달러로 기록됨.",
      "ids": [
-      "gppn24",
-      "grkrnsp"
+      "gkny1c6"
      ]
     }
    ],
-   "n": 22,
-   "asOf": "2026-12-21"
+   "n": 23,
+   "asOf": "2026-12-28"
   },
   "KKR": {
-   "summary": "KKR은 Capital Group과 사모주식·사모대출·실물자산을 결합한 멀티에셋 인터벌 펀드(Capital Group KKR Private Markets+)의 SEC 등록신청서를 제출하며 리테일 채널 확대에 나섰음. 인프라 부문에서는 Enbridge와 27억 달러 규모 Westcoast 가스 파이프라인 JV를 설립했고, Velocity Financial의 Toorak 플랫폼 인수 완료 등 포트폴리오 조정도 이어짐. 2027 Global Macro Outlook에서는 실물자산에 대한 강력 추천 의견을 제시했으며, 말레이시아 Taylor's Schools 지분 매각 검토 등 엑시트 움직임도 확인됨.",
+   "summary": "최근 2주간 KKR은 스포츠 투자 부문 Arctos가 NFL 특화 펀드를 34억 달러로 결성하며 펀드레이징 성과를 냈음. 한편 계열사가 무산된 Perpetual 인수 건(21억8천만 호주달러)을 두고 소송을 제기했으며, 4분기 Total Investing Earnings가 27억5천만 달러를 상회할 것으로 전망함. 창립 50주년을 맞아 2026년 분배금 400억 달러 등 성과를 부각했고, 사모대출 시장에 대한 시각도 제시함.",
    "points": [
     {
-     "text": "Capital Group과 공동으로 KKR 운용 사모주식·사모대출·실물자산 전략을 담는 Capital Group KKR Private Markets+ 인터벌 펀드의 SEC 등록신청서를 제출했으며, 2027년 여름까지 미국 출시를 목표로 함.",
+     "text": "Arctos가 American Football Fund 및 관련 비히클을 34억 달러 약정으로 마감했으며, 당초 목표를 36% 초과함.",
      "ids": [
-      "g1k6hgyk",
-      "gabgpj2"
+      "g1yy4iv9",
+      "g1mlimp3"
      ]
     },
     {
-     "text": "Enbridge와 Westcoast 가스 파이프라인 확장 자금 조달을 위한 27억 달러 규모 JV를 설립함.",
+     "text": "해당 펀드는 NFL 구단 소수지분 등을 투자 대상으로 하며, Arctos는 올해 KKR이 인수한 스포츠 투자 전문사임.",
      "ids": [
-      "gfrv3z8"
+      "g1yy4iv9",
+      "g1mlimp3"
      ]
     },
     {
-     "text": "Henry McVey의 2027 Global Macro Outlook에서 크레딧 내 격차 확대를 전망하며 담보 기반 현금흐름을 지닌 실물자산에 '강력 추천' 의견을 제시함.",
+     "text": "KKR 계열사가 Perpetual의 웰스매니지먼트·기업신탁 사업부 인수(21억8천만 호주달러) 계약 해지와 관련해 법원에 소송을 제기함.",
      "ids": [
-      "g7vpz2",
-      "gx0wf2b"
+      "gacc5dw",
+      "g12r4cj"
      ]
     },
     {
-     "text": "Velocity Financial이 KKR 계열 펀드로부터 Toorak 운영 플랫폼 인수를 완료했으며, KKR은 말레이시아 Taylor's Schools 소수지분 매각도 검토 중임(약 10억 달러 밸류에이션 거론, 확정되지 않음).",
+     "text": "4분기 Total Investing Earnings(보상 차감 후)가 27억5천만 달러를 상회해 분기 기준 사상 최대 실적이 될 가능성이 있음.",
      "ids": [
-      "gt3pkjf",
-      "gq14j0k"
+      "gez7rzf"
      ]
     }
    ],
-   "n": 35,
-   "asOf": "2026-12-21"
+   "n": 27,
+   "asOf": "2026-12-28"
   },
   "Apollo": {
-   "summary": "Apollo는 최근 2주간 창업자들과 함께 산업재 기업 카에퍼 인수 계약을 앞두고 있으며, CVC와 함께 멜로즈 사업부 인수도 검토 중임. 12월 9일에는 John Zito의 자산운용 CEO 선임, Scott Kleinman 부의장 선임, James Zelter 사장 5년 연장 등 경영진 재계약과 파트너 보상 체계 개편을 발표함. Mark Rowan CEO와 인프라 부문 책임자는 AI 인프라 투자 기회와 위험을 함께 언급함.",
+   "summary": "Apollo는 최근 2주간 Shell 보유 Silicon Ranch 지분 인수(14억6천만 달러)를 합의하며 재생에너지 투자를 확대함. Chelsea FC 관련 약 16억 파운드(약 $2 Billion) 규모 리파이낸싱 협상, 영국 원전 사업 45억 파운드 금융 지원 등 사모신용 사업도 확장 중임. 한편 사모신용 펀드 환매 요청이 몰려 인출을 5%로 제한했으나, 4분기 공개매수에서는 환매 요청이 완화된 것으로 나타남.",
    "points": [
     {
-     "text": "Apollo와 창업자들이 산업재 기업 카에퍼 인수 계약 체결이 임박했다고 Bloomberg가 보도함.",
+     "text": "Apollo 운용 펀드들이 Shell New Energies US 보유 Silicon Ranch 지분 32%(32.35%)를 14억6천만 달러에 인수하기로 합의했으며, 종결은 2027년 상반기로 예상됨.",
      "ids": [
-      "g1u3n5kn"
+      "g1penmpw",
+      "gh8etlk"
      ]
     },
     {
-     "text": "Apollo와 CVC가 Melrose Industries 일부 사업부에 대한 인수 제안을 검토 중이라고 FT가 보도함.",
+     "text": "거래 종결 시 Apollo 펀드들이 Silicon Ranch의 최대주주가 될 전망으로, 신규 발전소 투자가 아닌 기존 주주 지분 인수 거래임.",
      "ids": [
-      "gymqhde",
-      "g6n7rli"
+      "g1penmpw"
      ]
     },
     {
-     "text": "John Zito가 2027년 1월 1일 자로 Apollo Asset Management CEO에 선임되고 James Zelter 사장이 5년 연장되는 등 경영진 재계약 및 파트너 보상 체계 개편이 발표됨.",
+     "text": "Chelsea FC 대상 약 16억 파운드(약 $2 Billion) 규모 리파이낸싱 거래가 임박했으며, 성사 시 Apollo가 주력 대출기관이 될 가능성이 있음.",
      "ids": [
-      "g1u45luk"
+      "grhlt8t"
      ]
     },
     {
-     "text": "Olivia Wassenaar 인프라 부문 책임자는 데이터센터 자금조달 수요 둔화 징후가 없다고 밝혔으며, 우량 기업·프로젝트와 전력 공급 분야에 투자를 집중 중임.",
+     "text": "Apollo는 글로벌 금융기관과 협력해 사모신용을 확대 중이며, 영국 원전 사업에 45억 파운드 금융 지원을 제공하고 AI 인프라·에너지 분야 대규모 프로젝트에 장기 자금을 공급함.",
      "ids": [
-      "g13qsj3o"
+      "g3x4ytk"
      ]
     }
    ],
-   "n": 15,
-   "asOf": "2026-12-21"
+   "n": 16,
+   "asOf": "2026-12-28"
   },
   "Partners Group": {
    "summary": "Partners Group은 12월 중순 PGIM과 미국 투자자 대상 프라이빗 마켓 멀티에셋 인터벌 펀드를 출시하고, 인프라 세컨더리에 최근 12개월간 20억 달러를 투입하는 등 상품·딜 활동을 이어감. 한편 140억 달러 규모 미국 리테일 플래그십 펀드의 보고 오류(atNorth 매각 관련)와 Grizzly Research의 공매도 보고서로 평판 리스크가 불거짐. 1월 1일자로 Andrew Bellis와 Yves Schneller가 경영진에 합류하는 조직 개편도 발표됨.",
@@ -262,271 +272,265 @@
    "asOf": "2026-12-21"
   },
   "Macquarie": {
-   "summary": "최근 2주간 Macquarie는 데이터센터 부문의 Anthropic 대상 15년 임대 계약, 한국 화장품 ODM 2개사 인수 완료 등 딜 성과가 두드러졌음. 연말 인프라·부동산 2027년 전망 자료를 내놓았고, 국내 PEF 후속 펀드 조성도 내년 하반기 검토 중인 것으로 알려짐. 맥쿼리증권 한국법인은 신임 리서치본부장을 선임함.",
+   "summary": "Macquarie는 최근 2주간 Mitsubishi로부터 ElectroRoute 인수에 합의하며 에너지 트레이딩 플랫폼 확장에 나섰고, Liberty Gold에 지분 투자와 3억 달러 규모 부채 패키지를 제안함. 반면 Barossa FPSO 지분 24%를 BW Offshore에 8,680만 달러 수준에 매각하며 포트폴리오를 조정함. 영국 CMA는 Macquarie Asset Management의 Energy Assets 인수 건에 대한 협의를 진행 중이며, 맥쿼리PE는 내년 하반기 후속 펀드 조성을 검토 중임.",
    "points": [
     {
-     "text": "Macquarie Data Centres가 Anthropic과 시드니 55MW 시설 전체에 대한 15년 임대 계약을 체결했으며, 규모는 7억1000만 달러로 보도됨.",
+     "text": "Mitsubishi Corporation으로부터 Dublin 소재 ElectroRoute를 Commodities & Global Markets 부문을 통해 인수하기로 합의했으며, 거래 조건은 비공개임.",
      "ids": [
-      "g41ipwb",
-      "g12xi6fo"
+      "gikursn",
+      "guu8lmy"
      ]
     },
     {
-     "text": "Macquarie가 PEF를 통해 한국 화장품 ODM 기업 화성코스메틱·나우코스 지분 100% 인수를 완료했으며, 규모는 약 3000억 원임.",
+     "text": "ElectroRoute 인수를 통해 7GW 규모 에너지 플랫폼 구축을 추진하는 것으로 보도됨.",
      "ids": [
-      "gv21zr6"
+      "g1uqyu2y"
      ]
     },
     {
-     "text": "Macquarie PE는 내년 하반기 후속 펀드 조성을 검토 중이며, 국내 PEF 펀드레이징 시장은 중대형 하우스 간 경쟁이 예상됨.",
+     "text": "Liberty Gold(TSX: LGD)에 지분 투자와 함께 Idaho Black Pine 금광 건설비의 약 3/4를 충당하는 3억 달러 규모 부채 패키지를 제안했으며, 프로젝트 파이낸스 대출의 주선 은행으로 선임됨.",
      "ids": [
-      "g1auddr7"
+      "g9ax4ks",
+      "g142tbbk"
      ]
     },
     {
-     "text": "Macquarie는 내년 인프라 투자수익률을 9.7%로 전망하며 AI발 전력·디지털 인프라를 주목하고, 글로벌 부동산은 자산가치 상승보다 임대수익 중심 회복을 전망함.",
+     "text": "Barossa FPSO(BW Opal) 보유 법인의 지분 24%를 BW Offshore에 매각하며, BW Offshore의 지분율이 51%에서 75%로 확대됨.",
      "ids": [
-      "g1nk4r41",
-      "gw23ys1"
+      "g122e6iu",
+      "g14g247x"
      ]
     }
    ],
-   "n": 19,
-   "asOf": "2026-12-21"
+   "n": 16,
+   "asOf": "2026-12-28"
   },
   "EQT": {
-   "summary": "EQT는 12월 16일 Scaleup Europe Fund(목표 50억 유로)에 적격 개인투자자가 공동투자할 수 있는 SEF ELTIF를 출시했고, SEB를 파트너로 한 메가 테크 펀드도 론칭함. EQT XI(No.3) EUR SCSp가 Form D 기준 약 122억 달러 모집을 공시했으며, Corza Biosurgery 인수 및 Urbaser의 Egeo 인수 완료 등 딜 활동도 이어짐.",
+   "summary": "EQT는 12월 16일 적격 개인투자자 대상 SEF ELTIF를 출시해 Scaleup Europe Fund(목표 50억 유로)의 투자 접근성을 넓혔으며, SEB와 함께 메가 테크 펀드도 선보임. Coller EQT는 아시아 세컨더리 펀드로 최소 USD 1.5bn 조성을 추진하고, CVC의 RAC 단일자산 CV를 Apollo S3와 함께 주도함. Intertek 인수(Q4 2026~Q1 2027 클로징 예상)와 Corza Biosurgery 인수 등 딜도 진행 중임.",
    "points": [
     {
-     "text": "SEF ELTIF를 출시해 EU·EEA 적격 개인투자자가 Scaleup Europe Fund(목표 50억 유로, 현재까지 9개 기업 투자)와 함께 투자할 수 있게 함.",
+     "text": "EQT가 EU·EEA 적격 개인투자자용 장기 폐쇄형 비히클 SEF ELTIF를 출시해 Scaleup Europe Fund(목표 50억 유로, 현재까지 9개 기업 투자)와 공동투자할 수 있게 함.",
      "ids": [
       "ghgiwf8",
-      "g19odv8j"
+      "ggnkdui"
      ]
     },
     {
-     "text": "SEB가 신년 초부터 자사 고객에게 EQT 메가 테크 펀드를 제공할 예정임.",
+     "text": "SEB가 신규 EQT 메가 테크 펀드를 내년 초부터 고객에게 판매할 예정임.",
      "ids": [
       "g1p3ccvc"
      ]
     },
     {
-     "text": "EQT XI(No.3) EUR SCSp가 12월 14일 Form D/A를 제출했으며 $12,226,117,090 모집 완료로 공시됨.",
+     "text": "Coller EQT가 범아시아 PE 세컨더리 전용 펀드로 최소 USD 1.5bn 조성을 추진 중이며, 복수의 관계자가 이 목표치를 언급함.",
      "ids": [
-      "g1sjzdfi"
+      "g55idqe"
      ]
     },
     {
-     "text": "Corza Medical(GTCR 투자)로부터 TachoSil 포트폴리오를 포함한 Corza Biosurgery 인수 및 인수금융을 진행함.",
+     "text": "Coller EQT가 Apollo S3와 함께 CVC의 RAC 단일자산 CV를 주도했으며, Primavera 3호 플래그십 펀드 CV에서는 ADIA와 함께 투자자로 참여함.",
      "ids": [
-      "g1ntd1ph"
-     ]
-    }
-   ],
-   "n": 17,
-   "asOf": "2026-12-21"
-  },
-  "Stonepeak": {
-   "summary": "Stonepeak은 Bernhard Capital Partners와 함께 Louisiana 유틸리티 Cleco 인수를 12월 18일 완료했으며, Stonepeak이 최대(다수) 지분을 보유함. 또한 두 번째 인프라 부채 트러스트를 ASX에 상장했고, Asia·Middle East 헤드가 아시아 AI 인프라 투자 전망을 언급함.",
-   "points": [
-    {
-     "text": "Stonepeak·Bernhard Capital Partners가 Macquarie Asset Management·BCI·Manulife Investment Management 컨소시엄으로부터 Cleco Group 인수를 완료함.",
-     "ids": [
-      "g1gi55if",
-      "g1b9mmc"
-     ]
-    },
-    {
-     "text": "인수 후 Stonepeak이 Cleco 다수 지분(75%)을 보유하고 Bernhard는 소수 투자자로 참여함.",
-     "ids": [
-      "g705ucc",
-      "guishui"
-     ]
-    },
-    {
-     "text": "Stonepeak의 두 번째 인프라 부채 트러스트(Stonepeak Infrastructure Debt Investment Trust)가 ASX에서 거래를 개시함.",
-     "ids": [
-      "gb1aba4",
-      "g1g2uhcj"
-     ]
-    },
-    {
-     "text": "Hajir Naghdy(Head of Asia and the Middle East)는 첨단 칩 원격 접근 규정 변화로 데이터센터 수요가 재편되는 가운데 아시아 AI 인프라 투자 기회를 전망함.",
-     "ids": [
-      "gon0e82"
-     ]
-    }
-   ],
-   "n": 11,
-   "asOf": "2026-12-21"
-  },
-  "CVC": {
-   "summary": "CVC는 최근 2주간 스웨덴 상장사 베리슈어에 대한 비구속 인수 제안과 Melrose 항공기 기체 사업부 인수 검토 등 대형 딜 파이프라인을 확대함. Credit 부문에서는 10억 유로 규모 펀드 결성과 PAI Partners의 Efor 인수 금융 제공이 있었고, Global Sport Group 37억 유로 조달과 Atrium 투자 등 스포츠·보험 분야 딜도 이어짐. 한편 Keter 인수를 둘러싸고 경쟁 주주와의 법적 분쟁이 발생함.",
-   "points": [
-    {
-     "text": "베리슈어(Verisure)의 이사회가 CVC 룩셈부르크 법인으로부터 발행 주식 전부 대상의 비구속 인수 제안을 받고 협의에 착수함(가격·조건 미공개, 딜 기록상 137억 유로).",
-     "ids": [
-      "g1azljbq"
-     ]
-    },
-    {
-     "text": "Apollo와 함께 Melrose Industries의 Airframes 사업부(2025년 매출 19.57억 파운드) 인수를 검토 중이며, Advent·Bain의 88억 파운드 인수 제안에 대한 주주 반발이 배경임.",
-     "ids": [
-      "gbipm1q",
-      "g2frd7i"
-     ]
-    },
-    {
-     "text": "CVC Credit이 10억 유로 규모 지속(Sustainable) 펀드 결성을 완료하고, PAI Partners의 프랑스 Efor 인수에 선순위 대출을 제공함.",
-     "ids": [
-      "g1pmjikc",
-      "g1bw7jdd"
-     ]
-    },
-    {
-     "text": "CVC는 신규 Global Sport Group의 37억 유로 금융 패키지를 구성했고, Atrium의 Lloyd's 신디케이트 투자자로 합류했으며 Trioworld 투자에도 Adams Street·Ardian 등과 참여함(클로징 2027년 1분기 예상).",
-     "ids": [
-      "g3xhp8f",
-      "gqhtivn"
+      "gyipmk8",
+      "glanzyo"
      ]
     }
    ],
    "n": 16,
-   "asOf": "2026-12-21"
+   "asOf": "2026-12-28"
+  },
+  "Stonepeak": {
+   "summary": "Stonepeak는 최근 2주간 Bernhard Capital Partners와 함께 루이지애나 전력 유틸리티 Cleco Group 인수를 완료(12월 18일 발표, 인수가 약 58억5천만 달러)해 최대 지분을 확보함. 이와 함께 Google Fiber(GFiber)와 Astound Broadband 합병 구도에서 지배 지위를 확보하고, WhiteFiber 데이터센터에 2억 달러 사모대출을 제공하는 등 디지털 인프라 투자도 이어감. 펀드레이징 및 딜 기록은 자료상 확인되지 않음.",
+   "points": [
+    {
+     "text": "Cleco Group 인수를 Bernhard Capital Partners와 공동으로 완료했으며, Stonepeak이 다수 지분, Bernhard가 소수 지분을 보유함.",
+     "ids": [
+      "g1b9mmc",
+      "guishui"
+     ]
+    },
+    {
+     "text": "Cleco 인수 규모는 SEC Form 8-K 기준 58억5천만 달러이며, 매도 측은 Macquarie Asset Management·BCI·Manulife Investment Management 컨소시엄이었음.",
+     "ids": [
+      "gfqsb2a",
+      "g1gi55if"
+     ]
+    },
+    {
+     "text": "Alphabet의 GFiber를 Astound Broadband와 합병해 독립 광통신망 사업자를 설립하는 구조이며, Stonepeak이 지배하는 것으로 보도됨.",
+     "ids": [
+      "g1il1pze"
+     ]
+    },
+    {
+     "text": "WhiteFiber의 NC-1 데이터센터 운영을 위해 Stonepeak이 2억 달러 규모 사모대출을 제공함.",
+     "ids": [
+      "g109y3rk"
+     ]
+    }
+   ],
+   "n": 10,
+   "asOf": "2026-12-28"
+  },
+  "CVC": {
+   "summary": "CVC는 최근 2주간 Verisure에 대한 비구속 인수 제안 및 상장폐지 목적 공개매수를 추진하며 대형 take-private 딜을 준비 중임. CVC Credit은 Bridgepoint의 GBA Group 인수에 4억 2500만 유로 유니트랜치를 제공하고 10억 유로 규모 지속 펀드 결성을 완료했으며, 세컨더리 부문은 Trioworld에 Altor와 공동 투자하기로 함. Exolum 10% 지분 약 7억 유로 매각 임박, Keter 관련 소송 등 포트폴리오 이슈도 병행됨.",
+   "points": [
+    {
+     "text": "Verisure 이사회가 CVC의 룩셈부르크 법인으로부터 발행 주식 전부 대상 비구속 제안을 받았다고 공시하였으며, CVC는 상장폐지 목적 공개매수를 추진함.",
+     "ids": [
+      "g8vifuy",
+      "g16y8nd0"
+     ]
+    },
+    {
+     "text": "CVC Credit은 3개 direct lender 중 하나로 Bridgepoint의 GBA Group 바이아웃에 4억 2500만 유로 유니트랜치를 제공함.",
+     "ids": [
+      "g2g7b28",
+      "gj1bupw"
+     ]
+    },
+    {
+     "text": "CVC Credit은 10억 유로 규모 지속 펀드 결성을 완료함.",
+     "ids": [
+      "g1pmjikc"
+     ]
+    },
+    {
+     "text": "CVC secondary 사업부는 Ardian, Adams Street와 함께 Altor의 Trioworld 투자에 참여하며 클로징은 2027년 1분기 예상됨.",
+     "ids": [
+      "gmnfrgy",
+      "g1b02x5m"
+     ]
+    }
+   ],
+   "n": 13,
+   "asOf": "2026-12-28"
   },
   "Blue Owl": {
-   "summary": "Blue Owl은 최근 2주간 Stack Infrastructure의 APAC 데이터센터 포트폴리오(최대 250억 달러) 매각을 가치평가 이견으로 보류했으며, 소프트웨어 대출 포트폴리오 Pluralsight는 실적 악화로 매각 등 전략적 옵션을 모색 중임. 한편 GP Stakes Advantage가 10억5천만 달러, Senior Diversified Lending Fund-E가 1억 달러를 Reg D 506(b) 기준 조달해 펀드 모집은 이어지고 있음. Marc Lipschultz는 사모대출이 2025년 스트레스 테스트를 통과했다고 평가하며 AI 데이터센터 자금 공급 기조를 강조함.",
+   "summary": "",
    "points": [
     {
-     "text": "Stack Infrastructure의 APAC 데이터센터 매각(최대 250억 달러)을 BlackRock·IFM Investors 컨소시엄과 가격 합의에 실패해 보류함.",
+     "text": "Marc Lipschultz는 운용자산 3,300억 달러 규모로의 확장과 AI 모델 승자를 고르지 않는 방식의 수조 달러 AI 데이터센터 금융 조달 구상을 언급함.",
      "ids": [
-      "gkg9w0p",
-      "g1p0boue"
+      "g1yzpj9b",
+      "gq5zxi"
      ]
     },
     {
-     "text": "Pluralsight의 재무 실적이 추가 악화되어 Blue Owl 주도 사모대출 운용사 그룹이 매각 포함 전략적 옵션을 검토 중임.",
+     "text": "Stack Infrastructure의 APAC 데이터센터 매각은 인수 희망자와 가치평가 합의에 실패해 보류됨.",
      "ids": [
-      "g1oegdow"
+      "gkg9w0p"
      ]
     },
     {
-     "text": "Blue Owl GP Stakes Advantage US Investors LP가 Reg D 506(b) 업데이트에서 누적 10억5천만 달러(투자자 20명)를 기록함(직전 공시 10억4천만 달러).",
+     "text": "사모대출 매니저 그룹을 이끄는 Blue Owl이 재무 실적이 악화된 교육 소프트웨어 업체 Pluralsight의 매각 등 전략적 옵션을 검토 중임.",
      "ids": [
-      "g1303g7e"
-     ]
-    },
-    {
-     "text": "Blue Owl Senior Diversified Lending Fund-E (USD) SCSp가 Reg D 506(b) 공시에서 1억 달러를 조달했음(투자자 1명, 직전 공시 0달러).",
-     "ids": [
-      "g1oo5lti"
+      "g1oegdow",
+      "g1arw0g9"
      ]
     }
    ],
-   "n": 15,
-   "asOf": "2026-12-21"
+   "n": 6,
+   "asOf": "2026-12-28"
   },
   "Goldman Sachs": {
-   "summary": "Goldman Sachs Alternatives가 첫 크레딧 세컨더리·포트폴리오 파이낸스 펀드 Vintage Credit Opportunity Partners I(VCOP I)를 목표(10억 달러)의 2배 이상인 23억 달러(하드캡)로 파이널 클로즈함. 별도로 Growth Equity 펀드 62억 달러 결성 소식이 보도되었고, Phoenix와의 40억 달러 규모 사모대출 파트너십 및 ClickHouse Series E 주도, Anthropic 대상 칩 부채 거래 검토 등 딜 활동도 활발함.",
+   "summary": "Goldman Sachs Alternatives가 SK스퀘어 등으로부터 TMAP Mobility 지분 81.5%를 약 6,000억 원(약 4억4,900만 달러)에 인수하는 계약을 12월 24일 체결하여 최근 2주 동향의 중심을 이룸. 한국 바이아웃 거래로는 10년 만의 성사 사례로 보도되었으며, 인수 후 SK스퀘어는 지분 10%의 2대 주주로 잔류함. 그 외 Credit 펀드 데뷔와 Anthropic 대상 대규모 칩 부채 금융 검토 보도가 확인됨.",
    "points": [
     {
-     "text": "VCOP I이 원래 목표 10억 달러의 2배 이상인 23억 달러(하드캡)로 파이널 클로즈하였으며, 이미 약 1/3을 투자 집행함.",
+     "text": "Goldman Sachs Alternatives가 TMAP Mobility 지분 81.5%를 약 6,000억 원에 인수하기로 하고 SK스퀘어와 SPA를 체결함.",
      "ids": [
-      "g1q6kilo",
-      "g1r88kc0"
+      "g1jvp1pe",
+      "g1n3tdlv"
      ]
     },
     {
-     "text": "VCOP I은 Goldman Sachs Alternatives의 첫 전담 크레딧 세컨더리·포트폴리오 파이낸스 펀드로, 멀티전략 사업 확장의 최신 단계로 평가됨.",
+     "text": "거래 후 지분 구조는 Goldman Sachs 81.5%, SK스퀘어 10%, KB국민은행 7.1%로 재편되며, SK스퀘어는 2대 주주로 남아 전략적 협력을 이어감.",
      "ids": [
-      "g1uywxxa",
-      "g174b7jo"
+      "g1epfumt",
+      "gs72r59"
      ]
     },
     {
-     "text": "이스라엘 Phoenix Financial과 전략적 파트너십을 맺어 Phoenix가 40억 달러 이상의 자산을 해외 사모대출 기회에 투입할 예정임.",
+     "text": "신규 사업 측면에서는 BMW·Mercedes-Benz 등 해외 완성차에 공급하는 차량 내장형 내비게이션 'TMAP Auto'의 해외 수주 확대가 성장 축으로 거론됨.",
      "ids": [
-      "ghiikdq"
+      "g1q2cxd0"
      ]
     },
     {
-     "text": "Growth Equity at Goldman Sachs Alternatives가 ClickHouse의 5억 달러 규모 Series E(기업가치 250억 달러)를 주도함.",
+     "text": "Credit 펀드 데뷔로 멀티 전략 비즈니스 확장을 이어가고 있으며, Apollo 등과 함께 Anthropic의 약 170억 달러 규모 칩 구매 부채 금융을 검토 중인 것으로 보도됨.",
      "ids": [
-      "g1eveii6",
-      "g1ralr4s"
+      "g1i2e3io",
+      "gsxplmq"
      ]
     }
    ],
-   "n": 30,
-   "asOf": "2026-12-21"
+   "n": 24,
+   "asOf": "2026-12-28"
   },
   "I Squared": {
-   "summary": "I Squared는 Fund IV가 목표를 넘어 180억 달러를 초과하며 파이널 클로즈를 마쳤고, 한국 기관 4곳이 7억4700만 달러 출자를 검토 중임. 딜 측면에서는 InfraVia와 함께 독일 Ströer 인수를 제안(약 25억 유로)하고 oOh!media 인수를 완료했으며, 포트폴리오사 Low Carbon Infrastructure는 Google 전력 공급용 일리노이 가스 발전소의 29억 달러 조달 및 FID에 도달함.",
+   "summary": "I Squared는 최근 2주간 Brookfield로부터 콜롬비아 최대 천연가스 유통업체 Vanti 지분 약 75%를 인수하는 계약을 체결하며 콜롬비아 가스 시장에 진출함. 펀드레이징 측면에서는 Fund IV가 목표를 넘어 180억 달러를 초과한 것으로 보도됨.",
    "points": [
     {
-     "text": "Fund IV가 목표를 초과해 180억 달러를 넘기며 파이널 클로즈(180억 달러)를 기록함.",
+     "text": "Brookfield Infrastructure Partners로부터 Vanti S.A. ESP 지분 74.95%를 인수하는 계약을 체결함.",
+     "ids": [
+      "gy2v4l6",
+      "g19qq32k"
+     ]
+    },
+    {
+     "text": "Vanti는 콜롬비아 최대 천연가스 유통·판매업체로, 1987년부터 Bogotá 등 주요 지역에 가스를 공급해 왔음.",
+     "ids": [
+      "g1fmjdls"
+     ]
+    },
+    {
+     "text": "I Squared는 Vanti의 10만 가구 이상 신규 연결 계획을 지원할 예정이며, 인수 대금은 공식 비공개임.",
+     "ids": [
+      "g19qq32k",
+      "g1fmjdls"
+     ]
+    },
+    {
+     "text": "Fund IV가 목표를 초과하며 180억 달러를 넘긴 것으로 Infrastructure Investor가 독점 보도함.",
      "ids": [
       "g1acwv4f"
      ]
-    },
-    {
-     "text": "한국 기관투자자 4곳이 I Squared 인프라 펀드에 7억4700만 달러 출자를 검토 중임.",
-     "ids": [
-      "g105v3e9"
-     ]
-    },
-    {
-     "text": "InfraVia와 공동으로 독일 옥외광고사 Ströer에 약 25억 유로 규모 인수 제안을 개시했으며, 옥외광고를 인프라 자산으로 보는 시각이 배경으로 제시됨.",
-     "ids": [
-      "gefrt5n",
-      "gwer7vk"
-     ]
-    },
-    {
-     "text": "oOh!media 인수를 완료하고 Steve O'Connor를 사외이사 의장으로 임명함.",
-     "ids": [
-      "gb3yayo",
-      "gmp4lrk"
-     ]
     }
    ],
-   "n": 9,
-   "asOf": "2026-12-21"
+   "n": 6,
+   "asOf": "2026-12-28"
   },
   "Carlyle": {
-   "summary": "Carlyle은 최근 2주간 CFO Justin Plouffe가 Goldman Sachs 콘퍼런스에서 2027년 펀드레이징 모멘텀 가속과 펀드레이징 슈퍼 사이클을 언급했으며, 4분기 유입액 최소 200억 달러 전망과 에버그린 AUM 200억 달러 돌파를 재확인함. 딜 측면에서는 후원사 Avenrock의 Artis Exploration 인수 추진, CLEVR 인수, Flender GmbH 매각 완료가 확인되었고, 10억 유로 이상 규모의 유럽 멀티에셋 세컨더리 딜도 추진 중임.",
+   "summary": "Carlyle는 최근 2주간 Volpi Capital로부터 CLEVR 인수에 합의하고 Sunpower Group Ltd. 인수(7억 6000만 싱가포르 달러)에 합의하는 등 인수 활동을 이어갔음. 항공 부문에서는 K2 Aviation에 항공기 4대를 매각하는 한편, 현금난을 겪는 SpiceJet에 리스한 항공기 6대의 등록 말소를 신청해 SpiceJet 익스포저가 부각됨. 국내에서는 투썸플레이스 694억원 유상감자가 가맹점주 반발로 연내 처리되지 못하게 됨.",
    "points": [
     {
-     "text": "Carlyle이 4분기 유입액 최소 200억 달러 및 2026년 FRE 중간 한 자릿수 성장 전망을 재확인했으며, 에버그린 AUM은 전년 대비 35% 증가하며 200억 달러를 상회함.",
+     "text": "Volpi Capital로부터 Siemens 기술 기반 산업자동화 업체 CLEVR 인수에 합의했으며, 클로징은 2027년 초 예정임.",
      "ids": [
-      "gpuudca",
-      "g1oo9ldu"
+      "g1xse2cm",
+      "g10gb7ku"
      ]
     },
     {
-     "text": "CFO Justin Plouffe는 Goldman Sachs 콘퍼런스에서 펀드레이징 슈퍼 사이클이 이제 시작이라고 언급하고, 다수 주력 펀드의 클로징에 따라 2027년 펀드레이징 모멘텀이 가속될 것으로 전망함.",
+     "text": "CAP VI Mauritius Limited를 통해 Sunpower Group Ltd.를 7억 6000만 싱가포르 달러에 인수하기로 합의함.",
      "ids": [
-      "gofakcg",
-      "g13f2wg4"
+      "g1e00jvn"
      ]
     },
     {
-     "text": "Carlyle 후원 신설 운용사 Avenrock이 캐나다 비상장사 Artis Exploration 인수를 추진 중이며, 앨버타 셰일오일 입지 확대를 목표로 함.",
+     "text": "Carlyle Aviation Partners가 K2 Aviation에 narrowbody 항공기 4대를 매각했고, 한편 SpiceJet(지분 약 6.83%)에 리스한 항공기 6대에 대해 DGCA에 말소 등록을 신청함.",
      "ids": [
-      "g2io7vc",
-      "gunqtj1"
+      "g16zq7ik",
+      "g1t031wl"
      ]
     },
     {
-     "text": "Carlyle이 Volpi Capital로부터 Siemens 파트너사 CLEVR를 인수했으며, 10억 유로 이상 규모의 유럽 멀티에셋 세컨더리 딜도 추진 중임.",
+     "text": "방산 밸류에이션 상승에 따라 경매 방식이 아닌 딜 소싱을 모색 중이며, 최근 유럽 방산 거래로 Stahlkontor 인수 합의와 HGH Infrared 엑시트가 있었음.",
      "ids": [
-      "g1e6ozxj",
-      "g9a0ijx"
+      "g2pmt11"
      ]
     }
    ],
-   "n": 19,
-   "asOf": "2026-12-21"
+   "n": 16,
+   "asOf": "2026-12-28"
   },
   "Pantheon": {
    "summary": "Pantheon이 Pantheon Global Infrastructure Fund V(PGIF V) 및 관련 비히클을 총 101억 달러 약정으로 최종 마감했으며, 이는 인프라 세컨더리 펀드 중 역대 최대 규모임. 아시아 투자자가 최대 자금 출처로 부상했고, 약정액의 약 70%가 이미 투자 집행된 것으로 보도됨. 별도로 EQT의 AIG Hospitals 지분 관련 펀드오브펀드 거래에서 CPPIB와 함께 유력 후보로 거론됨.",
@@ -562,161 +566,137 @@
    "n": 10,
    "asOf": "2026-12-21"
   },
-  "StepStone": {
-   "summary": "StepStone Private Credit Fund가 11월 1일 기준 미등록 주식 134만 주를 3,470만 달러에 판매했으며, 리테일 시장 확대 관련 논의와 CGC의 신진 운용사 출자 등 펀드오브펀드 사업 동향이 확인됨. 한편 Times Square 소재 1440 Broadway의 약 4억 달러 모기지 관련 담보권 실행 소송이 제기되어 리스크 요인으로 부각됨.",
-   "points": [
-    {
-     "text": "Stepstone Private Credit Fund가 11월 1일 기준 미등록 주식 134만 주를 3,470만 달러에 매각함.",
-     "ids": [
-      "gs92qrp"
-     ]
-    },
-    {
-     "text": "StepStone partner Michael Elio가 개인투자자 대상 사모시장 개방 확대 국면에서 접근성·투명성과 신규 자금 수조 달러 흡수 가능성이 핵심 과제라고 언급함.",
-     "ids": [
-      "g7x7aa0"
-     ]
-    },
-    {
-     "text": "1440 Broadway 관련 약 4억 달러 모기지 디폴트 주장 후 2년 만에 대주단이 Manhattan Supreme Court에 담보권 실행 소송을 제기하여 StepStone과 QSuper가 영향권에 있음.",
-     "ids": [
-      "g15vhe4d"
-     ]
-    }
-   ],
-   "n": 4,
-   "asOf": "2026-11-23"
-  },
   "Bain Capital": {
-   "summary": "최근 2주간 Bain Capital 관련으로는 포트폴리오 운영 이슈와 부동산·지역 파트너십 동향이 확인됨. PowerSchool이 실적 부진에 따른 추가 구조조정에 들어갔고, 마이애미 오피스 캠퍼스 Waterford Atrium에 대한 9,030만 달러 조달이 있었음. 필리핀 국부펀드 Maharlika와의 공동투자 논의도 진행 중임. 펀드레이징·딜 기록은 없음.",
+   "summary": "Bain Capital이 Tanabe Pharma의 아시아 7개 사업부(한국 포함)를 일본 Alfresa에 매각하며 투자금 회수를 진행 중이며, 서울오피스는 김현승 전무의 파트너 승진으로 4인 파트너 체제를 갖춤. 포트폴리오 측면에서는 BlueWater Marinas의 70 West Marina 인수로 플랫폼을 확장한 반면, PowerSchool은 추가 구조조정에 나섬. 최근 2주 내 펀드레이징 관련 기록은 확인되지 않음.",
    "points": [
     {
-     "text": "포트폴리오사 PowerSchool이 올해 기대에 못 미친 실적에 따라 비용 절감 목적의 추가 구조조정과 감원을 단행함.",
+     "text": "Tanabe Pharma의 한국·대만·동남아 등 아시아 7개 사업부를 일본 Alfresa에 매각하기로 함(매각가 비공개, 내년 4월 종결 예정).",
+     "ids": [
+      "g1ual6zy"
+     ]
+    },
+    {
+     "text": "BlueWater Marinas와 함께 North Carolina Morehead City 소재 70 West Marina를 인수해 플랫폼을 해당 주로 확장함.",
+     "ids": [
+      "g2c5xvd"
+     ]
+    },
+    {
+     "text": "글로벌 연말 인사에서 김현승 전무가 파트너로 승진해 서울오피스 파트너가 3명에서 4명으로 늘었으며, 지난해 이정우 전 대표 이탈 이후의 리더십 공백을 보완함.",
+     "ids": [
+      "gdtzlgp",
+      "gwx6qa2"
+     ]
+    },
+    {
+     "text": "포트폴리오사 PowerSchool이 올해 기대에 못 미친 실적에 따라 비용 절감 목적의 추가 구조조정과 감원을 발표함.",
      "ids": [
       "gfdom7k"
      ]
-    },
+    }
+   ],
+   "n": 6,
+   "asOf": "2026-12-28"
+  },
+  "PGIM": {
+   "summary": "PGIM은 최근 2주간 Partners Group과 미국 투자자 대상 멀티에셋 사모시장 인터벌 펀드(PFH)를 공동 출시했으며, 유럽 코어 전략의 스페인 첫 투자와 호주 Kelly Partners에 대한 선순위 대출 제공 등 부동산·사모대출 부문 활동도 이어감. 아울러 ABF 자산이 250억 달러를 돌파했고 Jennison 미국·글로벌 핵심 주식형 펀드를 신규 출시하는 등 전략 확장이 두드러짐.",
+   "points": [
     {
-     "text": "Bain Capital과 RealOp Investments 합작법인이 마이애미 Waterford Atrium(3개 동 오피스 캠퍼스)에 대해 9,030만 달러를 조달함.",
+     "text": "PGIM과 Partners Group이 PE·사모대출·사모부동산·인프라를 단일 비히클로 담는 멀티에셋 사모시장 인터벌 펀드를 출시함(양사 첫 공동 상품, 현재 모집 중).",
      "ids": [
-      "g1ncq3ts"
+      "g1iul7g1",
+      "g1bkw6m1"
      ]
     },
     {
-     "text": "필리핀 국부펀드 Maharlika Investment Corporation이 Luzon Economic Corridor 프로젝트 등을 포함해 Bain Capital과의 공동투자 가능성을 모색 중임.",
+     "text": "PGIM Real Estate의 유럽 코어 전략이 바르셀로나·마드리드 인근 라스트마일 물류시설 3개 포트폴리오를 인수하며 스페인 첫 투자를 단행함.",
      "ids": [
-      "g1g9vrek"
+      "g12aeghr"
      ]
     },
     {
-     "text": "Bain Capital이 출장 배출량 감축을 위해 Delta와 SAF(지속가능항공유) 계약을 체결함.",
+     "text": "Kelly Partners Group Holdings에 1억5천만 호주달러 규모 장기 선순위 대출(Westpac 차입 리파이낸싱 및 향후 인수 자금용)을 제공함.",
      "ids": [
-      "g12dedx3"
+      "gvpdurh",
+      "g9aeset"
+     ]
+    },
+    {
+     "text": "Prudential이 사모대출 성장세를 포착하기 위해 PGIM 전문성을 활용한다고 밝혔으며, PGIM의 ABF 자산은 250억 달러를 돌파함.",
+     "ids": [
+      "gwlxk27",
+      "gmaqf4n"
      ]
     }
    ],
-   "n": 5,
-   "asOf": "2026-12-21"
+   "n": 17,
+   "asOf": "2026-12-28"
   },
-  "PGIM": {
-   "summary": "PGIM은 12월 15~16일 Partners Group과 미국 투자자 대상 첫 공동 멀티에셋 프라이빗 마켓 인터벌 펀드(PGIM Partners Group Private Markets Multi-Asset Fund)를 출시했으며, 유럽 코어 부동산 전략으로 스페인에 첫 투자를 단행함. 이와 함께 Jennison US·글로벌 핵심 주식형 펀드를 신규 출시했고, 유럽 다이렉트 렌딩 시장에 대한 관심을 드러냄.",
+  "Nuveen": {
+   "summary": "Nuveen은 12월 16일 Nuveen CLO Issuance Fund III를 총 5억 4100만 달러 약정으로 마감했으며, 시리즈 중 최대 규모이자 당초 목표를 상회함. 같은 기간 Nuveen Infrastructure는 스페인 육상풍력 4개 단지를 Nadara에 매각했고, CAF의 5000만 달러 규모 첫 Flyways Nature Bond 전액을 인수함.",
    "points": [
     {
-     "text": "PGIM이 Partners Group과 미국 투자자 대상 첫 공동 멀티에셋 프라이빗 마켓 인터벌 펀드를 출시함(1940년 투자회사법상 등록된 폐쇄형 펀드).",
+     "text": "Nuveen CLO Issuance Fund III가 5억 4100만 달러 약정으로 파이널 클로즈했으며, 2020년 8월 출범한 시리즈 중 최대 규모임.",
      "ids": [
-      "g10hdu2n",
-      "g4ours3"
+      "g1vlp4vx",
+      "g1rawq3i"
      ]
     },
     {
-     "text": "유럽 코어 전략으로 바르셀로나·마드리드 인근 프라임 라스트마일 물류자산 3개 포트폴리오를 인수하여 스페인에 첫 진출함.",
+     "text": "해당 펀드는 당초 펀드레이징 목표를 초과 달성했으며, Nuveen이 운용하는 신규 발행 CLO의 지배 지분(에쿼티)에 주로 투자함.",
      "ids": [
-      "g12aeghr",
-      "g1jhayei"
+      "ghyti3w",
+      "ge78ia7"
      ]
     },
     {
-     "text": "Jennison Research Insights US Core Equity fund와 Global Core Equity fund를 출시하였으며, 체계적 포트폴리오 구성과 고확신 아이디어를 결합하는 방식임.",
+     "text": "Nuveen Infrastructure가 스페인 운영 중인 육상풍력 4개 단지를 Nadara에 매각해 완료함.",
      "ids": [
-      "g1y7c9tq"
+      "g1ta82wm"
      ]
     },
     {
-     "text": "PGIM이 다이렉트 렌딩 도입 속도가 미국을 앞지르는 유럽 시장에 주목하고 있음.",
+     "text": "CAF가 발행한 5000만 달러, 5년 만기의 첫 Flyways Nature Bond를 Nuveen이 단독으로 전액 인수했으며, Natixis CIB가 주관을 맡음.",
      "ids": [
-      "g1dzoj61"
+      "g16rgonk"
      ]
     }
    ],
    "n": 14,
-   "asOf": "2026-12-21"
-  },
-  "Nuveen": {
-   "summary": "Nuveen은 12월 16일 Nuveen CLO Issuance Fund III를 5억 4100만 달러 약정으로 파이널 클로즈했으며, 초기 목표를 넘어선 규모로 2020년 8월 첫 빈티지 이후 최대 CLO 에쿼티 펀드임. 12월 10일에는 AUM 2.6조 달러 기준의 2027년 투자전략서를 발간해 AI 2차 수혜 분야와 변동금리 채권·사모시장 등을 주요 기회로 제시함.",
-   "points": [
-    {
-     "text": "Nuveen CLO Issuance Fund III가 5억 4100만 달러 약정으로 클로징됐으며, 시리즈 중 최대 규모임.",
-     "ids": [
-      "g1n9zr6g",
-      "g1vlp4vx"
-     ]
-    },
-    {
-     "text": "당초 펀드레이징 목표를 초과 달성했으며, 12월 16일 공식 발표됨.",
-     "ids": [
-      "ghyti3w"
-     ]
-    },
-    {
-     "text": "2027년 투자전략서에서 AI 투자를 다각화하되 AI 인프라 자금 공급 주체와 2차 수혜 기업에 주목해야 한다고 제시함.",
-     "ids": [
-      "g705fun",
-      "g1vpvyi8"
-     ]
-    },
-    {
-     "text": "변동금리 채권·사모시장·미국 지방채는 높아진 금리로 매력적인 진입 시점이며, 주식은 금융·산업재·인프라 섹터에 기회가 있다고 봄.",
-     "ids": [
-      "g705fun",
-      "g1akef3k"
-     ]
-    }
-   ],
-   "n": 15,
-   "asOf": "2026-12-21"
+   "asOf": "2026-12-28"
   },
   "Hines": {
-   "summary": "Hines는 최근 2주간 Hines European Core Fund(HECF)를 통해 밀라노 도심 Corso Matteotti 12를 장외 거래로 인수했으며, HECF 최초의 공모 채권시장 진입으로 5억 유로 규모 그린본드를 발행함. 한편 PGGM과 공동 보유하던 밀라노 Liberty Tower는 Giammaria Giuliani에 매각된 것으로 보도됨.",
+   "summary": "Hines는 최근 2주간 Hines European Core Fund(HECF)를 통해 첫 공개 채권시장 진출인 5억 유로 규모 녹색채권을 발행했으며, 이탈리아에서 밀라노 프라임 오피스·리테일 빌딩과 로마 인근 Castel Romano Shopping Village 등 2건의 자산을 인수함. 리테일 포트폴리오 확대와 유럽 코어 자산 중심의 투자 기조가 확인됨.",
    "points": [
     {
-     "text": "HECF를 통해 밀라노 도심 Corso Matteotti 12(오피스·리테일 빌딩)를 장외(off-market) 거래로 인수하는 계약을 체결함.",
+     "text": "HECF가 5억 유로 규모 녹색채권을 발행하며 펀드 최초로 공개 채권시장에 진입함.",
+     "ids": [
+      "gbushg8",
+      "g1mio145"
+     ]
+    },
+    {
+     "text": "HECF가 HECF Italy B Office를 통해 밀라노 도심 Corso Matteotti 12(프라임 오피스·리테일 빌딩)를 오프마켓 거래로 인수하기 위한 계약을 체결함.",
      "ids": [
       "gc8h2k1"
      ]
     },
     {
-     "text": "HECF 최초의 공모 채권시장 진입으로 5억 유로 규모 그린본드를 발행함.",
+     "text": "로마 인근 야외형 쇼핑센터 Castel Romano Shopping Village(약 26,917㎡)를 인수했으며, 거래 규모는 Sole 24 Ore 보도 기준 약 2,000만 유로로 추정됨.",
      "ids": [
-      "gbushg8",
-      "gspveve"
+      "gcgehgk",
+      "g1nupv9p"
      ]
     },
     {
-     "text": "Hines와 PGGM이 밀라노 Liberty Tower(6,300 sqm, LEED Gold)를 Giammaria Giuliani에 매각한 것으로 보도됨.",
+     "text": "영국, 프랑스, 미국에 이어 이탈리아에서도 리테일 부문 거래를 완료하며 리테일 포트폴리오를 확대 중임.",
      "ids": [
-      "gaa8g5n"
-     ]
-    },
-    {
-     "text": "밀라노 핵심 자산 매입과 그린본드 조달을 병행하며 HECF의 유럽 코어 전략을 이어가는 모습임.",
-     "ids": [
-      "gc8h2k1",
-      "gbushg8"
+      "g1nupv9p"
      ]
     }
    ],
-   "n": 4,
-   "asOf": "2026-12-21"
+   "n": 6,
+   "asOf": "2026-12-28"
   },
   "Hamilton Lane": {
    "summary": "최근 2주간 Hamilton Lane은 Michael Vonmoos를 스위스 대표 겸 클라이언트 솔루션 상무이사로 선임하며 유럽 영업 조직을 보강함. 수수료 발생 AUM이 860억 달러에 달해 사모시장 성장 국면에서의 입지가 부각되었으며, 같은 기간 확인된 펀드레이징·딜 기록은 없음.",
@@ -782,67 +762,70 @@
    "asOf": "2026-12-14"
   },
   "Warburg Pincus": {
-   "summary": "Warburg Pincus는 최근 2주간 창업 일가와 함께 홍콩 상장 의료기기 업체 OrbusNeich의 약 7억 4천만 달러 규모 비상장화(take-private)를 제안하며 아시아 헬스케어 바이아웃을 추진함. 독일에서는 Netfonds 바이아웃을 마무리하며 중개 풀 3곳을 합병하였고, 한국 인천 물류센터 투자(약 1억 2천만 달러)로 밸류애드 전략을 이어감. 또한 Charles Kaye 회장이 Citigroup 이사회에 선임되었고 Iconiq 등과 컬처 이코노미 파트너십 Volume I을 출범함.",
+   "summary": "Warburg Pincus는 최근 2주간 포트폴리오 재편에 집중함. Fetch Pet Insurance를 Progressive에 약 12억 달러에 매각하기로 합의했고, 홍콩 상장사 OrbusNeich에 대해 창업 일가와 함께 약 7억 4천만 달러 가치의 비공개화를 제안함. 또한 ICONIQ와 함께 컬처 이코노미 전문 플랫폼 Volume I에 10억 달러를 지원함.",
    "points": [
     {
-     "text": "Warburg Pincus·OrbusNeich 창업 일가 컨소시엄이 홍콩 상장 의료기기 제조사 OrbusNeich에 약 7억 4천만 달러 가치의 비상장화를 제안함.",
+     "text": "Progressive와 Fetch Pet Insurance를 약 12억 달러 현금에 매각하는 확정 계약을 체결함(규제 승인 등 통상적 클로징 조건 존재).",
      "ids": [
-      "gt5a779",
-      "gt3igs8"
+      "g18f1oy0"
      ]
     },
     {
-     "text": "앞서 Bloomberg는 Warburg Pincus가 OrbusNeich의 David Chien 회장과 인수를 위한 파트너십을 모색 중이라고 보도함.",
+     "text": "창업 일가와 컨소시엄을 구성해 OrbusNeich Medical Group의 비공개화를 제안함(지분가치 HK58억 달러, 약 7억 4천만 달러, 상장폐지 전제).",
      "ids": [
-      "gf85n1f"
+      "gt3igs8",
+      "g124z8yv"
      ]
     },
     {
-     "text": "독일 Netfonds 바이아웃을 마무리하고 중개 풀 3곳을 합병함.",
+     "text": "ICONIQ와 함께 Justin Kalifowitz의 Volume I에 10억 달러를 지원함(음악·라이브 엔터테인먼트 등 컬처 이코노미 투자 목적).",
+     "ids": [
+      "gndgv9c",
+      "g1nsdh7h"
+     ]
+    },
+    {
+     "text": "Netfonds 바이아웃을 마무리하고 독일 중개 풀 3곳을 합병함.",
      "ids": [
       "g4w4zv4"
      ]
+    }
+   ],
+   "n": 14,
+   "asOf": "2026-12-28"
+  },
+  "Oaktree": {
+   "summary": "Oaktree는 최근 2주간 Strategic Credit Fund가 4분기 환매 요청을 전액 충족하며 업계 환매 제한 흐름과 차별화된 모습을 보였음. 또한 AXA와 Lloyd's 재보험 신디케이트 파트너십을 발표하고 Journey Medical에 6,500만 달러 규모 대출 시설을 제공하는 등 딜 활동을 이어갔으며, Oaktree 지원 17Capital은 65억 달러 규모 NAV 금융 펀드 조성에 나섬. 한편 향후 3년간 1.7조 달러 규모 정크 등급 부채 만기 도래에 따른 부실 증가 전망을 제시함.",
+   "points": [
+    {
+     "text": "Oaktree Strategic Credit Fund가 4분기 환매 요청을 전액 충족하였으며, 요청 규모는 환매 제한 발동 임계치에 근소하게 못 미쳤음",
+     "ids": [
+      "g5yj39j",
+      "g1pscvcd"
+     ]
     },
     {
-     "text": "인천 서구 원창동 그레이트 원창 물류센터(거래가 1,580억원)에 투자하며, 저온 시설을 상온 시설로 전환하는 밸류애드 전략을 추진할 계획임.",
+     "text": "1.8조 달러 규모 사모대출 시장에서 경쟁사들이 환매를 제한하는 가운데 Oaktree 펀드는 3분기 연속 환매 제한을 피했음",
      "ids": [
-      "g154zhe8"
+      "g9vc515",
+      "g16am9db"
+     ]
+    },
+    {
+     "text": "AXA와 Lloyd's 재보험 신디케이트 대상 대체자본 vehicle 구축 파트너십을 체결하였으며, 2027년 1월 1일 가동 예정임(승인 조건부)",
+     "ids": [
+      "g1qzdtma"
+     ]
+    },
+    {
+     "text": "Journey Medical에 부채 재융자 목적의 6,500만 달러 규모 대출 시설을 제공하였음",
+     "ids": [
+      "glqmx0g"
      ]
     }
    ],
    "n": 10,
-   "asOf": "2026-12-21"
-  },
-  "Oaktree": {
-   "summary": "최근 2주간 Oaktree는 Brookfield와의 정보 장벽 해제에 따라 OCSL·RWAY·BATL 등 상장 포트폴리오사에 대한 지분을 Brookfield와 공동 보고(13D/A)하는 구조 변화가 두드러짐. 딜 측면에서는 Olimpia Milano 소수 지분 인수 협상이 합의 없이 종료됨. Strategic Credit Platform의 Milwood Hobbs는 2027년 크레딧 전망 인터뷰에서 최근 변동성을 리스크 재평가로 진단함.",
-   "points": [
-    {
-     "text": "Oaktree·Brookfield가 정보 장벽 제거 후 Oaktree Specialty Lending(OCSL) 보통주 787만 2199주(지분율 8.94%)를 공동 보고함.",
-     "ids": [
-      "g1i6hxqq"
-     ]
-    },
-    {
-     "text": "Runway Growth Finance(RWAY) 보통주 702만 9668주(지분율 17.07%)에 대해서도 Brookfield 포함 보고자들이 13D/A를 제출함.",
-     "ids": [
-      "gfy63hm"
-     ]
-    },
-    {
-     "text": "Battalion Oil(BATL) 지분 19.13%(우선주 전환분 포함 1313만 6568주)를 보유한 것으로 12월 3일 공시됨.",
-     "ids": [
-      "geaumlf"
-     ]
-    },
-    {
-     "text": "Olimpia Milano 소수 지분 인수 입찰은 협상 결렬로 딜 없이 종료됨.",
-     "ids": [
-      "gltdgoe"
-     ]
-    }
-   ],
-   "n": 6,
-   "asOf": "2026-12-14"
+   "asOf": "2026-12-28"
   },
   "Cinven": {
    "summary": "Cinven이 차기 플래그십 펀드레이징을 앞두고 사상 처음으로 운용사(management company) 지분을 외부 투자자에게 매각하는 방안을 검토 중인 것으로 보도됨. 한편 Netceed 구조조정 여파로 Vitamin Well 관련 문서에서 일부 로펌을 배제하려던 시도가 확인되었고, 12월 1일에는 프랑스 Sicame 인수를 위한 독점 협상에 진입함.",
@@ -923,36 +906,38 @@
    "asOf": "2026-11-30"
   },
   "Ardian": {
-   "summary": "Ardian은 최근 2주간 대규모 사이버 보안 사고에 대응 중이며, 해커 그룹이 500GB 이상의 데이터를 탈취했다고 주장하고 있음. 한편 펀드레이징은 활발하여 사상 최대 규모의 80억 유로 사모대출 펀드를 클로징하고, Ardian Semiconductor로 10억 유로를 조달함. 딜 측면에서는 Trioworld 공동 투자자로 참여함.",
+   "summary": "Ardian은 2026년 12월 중순 내부 시스템 대상 중대 사이버 보안 사고를 겪었으며, 해커 조직이 500GB 이상 데이터 탈취를 주장하고 한국 고객사도 영향을 받았을 가능성이 제기됨. 같은 기간 반도체 밸류체인 전용 전략으로 10억 유로를 조달했고, Trioworld 공동 투자 참여 및 프랑스 연료 파이프라인 지분 매각 타진 등 딜 활동도 이어짐.",
    "points": [
     {
-     "text": "사이버 보안 사고로 플랫폼이 중단되었으며, 해커 그룹이 500GB 이상의 데이터 탈취를 주장하고 고객에게 사칭 메시지 주의를 당부함.",
+     "text": "외부 사이버 공격으로 내부 시스템·플랫폼이 중단되었으며, 운용 자산 약 2,000억 달러 규모의 Ardian이 고객에게 자사 사칭 사기 메시지 주의를 당부함",
      "ids": [
-      "g1idkkvp",
-      "gc7f8b4"
+      "gc7f8b4",
+      "g1idkkvp"
      ]
     },
     {
-     "text": "사상 최대 규모인 80억 유로 사모대출 펀드를 클로징함.",
+     "text": "해킹 그룹이 500GB 이상 데이터 탈취를 주장하고 있으며, Ardian은 한국 고객사도 영향을 받았을 가능성이 있다고 인정함",
      "ids": [
-      "g99yd4e"
+      "g9wdki9",
+      "gn5dqa1"
      ]
     },
     {
-     "text": "반도체 밸류체인 전용 Ardian Semiconductor로 10억 유로를 조달했으며, 펀드 약정 약 7억 유로와 공동투자로 구성됨.",
+     "text": "Ardian Semiconductor가 펀드 약정 약 7억 유로와 공동투자를 합쳐 10억 유로를 조달함; 반도체 밸류체인에 특화된 최초 수준의 PE 전략 중 하나임",
      "ids": [
       "g1eekgro"
      ]
     },
     {
-     "text": "Adams Street Partners, CVC Secondary Partners와 함께 Altor 보유 Trioworld에 공동 투자자로 참여함.",
+     "text": "Adams Street, CVC Secondary Partners와 함께 Altor 보유 Trioworld에 투자하기로 합의함",
      "ids": [
-      "gii48ia"
+      "gii48ia",
+      "gst7tae"
      ]
     }
    ],
-   "n": 7,
-   "asOf": "2026-12-21"
+   "n": 10,
+   "asOf": "2026-12-28"
   },
   "ICG": {
    "summary": "최근 2주간 ICG는 ICG Strategic Equity가 Silver Lake 보유 Adabas & Natural(A&N, 구 Software AG 자산) 대상 컨티뉴에이션 비히클(CV)을 20억 유로 밸류에이션으로 주도한 점이 가장 큰 이슈임. 인사 측면에서는 Permira의 Florian Kreuzer를 DACH 지역 구조화 자본 총괄로 영입해 2027년부터 합류하며 14년간 이끈 Jens Tonn 후임이 됨. 자료 기간 내 펀드레이징 및 기타 딜 기록은 확인되지 않음.",
@@ -1015,92 +1000,73 @@
    "n": 7,
    "asOf": "2026-12-21"
   },
-  "Bridgepoint": {
-   "summary": "Bridgepoint는 최근 2주간 포트폴리오사 SAMY를 통한 미국 크리에이터 마케팅 에이전시 Get Engaged 인수가 확인됨. 8월 Bridgepoint Direct Lending IV가 51억 유로로 최종 클로징된 사실이 펀드레이징 현장 리포트에서 재조명되었고, Jefferies가 Bridgepoint Group 목표주가를 상향하며 매수 의견을 유지함.",
-   "points": [
-    {
-     "text": "Bridgepoint 투자 SAMY가 미국 크리에이터 마케팅 에이전시 Get Engaged를 인수함(2026-11-19).",
-     "ids": [
-      "g1g0zz9"
-     ]
-    },
-    {
-     "text": "Get Engaged는 2016년 설립되어 브랜드와 셀러브리티·크리에이터·탤런트를 연결하며, 미국 4개 오피스에 120명 이상의 인력을 보유함.",
-     "ids": [
-      "g1g0zz9"
-     ]
-    },
-    {
-     "text": "Bridgepoint Direct Lending IV는 8월 51억 유로로 최종 클로징되어, 2023년 직전 펀드의 투자가능 자본 34억 유로를 크게 상회함.",
-     "ids": [
-      "g185sdvp"
-     ]
-    },
-    {
-     "text": "Jefferies가 Bridgepoint Group 목표주가를 상향하고 매수 의견을 유지함.",
-     "ids": [
-      "g2e98rd"
-     ]
-    }
-   ],
-   "n": 4,
-   "asOf": "2026-11-23"
-  },
   "MBK Partners": {
-   "summary": "MBK Partners는 최근 2주간 Korea Zinc 경영권 분쟁과 관련해 Young Poong과 함께 Choi Yoon-birm 회장의 자금 유용 의혹 조사를 촉구하였음. 포트폴리오 측면에서는 듀켐바이오 보호예수 해제가 임박해 지오영과 분리한 카브아웃(분리매각) 가능성이 거론되며, 일본 현지 중형 딜 부문 1위에 올랐다는 보도도 있었음. 이 기간 확인된 펀드레이징 기록은 없음.",
+   "summary": "최근 2주간 MBK Partners는 골프존카운티(더 시에나그룹 매각 예정) 매각 종결을 앞두고 추가 중간배당을 추진해 투자금 회수 논란이 확산됨. 홈플러스 인수전 관련 자금조달 불확실성과 함께 MBK 책임론이 재부각됨. 국내에서는 대형 딜이 부재하고 일본 투자에 집중한 한 해로 평가됨.",
    "points": [
     {
-     "text": "Young Poong·MBK Partners가 Korea Zinc의 Choi Yoon-birm 회장이 펀드 투자와 해외 M&A를 통해 회사 자금을 사적으로 유용했다고 주장하며 조사를 촉구함.",
+     "text": "골프존카운티가 12월 14일 이사회에서 중간배당 기준일을 12월 29일로 정했으며, 2027년 2월 말 매각 종결 목표를 앞두고 MBK가 투자금을 추가 회수할 전망임.",
      "ids": [
-      "g1slpf5k"
+      "g73fn1e",
+      "g4dqams"
      ]
     },
     {
-     "text": "듀켐바이오(176750)의 2년 보호예수 해제가 임박하면서 지오영에서 듀켐바이오만 분리 매각하는 카브아웃 선택지가 열리게 됨.",
+     "text": "MBK는 2024년 중간배당으로 이미 890억원을 회수한 바 있어 매각 직전 재차 배당하는 데 대한 논란이 제기됨.",
      "ids": [
-      "g10drkly"
+      "g3ac7a1",
+      "g1lw0oqk"
      ]
     },
     {
-     "text": "다만 듀켐바이오 현 주가가 이전상장 당시 공모가를 크게 밑돌고 있어 엑시트 전략 판단에 제약이 될 수 있음.",
+     "text": "골프존카운티는 금융차입금과 리스부채 합계가 1조원에 육박하고 영업활동현금흐름이 3년 연속 감소해 새 주인의 재무 개선 과제가 거론됨.",
      "ids": [
-      "g10drkly"
+      "gfgd74",
+      "g1is47h"
      ]
     },
     {
-     "text": "MBK Partners가 일본 현지 중형 딜 부문에서 1위에 오른 것으로 보도됨.",
+     "text": "홈플러스 인수전에 참여한 더와이즈그룹의 자금조달이 불투명한 가운데, 한국투자증권이 3000억원 규모 금융참여의향서를 철회해 MBK 경영 책임론이 다시 부각됨.",
      "ids": [
-      "g1u4lyem"
+      "ghsdocp",
+      "gb1c7qw"
      ]
     }
    ],
-   "n": 5,
-   "asOf": "2026-12-21"
+   "n": 51,
+   "asOf": "2026-12-28"
   },
   "Sixth Street": {
-   "summary": "최근 2주간 Sixth Street는 Enmacc 시리즈 C(7,500만 유로) 투자를 주도하며 성장투자 활동을 이어감. CEO Alan Waxman이 AI를 자본이 곧바로 매출로 직결되는 최초의 테크 물결로 규정하는 등 AI 투자 관점을 공개함. Rusty Shepherd는 2027년 PE의 Permian 광물권 딜이 두세 건 남은 뒤 소강 국면에 들어설 것으로 전망함. 펀드레이징·딜 기록은 별도로 확인되지 않음.",
+   "summary": "Sixth Street는 최근 2주간 Monument Re 지분 과반 인수를 완료했고, Bayview와 함께 Castle Trust Bank 인수도 발표함. 에너지 거래 플랫폼 enmacc의 7500만 유로 시리즈 C를 주도하는 등 보험·은행·핀테크 영역으로 투자를 넓히고 있음. 해당 기간 펀드레이징 기록은 확인되지 않음.",
    "points": [
     {
-     "text": "Enmacc의 7,500만 유로 시리즈 C 투자 유치를 주도함.",
+     "text": "Sixth Street 운용·자문 비히클이 pan-European 보험 통합 운용사 Monument Re의 지분 과반 인수를 완료함(필요한 규제 승인 모두 확보 후 종결).",
      "ids": [
-      "g8zi5hx"
+      "gcvkftz",
+      "gf5bq1s"
      ]
     },
     {
-     "text": "CEO Alan Waxman이 AI를 자본이 곧바로 매출로 직결되는 최초의 테크 물결이라고 밝혀 AI 투자 시각을 드러냄.",
+     "text": "Bayview와 동등한 파트너로 Castle Trust Bank를 인수하기로 했으며, 신규 소유주는 리테일 예금 사업 확대를 위한 추가 자본 공급에 합의함.",
      "ids": [
-      "g1fzaono"
+      "gjfowdd"
      ]
     },
     {
-     "text": "Rusty Shepherd(advisor)는 2027년 PE의 Permian 광물권 딜이 준비된 건 두세 건 남았고 이후 소강 국면에 들어설 것으로 전망함.",
+     "text": "OTC 에너지 상품 디지털 거래 마켓플레이스 enmacc의 7500만 유로 시리즈 C 성장 지분 투자를 주도함.",
+     "ids": [
+      "g8v5q3h",
+      "g1r0s2lm"
+     ]
+    },
+    {
+     "text": "Sixth Street의 Shepherd는 2027년 PE의 Permian 광물권 딜이 두세 건 남았고 이후 소강 국면이 될 것으로 전망함.",
      "ids": [
       "gtik3lz"
      ]
     }
    ],
-   "n": 4,
-   "asOf": "2026-12-21"
+   "n": 13,
+   "asOf": "2026-12-28"
   },
   "Centerbridge": {
    "summary": "Centerbridge는 최근 2주간 11월 18일 Gemspring Capital로부터 기술 자문사 Amplix를 인수하고, 11월 23일 Modern Wealth Management에 2억 달러 규모의 하이브리드(부채·지분) 투자를 집행함. 펀드레이징 관련 신규 기록은 확인되지 않음.",
@@ -1167,36 +1133,38 @@
    "asOf": "2026-12-21"
   },
   "Cerberus": {
-   "summary": "Cerberus가 11월 24일 Airbus U.S. Space & Defense의 미국 우주 시스템(U.S. Space Systems) 사업부를 인수하기로 합의함. 연말까지 거래 종결을 예정하고 있으며, Airbus는 Leonardo·Thales와 유럽 위성 합작법인 추진에 역량을 집중할 계획임. 최근 2주간 자료상 펀드레이징 및 기타 딜 기록은 확인되지 않음.",
+   "summary": "Cerberus는 이탈리아 BFF Bank의 4억 유로 증자에 최대 1억 3,400만 유로를 약정하며 최대 29.99% 지분의 주요 주주로 부상함. 같은 기간 Airbus U.S. Space Systems 인수를 12월 17일 완료하고 Republic Space로 재출범시켜 방산·우주 분야 투자를 확대함. NYCERS가 Cerberus 부동산 투자 비히클에 1억 4,800만 달러를 약정한 점도 확인됨.",
    "points": [
     {
-     "text": "Cerberus Capital Management가 11월 24일 Airbus U.S. Space & Defense의 U.S. Space Systems 사업부 인수에 합의함.",
+     "text": "BFF Bank 4억 유로 증자에 Cerberus 계열사가 최대 1억 3,400만 유로를 약정하였으며, 'Reset, Refocus, Rise' 사업계획을 뒷받침하는 자금임.",
      "ids": [
-      "gf6l6a4",
-      "g1jyqlot"
+      "g1w0csl2",
+      "gxmsmzm"
      ]
     },
     {
-     "text": "인수 대상은 Florida주 Merritt Island 소재 위성 사업으로, 국가안보 및 상업 고객용 위성 650기 이상을 생산·발사한 이력이 있음.",
+     "text": "증자 완료 후 Cerberus는 BFF Bank 지분 약 15%~29.99%를 보유하게 되며, JC Flowers 및 국영 부실채권 관리사 AMCO도 함께 참여함.",
      "ids": [
-      "g1jyqlot"
+      "gav6cg5",
+      "g1sb0ny4"
      ]
     },
     {
-     "text": "Cerberus는 연말까지 인수를 마무리할 예정이라고 밝혔음.",
+     "text": "2026년 12월 17일 Airbus U.S. Space Systems 인수를 완료하고 사명을 Republic Space로 변경한 미국 소유 방산용 위성 제조사로 재출범시킴.",
      "ids": [
-      "g1h5f2op"
+      "g16xfd5f",
+      "g1glbndq"
      ]
     },
     {
-     "text": "Airbus는 미국 우주 사업 매각을 통해 Leonardo·Thales와의 유럽 위성 합작법인 출범에 집중할 방침임.",
+     "text": "NYCERS가 Cerberus 부동산 투자 비히클에 1억 4,800만 달러 출자를 약정함.",
      "ids": [
-      "g1h5f2op"
+      "gayxh1h"
      ]
     }
    ],
-   "n": 3,
-   "asOf": "2026-11-30"
+   "n": 20,
+   "asOf": "2026-12-28"
   },
   "Platinum Equity": {
    "summary": "최근 2주간 Platinum Equity는 미국 최대 독립계 프로판 유통업체 중 하나인 EDP 인수를 완료함. 같은 시기 산하 Pelican Products의 Peli BioThermal이 Madison Dearborn에 매각되기로 합의되어 인수와 매각이 병행됨. 펀드레이징 기록은 확인되지 않음.",
@@ -1263,63 +1231,156 @@
    "asOf": "2026-12-14"
   },
   "Fortress": {
-   "summary": "Fortress Investment Group이 글로벌 법률 자산 전략의 신규 펀드 Fortress Legal Assets Fund II(FLA II)를 통해 20억 달러 규모의 에쿼티를 조달함. 2026-12-16 파이널 클로즈를 완료하였으며, 자료상 하드캡 규모도 20억 달러로 확인됨.",
+   "summary": "Fortress Investment Group은 최근 2주간 Legal Assets Fund II를 20억 달러 규모로 파이널 클로즈하며 펀드레이징을 마무리함. 또한 댈러스 Providence Towers 인수 및 리포지셔닝을 위해 9100만 달러 대출을 제공하며 부동산 크레딧 딜도 집행함.",
    "points": [
     {
-     "text": "Fortress Legal Assets Fund II(FLA II)가 20억 달러 규모로 파이널 클로즈를 완료함(2026-12-16).",
+     "text": "Fortress Investment Group이 댈러스 Providence Towers 인수 및 리포지셔닝에 9100만 달러 대출을 제공함 (2026-12-22).",
      "ids": [
-      "g14076z1"
+      "g13ht4gf"
      ]
     },
     {
-     "text": "글로벌 법률 자산(legal assets) 전략의 신규 에쿼티 20억 달러를 FLA II를 통해 조달함.",
+     "text": "해당 대출은 Canyon Creek의 부동산 인수와 계획된 자본 개선 및 임대(leasing) 자금을 지원하는 구조임.",
      "ids": [
-      "g14076z1"
-     ]
-    },
-    {
-     "text": "하드캡 20억 달러 규모가 자료에 함께 언급되어 있으며, 구체적 초과 청약 여부 등 세부 내용은 자료상 확인되지 않음.",
-     "ids": [
-      "g14076z1"
+      "g13ht4gf"
      ]
     }
    ],
-   "n": 5,
-   "asOf": "2026-12-21"
+   "n": 6,
+   "asOf": "2026-12-28"
   },
   "Hillhouse": {
-   "summary": "Hillhouse Investment Management가 최신 바이아웃 펀드(Hillhouse Fund V)의 1차 클로징으로 약 25억 달러를 확보함. 이는 70억 달러 하드캡의 3분의 1 수준으로, 아시아 운용사에 대한 투자자 선별이 강해진 환경을 반영함. 모집액 중 외부 투자자 약 15억 달러와 GP 커밋먼트 10억 달러가 포함됨.",
+   "summary": "Hillhouse는 아시아 바이아웃 펀드 1차 클로징으로 약 25억 달러를 확보했으나 70억 달러 하드캡에는 크게 못 미쳐 아시아 펀드레이징 환경의 어려움을 드러냄. 한편 real assets 부문 Rava Partners는 일본 GLR Investment와 자본 파트너십을 체결해 일본 물류 부동산 진출을 확대함. 인도에서는 Tablespace Towers를 약 ₹700 crore 규모로 Edelweiss Alternatives에 매각함.",
    "points": [
     {
-     "text": "Hillhouse Fund V 1차 클로징으로 약 25억 달러를 모집함(2026-12-14 기록).",
+     "text": "신규 바이아웃 펀드 1차 클로징으로 약 25억 달러를 모집했으며, 이는 70억 달러 하드캡의 3분의 1 수준임.",
      "ids": [
-      "g10ck44s",
-      "grm1kt"
+      "ghq0cye",
+      "g10ck44s"
      ]
     },
     {
-     "text": "하드캡 70억 달러 대비 3분의 1 남짓으로, 목표 상한을 크게 밑돌아 아시아 시장의 자금 모집 환경이 어렵다는 점이 부각됨.",
-     "ids": [
-      "g10ck44s",
-      "ghq0cye"
-     ]
-    },
-    {
-     "text": "모집액 25억 달러 중 외부 투자자 자금이 약 15억 달러, GP 커밋먼트가 10억 달러로 구성됨.",
+     "text": "모집액 중 외부 투자자 자금은 약 15억 달러, GP commitment는 10억 달러로 보도됨.",
      "ids": [
       "grm1kt"
      ]
     },
     {
-     "text": "Bloomberg 등 복수 매체가 1차 클로징 소식을 보도하였으며, 중국 스타트업 투자로 알려진 Hillhouse의 바이아웃 펀드 모집 동향이 시장의 관심을 받음.",
+     "text": "Rava Partners가 도쿄 소재 GLR Investment와 자본 파트너십을 맺고 일본 물류·산업용 부동산 시장 입지 확대에 나섬.",
      "ids": [
-      "gaydack",
-      "ghq0cye"
+      "g6705rb",
+      "gj80p16"
+     ]
+    },
+    {
+     "text": "Tablespace Towers를 Edelweiss Alternatives의 Rental Yield Plus Fund에 약 ₹700 crore의 enterprise value로 매각함.",
+     "ids": [
+      "g1ybdct7"
+     ]
+    }
+   ],
+   "n": 8,
+   "asOf": "2026-12-28"
+  },
+  "Advent": {
+   "summary": "Advent는 2026년 12월 17일 첫 전용 미드마켓 펀드(Advent Mid-Market Private Equity)를 35억 달러 규모로 최종 클로징하였음. 이와 함께 Nasdaq 상장사 Definitive Healthcare를 주당 1.15달러 전액 현금으로 인수하는 계약을 발표하여 비공개 전환을 추진함.",
+   "points": [
+    {
+     "text": "첫 전용 미드마켓 펀드 Advent Mid-Market Private Equity를 35억 달러 커밋먼트로 클로징함(2026년 3월 출범).",
+     "ids": [
+      "g19ey3tu",
+      "g1e3oaej"
+     ]
+    },
+    {
+     "text": "북미·유럽·아시아태평양·중동 소재 75개 이상 투자자가 참여하였으며, 자금 대부분은 기존 LP에서 유입됨.",
+     "ids": [
+      "ghgqa6w",
+      "g1e3oaej"
+     ]
+    },
+    {
+     "text": "신규 펀드는 소규모 바이아웃을 위한 별도 비히클로, 플래그십 전략과 병행하며 섹터 중심 바이아웃 모델을 북미·유럽 중소형 기업으로 확장함.",
+     "ids": [
+      "g1iuv9c2",
+      "g1ytixcz"
+     ]
+    },
+    {
+     "text": "Advent 계열사가 헬스케어 데이터 기업 Definitive Healthcare를 주당 1.15달러 전액 현금으로 인수하기로 합의하였으며, 거래 완료 시 Nasdaq 상장이 폐지됨.",
+     "ids": [
+      "gj58js9",
+      "g6ow4mg"
+     ]
+    }
+   ],
+   "n": 15,
+   "asOf": "2026-12-28"
+  },
+  "CD&R": {
+   "summary": "CD&R은 최근 2주간 포트폴리오사 Cornerstone Building Brands가 약 45억 달러의 순부채 감축을 골자로 한 구조조정에 합의하고 Chapter 11 신청을 준비하는 등 투자사 리스크가 부각됨. 한편 유럽 산업재 투자를 이끄는 Diego Straziota를 Partner로 승진시키며 유럽 산업재·비즈니스 서비스 전략 강화 기조를 보임. Clariant에 대한 CD&R의 확약 주식 투자와 관련해 최종 청약가가 CHF 10.16으로 공시됨.",
+   "points": [
+    {
+     "text": "CD&R 투자사 Cornerstone Building Brands가 CD&R 및 기존 대주단·채권단과 순부채 약 45억 달러 감축에 합의하고 향후 수주 내 Chapter 11 신청을 준비 중임.",
+     "ids": [
+      "gvj3p5o",
+      "g8i77v3"
+     ]
+    },
+    {
+     "text": "Cornerstone 구조조정은 지배주주인 CD&R이 참여한 합의로, 향후 CD&R의 지분 가치 및 포트폴리오 리스크 관련 질의가 필요함.",
+     "ids": [
+      "g8i77v3"
+     ]
+    },
+    {
+     "text": "CD&R이 유럽 산업재 투자를 총괄하는 Diego Straziota를 Partner로 승진시킴(2017년 입사).",
+     "ids": [
+      "g19dkhdv",
+      "gzy6p8h"
+     ]
+    },
+    {
+     "text": "Clariant가 CD&R의 확약 주식 투자(committed equity investment)에 대한 최종 청약가를 주당 CHF 10.16으로 발표함.",
+     "ids": [
+      "g13mwbc6"
+     ]
+    }
+   ],
+   "n": 6,
+   "asOf": "2026-12-28"
+  },
+  "Hellman & Friedman": {
+   "summary": "최근 2주간 Hellman & Friedman(H&F)은 보험 소프트웨어 기업 Applied Systems의 과반 지분을 GTCR에 매각하기로 확정 계약을 체결함. 2014년 최초 투자 후 장기 보유한 포트폴리오 회사의 부분 엑시트이며, H&F는 소수 지분을 유지함. 펀드레이징 기록은 확인되지 않음.",
+   "points": [
+    {
+     "text": "GTCR이 H&F로부터 Applied Systems 지분 과반을 인수하기로 확정 계약(definitive agreement)을 체결함.",
+     "ids": [
+      "gr2a6kv",
+      "ga0au8d"
+     ]
+    },
+    {
+     "text": "H&F는 2014년 Applied Systems에 최초 투자했으며, 이번 거래 후에도 소수 지분을 보유함.",
+     "ids": [
+      "gr2a6kv"
+     ]
+    },
+    {
+     "text": "Graham Blackwell은 Applied Systems CEO직을 유지하여 경영 연속성이 확보됨.",
+     "ids": [
+      "gr2a6kv"
+     ]
+    },
+    {
+     "text": "거래 규모는 딜 기록상 약 100억 달러로 집계되며, 확정 계약 체결 이전 협상 임박 보도가 선행됨.",
+     "ids": [
+      "ga0au8d"
      ]
     }
    ],
    "n": 5,
-   "asOf": "2026-12-21"
+   "asOf": "2026-12-28"
   }
  },
  "refs": {
@@ -1346,42 +1407,6 @@
    "s": "Private Equity Professional",
    "u": "https://peprofessional.com/2026/11/centerbridge-acquires-amplix-from-gemspring/",
    "d": "2026-11-18"
-  },
-  "g1g0zz9": {
-   "t": "Bridgepoint 투자 SAMY, 미국 크리에이터 마케팅 에이전시 Get Engaged 인수",
-   "s": "PEI Private Equity",
-   "u": "https://www.privateequityinternational.com/bridgepoint-backed-samy-buys-us-creator-marketing-agency-get-engaged/",
-   "d": "2026-11-19"
-  },
-  "g185sdvp": {
-   "t": "9Questions — Andrew Konopelski, Bridgepoint — 펀드레이징 현장 리포트",
-   "s": "9fin",
-   "u": "https://www.9fin.com/insights/9questions-bridgepoint-fundraising",
-   "d": "2026-11-16"
-  },
-  "g2e98rd": {
-   "t": "Jefferies, Bridgepoint Group 목표주가 상향…매수 의견 유지",
-   "s": "www.marketscreener.com",
-   "u": "https://www.marketscreener.com/news/jefferies-raises-bridgepoint-group-pt-keeps-buy-rating-ce785ed8df8df520",
-   "d": "2026-11-12"
-  },
-  "gs92qrp": {
-   "t": "Stepstone Private Credit Fund, 11월 1일 기준 미등록 주식 134만 주를 3470만 달러에 판매",
-   "s": "TradingView",
-   "u": "https://www.tradingview.com/news/reuters.com,2026:newsml_FWN4701EL:0-stepstone-private-credit-fund-sold-1-34-million-unregistered-shares-for-34-70-million-as-of-nov-1/",
-   "d": "2026-11-19"
-  },
-  "g7x7aa0": {
-   "t": "StepStone은 '소매업체가 남은 음식을 가져가도록 두지 마십시오'라고 경고한다.",
-   "s": "PEI Private Equity",
-   "u": "https://www.privateequityinternational.com/dont-let-retail-get-the-leftovers-stepstone-warns/",
-   "d": "2026-11-17"
-  },
-  "g15vhe4d": {
-   "t": "StepStone, 1440 Broadway 관련 담보권 실행 위기",
-   "s": "The Real Deal",
-   "u": "https://therealdeal.com/new-york/2026/11/12/stepstone-faces-foreclosure-threat-at-1440-broadway/",
-   "d": "2026-11-12"
   },
   "ghdudav": {
    "t": "Permira, 신약 개발 기업 Quotient Sciences 지분 매각을 IQVIA에 완료",
@@ -1413,24 +1438,6 @@
    "u": "https://www.tradingview.com/symbols/NASDAQ-XHIYX/financials-overview/",
    "d": "2026-11-21"
   },
-  "gf6l6a4": {
-   "t": "사모펀드 Cerberus, Airbus의 미국 위성 사업 인수 추진",
-   "s": "SpaceNews",
-   "u": "https://spacenews.com/private-equity-firm-cerberus-to-acquire-airbus-u-s-satellite-business/",
-   "d": "2026-11-24"
-  },
-  "g1jyqlot": {
-   "t": "Cerberus, Airbus의 미국 우주 시스템 사업부 카브아웃 인수 합의",
-   "s": "PEI Private Equity",
-   "u": "https://www.privateequityinternational.com/cerberus-agrees-carve-out-of-airbuss-us-space-systems-business/",
-   "d": "2026-11-26"
-  },
-  "g1h5f2op": {
-   "t": "[유럽 특징주] 에어버스, 미국 우주 사업 서버러스 캐피탈에 매각",
-   "s": "뉴스핌",
-   "u": "https://www.newspim.com/news/view/20261125000719",
-   "d": "2026-11-25"
-  },
   "g1gsxo8l": {
    "t": "Platinum Equity, 프로판 유통업체 EDP 인수 완료",
    "s": "Pulse 2.0",
@@ -1461,72 +1468,6 @@
    "u": "https://www.connectmoney.com/stories/modern-wealth-secures-200m-from-centerbridge-to-fuel-acquisitions/",
    "d": "2026-11-23"
   },
-  "gabgpj2": {
-   "t": "Capital Group과 KKR, 사모주식·사모대출·실물자산 결합한 멀티에셋 인터벌 펀드 'Private Markets+' 출시 신청",
-   "s": "HedgeCo.Net",
-   "u": "https://hedgeco.net/news/12/2026/capital-group-and-kkr-file-for-private-markets-a-multi-asset-interval-fund-combining-private-equity-private-credit-and-real-assets.html",
-   "d": "2026-12-11"
-  },
-  "gx0wf2b": {
-   "t": "KKR, 2027년 전망서 실물자산에 '강력 추천' 의견",
-   "s": "Alternative Credit Investor",
-   "u": "https://alternativecreditinvestor.com/2026/12/11/kkr-pounding-the-table-on-real-assets-in-2027-outlook/",
-   "d": "2026-12-11"
-  },
-  "g1r88kc0": {
-   "t": "Goldman Sachs Alternatives, 첫 크레딧 세컨더리·포트폴리오 파이낸스 펀드로 23억 달러 모집",
-   "s": "Pulse 2.0",
-   "u": "https://pulse2.com/goldman-sachs-alternatives-raises-2-3-billion-for-inaugural-credit-secondaries-and-portfolio-finance-fund/",
-   "d": "2026-12-14"
-  },
-  "g1q6kilo": {
-   "t": "Goldman Sachs more than doubles target with $2.3bn debut credit secondaries fundraise",
-   "s": "AltAssets Private Equity News",
-   "u": "https://www.altassets.net/private-equity-news/by-region/north-america-by-region/united-states-north-america-by-region/goldman-sachs-more-than-doubles-target-with-2-3bn-debut-credit-secondaries-fundraise.html",
-   "d": "2026-12-10"
-  },
-  "ghiikdq": {
-   "t": "Goldman Sachs, 이스라엘 Phoenix와 40억 달러 규모 사모대출 파트너십 구축",
-   "s": "https://www.connectmoney.com/",
-   "u": "https://www.connectmoney.com/stories/goldman-sachs-israels-phoenix-form-4b-private-credit-partnership/",
-   "d": "2026-12-11"
-  },
-  "gv21zr6": {
-   "t": "[글로벌 뷰티 공급망 재편] 맥쿼리, 한국 화장품 ODM 약 3000억 인수…로레알·에스티로더는 조직 재편",
-   "s": "글로벌이코노믹",
-   "u": "https://www.g-enews.com/article/World/2026/12/202612111621032952fbbec65dfb_1",
-   "d": "2026-12-11"
-  },
-  "gofakcg": {
-   "t": "Carlyle CFO, 펀드레이징 슈퍼 사이클은 이제 시작이라고 언급",
-   "s": "JournalArta",
-   "u": "https://journalarta.com/en/2026/12/10/carlyle-cfo-fundraising-super-cycle-goldman-sachs-conference/",
-   "d": "2026-12-09"
-  },
-  "g1oo9ldu": {
-   "t": "David Rubenstein의 Carlyle, 사상 최대 펀드레이징 목표",
-   "s": "Billionaires.Africa",
-   "u": "https://www.billionaires.africa/2026/12/10/american-billionaire-david-rubensteins-carlyle-expects-record-fundraising-year/",
-   "d": "2026-12-10"
-  },
-  "g9a0ijx": {
-   "t": "Carlyle, 10억 유로 이상 규모의 유럽 멀티에셋 세컨더리 딜 추진",
-   "s": "WSJ",
-   "u": "https://www.wsj.com/pro/private-equity/carlyle-plots-1-billion-plus-multi-asset-european-secondary-deal-bef2af07",
-   "d": "2026-12-14"
-  },
-  "gmuz3c9": {
-   "t": "Chiron Real Estate, 외래 의료시설 179곳을 TPG 계열 법인에 최대 12억 달러에 매각",
-   "s": "Wisevoter",
-   "u": "https://wisevoter.com/world/us/2026/12/11/chiron-sells-outpatient-medical-portfolio-tpg",
-   "d": "2026-12-11"
-  },
-  "g1u45luk": {
-   "t": "아폴로 글로벌 매니지먼트, 자산운용 CEO에 존 지토 선임…5년 재계약·주식보상 개편",
-   "s": "데이터투자",
-   "u": "https://www.datatooza.com/article/20261209213410171852ef370de2_80",
-   "d": "2026-12-09"
-  },
   "g1h1jccu": {
    "t": "Partners Group은 전 세계적으로 11건의 거래를 통해 인프라 보조 장치에 20억 달러를 배포했다.",
    "s": "Wisevoter",
@@ -1538,24 +1479,6 @@
    "s": "Private Equity Wire",
    "u": "https://privateequitywire.com/news/partners-group-deploys-2bn-in-infrastructure-secondaries",
    "d": "2026-12-10"
-  },
-  "g154zhe8": {
-   "t": "인천 그레이트 원창 물류센터 1580억원에 매각…워버그핀커스 투자",
-   "s": "한국경제",
-   "u": "https://www.hankyung.com/article/202612074118r",
-   "d": "2026-12-07"
-  },
-  "gf85n1f": {
-   "t": "Warburg Pincus, 데이비드 치엔(David Chien) 회장과 OrbusNeich 바이아웃 추진…Bloomberg 보도",
-   "s": "Wisevoter",
-   "u": "https://wisevoter.com/world/2026/12/11/warburg-pincus-orbusneich-buyout-talks",
-   "d": "2026-12-11"
-  },
-  "g1p0boue": {
-   "t": "Blue Owl, 250억 달러 규모 데이터센터 매각 보류",
-   "s": "Private Equity Wire",
-   "u": "https://privateequitywire.com/news/blue-owl-shelves-25bn-data-centre-sale",
-   "d": "2026-12-11"
   },
   "g13ve590": {
    "t": "Clearlake, TPG와 Leonard Green으로부터 Troon Golf를 20억 달러에 인수",
@@ -1586,48 +1509,6 @@
    "s": "Insurance Business",
    "u": "https://www.insurancebusinessmag.com/au/news/mergers-acquisitions/clearlake-buys-insurance-brokers-australia-in-fifth-deal-as-it-targets-national-scale-600520.aspx",
    "d": "2026-12-09"
-  },
-  "g1vpvyi8": {
-   "t": "투자 기회 어디에…누빈자산운용이 꼽은 '5대 테마'는",
-   "s": "데일리안",
-   "u": "https://www.dailian.co.kr/news/view/1726079/%ED%88%AC%EC%9E%90-%EA%B8%B0%ED%9A%8C-%EC%96%B4%EB%94%94%EC%97%90%EB%88%84%EB%B9%88%EC%9E%90%EC%82%B0%EC%9A%B4%EC%9A%A9-%EA%BC%BD%EC%9D%80-5-2026",
-   "d": "2026-12-11"
-  },
-  "g1akef3k": {
-   "t": "누빈자산운용 내년 AI 2차 수혜주 주목…고금리 속 채권·사모시장 기회",
-   "s": "아주경제",
-   "u": "https://www.ajunews.com/view/20261210091741895",
-   "d": "2026-12-10"
-  },
-  "g705fun": {
-   "t": "AI 다음은 '돈줄'과 '전력'…글로벌 운용사 누빈의 2027년 투자법",
-   "s": "이데일리",
-   "u": "https://www.edaily.co.kr/News/Read?newsId=03640806645677208&mediaCodeNo=257",
-   "d": "2026-12-10"
-  },
-  "gefrt5n": {
-   "t": "I Squared와 InfraVia, Ströer에 25억 유로 규모 인수 제안",
-   "s": "Private Equity Wire",
-   "u": "https://privateequitywire.com/news/i-squared-and-infravia-launch-2-5bn-takeover-bid-for-str%C3%B6er",
-   "d": "2026-12-10"
-  },
-  "gb3yayo": {
-   "t": "I Squared Capital Advisors, LLC, 주주 연합으로부터 oOh!media Limited 인수 완료",
-   "s": "www.marketscreener.com",
-   "u": "https://www.marketscreener.com/news/i-squared-capital-advisors-llc-completed-the-acquisition-of-ooh-media-limited-from-a-group-of-share-ce7850dbdf81f224",
-   "d": "2026-12-10"
-  },
-  "gmp4lrk": {
-   "t": "oOh!media, I Squared Capital의 인수 이후 Steve O'Connor를 사외이사 의장으로 임명",
-   "s": "Wisevoter",
-   "u": "https://wisevoter.com/world/au/2026/12/10/ooh-media-appoints-steve-oconnor-chair",
-   "d": "2026-12-10"
-  },
-  "g1g9vrek": {
-   "t": "필리핀 국부펀드 Maharlika, Bain Capital과 공동투자 가능성 모색",
-   "s": "Asia Asset Management",
-   "u": "https://www.asiaasset.com/sovereign-wealth-funds/maharlika-bain-capital-explore-co-investments/",
-   "d": "2026-12-10"
   },
   "g1qy268i": {
    "t": "Odoo, 벨기에 최초의 데카콘 등극…General Atlantic과 Summit, 3억 유로 규모 주식을 100억 유로 가치로 매입",
@@ -1671,30 +1552,6 @@
    "u": "https://www.africabusinessplus.com/en/843083/nigerian-adebayo-ogunlesi-gip-blackrock-negotiates-2bn-fund/",
    "d": "2026-12-10"
   },
-  "g1i6hxqq": {
-   "t": "오크트리·브룩필드, 오크트리 스페셜티 렌딩 지분 8.94% 보유 보고…정보 장벽 해제 반영 13D/A",
-   "s": "데이터투자",
-   "u": "https://www.datatooza.com/article/20261204110248976052ef33add5_80",
-   "d": "2026-12-04"
-  },
-  "gfy63hm": {
-   "t": "오크트리·브룩필드, 런웨이 그로스 파이낸스 지분 17.07% 공동 보고",
-   "s": "데이터투자",
-   "u": "https://www.datatooza.com/article/2026120411024539452ef3ab281_80",
-   "d": "2026-12-04"
-  },
-  "geaumlf": {
-   "t": "오크트리·브룩필드, 바탈리언 오일 지분 19.13% 보유…정보 장벽 제거 후 공동 보고",
-   "s": "데이터투자",
-   "u": "https://www.datatooza.com/article/20261204110215500552ef3e59a6_80",
-   "d": "2026-12-04"
-  },
-  "gltdgoe": {
-   "t": "Olimpia Milano 소수 지분 인수한 Oaktree의 입찰 난항, 협상 결렬로 마무리",
-   "s": "懂球帝",
-   "u": "https://m.dongqiudi.com/en/news/368153",
-   "d": "2026-12-08"
-  },
   "gigllr9": {
    "t": "Pimco, 글로벌 자본시장 총괄로 전 Apollo 파트너 영입",
    "s": "Alternative Credit Investor",
@@ -1737,12 +1594,6 @@
    "u": "https://www.privateequityinternational.com/icg-taps-permiras-florian-kreuzer-to-lead-dach-structured-capital-business/",
    "d": "2026-12-10"
   },
-  "g1dzoj61": {
-   "t": "PGIM, 다이렉트 렌딩 도입 속도가 미국을 앞지르는 유럽으로 눈길",
-   "s": "Citywire",
-   "u": "https://citywire.com/selector/news/pgim-looks-to-europe-as-direct-lending-adoption-outpaces-us/a2505442",
-   "d": "2026-12-11"
-  },
   "g12qcrhl": {
    "t": "Cinven, 플래그シップ 펀드레이징 앞두고 지분 매각 검토",
    "s": "Private Equity Wire",
@@ -1767,304 +1618,16 @@
    "u": "https://www.9fin.com/insights/netceed-restructuring-cinven-lawyer-blacklist",
    "d": "2026-12-04"
   },
-  "g1ofk1jg": {
-   "t": "블랙스톤, 50억 유로 승강기 사업 눈독…글로벌 사모펀드 인수전 가열",
-   "s": "제민일보",
-   "u": "https://www.jemin.com/news/articleView.html?idxno=853647",
-   "d": "2026-12-20"
-  },
-  "gmrgtop": {
-   "t": "Blackstone, 975억 루피 규모 거래로 Patna의 City Centre Mall 인수… 인도 동부 전역에 5,000억 루피 투자 추진",
-   "s": "Patna Press",
-   "u": "https://patnapress.com/blackstone-nexus-select-trust-city-centre-patna-mall-acquisition/",
-   "d": "2026-12-18"
-  },
-  "g3wulid": {
-   "t": "Blackstone 후원 인도 리츠, 1억600만 달러에 몰 인수 등 아시아태평양 부동산 소식",
-   "s": "Mingtiandi",
-   "u": "https://www.mingtiandi.com/real-estate/crelist/roundup-blackstones-nexus-select-buying-patna-mall-for-106m/",
-   "d": "2026-12-17"
-  },
-  "g1he53db": {
-   "t": "Blackstone, 6억 3,500만 유로 규모로 추정되는 Skroutz 인수 완료",
-   "s": "Ink.com",
-   "u": "https://ink.com/en/articles/692667/blackstone-completes-skroutz-acquisition-deal-estimated-eur635-million",
-   "d": "2026-12-17"
-  },
-  "gkm0gfe": {
-   "t": "블랙스톤 유럽 인프라 대출 책임자 퇴사 예정 - 블룸버그",
-   "s": "Investing.com 한국어",
-   "u": "https://kr.investing.com/news/stock-market-news/article-93CH-2214710",
-   "d": "2026-12-18"
-  },
-  "gtowam9": {
-   "t": "캘리포니아 연기금, Blackstone Property Partners 지분 약 3,100만 달러어치 매각 추진",
-   "s": "SecondaryLink",
-   "u": "https://secondarylink.com/seclink/news/6b2568621cd3767437c6308f/california-pension-seeks-31-million-blackstone-property-partners-exit",
-   "d": "2026-12-18"
-  },
-  "gf4pm5n": {
-   "t": "BlackRock Asia 사모대출펀드는 투자기간 동안 신규 거래를 완료하지 않았다.",
-   "s": "Hedgeweek",
-   "u": "https://hedgeweek.com/news/blackrock-asia-private-credit-fund-fails-to-complete-deals-during-extended-investment-period",
-   "d": "2026-12-17"
-  },
-  "g1ml4rj9": {
-   "t": "BlackRock의 아시아 사모대출 펀드, 연장 중 자본 배치 실패",
-   "s": "Private Equity Wire",
-   "u": "https://privateequitywire.com/news/blackrocks-asian-private-credit-fund-fails-to-deploy-capital-during-extension",
-   "d": "2026-12-17"
-  },
-  "g50pq3z": {
-   "t": "BlackRock 비은행 대출 펀드, 환매 요청 비율 11.4%에서 9.4%로 하락",
-   "s": "BigGo Finance",
-   "u": "https://finance.biggo.com/news/d5e96653-3e0a-4bf8-aae8-1a9ceebd3345",
-   "d": "2026-12-17"
-  },
-  "g1if737v": {
-   "t": "BlackRock, 일반 세금 손실 창출용 시장중립 헤지펀드 마케팅…AQR 이어 급성장 틈새시장 진입, Bloomberg 보도",
-   "s": "HedgeCo.Net",
-   "u": "https://hedgeco.net/news/12/2026/blackrock-markets-a-market-neutral-hedge-fund-built-to-generate-ordinary-tax-losses-following-aqr-into-a-fast-growing-niche-bloomberg-reports.html",
-   "d": "2026-12-16"
-  },
-  "g1d2vf4m": {
-   "t": "Ares, Porto를 인프라 에쿼티 공동 대표로 선임",
-   "s": "ABF Journal",
-   "u": "https://www.abfjournal.com/ares-appoints-porto-as-co-head-of-infrastructure-equity/",
-   "d": "2026-12-17"
-  },
-  "gnpcfgg": {
-   "t": "Ares Management Corporation (ARES), Steve Porto를 인프라 에쿼티 공동 대표로 선임",
-   "s": "TradingView",
-   "u": "https://www.tradingview.com/news/tradingview:df5fe5c2da4f0:0-ares-management-corporation-ares-appoints-steve-porto-co-head-of-infrastructure-equity/",
-   "d": "2026-12-16"
-  },
-  "g5imbb9": {
-   "t": "Ares, CIP 지분 인수하고 에너지 인프라 파트너십 구성",
-   "s": "https://www.connectmoney.com/",
-   "u": "https://www.connectmoney.com/stories/ares-buys-cip-stake-forms-energy-infrastructure-partnership/",
-   "d": "2026-12-16"
-  },
-  "grlyczg": {
-   "t": "Ares는 Marcura에 대해 4억 5천만 달러 규모의 개인 신용 거래에 가까워졌다.",
-   "s": "Private Equity Wire",
-   "u": "https://privateequitywire.com/news/ares-nears-450m-private-credit-deal-for-marcura",
-   "d": "2026-12-17"
-  },
-  "g64xk9r": {
-   "t": "Ares Capital, 8억 7,880만 달러 규모의 사모대출 증권화 완료",
-   "s": "TipRanks",
-   "u": "https://www.tipranks.com/news/company-announcements/ares-capital-completes-878-8-million-direct-lending-securitization",
-   "d": "2026-12-16"
-  },
-  "gw9vqxi": {
-   "t": "Ares Capital, 부채 리파이낸싱과 투자 재원 마련 위해 8억7,880만 달러 규모 CLO 금융 완료",
-   "s": "TradingView",
-   "u": "https://www.tradingview.com/news/tradingview:f8924b6d69321:0-ares-capital-completes-878-8-million-clo-financing-to-refinance-debt-and-fund-investments/",
-   "d": "2026-12-15"
-  },
-  "g1q70hrd": {
-   "t": "Brookfield, Sharon AI에 GPU 담보 부채 금융 4억 달러 제공",
-   "s": "Dealroom",
-   "u": "https://app.dealroom.co/news/note/brookfield-backs-sharon-ai-with-400m-gpu-secured-debt-facility",
-   "d": "2026-12-19"
-  },
-  "gna5dqs": {
-   "t": "Sharon AI, 6만 8,000개 NVIDIA GPU 도입 자금 조달 위해 Brookfield로부터 4억 달러 유치",
-   "s": "TradingView",
-   "u": "https://www.tradingview.com/news/seekingalpha:da588db76094b:0-sharon-ai-secures-400m-from-brookfield-to-fund-68k-nvidia-gpu-rollouts/",
-   "d": "2026-12-18"
-  },
-  "g178ojq1": {
-   "t": "Naver의 AI 팩토리 추진: Brookfield Capital과 Nvidia GPU가 뒷받침하는 90억 달러 규모 인프라",
-   "s": "BigGo Finance",
-   "u": "https://finance.biggo.com/news/34295980-2fef-4ebc-b221-2310cbefd926",
-   "d": "2026-12-16"
-  },
-  "g17e2cfk": {
-   "t": "[네이버 AI 팩토리] 90억달러 인프라, 엔비디아·브룩필드 역할 분담",
-   "s": "블로터",
-   "u": "https://www.bloter.net/news/articleView.html?idxno=681607",
-   "d": "2026-12-16"
-  },
-  "gwso53z": {
-   "t": "브룩필드, 네이버 AI팩토리 10조 인수금융…KB 4조 맡는다",
-   "s": "더벨",
-   "u": "https://www.thebell.co.kr/front/newsview.asp?key=202612161338029560104839",
-   "d": "2026-12-16"
-  },
-  "g1h5ovji": {
-   "t": "브룩필드·네이버 데이터센터, 국내 첫 GPU 파이낸싱 약정 눈앞",
-   "s": "매일경제 마켓",
-   "u": "https://stock.mk.co.kr/news/view/1218423",
-   "d": "2026-12-16"
-  },
-  "g1ncb21n": {
-   "t": "Brookfield 글로벌 인프라 펀드, 미국 연기금 2곳으로부터 6억 달러 유치",
-   "s": "IPE Real Assets",
-   "u": "https://realassets.ipe.com/news/brookfields-global-infrastructure-fund-secures-600m-from-two-us-pensions/10139829.article",
-   "d": "2026-12-17"
-  },
-  "g1k6hgyk": {
-   "t": "Capital Group·KKR, 사모시장 인터벌 펀드 등록 신청",
-   "s": "https://www.connectmoney.com/",
-   "u": "https://www.connectmoney.com/stories/capital-group-kkr-file-for-private-markets-interval-fund/",
-   "d": "2026-12-14"
-  },
-  "gfrv3z8": {
-   "t": "천연가스 파이프라인 확장: Enbridge와 KKR, Westcoast 가스 파이프라인 확장 자금 조달 위해 27억 달러 규모 JV 설립",
-   "s": "EnergyNow",
-   "u": "https://energynow.ca/2026/08/new-joint-venture-enbridge-kkr-form-1-95-billion-jv-to-fund-westcoast-gas-pipeline-expansions/",
-   "d": "2026-12-18"
-  },
-  "g7vpz2": {
-   "t": "KKR, 2027년 글로벌 거시경제 전망 발표",
-   "s": "Institutional Real Estate, Inc.",
-   "u": "https://irei.com/news/kkr-releases-2027-global-macro-outlook/",
-   "d": "2026-12-18"
-  },
-  "gt3pkjf": {
-   "t": "Velocity Financial, KKR 계열 펀드로부터 Toorak 운영 플랫폼 인수 완료",
-   "s": "citybiz",
-   "u": "https://www.citybiz.co/article/948755/velocity-financial-completes-acquisition-of-tooraks-operating-platform-from-kkr-backed-funds/",
-   "d": "2026-12-17"
-  },
-  "gq14j0k": {
-   "t": "KKR, 10억 달러 밸류에이션으로 말레이시아 Taylor’s Schools 지분 매각 검토",
-   "s": "KLSE Screener",
-   "u": "https://www.klsescreener.com/v2/news/view/1842862/kkr-weighs-stake-sale-in-malaysia-s-taylor-s-schools-at-us-1bil-valuation",
-   "d": "2026-12-15"
-  },
-  "g1uywxxa": {
-   "t": "Goldman Sachs의 기대: 첫 크레딧 펀드는 선두 멀티전략 사업 구축의 최신 단계",
-   "s": "PEI Secondaries Investor",
-   "u": "https://www.pei-secondariesinvestor.com/goldman-sachss-hope-debut-credit-fund-latest-step-in-buildout-of-leading-multi-strategy-business/",
-   "d": "2026-12-18"
-  },
-  "g174b7jo": {
-   "t": "Exclusive | Goldman Sachs Raises $2.3 Billion for Inaugural Credit Secondary Fund",
-   "s": "WSJ",
-   "u": "https://www.wsj.com/pro/private-equity/goldman-sachs-raises-2-3-billion-for-inaugural-credit-secondary-fund-7ee09ff5",
-   "d": "2026-12-10"
-  },
-  "g1eveii6": {
-   "t": "ClickHouse Raises $500 Million In Series E Funding Led By Goldman Sachs At $25 Billion Valuation",
-   "s": "Pulse 2.0",
-   "u": "https://pulse2.com/clickhouse-raises-500-million-in-series-e-funding-led-by-goldman-sachs-at-25-billion-valuation/",
-   "d": "2026-12-14"
-  },
-  "g1ralr4s": {
-   "t": "ClickHouse, Goldman Sachs 주도로 5억 달러 규모 Series E 투자 유치...",
-   "s": "Quantisnow",
-   "u": "https://www.quantisnow.com/insight/clickhouse-raises-500-million-series-e-led-by-goldman-sachs-6827163",
-   "d": "2026-12-14"
-  },
   "gkny1c6": {
    "t": "TPG 주도 40억 달러 라운드 이후 Databricks 기업가치 2,360억 달러 기록",
    "s": "shattered.io",
    "u": "https://shattered.io/databricks-236-billion-valuation-4-billion-tpg-round-dec-17/",
    "d": "2026-12-17"
   },
-  "g13tbat9": {
-   "t": "Databricks, TPG 주도로 40억 달러 조달…기업가치 2,360억 달러",
-   "s": "Dealroom",
-   "u": "https://app.dealroom.co/news/note/databricks-raises-4b-at-236b-valuation-led-by-tpg",
-   "d": "2026-12-16"
-  },
-  "g4r2hhm": {
-   "t": "News | 새로운 자금을 확보한 TPG Real Estate, 12억 달러 규모의 메디컬 오피스 매입 합의",
-   "s": "CoStar",
-   "u": "https://www.costar.com/article/73627781/tpg-real-estate-armed-with-new-capital-agrees-to-1-2-billion-purchase-of-medical-offices",
-   "d": "2026-12-15"
-  },
-  "g1jfrfya": {
-   "t": "주간 리캡: TPG, ParetoHealth 지분 인수 합의 및 펀드레이징 규모 명시",
-   "s": "TradingView",
-   "u": "https://www.tradingview.com/news/tradingview:3a99ff0c836e4:0-weekly-recap-tpg-agrees-to-acquire-paretohealth-stake-and-clarifies-fundraising-figure/",
-   "d": "2026-12-14"
-  },
-  "gppn24": {
-   "t": "카카오모빌리티 이사회 반대에도…TPG 윤신원 재선임[시그널]",
-   "s": "서울경제",
-   "u": "https://signal.sedaily.com/article/20125673",
-   "d": "2026-12-11"
-  },
-  "grkrnsp": {
-   "t": "특별위원회 검토 없는 Kakao 이사회의 ADR 거부, 11억 달러 규모 TPG 중재에 영향 미칠 듯",
-   "s": "BigGo Finance",
-   "u": "https://finance.biggo.com/news/b5beb3b4-7661-41dd-8214-2e3db2456e78",
-   "d": "2026-12-14"
-  },
-  "gpuudca": {
-   "t": "주간 리캡: Carlyle, 4분기 전망 재확인…에버그린 AUM 200억 달러 넘어서",
-   "s": "TradingView",
-   "u": "https://www.tradingview.com/news/tradingview:56a41fc1ead18:0-weekly-recap-carlyle-reaffirms-fourth-quarter-outlook-and-evergreen-aum-exceeds-20-billion/",
-   "d": "2026-12-14"
-  },
-  "g13f2wg4": {
-   "t": "Carlyle, 펀드레이징 모멘텀 확인…AUM 성장으로 이어질까?",
-   "s": "TradingView",
-   "u": "https://www.tradingview.com/news/zacks:eb09d0f15094b:0-carlyle-sees-fundraising-momentum-will-it-fuel-aum-growth/",
-   "d": "2026-12-15"
-  },
-  "g2io7vc": {
-   "t": "Carlyle 지원 신설 운용사 Avenrock, Artis 인수로 앨버타 입지 확대",
-   "s": "constructconnect.com",
-   "u": "http://canada.constructconnect.com/joc/news/economic/2026/12/new-carlyle-backed-firm-avenrock-expands-alberta-presence-through-artis-acquisition",
-   "d": "2026-12-11"
-  },
-  "gunqtj1": {
-   "t": "[협상 중 딜] Carlyle 후원 Avenrock, 캐나다 Artis Exploration 인수 추진-소식통",
-   "s": "EnergyNow",
-   "u": "https://energynow.ca/2026/12/carlyle-backed-avenrock-to-buy-canadas-artis-exploration-sources-say/",
-   "d": "2026-12-18"
-  },
-  "g1e6ozxj": {
-   "t": "Carlyle, Volpi Capital로부터 Siemens 파트너사 CLEVR 인수",
-   "s": "Dealroom",
-   "u": "https://app.dealroom.co/news/note/carlyle-buys-siemens-partner-clevr-from-volpi-capital",
-   "d": "2026-12-17"
-  },
-  "g41ipwb": {
-   "t": "Anthropic, 7억1000만 달러 규모 Macquarie Data Centres 시드니 시설에 15년 임대 계약",
-   "s": "Mingtiandi",
-   "u": "https://www.mingtiandi.com/real-estate/data-centres/anthropic-to-lease-macquarie-data-centres-sydney-facility/",
-   "d": "2026-12-15"
-  },
-  "g12xi6fo": {
-   "t": "Macquarie, 시드니 데이터센터를 위해 Anthropic과 15년 계약 체결",
-   "s": "Finimize",
-   "u": "https://finimize.com/content/macquarie-lands-a-15-year-anthropic-deal-for-a-sydney-data-center",
-   "d": "2026-12-15"
-  },
-  "g1auddr7": {
-   "t": "크레센도·VIG에 맥쿼리도 채비…내년 PEF 펀드레이징은 '중대형' 각축전",
-   "s": "인베스트조선",
-   "u": "https://www.investchosun.com/site/data/html_dir/2026/12/14/2026121480170.html",
-   "d": "2026-12-14"
-  },
-  "g1nk4r41": {
-   "t": "［맥쿼리인프라전망］\"내년 인프라 투자수익률 9.7%…AI발 전력·디지털 인프라 주목\"",
-   "s": "딜북뉴스",
-   "u": "https://www.dealbook.co.kr/maegkweoriinpeurajeonmang/",
-   "d": "2026-12-16"
-  },
-  "gw23ys1": {
-   "t": "［맥쿼리부동산전망］\"내년 글로벌 부동산, 자산가치 상승보다 임대수익 중심 회복\"",
-   "s": "딜북뉴스",
-   "u": "https://www.dealbook.co.kr/maegkweoribudongsanjeonmang-naenyeon-geulrobeol-budongsan-jasangaci-sangseungboda-imdaesuig-jungsim-hoebog/",
-   "d": "2026-12-16"
-  },
   "ghgiwf8": {
    "t": "EQT, Scaleup Fund 공동 투자를 위한 개인투자자용 비히클 출시",
    "s": "TradingView",
    "u": "https://www.tradingview.com/news/tradingview:c727c2205c03f:0-eqt-launches-vehicle-for-individual-investors-to-invest-alongside-scaleup-fund/",
-   "d": "2026-12-16"
-  },
-  "g19odv8j": {
-   "t": "EQT, 적격 개인 투자자를 위한 SEF ELTIF 출시",
-   "s": "Securities.io",
-   "u": "https://www.securities.io/ko/eqt-launches-sef-eltif-for-eligible-individual-investors/",
    "d": "2026-12-16"
   },
   "g1p3ccvc": {
@@ -2073,59 +1636,11 @@
    "u": "https://amwatch.com/AMNews/Fund_Management/article19932273.ece",
    "d": "2026-12-16"
   },
-  "g1sjzdfi": {
-   "t": "EQT XI, 122억 달러 모집 (Reg D 506(b))",
-   "s": "Crowdfund Insider",
-   "u": "https://www.crowdfundinsider.com/filings/eqt-xi-no-3-eur-scsp-12-2b-sold-reg-d/",
-   "d": "2026-12-14"
-  },
-  "g1ntd1ph": {
-   "t": "Schoenherr와 Binder Groesswang, EQT의 Corza Biosurgery 인수 자문",
-   "s": "CEE Legal Matters",
-   "u": "https://ceelegalmatters.com/countries/austria/schoenherr-and-binder-groesswang-advise-on-eqts-acquisition-of-corza-biosurgery/",
-   "d": "2026-12-17"
-  },
-  "g1azljbq": {
-   "t": "CVC, 유럽 가정용 보안 1위 베리슈어 인수 타진…상장 1년 만에 사모펀드 품 되나",
-   "s": "제민일보",
-   "u": "https://www.jemin.com/news/articleView.html?idxno=853172",
-   "d": "2026-12-19"
-  },
-  "gbipm1q": {
-   "t": "Apollo·CVC, Melrose 항공기 기체 사업부 인수 검토",
-   "s": "Spherical Insights",
-   "u": "https://www.sphericalinsights.com/news/apollo-and-cvc-explore-potential-bids-for-melrose-industries-airframes-business-emerging-investment-opportunities-in-the-aerospace-sector-expert-view-by-spherical-insights",
-   "d": "2026-12-15"
-  },
-  "g2frd7i": {
-   "t": "Apollo와 CVC는 라이벌 Melrose 입찰을 모색한다.",
-   "s": "Private Equity Wire",
-   "u": "https://privateequitywire.com/news/apollo-and-cvc-explore-rival-melrose-bids",
-   "d": "2026-12-14"
-  },
   "g1pmjikc": {
    "t": "CVC Credit, 10억 유로 지속 펀드 결성 완료",
    "s": "데일리바이트",
    "u": "https://www.mydailybyte.com/littlebit/news/098373c0-bdff-424a-9981-46f148570aa4?iscd=ARES",
    "d": "2026-12-16"
-  },
-  "g1bw7jdd": {
-   "t": "CVC Credit, PAI Partners의 Efor 인수에 선순위 대출 제공",
-   "s": "Idéal Investisseur",
-   "u": "https://www.ideal-investisseur.fr/en/stock-news/cvc-credit-provides-senior-debt-for-pai-partners-acquisition-of-efor/31492.html",
-   "d": "2026-12-11"
-  },
-  "g3xhp8f": {
-   "t": "스포츠 금융 딜: CVC의 Global Sport Group, 37억 유로 조달",
-   "s": "International Financing Review",
-   "u": "https://www.ifre.com/ifr-awards/2502593/sports-finance-deal-cvcs-global-sport-group-3.7bn-financing",
-   "d": "2026-12-14"
-  },
-  "gqhtivn": {
-   "t": "CVC, Atrium의 Lloyd's 신디케이트 투자자 대열에 합류",
-   "s": "Dealroom",
-   "u": "https://app.dealroom.co/news/note/cvc-joins-investors-backing-atrium-s-lloyd-s-syndicates",
-   "d": "2026-12-17"
   },
   "gkg9w0p": {
    "t": "Blue Owl, 가치평가 격차로 250억 달러 규모 Stack Infrastructure 데이터센터 매각 보류",
@@ -2137,24 +1652,6 @@
    "t": "Blue Owl, 어려움을 겪고 있는 소프트웨어 사업 Pluralsight 매각 모색",
    "s": "Private Equity Wire",
    "u": "https://privateequitywire.com/news/blue-owl-explores-sale-of-struggling-software-business-pluralsight",
-   "d": "2026-12-17"
-  },
-  "g1303g7e": {
-   "t": "Blue Owl GP Stakes Advantage, 10억5천만 달러 조달 (Reg D 506(b))",
-   "s": "Crowdfund Insider",
-   "u": "https://www.crowdfundinsider.com/filings/blue-owl-gp-stakes-advantage-us-investors-1-05b-sold-reg-d/",
-   "d": "2026-12-15"
-  },
-  "g1oo5lti": {
-   "t": "Blue Owl Senior Diversified… 1억 달러 조달(Reg D 506(b))",
-   "s": "Crowdfund Insider",
-   "u": "https://www.crowdfundinsider.com/filings/blue-owl-senior-diversified-lending-fund-e-usd-scsp-100m-sol/",
-   "d": "2026-12-14"
-  },
-  "g1n9zr6g": {
-   "t": "Nuveen, 세 번째 CLO 주식형 펀드에서 5억 4100만 달러 유치",
-   "s": "AltAssets Private Equity News",
-   "u": "https://www.altassets.net/premium/nuveen-pulls-in-541m-in-third-clo-equity-fund.html",
    "d": "2026-12-17"
   },
   "g1vlp4vx": {
@@ -2187,59 +1684,11 @@
    "u": "https://hedgefundalpha.com/stocks/grizzly-research-is-short-partners-group/",
    "d": "2026-12-15"
   },
-  "g1u3n5kn": {
-   "t": "아폴로·창업자들, 산업재 기업 카에퍼 인수 계약 임박 - 블룸버그 뉴스",
-   "s": "TradingView",
-   "u": "https://es.tradingview.com/news/reuters.com,2026:newsml_L3N47Q1FI:0/",
-   "d": "2026-12-15"
-  },
-  "gymqhde": {
-   "t": "아폴로·CVC, 멜로즈 사업부 인수 검토…FT",
-   "s": "TradingView",
-   "u": "https://es.tradingview.com/news/reuters.com,2026:newsml_L4N47M1C6:0/",
-   "d": "2026-12-11"
-  },
-  "g6n7rli": {
-   "t": "사모펀드 그룹 아폴로와 CVC, 멜로즈 인더스트리즈 일부에 대한 잠재적 인수 제안 검토 - FT",
-   "s": "TradingView",
-   "u": "https://es.tradingview.com/news/reuters.com,2026:newsml_L4N47M1AQ:0/",
-   "d": "2026-12-11"
-  },
-  "g13qsj3o": {
-   "t": "아폴로 \"데이터센터 자금조달 수요 둔화 징후 없어\"…우량 자산에 집중",
-   "s": "우리경제신문",
-   "u": "https://woorieconomy.com/View.aspx?No=4351359",
-   "d": "2026-12-09"
-  },
-  "g10hdu2n": {
-   "t": "PGIM·Partners Group, 프라이빗 마켓 인터벌 펀드 출시",
-   "s": "401k Specialist",
-   "u": "https://401kspecialistmag.com/pgim-partners-group-launch-private-markets-interval-fund/",
-   "d": "2026-12-16"
-  },
-  "g4ours3": {
-   "t": "2026-12-15 | PGIM·Partners Group, 프라이빗 마켓 멀티에셋 펀드 출시 | NYSE:PFH | 보도자료",
-   "s": "Stockhouse",
-   "u": "https://stockhouse.com/news/press-releases/2026/12/15/pgim-and-partners-group-launch-private-markets-multi-asset-fund",
-   "d": "2026-12-15"
-  },
   "g12aeghr": {
    "t": "PGIM의 유럽 코어 전략, 프라임 물류자산 인수로 스페인 진출",
    "s": "Institutional Real Estate, Inc.",
    "u": "https://irei.com/news/pgims-european-core-strategy-enters-spain-with-prime-logistics-acquisition/",
    "d": "2026-12-16"
-  },
-  "g1jhayei": {
-   "t": "PGIM의 유럽 코어 부동산 전략, 스페인 첫 투자",
-   "s": "IPE Real Assets",
-   "u": "https://realassets.ipe.com/news/pgims-european-core-real-estate-strategy-makes-spanish-debut/10139812.article",
-   "d": "2026-12-16"
-  },
-  "g1y7c9tq": {
-   "t": "PGIM, Jennison US 및 글로벌 핵심 주식형 펀드 출시",
-   "s": "Fund Selector Asia",
-   "u": "https://fundselectorasia.com/pgim-launches-jennison-us-and-global-core-equity-funds/",
-   "d": "2026-12-15"
   },
   "g1gi55if": {
    "t": "Stonepeak·Bernhard Capital Partners, Macquarie·BCI·Manulife로부터 Cleco 인수 완료",
@@ -2253,41 +1702,11 @@
    "u": "https://stonepeak.com/news/stonepeak-and-bernhard-complete-acquisition-of-cleco",
    "d": "2026-12-18"
   },
-  "g705ucc": {
-   "t": "Bernhard Capital Partners·Stonepeak, Cleco 인수 완료",
-   "s": "Baton Rouge Business Report",
-   "u": "https://www.businessreport.com/bernhard-capital-partners-stonepeak-complete-acquisition-of-cleco/",
-   "d": "2026-12-18"
-  },
   "guishui": {
    "t": "Stonepeak, 인수 완료로 Cleco 최대 지분 확보",
    "s": "Securities.io",
    "u": "https://www.securities.io/stonepeak-takes-majority-interest-in-cleco-as-acquisition-closes/",
    "d": "2026-12-18"
-  },
-  "gb1aba4": {
-   "t": "Stonepeak의 두 번째 인프라 부채 트러스트, ASX 상장",
-   "s": "Green Street News",
-   "u": "https://greenstreetnews.com/article/stonepeaks-second-infrastructure-debt-trust-debuts-on-asx/",
-   "d": "2026-12-14"
-  },
-  "g1g2uhcj": {
-   "t": "Stonepeak Infrastructure Debt Investment Trust Begins Trading on the ASX",
-   "s": "Business Wire",
-   "u": "https://www.businesswire.com/news/home/20261208210166/en/Stonepeak-Infrastructure-Debt-Investment-Trust-Begins-Trading-on-the-ASX",
-   "d": "2026-12-14"
-  },
-  "gon0e82": {
-   "t": "아시아의 AI 인프라 구축에 대해 이야기하는 Stonepeak의 Naghdy 인터뷰",
-   "s": "Bloomberg",
-   "u": "https://www.bloomberg.com/news/videos/2026-12-16/stonepeak-s-naghdy-on-asia-s-ai-infrastructure-build-out-video",
-   "d": "2026-12-16"
-  },
-  "gt5a779": {
-   "t": "Warburg Pincus와 창립 가족, 7억 4천만 달러 규모의 OrbusNeich 출시…",
-   "s": "Private Equity Wire",
-   "u": "https://privateequitywire.com/news/warburg-pincus-and-founding-family-launch-740m-orbusneich-take-private-bid",
-   "d": "2026-12-17"
   },
   "gt3igs8": {
    "t": "OrbusNeich, 공동 CEO 및 Warburg Pincus로부터 7억 4000만 달러 밸류에이션의 민영화 제안 받아",
@@ -2337,18 +1756,6 @@
    "u": "https://www.infrastructureinvestor.com/i-squared-cruises-past-target-as-fund-iv-exceeds-18-billion-exclusive/",
    "d": "2026-12-14"
   },
-  "g105v3e9": {
-   "t": "라운드업: 한국 기관들, I Squared 펀드에 7억4700만 달러 출자 검토",
-   "s": "Mingtiandi",
-   "u": "https://www.mingtiandi.com/real-estate/crelist/roundup-korean-institutions-weigh-747m-for-i-squared-fund/",
-   "d": "2026-12-15"
-  },
-  "gwer7vk": {
-   "t": "인프라로서의 OoH: 내가 Squared를 선택한 이유는 Ströer에 베팅하는 것이다.",
-   "s": "Sixteen:Nine",
-   "u": "https://invidis.com/news/2026/12/ooh-as-infrastructure-why-i-squared-is-betting-on-stroer/",
-   "d": "2026-12-09"
-  },
   "g5q0ykw": {
    "t": "Adabas & Natural, 20억 유로 밸류에이션에 ICG 주도 컨티뉴에이션 비히클 투자 유치",
    "s": "Pulse 2.0",
@@ -2379,12 +1786,6 @@
    "u": "https://ceoeconomy.com/article/french-private-equity-giant-ardian-hit-by-major-cybersecurity-incident",
    "d": "2026-12-17"
   },
-  "g99yd4e": {
-   "t": "Ardian, 사상 최대 규모인 80억 유로 규모의 사모대출 펀드 폐쇄",
-   "s": "Dealroom",
-   "u": "https://app.dealroom.co/news/note/ardian-closes-8b-private-credit-fund-its-largest-ever",
-   "d": "2026-12-07"
-  },
   "g1eekgro": {
    "t": "Ardian, 반도체 밸류체인 전용 최초의 사모펀드 플랫폼 중 하나로 10억 유로 조달",
    "s": "WebWire",
@@ -2402,42 +1803,6 @@
    "s": "Education Week",
    "u": "https://marketbrief.edweek.org/strategy-operations/powerschools-latest-restructuring-brings-more-layoffs-under-bain-capital/2026/12",
    "d": "2026-12-16"
-  },
-  "g1ncq3ts": {
-   "t": "Bain Capital·RealOp Investments 합작법인, 마이애미 오피스 캠퍼스에 9,000만 달러 조달",
-   "s": "Institutional Real Estate, Inc.",
-   "u": "https://irei.com/news/bain-capital-realop-investments-jv-secure-90m-for-miami-office-campus/",
-   "d": "2026-12-16"
-  },
-  "g12dedx3": {
-   "t": "Bain Capital, 출장 배출량 줄이기 위해 Delta와 SAF 계약 체결",
-   "s": "Yahoo Finance",
-   "u": "https://finance.yahoo.com/energy/articles/bain-capital-inks-saf-deal-172502373.html",
-   "d": "2026-12-17"
-  },
-  "g14076z1": {
-   "t": "Fortress Investment Group, 글로벌 법률 자산 펀드 위해 20억 달러 펀드레이징",
-   "s": "Ventureburn",
-   "u": "https://ventureburn.com/fortress-raises-2b-legal-assets-fund/",
-   "d": "2026-12-17"
-  },
-  "g1slpf5k": {
-   "t": "영풍·MBK, 고려아연 펀드·M&A 거래 조사 촉구",
-   "s": "Seoul Economic Daily",
-   "u": "https://en.sedaily.com/signal/article/young-poong-mbk-urge-probe-into-korea-zinc-fund-ma-deals",
-   "d": "2026-12-17"
-  },
-  "g10drkly": {
-   "t": "듀켐바이오 보호예수 해제 '초읽기'…MBK, 분리매각 카드 열려",
-   "s": "IB토마토",
-   "u": "https://www.ibtomato.com/ExternalView.aspx?type=1&no=20421",
-   "d": "2026-12-14"
-  },
-  "g1u4lyem": {
-   "t": "자금난 日 벤처에 韓 자본 수혈…MBK는 현지 중형딜 1위 올라 [시그널]",
-   "s": "서울경제",
-   "u": "https://www.sedaily.com/article/20127095",
-   "d": "2026-12-15"
   },
   "g2k3mjs": {
    "t": "Aditya Birla Renewables, 글로벌 인프라 파트너인 Grasim으로부터 Rs 2,100 crore 조달",
@@ -2475,24 +1840,6 @@
    "u": "https://www.altassets.net/private-equity-news/hillhouse-secures-2-5bn-in-first-close-of-asia-buyout-fund.html",
    "d": "2026-12-15"
   },
-  "gaydack": {
-   "t": "Hillhouse, 최신 바이아웃 펀드 1차 클로징으로 25억 달러 확보: 보도",
-   "s": "DealStreetAsia",
-   "u": "https://www.dealstreetasia.com/stories/hillhouse-buyout-fund-503997",
-   "d": "2026-12-15"
-  },
-  "g8zi5hx": {
-   "t": "Enmacc, Sixth Street 주도로 7,500만 유로 시리즈 C 투자 유치",
-   "s": "Dealroom",
-   "u": "https://app.dealroom.co/news/note/enmacc-raises-75m-series-c-led-by-sixth-street",
-   "d": "2026-12-17"
-  },
-  "g1fzaono": {
-   "t": "Sixth Street CEO Alan Waxman, AI가 자본이 곧바로 매출로 직결되는 최초의 테크 물결인 이유에 대해 밝혀",
-   "s": "Dealroom",
-   "u": "https://app.dealroom.co/news/note/sixth-street-ceo-alan-waxman-on-why-ai-is-the-first-tech-wave-where-capital-converts-straight-into-revenue",
-   "d": "2026-12-18"
-  },
   "gtik3lz": {
    "t": "Sixth Street의 Shepherd \"2027년 PE의 Permian 광물권 딜 준비된 건 두세 건 남았고 이후엔 소강 국면\"",
    "s": "Hart Energy",
@@ -2511,17 +1858,899 @@
    "u": "https://bdcmagazine.com/2026/12/hines-raises-500m-green-bond-to-back-european-real-estate-investment/",
    "d": "2026-12-16"
   },
-  "gspveve": {
-   "t": "Hines, 유럽 부동산 기금을 위한 최초의 녹색 채권을 통해 5억 유로 모금",
-   "s": "Serrari Group",
-   "u": "https://serrarigroup.com/hines-raises-e500m-through-first-green-bond-for-european-property-fund/",
+  "g15dwy5t": {
+   "t": "ArcLight와 노스캐롤라이나주 투자청, Brookfield의 수력 포트폴리오 지분 65% 인수",
+   "s": "Pulse 2.0",
+   "u": "https://pulse2.com/arclight-and-north-carolina-investment-authority-acquire-65-of-brookfields-hydro-portfolio/",
+   "d": "2026-12-26"
+  },
+  "gtvefjm": {
+   "t": "North Carolina Investment Authority·ArcLight, Brookfield의 34억 달러 규모 펜실베이니아 수력발전 포트폴리오 지분 65% 인수",
+   "s": "HedgeCo.Net",
+   "u": "https://hedgeco.net/news/12/2026/north-carolina-investment-authority-and-arclight-acquire-65-stake-in-brookfields-3-4-billion-pennsylvania-hydro-portfolio.html",
+   "d": "2026-12-23"
+  },
+  "gk9uks9": {
+   "t": "Brookfield의 34억 달러 전력 계약, Google 계약에 이목 집중",
+   "s": "CoStar",
+   "u": "https://www.costar.com/article/1610838591/brookfields-3-4-billion-power-deal-puts-google-contracts-in-spotlight",
+   "d": "2026-12-23"
+  },
+  "g1eoxngu": {
+   "t": "Brookfield, Google 연계 수력발전 지분 매각",
+   "s": "KLSE Screener",
+   "u": "https://www.klsescreener.com/v2/news/view/1845270/brookfield-sells-google-linked-hydro-stake",
+   "d": "2026-12-23"
+  },
+  "gd7fp5l": {
+   "t": "Brookfield, Arc Infrastructure를 31억 호주달러에 서호주 정부에 매각",
+   "s": "Pulse 2.0",
+   "u": "https://pulse2.com/brookfield-to-sell-arc-infrastructure-to-western-australia-for-a3-1-billion/",
+   "d": "2026-12-25"
+  },
+  "gzcyixe": {
+   "t": "Brookfield, Arc 철도망을 31억 호주달러에 서호주 주정부에 매각",
+   "s": "MLQ.ai",
+   "u": "https://mlq.ai/news/brookfield-sells-arc-rail-network-to-western-australia-for-a31-billion/",
+   "d": "2026-12-23"
+  },
+  "g1hhohbl": {
+   "t": "Herbert Smith Freehills Kramer, Brookfield의 41억 달러 규모 Reliance Worldwide 인수를 자문",
+   "s": "Legal Desire",
+   "u": "https://legaldesire.com/herbert-smith-freehills-kramer-advises-reliance-worldwide-on-4-1-billion-acquisition-by-brookfield/",
+   "d": "2026-12-23"
+  },
+  "g1r7jwnl": {
+   "t": "Blackstone, 50억 달러 규모 AWS 데이터센터 포트폴리오 과반 투자 마무리",
+   "s": "Broadband Breakfast",
+   "u": "https://broadbandbreakfast.com/blackstone-closes-majority-investment-in-5-billion-aws-data-center-portfolio/",
+   "d": "2026-12-24"
+  },
+  "g5v2ipy": {
+   "t": "美운용사 블랙스톤, 50억 달러 규모 아마존 데이터센터 투자 완료",
+   "s": "더구루",
+   "u": "https://www.theguru.co.kr/news/article.html?no=111524",
+   "d": "2026-12-24"
+  },
+  "g1vhnd6n": {
+   "t": "Blackstone의 2027년 투자 전망: AI 확장이 자본 두고 경쟁, 자본이 최대 병목으로, 조달 비용은 더 오래 높은 수준 유지할 수도",
+   "s": "BigGo Finance",
+   "u": "https://finance.biggo.com/news/5b6bcdf7-fa39-488d-8c18-554110a96759",
+   "d": "2026-12-24"
+  },
+  "gmshsjo": {
+   "t": "Blackstone, 2026년 2,500억 달러 페이스 이어 2030년까지 사모시장 세컨더리 거래 규모 4,000억 달러 넘어설 것으로 전망",
+   "s": "HedgeCo.Net",
+   "u": "https://hedgeco.net/news/12/2026/blackstone-projects-private-markets-secondaries-volume-to-top-400-billion-by-2030-after-250-billion-2026-pace.html",
+   "d": "2026-12-25"
+  },
+  "g1j8tpm1": {
+   "t": "Blackstone, 유동성 찾는 PE 투자자 늘며 세컨더리 시장 4,000억 달러 규모 전망",
+   "s": "Benzinga",
+   "u": "https://www.benzinga.com/markets/private-markets/26/12/64434289/blackstone-sees-a-400-billion-secondaries-market-as-private-equity-investors-look-for-liquidity",
+   "d": "2026-12-24"
+  },
+  "g1eix61k": {
+   "t": "Blackstone, 그리스 Skroutz 지분 과반 인수",
+   "s": "ESM Magazine",
+   "u": "https://www.esmmagazine.com/technology/blackstone-acquires-majority-stake-in-greek-online-marketplace-skroutz-329002",
+   "d": "2026-12-24"
+  },
+  "g1kfrs08": {
+   "t": "블랙스톤, 4분기 회수 관련 수익 11억 7500만 달러 초과 추정",
+   "s": "데이터투자",
+   "u": "https://www.datatooza.com/article/2026122306191117552ef36aa96_80",
+   "d": "2026-12-22"
+  },
+  "g19zena1": {
+   "t": "Ares Management 펀드, XPLR Infrastructure를 약 10억4,000만 달러 현금에 인수 추진",
+   "s": "WEEX",
+   "u": "https://www.weex.com/news/detail/ares-management-fund-plans-to-acquire-xplr-infrastructure-for-about-104-billion-in-cash-x4zt0trg9h1gkxegcyo5jfya",
+   "d": "2026-12-24"
+  },
+  "g1cnhk18": {
+   "t": "Ares 펀드, XPLR Infrastructure 인수 합의…",
+   "s": "Pluang",
+   "u": "https://pluang.com/en/news-feed/ares-akuisisi-xplr-infrastructure-11-dolar-per-unit",
+   "d": "2026-12-24"
+  },
+  "g1z0cdck": {
+   "t": "Ares Management Corporation(ARES) 주가 상승…XPLR 인수 제안, 100% 프리미엄",
+   "s": "Blockonomi",
+   "u": "https://blockonomi.com/ares-management-corporation-ares-stock-rises-as-xplr-buyout-offers-100-premium/",
+   "d": "2026-12-26"
+  },
+  "g15adnsn": {
+   "t": "Ares가 XPLR Infrastructure를 유닛당 11달러에 인수하기로 합의하자 XIFR 급등",
+   "s": "Quiver Quantitative",
+   "u": "https://www.quiverquant.com/news/XIFR+surges+after+Ares+agrees+to+acquire+XPLR+Infrastructure+for+%2411+per+unit",
+   "d": "2026-12-24"
+  },
+  "gydxpf": {
+   "t": "Ares, XPLR 주당 11달러 인수 및 포괄적 자본재조정 합의",
+   "s": "London Daily News",
+   "u": "https://www.londondaily.news/ares-agrees-11-a-unit-xplr-acquisition-and-wider-recapitalisation/",
+   "d": "2026-12-25"
+  },
+  "g1ay05si": {
+   "t": "Ares가 공개 유닛을 개당 11달러 현금에 사들이기로 하자 XPLR Infrastructure 유닛 급등",
+   "s": "PrimeXBT",
+   "u": "https://primexbt.com/news/xplr-infrastructure-units-surge-as-ares-agrees-to-buy-public-units-for-11-each-i/",
+   "d": "2026-12-24"
+  },
+  "g1e4mprl": {
+   "t": "NextEra, Ares의 XPLR 유닛당 11달러 인수에서 조용한 승자로",
+   "s": "TIKR.com",
+   "u": "https://www.tikr.com/blog/nextera-is-the-quiet-winner-in-ares-11-a-unit-xplr-buyout",
+   "d": "2026-12-25"
+  },
+  "g73fn1e": {
+   "t": "MBK, 2년 전 890억 받았는데…골프존 매각 앞두고 또 중간배당",
+   "s": "한국경제",
+   "u": "https://www.hankyung.com/article/202612274412g",
+   "d": "2026-12-27"
+  },
+  "g4dqams": {
+   "t": "골프존카운티, 매각 앞두고 중간배당 추진…MBK 추가 투자금 회수 전망",
+   "s": "중앙이코노미뉴스",
+   "u": "https://www.joongangenews.com/news/articleView.html?idxno=573531",
+   "d": "2026-12-25"
+  },
+  "g3ac7a1": {
+   "t": "빚 1조 육박·현금창출력 뒷걸음질…MBK, 골프존카운티 매각 전 또 배당",
+   "s": "뉴스락",
+   "u": "http://www.newslock.co.kr/news/articleView.html?idxno=143475",
+   "d": "2026-12-27"
+  },
+  "g1lw0oqk": {
+   "t": "현금흐름 줄고 이자 부담 늘었는데… MBK, 골프존카운티 매각 전 추가 배당 추진",
+   "s": "비즈트리뷴",
+   "u": "https://www.biztribune.co.kr/news/articleView.html?idxno=365139",
+   "d": "2026-12-25"
+  },
+  "gfgd74": {
+   "t": "MBK, 골프존카운티 매각 앞두고 또 배당 추진…빚 부담은 여전",
+   "s": "서울경제TV",
+   "u": "https://www.sentv.co.kr/article/view/sentv202612240213",
+   "d": "2026-12-25"
+  },
+  "g1is47h": {
+   "t": "빚 늘고 현금창출력 줄어든 골프존카운티…MBK, 매각 전 추가 배당 추진",
+   "s": "이투데이",
+   "u": "https://www.etoday.co.kr/news/view/2665443?trc=right_categori_news",
+   "d": "2026-12-27"
+  },
+  "ghsdocp": {
+   "t": "홈플러스 인수 뛰어든 더와이즈 \"자금조달 우려\"…'MBK 리스크'도 해소 안돼",
+   "s": "한국경제",
+   "u": "https://www.hankyung.com/article/202612238694g",
+   "d": "2026-12-23"
+  },
+  "gb1c7qw": {
+   "t": "\"한투 개발사업 투자 의향 철회에 다시 떠오른 '홈플러스 MBK 책임론'\"",
+   "s": "비즈월드",
+   "u": "http://www.bizwnews.com/news/articleView.html?idxno=156198",
+   "d": "2026-12-22"
+  },
+  "g12mbe8j": {
+   "t": "BlackRock (BLK), 두 번째 아시아 사모대출 펀드 신규 딜 없이 마무리",
+   "s": "Yahoo Finance",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/blackrock-blk-let-second-asia-220704049.html",
+   "d": "2026-12-25"
+  },
+  "g1rpfw9y": {
+   "t": "정리: BlackRock Asia Credit Fund, 연장 거래 없음",
+   "s": "Mingtiandi",
+   "u": "https://www.mingtiandi.com/real-estate/crelist/roundup-blackrock-asia-credit-fund-seals-no-deals-in-extension/",
+   "d": "2026-12-18"
+  },
+  "g1x36vk3": {
+   "t": "주간 요약: BlackRock 펀드 약 9.4% 환매 발생 및 ETF 자금 유출 1억 4,070만 달러 기록",
+   "s": "TradingView",
+   "u": "https://www.tradingview.com/news/tradingview:8b3233135e4af:0-weekly-recap-blackrock-fund-drew-about-9-4-redemptions-and-etf-outflows-hit-140-7-million/",
+   "d": "2026-12-23"
+  },
+  "gc1pk37": {
+   "t": "Morningstar, 절차상 우려로 BlackRock의 180억 달러 규모 펀드 평가 하향",
+   "s": "Citywire",
+   "u": "https://citywire.com/pro-buyer/news/morningstar-dings-18bn-blackrock-fund-over-process-concerns/a2506014?utm_medium=website&utm_source=citywire&utm_campaign=portal",
+   "d": "2026-12-18"
+  },
+  "gn5r5js": {
+   "t": "미래에셋운용, 세계 최대 운용사 블랙록에 3600억 투자",
+   "s": "IT조선",
+   "u": "https://it.chosun.com/news/articleView.html?idxno=3000000003996",
+   "d": "2026-12-23"
+  },
+  "g1q0gras": {
+   "t": "[단독] 미래에셋운용, 블랙록과 '맞손'.. 글로벌 인프라에 3600억 투자",
+   "s": "파이낸셜뉴스",
+   "u": "https://www.fnnews.com/news/202612221819146351",
+   "d": "2026-12-22"
+  },
+  "g142g7cf": {
+   "t": "Grasim과 BlackRock의 GIP, 청정에너지 확장 자금 마련 위해 Aditya Birla Renewables에 2,100크로르 루피 투입",
+   "s": "PropNewsTime",
+   "u": "https://propnewstime.com/latestnewsstories/NDMxMzM=/grasim-and-blackrock-s-gip-to-infuse-inr-2-100-crore-into-aditya-birla-renewables-to-fund-clean-energy-expansion",
+   "d": "2026-12-18"
+  },
+  "g1yy4iv9": {
+   "t": "KKR의 Arctos, NFL 특화 펀드로 34억 달러 조성",
+   "s": "Connect Money",
+   "u": "https://www.connectmoney.com/stories/kkrs-arctos-raises-3-4b-for-nfl-focused-fund/",
+   "d": "2026-12-22"
+  },
+  "g1mlimp3": {
+   "t": "KKR의 Arctos, NFL 팀 지분 인수를 위해 34억 달러 규모 펀드 결성",
+   "s": "Law360",
+   "u": "https://www.law360.com/articles/2570258/kkr-s-arctos-closes-3-4b-fund-for-nfl-team-stakes",
+   "d": "2026-12-23"
+  },
+  "gacc5dw": {
+   "t": "UPDATE 1-호주의 Perpetual, 무산된 22억 호주달러 규모 거래 관련 KKR 상대로 소송 제기",
+   "s": "ETLegalWorld",
+   "u": "https://legal.economictimes.indiatimes.com/news/international/update-1-australias-perpetual-faces-kkr-lawsuit-over-scrapped-a2-2-billion-deal/136969671",
+   "d": "2026-12-23"
+  },
+  "g12r4cj": {
+   "t": "KKR 계열사, 무산된 21억8000만 호주달러 규모 거래 관련 Perpetual 상대 소송",
+   "s": "BigGo Finance",
+   "u": "https://finance.biggo.com/news/38368636-51ea-4c0e-ac4a-38cfe39d63fc",
+   "d": "2026-12-23"
+  },
+  "gez7rzf": {
+   "t": "주간 요약: KKR, 27억 5,000만 달러 상회하는 실적 전망 및 자회사 통해 Perpetual 딜 이의 제기",
+   "s": "TradingView",
+   "u": "https://www.tradingview.com/news/tradingview:9c83234975321:0-weekly-recap-kkr-expects-earnings-above-2-75-billion-and-unit-challenges-perpetual-deal/",
+   "d": "2026-12-23"
+  },
+  "g1jvp1pe": {
+   "t": "SK스퀘어, 티맵모빌리티 경영권 골드만삭스에 6000억원 매각…AI·반도체 집중",
+   "s": "더퍼블릭",
+   "u": "https://www.thepublic.kr/news/articleView.html?idxno=333201",
+   "d": "2026-12-26"
+  },
+  "g1n3tdlv": {
+   "t": "골드만삭스, 6000억원에 티맵모빌리티 지분 81.5% 인수",
+   "s": "재경일보",
+   "u": "https://news.jkn.co.kr/post/1194782",
+   "d": "2026-12-24"
+  },
+  "g1epfumt": {
+   "t": "골드만삭스, 티맵모빌리티 경영권 인수…10년 만에 韓 바이아웃 성사",
+   "s": "인베스트조선",
+   "u": "https://www.investchosun.com/site/data/html_dir/2026/12/24/2026122480151.html",
+   "d": "2026-12-24"
+  },
+  "gs72r59": {
+   "t": "Tmap Mobility, Goldman Sachs가 최대주주로…SK스퀘어는 2대 주주로",
+   "s": "아시아경제",
+   "u": "https://www.asiae.co.kr/en/article/2026122416273836265",
+   "d": "2026-12-24"
+  },
+  "g1q2cxd0": {
+   "t": "골드만삭스 품에 안긴 티맵…6000억 빅딜로 '내비 해외 수주' 시동",
+   "s": "블로터",
+   "u": "https://www.bloter.net/news/articleView.html?idxno=682397",
+   "d": "2026-12-24"
+  },
+  "g1i2e3io": {
+   "t": "Goldman Sachs의 Hope: 선도적인 멀티 전략 비즈니스 구축을 위한 최신 단계의 신용 펀드 데뷔",
+   "s": "PEI Secondaries Investor",
+   "u": "https://www.pei-secondariesinvestor.com/goldman-sachs-hope-debut-credit-fund-latest-step-in-buildout-of-leading-multi-strategy-business/",
+   "d": "2026-12-18"
+  },
+  "gsxplmq": {
+   "t": "Goldman Sachs·Apollo, Anthropic 대상 170억 달러 규모 칩 부채 거래 검토 — 보도",
+   "s": "TradingView",
+   "u": "https://www.tradingview.com/news/seekingalpha:587871937094b:0-goldman-sachs-apollo-mull-17b-chip-debt-deal-for-anthropic-report/",
+   "d": "2026-12-16"
+  },
+  "g1mwxlyb": {
+   "t": "TPG AG Europe Real Estate와 QuinSpark, 디즈니랜드 파리 인근 호텔 3곳 인수",
+   "s": "Pulse 2.0",
+   "u": "https://pulse2.com/tpg-ag-europe-real-estate-and-quinspark-acquire-three-hotels-near-disneyland-paris/",
+   "d": "2026-12-26"
+  },
+  "g1bfrku6": {
+   "t": "TPG와 QuinSpark, 디즈니랜드 파리 인근 3억5천만 유로 이상 호텔 포트폴리오 계약 체결",
+   "s": "CoStar",
+   "u": "https://www.costar.com/article/1801210477/tpg-and-quinspark-sign-deal-for-a-hotel-portfolio-near-disneyland-paris-worth-over-350-m",
+   "d": "2026-12-23"
+  },
+  "ggong06": {
+   "t": "TPG와 CPP Investments, ParetoHealth 지배지분 인수",
+   "s": "Captive Insurance Times",
+   "u": "https://www.captiveinsurancetimes.com/captiveinsurancenews/article.php?article_id=10839&navigationaction=latestnews&page=1&newssection=industry",
    "d": "2026-12-17"
   },
-  "gaa8g5n": {
-   "t": "이탈리아 부동산 주간 동향: Liberty Tower, Gianmaria Giuliani, Hines, PGGM 등 소식",
+  "g1dkk0r7": {
+   "t": "TPG Mortgage, 90억 달러 규모 REIT인 Cherry Hill과의 합병 최종 타결",
+   "s": "Connect CRE",
+   "u": "https://www.connectcre.com/stories/tpg-mortgage-finalizes-merger-with-cherry-hill-for-9b-reit/",
+   "d": "2026-12-22"
+  },
+  "ge2nina": {
+   "t": "Cherry Hill Mortgage Investment Corporation 주주들, TPG Mortgage Investment Trust와의 합병 승인",
+   "s": "Business Wire",
+   "u": "https://www.businesswire.com/news/home/20261217719131/en/Cherry-Hill-Mortgage-Investment-Corporation-Stockholders-Approve-Merger-With-TPG-Mortgage-Investment-Trust-Inc.",
+   "d": "2026-12-17"
+  },
+  "g1w0csl2": {
+   "t": "Cerberus, BFF Bank 4억 유로 증자에 최대 1억3,400만 유로 투자",
+   "s": "Pulse 2.0",
+   "u": "https://pulse2.com/cerberus-to-invest-up-to-e134-million-in-bff-banks-e400-million-capital-raise/",
+   "d": "2026-12-23"
+  },
+  "gxmsmzm": {
+   "t": "Cerberus는 'Reset, Refocus, Rise' 전략을 촉진하기 위해 BFF 은행 자본 조달에 1억 3400만 유로를 투자했다.",
+   "s": "FF News",
+   "u": "https://ffnews.com/news/cerberus-to-become-a-key-shareholder-in-bff-through-participation-in-400-million-2273d8f7",
+   "d": "2026-12-21"
+  },
+  "gav6cg5": {
+   "t": "BFF Bank, 4억 유로 증자 추진... Cerberus가 최대 1억 3,400만 유로 참여",
+   "s": "Securities.io",
+   "u": "https://www.securities.io/bff-bank-plans-400m-raise-with-up-to-134m-from-cerberus/",
+   "d": "2026-12-21"
+  },
+  "g1sb0ny4": {
+   "t": "Cerberus와 JC Flowers, BFF Bank의 4억 유로 증자 지원",
+   "s": "Private Equity Wire",
+   "u": "https://privateequitywire.com/news/cerberus-and-jc-flowers-back-bff-banks-400m-capital-raise",
+   "d": "2026-12-21"
+  },
+  "g16xfd5f": {
+   "t": "Cerberus, Airbus의 미국 우주시스템 사업 인수 완료… Republic Space 출범",
+   "s": "citybiz",
+   "u": "https://www.citybiz.co/article/948829/cerberus-completes-acquisition-of-airbus-u-s-space-systems-business-launches-republic-space/",
+   "d": "2026-12-17"
+  },
+  "g1glbndq": {
+   "t": "Cerberus, Airbus U.S. Space Systems 인수 완료 및 해당 사업부 Republic Space로 재출범",
+   "s": "SatNews Publishers",
+   "u": "https://satnews.com/2026/12/20/cerberus-closes-acquisition-of-airbus-u-s-space-systems-relaunches-unit-as-republic-space/",
+   "d": "2026-12-20"
+  },
+  "gayxh1h": {
+   "t": "NYCERS, Cerberus 부동산 투자 비히클에 1억 4,800만 달러 출자 약정",
+   "s": "PEI PERE",
+   "u": "https://www.pei-privaterealestate.com/credit/nycers-to-commit-148m-to-cerberus-real-estate-vehicle/",
+   "d": "2026-12-23"
+  },
+  "g1iul7g1": {
+   "t": "PGIM, Partners Group과 멀티에셋 사모시장 인터벌 펀드 출시",
+   "s": "Connect Money",
+   "u": "https://www.connectmoney.com/stories/pgim-partners-group-launch-multi-asset-private-markets-interval-fund/",
+   "d": "2026-12-21"
+  },
+  "g1bkw6m1": {
+   "t": "PGIM과 Partners Group, 미국 투자자를 위한 프라이빗 마켓 펀드 론칭",
+   "s": "Alternative Credit Investor",
+   "u": "https://alternativecreditinvestor.com/2026/12/16/pgim-and-partners-group-launch-private-markets-fund-for-us-investors/",
+   "d": "2026-12-16"
+  },
+  "gvpdurh": {
+   "t": "Kelly Partners, 채무 리파이낸싱 및 인수 자금 마련 위해 PGIM으로부터 1억 5,000만 달러 대출 확보",
+   "s": "TradingView",
+   "u": "https://www.tradingview.com/news/smallcaps:60db2e4b2094b:0-kelly-partners-secures-150m-pgim-facility-to-refinance-debt-and-fund-acquisitions/",
+   "d": "2026-12-22"
+  },
+  "g9aeset": {
+   "t": "Kelly Partners, 부채 리파이낸싱과 딜 자금 조달 위해 PGIM으로부터 1억5천만 호주달러 대출 확보",
+   "s": "Dealroom",
+   "u": "https://app.dealroom.co/news/note/kelly-partners-lands-a-150m-pgim-facility-to-refinance-debt-fund-deals",
+   "d": "2026-12-22"
+  },
+  "gwlxk27": {
+   "t": "Prudential, 사모대출 성장세 포착하기 위해 PGIM 전문성 활용",
+   "s": "Nasdaq",
+   "u": "https://www.nasdaq.com/articles/prudential-taps-pgim-expertise-capture-private-credit-growth",
+   "d": "2026-12-23"
+  },
+  "gmaqf4n": {
+   "t": "PE Daily: Prudential의 PGIM이 ABF 자산이 250억 달러를 돌파하면서 추세를 타고 있다.",
+   "s": "WSJ",
+   "u": "https://www.wsj.com/pro/private-equity/pe-daily-prudentials-pgim-rides-a-trend-as-abf-assets-top-25-billion-9dc908fa",
+   "d": "2026-12-21"
+  },
+  "g1xse2cm": {
+   "t": "Carlyle, Volpi Capital로부터 CLEVR 인수",
+   "s": "Pulse 2.0",
+   "u": "https://pulse2.com/carlyle-to-acquire-clevr-from-volpi-capital/",
+   "d": "2026-12-20"
+  },
+  "g10gb7ku": {
+   "t": "Carlyle: CLEVR 인수 발표",
+   "s": "MarketScreener",
+   "u": "https://www.marketscreener.com/news/carlyle-announces-acquisition-of-clevr-ce7850dddb88f725",
+   "d": "2026-12-17"
+  },
+  "g1e00jvn": {
+   "t": "The Carlyle Group Inc. (NasdaqGS:CG)가 운용하는 CAP VI Mauritius Limited, Sunpower Group Ltd.를 7억 6000만 싱가포르 달러에 인수하기로 합의",
+   "s": "MarketScreener",
+   "u": "https://www.marketscreener.com/news/cap-vi-mauritius-limited-managed-by-the-carlyle-group-inc-nasdaqgs-cg-agreed-to-acquire-sunpower-ce7850d2db80ff27",
+   "d": "2026-12-18"
+  },
+  "g16zq7ik": {
+   "t": "K2 Aviation, Carlyle Aviation Partners로부터 항공기 4대 인수",
+   "s": "Airline Market Intelligence",
+   "u": "https://aviator.aero/press/k2-aviation-acquires-four-aircraft-from-carlyle-aviation-partners",
+   "d": "2026-12-24"
+  },
+  "g1t031wl": {
+   "t": "Carlyle Aviation, 인도 SpiceJet 항공기 6대 등록 말소 추진",
+   "s": "NewsBytes",
+   "u": "https://www.newsbytesapp.com/news/business/carlyle-aviation-seeks-to-deregister-6-spicejet-aircraft-in-india/tldr",
+   "d": "2026-12-21"
+  },
+  "g2pmt11": {
+   "t": "밸류에이션 오르자 Carlyle, 경매 아닌 방식으로 방산 딜 모색",
+   "s": "PEI Private Equity",
+   "u": "https://www.privateequityinternational.com/carlyle-looks-beyond-auctions-for-defense-deals-as-valuations-climb/",
+   "d": "2026-12-17"
+  },
+  "ggnkdui": {
+   "t": "EQT, 새로운 ELTIF를 통해 Scaleup Europe Fund를 개인 투자자에게 공개",
    "s": "BeBeez International",
-   "u": "https://bebeez.eu/2026/12/11/italys-real-estate-weekly-round-up-news-from-liberty-tower-gianmaria-giuliani-hines-pggm-and-more/",
-   "d": "2026-12-11"
+   "u": "https://bebeez.eu/2026/12/17/eqt-opens-the-scaleup-europe-fund-to-private-investors-via-a-new-eltif/",
+   "d": "2026-12-17"
+  },
+  "g55idqe": {
+   "t": "Coller EQT, 아시아 세컨더리 펀드로 최소 15억 달러 조성 추진",
+   "s": "ION Analytics",
+   "u": "https://ionanalytics.com/insights/mergermarket/coller-eqt-seeks-at-least-usd-1-5bn-for-asia-secondaries-fund/",
+   "d": "2026-12-21"
+  },
+  "gyipmk8": {
+   "t": "Coller EQT·Apollo S3, CVC의 RAC 단일자산 CV 주도",
+   "s": "PEI Secondaries Investor",
+   "u": "https://www.pei-secondariesinvestor.com/coller-eqt-and-apollo-s3-lead-on-cvcs-single-asset-cv-for-rac/",
+   "d": "2026-12-23"
+  },
+  "glanzyo": {
+   "t": "ADIA·EQT Coller, Primavera 3호 플래그십 펀드 CV에 투자",
+   "s": "Sovereign Wealth Fund Institute | SWFI",
+   "u": "https://www.swfinstitute.org/news/109785/adia-and-eqt-coller-back-cv-for-primaveras-third-flagship-fund",
+   "d": "2026-12-23"
+  },
+  "gikursn": {
+   "t": "Macquarie, Mitsubishi로부터 더블린 소재 ElectroRoute 인수",
+   "s": "Business Plus",
+   "u": "https://businessplus.ie/ma/macquarie-electroroute-from-mitsubishi/",
+   "d": "2026-12-23"
+  },
+  "guu8lmy": {
+   "t": "Macquarie Group, Commodities & Global Markets 부문 통해 Mitsubishi Corporation으로부터 ElectroRoute 인수 합의",
+   "s": "MarketScreener",
+   "u": "https://www.marketscreener.com/news/macquarie-group-agrees-to-acquire-electroroute-from-mitsubishi-corporation-through-its-commodities--ce7959dade88f626",
+   "d": "2026-12-23"
+  },
+  "g1uqyu2y": {
+   "t": "Macquarie, 7GW 에너지 플랫폼 구축 위해 Mitsubishi의 ElectroRoute 인수",
+   "s": "Dealroom",
+   "u": "https://app.dealroom.co/news/note/macquarie-buys-mitsubishi-s-electroroute-to-build-7gw-energy-platform",
+   "d": "2026-12-23"
+  },
+  "g9ax4ks": {
+   "t": "Macquarie, Liberty Gold에 지분 투자와 3억 달러 규모 부채 패키지 제안",
+   "s": "the deep dive",
+   "u": "https://thedeepdive.ca/macquarie-backs-liberty-gold-with-equity-stake-and-proposed-us300-million-debt-package/",
+   "d": "2026-12-24"
+  },
+  "g142tbbk": {
+   "t": "Liberty Gold, 3,200만 달러 규모 전략적 투자 유치 발표 및 Macquarie를 3억 달러 규모 프로젝트 파이낸스 대출의 주선 은행으로 선임",
+   "s": "Yahoo Finance",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/liberty-gold-announces-us-32-034700516.html",
+   "d": "2026-12-24"
+  },
+  "g122e6iu": {
+   "t": "BW Offshore, Macquarie 지분 인수로 Barossa FPSO 지분 75%로 확대",
+   "s": "Data Portuaria",
+   "u": "https://dataportuaria.com/en/destacadas/bw-offshore-raises-stake-in-barossa-fpso-to-75-after-buying-out-macquarie-8f439f",
+   "d": "2026-12-22"
+  },
+  "g14g247x": {
+   "t": "BW Offshore Limited(OB:BWO), Macquarie CGM Investment Holdings Pty Limited로부터 Bw Offshore Aus-Jv Pte. Ltd. 지분 24%를 8,680만 달러에 인수하기로 합의",
+   "s": "MarketScreener",
+   "u": "https://www.marketscreener.com/news/bw-offshore-limited-ob-bwo-agreed-to-acquire-24-stake-in-bw-offshore-aus-jv-pte-ltd-from-macqua-ce7959dadd81f425",
+   "d": "2026-12-21"
+  },
+  "g1penmpw": {
+   "t": "[ESG특집] 아폴로, 셸의 실리콘랜치 지분 인수 합의…한국 기업이 볼 것은 ‘전력 계약’",
+   "s": "데일리연합",
+   "u": "https://dailyan.com/news/article.html?no=788365",
+   "d": "2026-12-23"
+  },
+  "gh8etlk": {
+   "t": "Shell, Silicon Ranch 엑시트하며 Apollo Global Management에 32% 소수지분 매각",
+   "s": "The Business Journals",
+   "u": "https://www.bizjournals.com/nashville/news/2026/12/22/silicon-ranch-apollo-shell.html",
+   "d": "2026-12-22"
+  },
+  "grhlt8t": {
+   "t": "Apollo Global Management, 16억 파운드 규모 거래로 Chelsea 주력 대출기관 되나 - Bloomberg",
+   "s": "Tribuna.com",
+   "u": "https://tribuna.com/en/news/2026-12-24-apollo-global-management-nearing-16bn-deal-to-become-chelseas-main-lender-bloomberg/",
+   "d": "2026-12-24"
+  },
+  "g3x4ytk": {
+   "t": "아폴로, 사모신용 시장 공략…은행권과 협력해 기업금융 영토 확장",
+   "s": "제민일보",
+   "u": "https://www.jemin.com/news/articleView.html?idxno=854210",
+   "d": "2026-12-22"
+  },
+  "g19ey3tu": {
+   "t": "Advent Raises $3.5 Billion For Its First Dedicated Mid-Market Fund",
+   "s": "Pulse 2.0",
+   "u": "https://pulse2.com/advent-raises-3-5-billion-for-its-first-dedicated-mid-market-fund/",
+   "d": "2026-12-17"
+  },
+  "g1e3oaej": {
+   "t": "Advent, 첫 미드마켓 전용 PEF로 35억 달러 모집",
+   "s": "citybiz",
+   "u": "https://www.citybiz.co/article/948247/advent-raises-3-5-billion-for-first-dedicated-mid-market-private-equity-fund/",
+   "d": "2026-12-17"
+  },
+  "ghgqa6w": {
+   "t": "Advent, 첫 미드마켓 펀드 위해 35억 달러 모집",
+   "s": "Private Equity Wire",
+   "u": "https://privateequitywire.com/news/advent-raises-3-5bn-for-debut-mid-market-fund",
+   "d": "2026-12-18"
+  },
+  "g1iuv9c2": {
+   "t": "Advent, 첫 미드마켓 펀드 35억 달러로 클로징",
+   "s": "Connect Money",
+   "u": "https://www.connectmoney.com/stories/advent-closes-first-mid-market-fund-at-3-5b/",
+   "d": "2026-12-23"
+  },
+  "g1ytixcz": {
+   "t": "Advent, 첫 전용 미들마켓 펀드레이징",
+   "s": "EU.COM",
+   "u": "https://realdeals.eu.com/article/advent-raises-first-dedicated-midmarket-fund",
+   "d": "2026-12-17"
+  },
+  "gj58js9": {
+   "t": "Framingham의 Definitive Healthcare, 주당 1.15달러의 Advent Buyout으로 비공개 전환",
+   "s": "Hoodline",
+   "u": "https://hoodline.com/2026/12/framingham-s-definitive-healthcare-to-go-private-in-1-15-a-share-advent-buyout/",
+   "d": "2026-12-22"
+  },
+  "g6ow4mg": {
+   "t": "Investing.com: Advent, Definitive Healthcare를 주당 1.15달러에 인수",
+   "s": "Investing.com Canada",
+   "u": "https://ca.investing.com/news/stock-market-news/advent-to-acquire-definitive-healthcare-for-115-per-share-93CH-5023737",
+   "d": "2026-12-21"
+  },
+  "g1rawq3i": {
+   "t": "Nuveen, 세 번째 CLO 주식형 펀드에서 5억 4100만 달러 유치",
+   "s": "AltAssets Private Equity News",
+   "u": "https://www.altassets.net/private-equity-news/nuveen-pulls-in-541m-in-third-clo-equity-fund.html",
+   "d": "2026-12-17"
+  },
+  "ge78ia7": {
+   "t": "Nuveen, 자사 최대 CLO 주식 펀드로 5억 4100만 달러 조달",
+   "s": "Connect Money",
+   "u": "https://www.connectmoney.com/stories/nuveen-raises-541m-for-its-largest-clo-equity-fund/",
+   "d": "2026-12-21"
+  },
+  "g1ta82wm": {
+   "t": "Nadara, Nuveen Infrastructure로부터 스페인 풍력 포트폴리오 인수",
+   "s": "Energy Global",
+   "u": "https://www.energyglobal.com/wind/21122026/nadara-acquires-spanish-wind-portfolio-from-nuveen-infrastructure/",
+   "d": "2026-12-21"
+  },
+  "g16rgonk": {
+   "t": "CAF, Nuveen에 5,000만 달러 규모 자연 채권 매각",
+   "s": "ESG News",
+   "u": "https://esgnews.com/caf-flyways-nature-bond-50-million/",
+   "d": "2026-12-23"
+  },
+  "g18f1oy0": {
+   "t": "Progressive, Warburg Pincus로부터 Fetch Pet Insurance를 12억 달러에 인수하기로 합의",
+   "s": "Pulse 2.0",
+   "u": "https://pulse2.com/progressive-agrees-to-acquire-fetch-pet-insurance-from-warburg-pincus-for-1-2-billion/",
+   "d": "2026-12-18"
+  },
+  "g124z8yv": {
+   "t": "Warburg Pincus가 HK$58억(7억4천만 달러) 가치로 제안한 OrbusNeich의 비공개 인수",
+   "s": "Pulse 2.0",
+   "u": "https://pulse2.com/orbusneich-take-private-proposed-by-warburg-pincus-at-hk5-8-billion-740-million-value/",
+   "d": "2026-12-21"
+  },
+  "gndgv9c": {
+   "t": "Warburg Pincus, Iconiq, Justin Kalifowitz, 컬처 이코노미 파트너십 Volume I 출범",
+   "s": "PEI Private Equity",
+   "u": "https://www.privateequityinternational.com/warburg-pincus-iconiq-and-justin-kalifowitz-launch-culture-economy-partnership-volume-i/",
+   "d": "2026-12-17"
+  },
+  "g1nsdh7h": {
+   "t": "Warburg Pincus와 ICONIQ, 컬처 이코노미를 위해 Volume I에 10억 달러 지원",
+   "s": "Dealroom",
+   "u": "https://app.dealroom.co/news/note/warburg-pincus-iconiq-back-volume-i-with-1b-for-the-culture-economy",
+   "d": "2026-12-18"
+  },
+  "gcvkftz": {
+   "t": "Sixth Street, Monument Re의 지분 과반 인수 완료",
+   "s": "Pulse 2.0",
+   "u": "https://pulse2.com/sixth-street-completes-majority-stake-acquisition-in-monument-re/",
+   "d": "2026-12-26"
+  },
+  "gf5bq1s": {
+   "t": "Sixth Street 운용 투자 차량, Monument Re 경영권 지분 인수 완료",
+   "s": "Reinsurance News",
+   "u": "https://www.reinsurancene.ws/sixth-street-managed-investment-vehicles-complete-acquisition-of-majority-stake-in-monument-re/",
+   "d": "2026-12-23"
+  },
+  "gjfowdd": {
+   "t": "Sixth Street와 Bayview, Castle Trust Bank 인수",
+   "s": "Mortgage Soup",
+   "u": "https://mortgagesoup.co.uk/sixth-street-and-bayview-acquire-castle-trust-bank/",
+   "d": "2026-12-24"
+  },
+  "g8v5q3h": {
+   "t": "enmacc는 Sixth Street가 주도하는 €75m 시리즈 C 투자 유치",
+   "s": "FinTech Global",
+   "u": "https://fintech.global/2026/12/21/enmacc-raises-e75m-series-c-led-by-sixth-street/",
+   "d": "2026-12-21"
+  },
+  "g1r0s2lm": {
+   "t": "Sixth Street, 브로커 없는 에너지 마켓플레이스 Enmacc에 투자",
+   "s": "Bloomberg",
+   "u": "https://www.bloomberg.com/news/articles/2026-12-17/sixth-street-invests-in-broker-free-energy-marketplace-enmacc",
+   "d": "2026-12-17"
+  },
+  "g8vifuy": {
+   "t": "CVC, 유럽 가정용 보안 1위 베리슈어 인수 타진…상장 1년 만에 사모펀드 품 되나",
+   "s": "제민일보",
+   "u": "http://www.jemin.com/news/articleView.html?idxno=853172",
+   "d": "2026-12-19"
+  },
+  "g16y8nd0": {
+   "t": "CVC, Verisure에 대한 상장폐지 목적 공개매수 추진",
+   "s": "Finimize",
+   "u": "https://finimize.com/content/cvc-lines-up-a-take-private-bid-for-verisure",
+   "d": "2026-12-18"
+  },
+  "g2g7b28": {
+   "t": "CVC Credit은 Bridgepoint의 GBA Group 인수를 지원하기 위한 자금 조달을 제공한다.",
+   "s": "CVC Capital Partners",
+   "u": "https://www.cvc.com/media/news/2026/cvc-credit-provides-financing-to-support-bridgepoint-s-acquisition-of-gba-group/",
+   "d": "2026-12-21"
+  },
+  "gj1bupw": {
+   "t": "CVC Credit, Bridgepoint의 GBA 바이아웃에 4억 2,500만 유로 유니트랜치 제공",
+   "s": "Dealroom",
+   "u": "https://app.dealroom.co/news/note/cvc-credit-backs-425m-unitranche-for-bridgepoint-s-gba-buyout",
+   "d": "2026-12-21"
+  },
+  "gmnfrgy": {
+   "t": "CVC, Ardian, Adams Street, 매출 약 10억 유로 규모의 Trioworld에 Altor와 공동 투자",
+   "s": "Idéal Investisseur",
+   "u": "https://www.ideal-investisseur.fr/en/stock-news/cvc-ardian-and-adams-street-to-invest-alongside-altor-in-trioworld-with-sales-of-around-eur1-billion/31933.html",
+   "d": "2026-12-17"
+  },
+  "g1b02x5m": {
+   "t": "CVC Capital Partners \"Adams Street·Ardian·CVC Secondary Partners, Altor와 함께 Trioworld에 투자…클로징은 2027년 1분기 예상\"",
+   "s": "MarketScreener",
+   "u": "https://www.marketscreener.com/news/cvc-capital-partners-says-adams-street-ardian-and-cvc-secondary-partners-will-invest-in-trioworld-w-ce7850dcda80f327",
+   "d": "2026-12-16"
+  },
+  "g5yj39j": {
+   "t": "Oaktree, 모든 사모대출 펀드 환매 요청 대응 완료",
+   "s": "Private Equity Wire",
+   "u": "https://privateequitywire.com/news/oaktree-meets-all-private-credit-fund-redemption-requests",
+   "d": "2026-12-22"
+  },
+  "g1pscvcd": {
+   "t": "Oaktree 사모대출 펀드는 경쟁사의 한도가 종료됨에 따라 모든 인출 요청을 충족한다.",
+   "s": "Traders Union",
+   "u": "https://tradersunion.com/news/institutions/show/4806806-oaktree-private-credit-fund-withdrawals/",
+   "d": "2026-12-21"
+  },
+  "g9vc515": {
+   "t": "Oaktree 사모대출펀드 벅스 환매 한도 추세",
+   "s": "Bloomberg",
+   "u": "https://www.bloomberg.com/news/articles/2026-12-21/oaktree-private-credit-fund-bucks-trend-of-capping-redemptions",
+   "d": "2026-12-21"
+  },
+  "g16am9db": {
+   "t": "Oaktree 사모대출 펀드, 3분기 연속 환매 제한 피해",
+   "s": "Benzinga",
+   "u": "https://www.benzinga.com/markets/private-markets/26/12/64361658/oaktrees-private-credit-fund-avoids-redemption-limits-for-third-straight-quarter",
+   "d": "2026-12-21"
+  },
+  "g1qzdtma": {
+   "t": "AXA, Lloyd's 재보험 신디케이트에서 Oaktree와 파트너십 체결, 10억 유로의 보험료 위험",
+   "s": "Idéal Investisseur",
+   "u": "https://www.ideal-investisseur.fr/en/stock-news/axa-partners-with-oaktree-on-a-lloyd-s-reinsurance-syndicate-eur1-billion-in-premiums-at-stake/32162.html",
+   "d": "2026-12-21"
+  },
+  "glqmx0g": {
+   "t": "Journey Medical은 부채 재융자를 위해 6,500만 달러 규모의 Oaktree 시설을 확보했다.",
+   "s": "Dealroom",
+   "u": "https://app.dealroom.co/news/note/journey-medical-lands-65m-oaktree-facility-to-refinance-debt",
+   "d": "2026-12-21"
+  },
+  "gfqsb2a": {
+   "t": "Stonepeak와 Bernhard Capital, 58억5천만 달러 규모 Cleco 인수 완료",
+   "s": "MLQ.ai",
+   "u": "https://mlq.ai/news/stonepeak-and-bernhard-capital-close-585-billion-acquisition-of-louisiana-utility-cleco/",
+   "d": "2026-12-21"
+  },
+  "g1il1pze": {
+   "t": "Google Fiber 사업부 분사…GFiber, Astound와 합병해 Stonepeak이 지배",
+   "s": "finance.biggo.com",
+   "u": "https://finance.biggo.com/news/oPyW35wBh5an-7GhSSz2",
+   "d": "2026-12-20"
+  },
+  "g109y3rk": {
+   "t": "WhiteFiber, NC-1 데이터센터 운영 위해 Stonepeak로부터 2억 달러 사모대출 조달",
+   "s": "Dealroom",
+   "u": "https://app.dealroom.co/news/note/whitefiber-draws-200m-stonepeak-loan-for-operating-nc-1-data-center",
+   "d": "2026-12-22"
+  },
+  "g9wdki9": {
+   "t": "글로벌 사모펀드 Ardian, 사이버 공격 받아…한국 고객사도 영향 가능성",
+   "s": "헤럴드경제",
+   "u": "https://mbiz.heraldcorp.com/article/10977679",
+   "d": "2026-12-22"
+  },
+  "gn5dqa1": {
+   "t": "프랑스 운용사 아디안 해킹…한국 정보주체도 영향 가능성",
+   "s": "재경일보",
+   "u": "https://news.jkn.co.kr/post/1186620",
+   "d": "2026-12-22"
+  },
+  "gst7tae": {
+   "t": "White & Case advises Altor on sale and investment in Trioworld alongside Adams Street, Ardian and CVC",
+   "s": "White & Case LLP",
+   "u": "https://www.whitecase.com/news/press-release/white-case-advises-altor-sale-and-investment-trioworld-alongside-adams-street",
+   "d": "2026-12-16"
+  },
+  "g6705rb": {
+   "t": "Hillhouse의 Rava Partners, 일본의 GLR Investment와 자본 파트너십 체결",
+   "s": "DealStreetAsia",
+   "u": "https://www.dealstreetasia.com/stories/rava-partnership-with-japans-glr-504747",
+   "d": "2026-12-22"
+  },
+  "gj80p16": {
+   "t": "Hillhouse의 Rava, 11억 달러 규모의 일본 물류 운용사 GLR Investment 지원",
+   "s": "Dealroom",
+   "u": "https://app.dealroom.co/news/note/hillhouse-s-rava-backs-glr-a-1-1b-japan-logistics-manager",
+   "d": "2026-12-22"
+  },
+  "g1ybdct7": {
+   "t": "Edelweiss Alternatives의 Rental Yield Plus Fund, Hillhouse Investments로부터 Tablespace Towers 인수",
+   "s": "NE India Broadcast",
+   "u": "https://neindiabroadcast.com/2026/12/23/edelweiss-alternatives-rental-yield-plus-fund-acquires-tablespace-towers-from-hillhouse-investments/",
+   "d": "2026-12-23"
+  },
+  "gy2v4l6": {
+   "t": "I Squared Capital Advisors, LLC signed an agreement to acquire 74.95% stake in Vanti S.A. ESP from Brookfield Infrastructure Partners Inc..",
+   "s": "MarketScreener",
+   "u": "https://www.marketscreener.com/news/i-squared-capital-advisors-llc-signed-an-agreement-to-acquire-74-95-stake-in-vanti-s-a-esp-from-b-ce7959dbda8bf327",
+   "d": "2026-12-20"
+  },
+  "g19qq32k": {
+   "t": "I Squared Capital, Vanti 인수",
+   "s": "LatinFinance",
+   "u": "https://latinfinance.com/daily-brief/2026/12/23/i-squared-capital-buys-vanti/",
+   "d": "2026-12-24"
+  },
+  "g1fmjdls": {
+   "t": "I Squared Capital, 콜롬비아 천연가스 유통업체 Vanti 경영권 인수",
+   "s": "Institutional Real Estate, Inc.",
+   "u": "https://irei.com/news/i-squared-capital-to-acquire-control-of-colombian-natural-gas-distributor-vanti/",
+   "d": "2026-12-23"
+  },
+  "g13ht4gf": {
+   "t": "Fortress Investment Group, 댈러스 Providence Towers 인수 및 리포지셔닝에 9,100만 달러 대출 제공",
+   "s": "Fortress Investment Group",
+   "u": "https://www.fortress.com/news/2026-12-22-fortress-investment-group-provides-91-million-loan-for-acquisition-and-repositioning-of-providence-towers-in-dallas",
+   "d": "2026-12-22"
+  },
+  "g1ual6zy": {
+   "t": "Bain Capital, 타나베 파마의 아시아 사업부 7개를 일본 알프레사에 매각(한국 사업 포함)",
+   "s": "아시아경제",
+   "u": "https://www.asiae.co.kr/en/article/stock-etc/2026122210032301481",
+   "d": "2026-12-22"
+  },
+  "g2c5xvd": {
+   "t": "BlueWater Marinas와 Bain Capital, 70 West Marina 인수",
+   "s": "Boating Industry",
+   "u": "https://boatingindustry.com/news/2026/12/21/bluewater-marinas-and-bain-capital-acquire-70-west-marina/",
+   "d": "2026-12-21"
+  },
+  "gdtzlgp": {
+   "t": "베인캐피탈 김현승 전무, 파트너 승진… 서울오피스 4인 체제",
+   "s": "Chosunbiz",
+   "u": "https://biz.chosun.com/stock/stock_general/2026/12/21/VCPSSSI3X5GYPG2265J5YXQHEQ/",
+   "d": "2026-12-21"
+  },
+  "gwx6qa2": {
+   "t": "김현승 베인캐피탈 전무, 파트너 승진…한국서 4인 체제로",
+   "s": "인베스트조선",
+   "u": "https://www.investchosun.com/site/data/html_dir/2026/12/21/2026122180149.html",
+   "d": "2026-12-21"
+  },
+  "g1yzpj9b": {
+   "t": "Blue Owl CEO Marc Lipschultz, 운용자산 3,300억 달러 규모 확장 및 AI 모델 승자를 고르지 않는 수조 달러 AI 데이터센터 금융 조달을 말하다",
+   "s": "Dealroom",
+   "u": "https://app.dealroom.co/news/note/blue-owl-ceo-marc-lipschultz-on-scaling-to-330bn-aum-and-financing-the-trillions-in-ai-data-centres-without-picking-model-winners",
+   "d": "2026-12-21"
+  },
+  "gq5zxi": {
+   "t": "Blue Owl의 Marc Lipschultz \"사모대출, 2025년 스트레스 테스트 통과…이제 AI 데이터센터에 자금 공급\"",
+   "s": "BigGo Finance",
+   "u": "https://finance.biggo.com/news/d6f0bf40d0a72f21",
+   "d": "2026-12-18"
+  },
+  "g1arw0g9": {
+   "t": "Blue Owl Weighs Sale of Struggling Software Company Pluralsight",
+   "s": "Bloomberg",
+   "u": "https://www.bloomberg.com/news/articles/2026-12-16/blue-owl-weighs-sale-of-struggling-software-company-pluralsight",
+   "d": "2026-12-16"
+  },
+  "g1mio145": {
+   "t": "Hines, 유럽 부동산 펀드를 위해 5억 유로 규모의 녹색채권 조달",
+   "s": "Dealroom",
+   "u": "https://app.dealroom.co/news/note/hines-raises-500m-green-bond-for-european-property-fund",
+   "d": "2026-12-21"
+  },
+  "gcgehgk": {
+   "t": "Hines, 2만 7,000제곱미터 규모의 Castel Romano Shopping Village 인수",
+   "s": "Distribuzione Moderna",
+   "u": "https://distribuzionemoderna.info/en/news-of-the-day/hines-acquires-27-000-sq-m-of-castel-romano-shopping-village",
+   "d": "2026-12-17"
+  },
+  "g1nupv9p": {
+   "t": "Hines expands its retail portfolio and acquires Castel Romano Shopping Village",
+   "s": "Il Sole 24 ORE",
+   "u": "https://en.ilsole24ore.com/art/hines-strengthens-its-retail-portfolio-and-acquires-castel-romano-shopping-village-AJytP3nC",
+   "d": "2026-12-16"
+  },
+  "gvj3p5o": {
+   "t": "CD&R 투자사 Cornerstone, 45억 달러 부채 구조조정 합의",
+   "s": "Private Equity Wire",
+   "u": "https://privateequitywire.com/news/cd-r-backed-cornerstone-agrees-4-5bn-debt-restructuring",
+   "d": "2026-12-21"
+  },
+  "g8i77v3": {
+   "t": "CD&R의 Cornerstone, 대주단과 45억 달러 부채 감축 합의",
+   "s": "Bloomberg",
+   "u": "https://www.bloomberg.com/news/articles/2026-12-18/cd-r-s-cornerstone-lenders-reach-deal-to-cut-4-5-billion-debt",
+   "d": "2026-12-18"
+  },
+  "g19dkhdv": {
+   "t": "CD&R, Diego Straziota를 파트너로 승진…유럽 산업재 투자 이끈다",
+   "s": "Pulse 2.0",
+   "u": "https://pulse2.com/cdr-names-diego-straziota-as-partner-as-he-leads-european-industrials-investment-efforts/",
+   "d": "2026-12-19"
+  },
+  "gzy6p8h": {
+   "t": "CD&R, Diego Straziota 파트너로 승진",
+   "s": "AltAssets Private Equity News",
+   "u": "https://www.altassets.net/private-equity-news/diego-straziota-promoted-to-rank-of-partner-by-cdr.html",
+   "d": "2026-12-18"
+  },
+  "g13mwbc6": {
+   "t": "Clariant announces final Subscription Price of CHF 10.16 per share for CD&R's committed equity investment",
+   "s": "Yahoo Finance",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/clariant-announces-final-subscription-price-060000444.html",
+   "d": "2026-12-21"
+  },
+  "gr2a6kv": {
+   "t": "GTCR, Hellman & Friedman으로부터 Applied Systems 지분 과반 인수 합의",
+   "s": "Pulse 2.0",
+   "u": "https://pulse2.com/gtcr-agrees-to-acquire-majority-stake-in-applied-systems-from-hellman-friedman/",
+   "d": "2026-12-25"
+  },
+  "ga0au8d": {
+   "t": "Applied Systems, GTCR에 인수된다…Hellman & Friedman은 소수 지분 유지",
+   "s": "Reinsurance News",
+   "u": "https://www.reinsurancene.ws/applied-systems-to-be-acquired-by-gtcr-as-hellman-friedman-retains-minority-stake/",
+   "d": "2026-12-23"
   }
  }
 }

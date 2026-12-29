@@ -1,17 +1,17 @@
 {
  "day": "2026-12-30",
  "job": "hl",
- "cost": 0.039236,
- "calls": 48,
+ "cost": 0.058494,
+ "calls": 72,
  "skipped": 0,
  "tokens": {
-  "in": 113533,
-  "out": 55765,
+  "in": 169105,
+  "out": 83168,
   "cacheRead": 0,
   "cacheWrite": 0
  },
  "byModel": {
-  "claude-haiku-5-5": 0.039236
+  "claude-haiku-5-5": 0.058494
  },
- "updatedAt": "2026-12-29T15:03:31.748Z"
+ "updatedAt": "2026-12-29T18:01:30.481Z"
 }

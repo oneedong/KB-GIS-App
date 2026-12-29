@@ -1,121 +1,121 @@
 {
- "date": "2026-12-29",
- "generatedAt": "2026-12-28T21:41:12.445Z",
+ "date": "2026-12-30",
+ "generatedAt": "2026-12-29T21:02:18.371Z",
  "via": "claude:claude-sonnet-5-5",
  "hours": 30,
- "headline": "공제회 지방이전 반발 확산 속 국민연금 대체투자 강화·외환스와프 연장",
+ "headline": "블랙스톤 2027 전망과 공공 기금운용기관 지방이전 반발이 부각됨",
  "points": [
   {
-   "text": "국민연금 기금운용본부가 이규홍 CIO 체제 첫 임원 인사에서 대체투자 전문가인 최형돈 사모·벤처투자실장을 전략부문장에 선임함. 시장에서는 대체투자 부문 확대와 지난해 중단된 국내 PEF 블라인드 펀드 출자 사업 재개 여부를 주시함.",
+   "text": "Blackstone CIO 오피스가 '2027년 투자 전망'에서 AI, 국방, 자산기반금융, 생명과학, 경험 경제를 핵심 테마로 제시함. 사모시장에서는 부동산·인프라·세컨더리 등 자산별 선별 전략이 중요해질 것으로 봄.",
    "ids": [
-    "go7masv",
-    "g1m4jj7l",
-    "g1mg4d43"
+    "graeg3x",
+    "gmbbp6g",
+    "g180t5rx"
    ]
   },
   {
-   "text": "외환당국과 국민연금이 650억달러 한도 외환스와프를 2027년 말까지 1년 연장하기로 합의함. 해외투자용 달러를 시장에서 직접 사지 않아도 돼 원/달러 환율 상승 압력을 줄이는 효과가 있음.",
+   "text": "Blackstone은 빅테크 5곳의 AI 설비투자가 올해 약 8000억달러에서 내년 1조달러 이상으로 늘 것으로 전망함. 전력·인력·자본 부족으로 고금리가 장기화할 수 있다고 경고함.",
    "ids": [
-    "gngk2iv",
-    "g18zoezd"
+    "g7vkyzo",
+    "gfsifj8",
+    "g15vebkz"
    ]
   },
   {
-   "text": "한국교직원공제회 노조와 임직원 300여 명이 28일 여의도 본사 앞 집회와 국회 행진에 나섰고, 군인공제회 노조는 위원장·수석부위원장 삭발과 함께 총력투쟁 출정식을 가짐. 정부는 23일 제2차 공공기관 지방이전 계획에서 공제회 9곳과 KIC를 전북에 배치하기로 했으며, 노조는 자산운용 경쟁력 약화와 핵심 인력 이탈을 우려함.",
+   "text": "Liberty Global이 벨기에 Wyre 지분 56.8%를 7억1,100만 유로에 Ardian에 매각하기로 함. 부채 감축 목적이며 Ardian이 과반 지분을 확보함.",
    "ids": [
-    "gbhkksi",
-    "gyyi9fv",
-    "gscpvsq"
+    "g1fjyoua",
+    "g10n3otn",
+    "g18t9asg"
    ]
   },
   {
-   "text": "노조는 공제회 자산 90조원에 정부 지분이 없고 현행법상 지방이전 강행의 법적 근거가 없다고 주장하며 법적 대응도 불사한다는 입장임. 갈등은 당분간 이어질 전망임.",
+   "text": "Blackstone Digital Infrastructure Trust가 AWS와의 합작법인 2곳 지분 75%를 약 5조 달러가 아닌 약 50억 달러(초기 자본환원율 7.0%)에 인수하기로 함. 데이터센터 안정화 자산에 대한 수요가 이어짐.",
    "ids": [
-    "g39ea1s",
-    "gvws8lr"
+    "g1374csj"
    ]
   },
   {
-   "text": "Ares Management가 Ares Strategic Income Fund(ASIF)의 환매를 5%로 제한해 4분기 연속 한도를 적용함. 환매 요청은 발행주식의 약 11.9%에 달해 사모대출 유동성 부담이 이어지고 있음.",
+   "text": "Hines가 CBRE Investment Management로부터 수도권 물류창고 5곳을 KRW 405.2 billion(3억 300만 달러 규모)에 인수함. 과잉공급으로 부진하던 국내 물류센터 시장에서 올해 대형 거래가 이어지고 있음.",
    "ids": [
-    "g1wawfos",
-    "g17tgtk4"
+    "g6g4f23",
+    "g8n719v"
    ]
   }
  ],
- "korea": "국민연금이 대체투자 전문가를 전략부문장에 선임하고 650억달러 외환스와프를 2027년 말까지 연장해 해외 대체투자 여력이 유지됨. 반면 교직원·군인공제회 등 공제회 9곳의 전북 이전을 둘러싼 노조 반발과 법적 대응 시사로 해당 기관 의사결정 지연 가능성을 점검할 필요가 있음.",
+ "korea": "정부의 제2차 공공기관 지방이전 계획에 KIC와 공제회 노조가 전면 철회를 요구하며 공동 대응에 나서, 해당 기관의 운용인력 이탈과 대체투자 의사결정 환경 변화가 출자 영업의 변수로 부각됨. MBK는 김병주 회장 불기소로 내년 펀드레이징을 앞둔 부담은 덜었으나 김광일 부회장 등 7명이 불구속 기소돼 LP 신뢰 관리가 과제로 남음.",
  "refs": {
-  "go7masv": {
-   "t": "국민연금, 이규홍 체제 첫 임원 인사...전략부문장에 최형돈 [fn마켓워치]",
-   "s": "파이낸셜뉴스",
-   "u": "https://www.fnnews.com/news/202612281842300952",
+  "g1fjyoua": {
+   "t": "Ardian, Liberty Global로부터 Wyre 지분 과반을 7억1,100만 유로에 인수",
+   "s": "Securities.io",
+   "u": "https://www.securities.io/ardian-to-buy-majority-wyre-stake-from-liberty-global-for-711-million/",
+   "d": "2026-12-29"
+  },
+  "g18t9asg": {
+   "t": "Liberty Global, 벨기에 네트워크 합작법인 Wyre 지분 56.8%를 7억1,100만 유로에 Ardian에 매각",
+   "s": "MLQ.ai",
+   "u": "https://mlq.ai/news/liberty-global-agrees-to-sell-568-stake-in-belgian-network-jv-wyre-to-ardian-for-711m/",
+   "d": "2026-12-29"
+  },
+  "g10n3otn": {
+   "t": "미국 상장사 Liberty Global, 벨기에 Wyre 지분 과반을 Ardian에 매각",
+   "s": "TradingView",
+   "u": "https://www.tradingview.com/news/reuters.com,2026:newsml_L6N4840CO:0-us-listed-liberty-global-to-sell-majority-stake-in-belgium-s-wyre-to-ardian/",
+   "d": "2026-12-29"
+  },
+  "g8n719v": {
+   "t": "Hines, 시장 회복 기대 속에 한국 물류센터 5곳 인수",
+   "s": "매일경제",
+   "u": "https://www.mk.co.kr/en/realestate/12245021",
+   "d": "2026-12-29"
+  },
+  "g6g4f23": {
+   "t": "Hines, CBRE IM으로부터 수도권 물류창고 5곳 인수…3억300만 달러 규모",
+   "s": "megaproject.com",
+   "u": "https://megaproject.com/news/developer/hines-buys-five-greater-seoul-warehouses-from-cbre-im-in-303m-deal",
    "d": "2026-12-28"
   },
-  "gbhkksi": {
-   "t": "한국교직원공제회, '전북 이전 반발' 첫 집단행동 나서 [사진잇슈]",
-   "s": "한국일보",
-   "u": "https://www.hankookilbo.com/news/article/A2026122816350000946",
-   "d": "2026-12-28"
+  "g1374csj": {
+   "t": "Blackstone Digital Infrastructure Trust, 안정화 데이터센터 포트폴리오 50억 달러에 인수 발표",
+   "s": "StorageNewsletter",
+   "u": "https://www.storagenewsletter.com/2026/12/29/blackstone-digital-infrastructure-trust-announces-5-billion-acquisition-of-stabilized-data-center-portfolio/",
+   "d": "2026-12-29"
   },
-  "g1mg4d43": {
-   "t": "국민연금, 대체투자 베테랑을 전략부문장에 선임",
-   "s": "Seoul Economic Daily",
-   "u": "https://en.sedaily.com/market/2026/12/28/nps-names-alternative-investment-veteran-to-head-strategy",
-   "d": "2026-12-28"
+  "g7vkyzo": {
+   "t": "블랙스톤, 내년 빅테크 AI 투자 1조달러 돌파 전망",
+   "s": "AMEET MEDIA",
+   "u": "https://ameet-media.com/content/7f10b5c7-3012-4903-b418-5f695f563355",
+   "d": "2026-12-29"
   },
-  "g1m4jj7l": {
-   "t": "국민연금, 기금운용본부 임원 인사 단행…전략부문장에 최형돈 [시그널]",
-   "s": "서울경제",
-   "u": "https://www.sedaily.com/article/20131727",
-   "d": "2026-12-28"
+  "g180t5rx": {
+   "t": "블랙스톤 \"AI 투자 이어진다…전력·인프라로 기회 확산\"",
+   "s": "한스경제",
+   "u": "https://www.hansbiz.co.kr/news/articleView.html?idxno=899521",
+   "d": "2026-12-29"
   },
-  "gscpvsq": {
-   "t": "교직원공제회 노조, 국회 향해 거리 행진…전북 이전 철회 촉구",
-   "s": "뉴스투데이",
-   "u": "https://www.news2day.co.kr/article/20261228500270",
-   "d": "2026-12-28"
-  },
-  "gngk2iv": {
-   "t": "외환당국-국민연금, 외환스와프 거래 1년 연장…650억달러 한도",
-   "s": "헤럴드경제",
-   "u": "https://biz.heraldcorp.com/article/10981847",
-   "d": "2026-12-28"
-  },
-  "g18zoezd": {
-   "t": "국민연금, 외환스와프 연장 합의...'금리 상승기 안정 버팀목' 기대감, 왜?",
-   "s": "파이낸셜포스트",
-   "u": "https://www.financialpost.co.kr/news/articleView.html?idxno=309080",
-   "d": "2026-12-28"
-  },
-  "g39ea1s": {
-   "t": "\"법적 대응 불사\"…교사·군인공제회 지방이전 잇단 반발",
-   "s": "MTN 머니투데이방송",
-   "u": "https://news.mtn.co.kr/article/2026122811271439328",
-   "d": "2026-12-28"
-  },
-  "gyyi9fv": {
-   "t": "공제회 지방이전 반발 확산…교직원·군인공제회, 장외집회·삭발",
+  "graeg3x": {
+   "t": "블랙스톤 \"내년 AI·국방·생명과학 주목…전력 인프라 투자 기회\"",
    "s": "뉴시스",
-   "u": "https://www.newsis.com/view/NISX20261228_0003925672",
-   "d": "2026-12-28"
+   "u": "https://www.newsis.com/view/NISX20261229_0003928253",
+   "d": "2026-12-29"
   },
-  "gvws8lr": {
-   "t": "\"회원 노후자산 지켜라\"…교직원·군인공제회 노조 '지방이전 반대' 공동 전선",
+  "gfsifj8": {
+   "t": "“AI 투자 내년 1조달러 돌파”…블랙스톤, 고금리 장기화 경고",
+   "s": "디지털데일리",
+   "u": "https://www.ddaily.co.kr/page/view/2026122916430620195",
+   "d": "2026-12-29"
+  },
+  "gmbbp6g": {
+   "t": "블랙스톤 “AI만 보지 말고 국방·ABF·생명과학도”…2027년 투자 키워드는",
    "s": "이데일리",
-   "u": "https://www.edaily.co.kr/News/Read?newsId=02653526645683112&mediaCodeNo=257",
-   "d": "2026-12-28"
+   "u": "https://www.edaily.co.kr/News/Read?newsId=04454246645683440&mediaCodeNo=257",
+   "d": "2026-12-29"
   },
-  "g1wawfos": {
-   "t": "Ares, 4분기 연속 사모대출 펀드 환매 제한",
-   "s": "Briefs Finance",
-   "u": "https://www.briefs.co/news/ares-limits-withdrawals-from-private-credit-fund-for-fourth/",
-   "d": "2026-12-28"
-  },
-  "g17tgtk4": {
-   "t": "Ares, 환매 요청이 주식의 약 11.9%에 달하자 펀드 환매 한도 설정",
-   "s": "TOKENPOST",
-   "u": "https://www.tokenpost.com/news/business/83121",
-   "d": "2026-12-28"
+  "g15vebkz": {
+   "t": "블랙스톤, AI 병목서 투자 기회 찾는다…'전력·설비·금융' 주목 [fn마켓워치]",
+   "s": "파이낸셜뉴스",
+   "u": "https://www.fnnews.com/news/202612291425331737",
+   "d": "2026-12-29"
   }
  },
  "droppedSentences": 0

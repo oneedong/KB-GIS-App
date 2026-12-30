@@ -1,121 +1,107 @@
 {
- "date": "2026-12-30",
- "generatedAt": "2026-12-29T21:02:18.371Z",
+ "date": "2026-12-31",
+ "generatedAt": "2026-12-30T21:45:03.492Z",
  "via": "claude:claude-sonnet-5-5",
  "hours": 30,
- "headline": "블랙스톤 2027 전망과 공공 기금운용기관 지방이전 반발이 부각됨",
+ "headline": "호주 사모대출 환매 제한 확산·국민연금 수익률 급락 속 맥쿼리인프라 잠실 8000억 투자",
  "points": [
   {
-   "text": "Blackstone CIO 오피스가 '2027년 투자 전망'에서 AI, 국방, 자산기반금융, 생명과학, 경험 경제를 핵심 테마로 제시함. 사모시장에서는 부동산·인프라·세컨더리 등 자산별 선별 전략이 중요해질 것으로 봄.",
+   "text": "호주 부동산 시장이 40여 년 만에 최대 낙폭을 기록하며 PF 투자 사모대출 펀드에서 펀드런이 잇따름. 국민연금이 주요 주주인 Metrics Credit Partners는 일부 펀드 환매를 2028년 4월까지 제한했고, Pallas Capital은 지난 21일 환매를 중단함.",
    "ids": [
-    "graeg3x",
-    "gmbbp6g",
-    "g180t5rx"
+    "g6swwq6"
    ]
   },
   {
-   "text": "Blackstone은 빅테크 5곳의 AI 설비투자가 올해 약 8000억달러에서 내년 1조달러 이상으로 늘 것으로 전망함. 전력·인력·자본 부족으로 고금리가 장기화할 수 있다고 경고함.",
+   "text": "Ares 사모대출 펀드는 환매 요청이 줄었으나 다수 투자자가 여전히 대기 중임.",
    "ids": [
-    "g7vkyzo",
-    "gfsifj8",
-    "g15vebkz"
+    "gwopcw2",
+    "g8mfsou"
    ]
   },
   {
-   "text": "Liberty Global이 벨기에 Wyre 지분 56.8%를 7억1,100만 유로에 Ardian에 매각하기로 함. 부채 감축 목적이며 Ardian이 과반 지분을 확보함.",
+   "text": "맥쿼리인프라는 30일 잠실 스포츠·MICE 복합공간 민간투자사업에 총 8000억원 투자 약정을 체결함. 사채 발행·차입 5250억원과 한강컬쳐스퀘어 자체 차입 2750억원으로 조달하며, 지분 4.26%(약 265억원)와 대출 7735억원으로 구성됨.",
    "ids": [
-    "g1fjyoua",
-    "g10n3otn",
-    "g18t9asg"
+    "g1sr6cm8",
+    "g1lng7io"
    ]
   },
   {
-   "text": "Blackstone Digital Infrastructure Trust가 AWS와의 합작법인 2곳 지분 75%를 약 5조 달러가 아닌 약 50억 달러(초기 자본환원율 7.0%)에 인수하기로 함. 데이터센터 안정화 자산에 대한 수요가 이어짐.",
+   "text": "이번 투자는 맥쿼리인프라의 첫 사회 인프라 투자로 투자 자산 수가 19개에서 20개로 늘어남.",
    "ids": [
-    "g1374csj"
+    "gy7z171",
+    "gmqe3lu"
    ]
   },
   {
-   "text": "Hines가 CBRE Investment Management로부터 수도권 물류창고 5곳을 KRW 405.2 billion(3억 300만 달러 규모)에 인수함. 과잉공급으로 부진하던 국내 물류센터 시장에서 올해 대형 거래가 이어지고 있음.",
+   "text": "국민연금의 10월 말 기금 수익률은 8.25%로 6월 말 27.22%에서 하락함. 적립금은 9월 말 대비 73조원 줄어 1590조5630억원이며, 국내 주식 평가액은 넉 달 새 178조원 감소함.",
    "ids": [
-    "g6g4f23",
-    "g8n719v"
+    "g1r43n3f",
+    "gqxnagb",
+    "g167eh7v"
    ]
   }
  ],
- "korea": "정부의 제2차 공공기관 지방이전 계획에 KIC와 공제회 노조가 전면 철회를 요구하며 공동 대응에 나서, 해당 기관의 운용인력 이탈과 대체투자 의사결정 환경 변화가 출자 영업의 변수로 부각됨. MBK는 김병주 회장 불기소로 내년 펀드레이징을 앞둔 부담은 덜었으나 김광일 부회장 등 7명이 불구속 기소돼 LP 신뢰 관리가 과제로 남음.",
+ "korea": "국민연금이 주요 주주인 Metrics Credit Partners의 환매 제한과 10월 말 수익률 8.25%로의 하락은 사모대출·대체투자 제안 시 유동성 조건과 환매 구조에 대한 질의가 늘 수 있음을 시사함. 맥쿼리인프라의 잠실 투자는 국내 사회 인프라로의 투자 영역 확장 사례로 활용 가능함.",
  "refs": {
-  "g1fjyoua": {
-   "t": "Ardian, Liberty Global로부터 Wyre 지분 과반을 7억1,100만 유로에 인수",
-   "s": "Securities.io",
-   "u": "https://www.securities.io/ardian-to-buy-majority-wyre-stake-from-liberty-global-for-711-million/",
-   "d": "2026-12-29"
+  "g6swwq6": {
+   "t": "호주, 고금리發 부동산 PF 쇼크…4.3조원 투자 국민연금도 불똥",
+   "s": "한국경제",
+   "u": "https://www.hankyung.com/article/2026123018231",
+   "d": "2026-12-30"
   },
-  "g18t9asg": {
-   "t": "Liberty Global, 벨기에 네트워크 합작법인 Wyre 지분 56.8%를 7억1,100만 유로에 Ardian에 매각",
-   "s": "MLQ.ai",
-   "u": "https://mlq.ai/news/liberty-global-agrees-to-sell-568-stake-in-belgian-network-jv-wyre-to-ardian-for-711m/",
-   "d": "2026-12-29"
+  "g1sr6cm8": {
+   "t": "맥쿼리인프라, 잠실 스포츠·MICE 사업에 8000억 규모 투자 약정",
+   "s": "Chosunbiz",
+   "u": "https://biz.chosun.com/real_estate/real_estate_general/2026/12/30/3A2BBEBYABG73K2KWWZFFZ5YT4/",
+   "d": "2026-12-30"
   },
-  "g10n3otn": {
-   "t": "미국 상장사 Liberty Global, 벨기에 Wyre 지분 과반을 Ardian에 매각",
-   "s": "TradingView",
-   "u": "https://www.tradingview.com/news/reuters.com,2026:newsml_L6N4840CO:0-us-listed-liberty-global-to-sell-majority-stake-in-belgium-s-wyre-to-ardian/",
-   "d": "2026-12-29"
+  "g1lng7io": {
+   "t": "맥쿼리인프라, 잠실 MICE 조성사업에 8000억원 투자 완료",
+   "s": "대한경제",
+   "u": "https://www.dnews.co.kr/uhtml/view.jsp?idxno=202612302053209890454",
+   "d": "2026-12-30"
   },
-  "g8n719v": {
-   "t": "Hines, 시장 회복 기대 속에 한국 물류센터 5곳 인수",
-   "s": "매일경제",
-   "u": "https://www.mk.co.kr/en/realestate/12245021",
-   "d": "2026-12-29"
-  },
-  "g6g4f23": {
-   "t": "Hines, CBRE IM으로부터 수도권 물류창고 5곳 인수…3억300만 달러 규모",
-   "s": "megaproject.com",
-   "u": "https://megaproject.com/news/developer/hines-buys-five-greater-seoul-warehouses-from-cbre-im-in-303m-deal",
-   "d": "2026-12-28"
-  },
-  "g1374csj": {
-   "t": "Blackstone Digital Infrastructure Trust, 안정화 데이터센터 포트폴리오 50억 달러에 인수 발표",
-   "s": "StorageNewsletter",
-   "u": "https://www.storagenewsletter.com/2026/12/29/blackstone-digital-infrastructure-trust-announces-5-billion-acquisition-of-stabilized-data-center-portfolio/",
-   "d": "2026-12-29"
-  },
-  "g7vkyzo": {
-   "t": "블랙스톤, 내년 빅테크 AI 투자 1조달러 돌파 전망",
-   "s": "AMEET MEDIA",
-   "u": "https://ameet-media.com/content/7f10b5c7-3012-4903-b418-5f695f563355",
-   "d": "2026-12-29"
-  },
-  "g180t5rx": {
-   "t": "블랙스톤 \"AI 투자 이어진다…전력·인프라로 기회 확산\"",
+  "gmqe3lu": {
+   "t": "맥쿼리인프라, 잠실 돔구장·전시장에 8000억 투자",
    "s": "한스경제",
-   "u": "https://www.hansbiz.co.kr/news/articleView.html?idxno=899521",
-   "d": "2026-12-29"
+   "u": "http://www.hansbiz.co.kr/news/articleView.html?idxno=900034",
+   "d": "2026-12-30"
   },
-  "graeg3x": {
-   "t": "블랙스톤 \"내년 AI·국방·생명과학 주목…전력 인프라 투자 기회\"",
-   "s": "뉴시스",
-   "u": "https://www.newsis.com/view/NISX20261229_0003928253",
-   "d": "2026-12-29"
+  "g167eh7v": {
+   "t": "국민연금 기금 1,591조 원 돌파, 수익률 8.25%…국내 주식 평가액 4개월 새 178조 원 증발",
+   "s": "BigGo Finance",
+   "u": "https://finance.biggo.com/news/7a136bc0-4d15-4bb1-91f0-bbd7ca27f018",
+   "d": "2026-12-30"
   },
-  "gfsifj8": {
-   "t": "“AI 투자 내년 1조달러 돌파”…블랙스톤, 고금리 장기화 경고",
-   "s": "디지털데일리",
-   "u": "https://www.ddaily.co.kr/page/view/2026122916430620195",
-   "d": "2026-12-29"
+  "g1r43n3f": {
+   "t": "국민연금 10월 말 수익률 8.25%…한달만에 73조 감소 [시그널]",
+   "s": "서울경제",
+   "u": "https://www.sedaily.com/article/20132670",
+   "d": "2026-12-30"
   },
-  "gmbbp6g": {
-   "t": "블랙스톤 “AI만 보지 말고 국방·ABF·생명과학도”…2027년 투자 키워드는",
-   "s": "이데일리",
-   "u": "https://www.edaily.co.kr/News/Read?newsId=04454246645683440&mediaCodeNo=257",
-   "d": "2026-12-29"
+  "gqxnagb": {
+   "t": "국민연금 고점대비 275조 줄었다…수익률 27%→ 8%",
+   "s": "아시아경제",
+   "u": "https://core.asiae.co.kr/article/2026123014561709387",
+   "d": "2026-12-30"
   },
-  "g15vebkz": {
-   "t": "블랙스톤, AI 병목서 투자 기회 찾는다…'전력·설비·금융' 주목 [fn마켓워치]",
-   "s": "파이낸셜뉴스",
-   "u": "https://www.fnnews.com/news/202612291425331737",
-   "d": "2026-12-29"
+  "gwopcw2": {
+   "t": "Ares 사모대출 펀드 환매 요청 감소, 그래도 다수 투자자는 대기해야",
+   "s": "Yahoo Finance",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/withdrawal-requests-fall-ares-private-204916099.html",
+   "d": "2026-12-30"
+  },
+  "g8mfsou": {
+   "t": "Ares 사모대출 펀드 환매 감소에도 투자자 이탈 수요 여전 - Ares Management (NYSE:ARES)",
+   "s": "Benzinga",
+   "u": "https://www.benzinga.com/markets/private-markets/26/12/64519094/withdrawal-requests-fall-at-ares-private-credit-fund-but-many-investors-will-still-have-to-wait",
+   "d": "2026-12-30"
+  },
+  "gy7z171": {
+   "t": "맥쿼리인프라, 20호 자산은 사회 인프라…잠실 MICE에 8000억 베팅",
+   "s": "블로터",
+   "u": "https://www.bloter.net/news/articleView.html?idxno=682882",
+   "d": "2026-12-30"
   }
  },
  "droppedSentences": 0

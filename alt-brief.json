@@ -1,88 +1,103 @@
 {
- "date": "2026-12-31",
- "generatedAt": "2026-12-30T21:45:03.492Z",
+ "date": "2027-01-01",
+ "generatedAt": "2026-12-31T21:31:09.829Z",
  "via": "claude:claude-sonnet-5-5",
  "hours": 30,
- "headline": "호주 사모대출 환매 제한 확산·국민연금 수익률 급락 속 맥쿼리인프라 잠실 8000억 투자",
+ "headline": "맥쿼리인프라 잠실 8000억 투자 약정, 사모대출 환매 압력 속 대체투자 재편",
  "points": [
   {
-   "text": "호주 부동산 시장이 40여 년 만에 최대 낙폭을 기록하며 PF 투자 사모대출 펀드에서 펀드런이 잇따름. 국민연금이 주요 주주인 Metrics Credit Partners는 일부 펀드 환매를 2028년 4월까지 제한했고, Pallas Capital은 지난 21일 환매를 중단함.",
+   "text": "Macquarie Korea Infrastructure Fund가 100% 자회사 한강컬쳐스퀘어를 통해 잠실 스포츠·MICE 복합공간 사업에 8000억원 투자 약정을 체결함. 교통·도시가스·데이터센터에 이어 첫 사회인프라 투자임.",
    "ids": [
-    "g6swwq6"
+    "gxfppf2",
+    "gifytqz",
+    "gdk83s"
    ]
   },
   {
-   "text": "Ares 사모대출 펀드는 환매 요청이 줄었으나 다수 투자자가 여전히 대기 중임.",
+   "text": "잠실 투자금의 96.7%가 대출로 집행되며 사업시행자가 물가연동 최소수익을 보장받는 구조임. 사채 발행·차입으로 5250억원을 조달함.",
+   "ids": [
+    "g114rygd",
+    "gxfppf2"
+   ]
+  },
+  {
+   "text": "Ares 사모대출 펀드는 환매 요청이 줄었으나 다수 투자자가 여전히 대기해야 하는 상황임. 직접대출은 BDC가 2년 연속 손실이 예상되는 부진한 해였고, 운용사들은 AI 투자에서 기회를 찾고 있음.",
    "ids": [
     "gwopcw2",
-    "g8mfsou"
+    "g8mfsou",
+    "g1x3npl8"
    ]
   },
   {
-   "text": "맥쿼리인프라는 30일 잠실 스포츠·MICE 복합공간 민간투자사업에 총 8000억원 투자 약정을 체결함. 사채 발행·차입 5250억원과 한강컬쳐스퀘어 자체 차입 2750억원으로 조달하며, 지분 4.26%(약 265억원)와 대출 7735억원으로 구성됨.",
+   "text": "Carlyle는 GPI(이탈리아) 창업자와 기업가치 4억3480만 유로, 주당 15.05유로로 상장폐지를 추진함. Ardian은 Wyre 지분 56.8%를 7억1100만 유로에 인수하기로 합의함.",
    "ids": [
-    "g1sr6cm8",
-    "g1lng7io"
+    "gof7ja1",
+    "g4a95bi"
    ]
   },
   {
-   "text": "이번 투자는 맥쿼리인프라의 첫 사회 인프라 투자로 투자 자산 수가 19개에서 20개로 늘어남.",
+   "text": "Stonepeak은 Woodside의 Louisiana LNG 지분 40%를 57억 달러에 인수함. Stonepeak Opportunities Fund II는 28억 6,000만 달러를 모집함. Brookfield Business Partners는 CDK Global 약 12억 달러 채권을 후순위로 하고 만기를 2년 6개월 연장하기로 합의함.",
    "ids": [
-    "gy7z171",
-    "gmqe3lu"
-   ]
-  },
-  {
-   "text": "국민연금의 10월 말 기금 수익률은 8.25%로 6월 말 27.22%에서 하락함. 적립금은 9월 말 대비 73조원 줄어 1590조5630억원이며, 국내 주식 평가액은 넉 달 새 178조원 감소함.",
-   "ids": [
-    "g1r43n3f",
-    "gqxnagb",
-    "g167eh7v"
+    "g16mmk25",
+    "gijmdlb",
+    "g1f63hk4"
    ]
   }
  ],
- "korea": "국민연금이 주요 주주인 Metrics Credit Partners의 환매 제한과 10월 말 수익률 8.25%로의 하락은 사모대출·대체투자 제안 시 유동성 조건과 환매 구조에 대한 질의가 늘 수 있음을 시사함. 맥쿼리인프라의 잠실 투자는 국내 사회 인프라로의 투자 영역 확장 사례로 활용 가능함.",
+ "korea": "맥쿼리인프라가 잠실 MICE 사업에 8000억원을 약정해 국내 인프라 투자가 사회인프라로 넓어졌고 물가연동 최소수익 구조가 확인됨. 우리은행은 롯데카드 투자금 3687억원 회수가 7년째 지연되고, 공제회·KIC는 지방이전 갈등이 이어지고 있어 국내 기관의 자금 운용 환경 변화를 지켜볼 필요가 있음.",
  "refs": {
-  "g6swwq6": {
-   "t": "호주, 고금리發 부동산 PF 쇼크…4.3조원 투자 국민연금도 불똥",
-   "s": "한국경제",
-   "u": "https://www.hankyung.com/article/2026123018231",
+  "gof7ja1": {
+   "t": "Carlyle, 기업가치 4억3480만 유로로 이탈리아 GPI의 창업자 주도 상장폐지 지원",
+   "s": "Private Equity Wire",
+   "u": "https://privateequitywire.com/news/carlyle-backs-founder-led-take-private-of-italys-gpi-at-434-8m-valuation",
+   "d": "2026-12-31"
+  },
+  "g4a95bi": {
+   "t": "Ardian, 벨기에 네트워크 사업자 Wyre 지분 56.8%를 7억1100만 유로에 인수하기로 합의",
+   "s": "HedgeCo.Net",
+   "u": "https://hedgeco.net/news/ardian-agrees-to-buy-56-8-percent-of-belgian-network-operator-wyre-for-711-million-euros",
+   "d": "2026-12-31"
+  },
+  "gifytqz": {
+   "t": "맥쿼리인프라, 잠실 스포츠·MICE 복합개발에 8000억 투자",
+   "s": "뉴시스",
+   "u": "https://www.newsis.com/view/NISX20261231_0003930440",
    "d": "2026-12-30"
   },
-  "g1sr6cm8": {
-   "t": "맥쿼리인프라, 잠실 스포츠·MICE 사업에 8000억 규모 투자 약정",
-   "s": "Chosunbiz",
-   "u": "https://biz.chosun.com/real_estate/real_estate_general/2026/12/30/3A2BBEBYABG73K2KWWZFFZ5YT4/",
+  "gxfppf2": {
+   "t": "맥쿼리인프라, 잠실 MICE 사업에 8000억 투자…사회인프라 첫 진출",
+   "s": "이투데이",
+   "u": "https://www.etoday.co.kr/news/view/2667160",
    "d": "2026-12-30"
   },
-  "g1lng7io": {
-   "t": "맥쿼리인프라, 잠실 MICE 조성사업에 8000억원 투자 완료",
-   "s": "대한경제",
-   "u": "https://www.dnews.co.kr/uhtml/view.jsp?idxno=202612302053209890454",
-   "d": "2026-12-30"
+  "gijmdlb": {
+   "t": "Stonepeak Opportunities Fund II, 28억 6,000만 달러 모집(Reg D 506(b))",
+   "s": "Crowdfund Insider",
+   "u": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOVVBmZnZuMUVmQXdaZ1QxOFVCN05pT2hhM01HcjgzYU94aW1haklDU2ZodHlTaE84ZE9qbHI5VlVvTFoydEhQcnoyanpPUzdQQW5Tb25EcmNtMjUxbTVranBCOUlpcHB2MC01Vzg3aGhDOUtyR0hucnRpekhoSUhncGZTVVVENDcxS25CM0JRd1ZiZllzU1M0N0VsQThHNktv?oc=5",
+   "d": "2026-12-31"
   },
-  "gmqe3lu": {
-   "t": "맥쿼리인프라, 잠실 돔구장·전시장에 8000억 투자",
-   "s": "한스경제",
-   "u": "http://www.hansbiz.co.kr/news/articleView.html?idxno=900034",
-   "d": "2026-12-30"
-  },
-  "g167eh7v": {
-   "t": "국민연금 기금 1,591조 원 돌파, 수익률 8.25%…국내 주식 평가액 4개월 새 178조 원 증발",
+  "gdk83s": {
+   "t": "한국 Macquarie 인프라, 잠실 스포츠·MICE 복합단지에 8,000억 원 베팅…첫 사회기반시설 투자",
    "s": "BigGo Finance",
-   "u": "https://finance.biggo.com/news/7a136bc0-4d15-4bb1-91f0-bbd7ca27f018",
+   "u": "https://finance.biggo.com/news/8c125916-c544-4d3b-9207-4fb4f5ece19a",
+   "d": "2026-12-31"
+  },
+  "g114rygd": {
+   "t": "잠실의 미래 현금흐름에 베팅한 맥쿼리…8000억 투자 약정 [fn마켓워치]",
+   "s": "부산파이낸셜뉴스",
+   "u": "http://busan.fnnews.com/news/202612310858375794",
+   "d": "2026-12-31"
+  },
+  "g16mmk25": {
+   "t": "Woodside, Louisiana LNG 지분 40%를 Stonepeak에 57억 달러에 매각",
+   "s": "IntelliNews",
+   "u": "https://www.intellinews.com/woodside-sells-40-stake-in-louisiana-lng-to-investor-stonepeak-for-5-7bn-375839/",
    "d": "2026-12-30"
   },
-  "g1r43n3f": {
-   "t": "국민연금 10월 말 수익률 8.25%…한달만에 73조 감소 [시그널]",
-   "s": "서울경제",
-   "u": "https://www.sedaily.com/article/20132670",
-   "d": "2026-12-30"
-  },
-  "gqxnagb": {
-   "t": "국민연금 고점대비 275조 줄었다…수익률 27%→ 8%",
-   "s": "아시아경제",
-   "u": "https://core.asiae.co.kr/article/2026123014561709387",
+  "g1f63hk4": {
+   "t": "Brookfield와 CDK, 시간 더 벌어주는 부채 재편 합의",
+   "s": "Bloomberg",
+   "u": "https://www.bloomberg.com/news/articles/2026-12-30/brookfield-and-cdk-reach-debt-revamp-deal-giving-it-more-time",
    "d": "2026-12-30"
   },
   "gwopcw2": {
@@ -97,11 +112,11 @@
    "u": "https://www.benzinga.com/markets/private-markets/26/12/64519094/withdrawal-requests-fall-at-ares-private-credit-fund-but-many-investors-will-still-have-to-wait",
    "d": "2026-12-30"
   },
-  "gy7z171": {
-   "t": "맥쿼리인프라, 20호 자산은 사회 인프라…잠실 MICE에 8000억 베팅",
-   "s": "블로터",
-   "u": "https://www.bloter.net/news/articleView.html?idxno=682882",
-   "d": "2026-12-30"
+  "g1x3npl8": {
+   "t": "AI 붐에 흔들렸던 사모대출, 그 속에서 기회 찾는다",
+   "s": "Bloomberg",
+   "u": "https://www.bloomberg.com/news/articles/2026-12-31/private-credit-finds-opportunity-in-the-ai-boom-that-rattled-it",
+   "d": "2026-12-31"
   }
  },
  "droppedSentences": 0

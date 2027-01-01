@@ -1,116 +1,94 @@
 {
- "date": "2027-01-01",
- "generatedAt": "2026-12-31T21:31:09.829Z",
+ "date": "2027-01-02",
+ "generatedAt": "2027-01-01T21:17:09.694Z",
  "via": "claude:claude-sonnet-5-5",
  "hours": 30,
- "headline": "맥쿼리인프라 잠실 8000억 투자 약정, 사모대출 환매 압력 속 대체투자 재편",
+ "headline": "대형 운용사 딜 지속 속 사모대출 부진·한국 사모펀드 리스크 부각",
  "points": [
   {
-   "text": "Macquarie Korea Infrastructure Fund가 100% 자회사 한강컬쳐스퀘어를 통해 잠실 스포츠·MICE 복합공간 사업에 8000억원 투자 약정을 체결함. 교통·도시가스·데이터센터에 이어 첫 사회인프라 투자임.",
+   "text": "Carlyle이 이탈리아 GPI 창업자와 공동으로 기업가치 4억3480만 유로 상장폐지를 추진함. 주당 €15.05로 2026년 12월 30일 종가 대비 프리미엄은 0.87%에 그침.",
    "ids": [
-    "gxfppf2",
-    "gifytqz",
-    "gdk83s"
+    "gof7ja1",
+    "g1ottkhc"
    ]
   },
   {
-   "text": "잠실 투자금의 96.7%가 대출로 집행되며 사업시행자가 물가연동 최소수익을 보장받는 구조임. 사채 발행·차입으로 5250억원을 조달함.",
+   "text": "Blackstone은 세금 분쟁에도 IIFL Finance에 Rs 5,000 crore 투자를 계속 추진하며 실사를 마치고 경쟁당국 승인을 기다리는 중임. Brookfield는 Gregg Distributors를 16억 달러에 인수함.",
    "ids": [
-    "g114rygd",
-    "gxfppf2"
+    "g10pql7p",
+    "g138edcl"
    ]
   },
   {
-   "text": "Ares 사모대출 펀드는 환매 요청이 줄었으나 다수 투자자가 여전히 대기해야 하는 상황임. 직접대출은 BDC가 2년 연속 손실이 예상되는 부진한 해였고, 운용사들은 AI 투자에서 기회를 찾고 있음.",
+   "text": "직접대출은 역대급 부진을 겪었고 상장 BDC는 2년 연속 손실이 예상됨. 대형 사모대출 운용사들은 이를 흔든 AI에서 오히려 기회를 찾는 중임.",
    "ids": [
-    "gwopcw2",
-    "g8mfsou",
+    "g10egko",
     "g1x3npl8"
    ]
   },
   {
-   "text": "Carlyle는 GPI(이탈리아) 창업자와 기업가치 4억3480만 유로, 주당 15.05유로로 상장폐지를 추진함. Ardian은 Wyre 지분 56.8%를 7억1100만 유로에 인수하기로 합의함.",
+   "text": "Stonepeak Opportunities Fund II는 Form D/A 기준 28억 6,000만 달러를 36개 투자자로부터 모집함. Palm Beach Capital은 7호 사모펀드로 최대 5억 달러 모집에 착수함.",
    "ids": [
-    "gof7ja1",
-    "g4a95bi"
+    "gijmdlb",
+    "g1dbtfll"
    ]
   },
   {
-   "text": "Stonepeak은 Woodside의 Louisiana LNG 지분 40%를 57억 달러에 인수함. Stonepeak Opportunities Fund II는 28억 6,000만 달러를 모집함. Brookfield Business Partners는 CDK Global 약 12억 달러 채권을 후순위로 하고 만기를 2년 6개월 연장하기로 합의함.",
+   "text": "맥쿼리인프라가 서울시 잠실 스포츠·MICE 복합공간 사업에 8000억원을 투자하며 2027년 상반기 착공, 40년간 운영 예정임.",
    "ids": [
-    "g16mmk25",
-    "gijmdlb",
-    "g1f63hk4"
+    "g17vjrjg"
    ]
   }
  ],
- "korea": "맥쿼리인프라가 잠실 MICE 사업에 8000억원을 약정해 국내 인프라 투자가 사회인프라로 넓어졌고 물가연동 최소수익 구조가 확인됨. 우리은행은 롯데카드 투자금 3687억원 회수가 7년째 지연되고, 공제회·KIC는 지방이전 갈등이 이어지고 있어 국내 기관의 자금 운용 환경 변화를 지켜볼 필요가 있음.",
+ "korea": "국민연금이 호주 사모대출 혼란에 따른 압박을 받는 가운데 Metrics가 환매를 제한해 유동성 리스크 점검이 필요함. 홈플러스 사건으로 MBK 김광일 부회장이 기소되어 국내 사모펀드 운용사 거버넌스 리스크도 부각됨.",
  "refs": {
+  "g17vjrjg": {
+   "t": "맥쿼리인프라, 잠실 스포츠·MICE에 8000억원 투자… 2027년 상반기 착공·40년간 운영",
+   "s": "천지일보",
+   "u": "https://www.newscj.com/news/articleView.html?idxno=3462831",
+   "d": "2027-01-01"
+  },
+  "gijmdlb": {
+   "t": "Stonepeak Opportunities Fund II, 28억 6,000만 달러 모집(Reg D 506(b))",
+   "s": "Crowdfund Insider",
+   "u": "https://www.crowdfundinsider.com/filings/stonepeak-opportunities-fund-ii-lux-scsp-2-86b-sold-reg-d/",
+   "d": "2026-12-31"
+  },
   "gof7ja1": {
    "t": "Carlyle, 기업가치 4억3480만 유로로 이탈리아 GPI의 창업자 주도 상장폐지 지원",
    "s": "Private Equity Wire",
    "u": "https://privateequitywire.com/news/carlyle-backs-founder-led-take-private-of-italys-gpi-at-434-8m-valuation",
    "d": "2026-12-31"
   },
-  "g4a95bi": {
-   "t": "Ardian, 벨기에 네트워크 사업자 Wyre 지분 56.8%를 7억1100만 유로에 인수하기로 합의",
+  "g1dbtfll": {
+   "t": "Palm Beach Capital, 7호 사모펀드 최대 5억 달러 모집 추진",
    "s": "HedgeCo.Net",
-   "u": "https://hedgeco.net/news/ardian-agrees-to-buy-56-8-percent-of-belgian-network-operator-wyre-for-711-million-euros",
+   "u": "https://hedgeco.net/news/palm-beach-capital-seeks-up-to-500-million-for-seventh-private-equity-fund",
+   "d": "2027-01-01"
+  },
+  "g10pql7p": {
+   "t": "Blackstone, 세금 분쟁에도 IIFL Finance 거래 계속 추진",
+   "s": "BW Businessworld",
+   "u": "https://www.businessworld.in/article/blackstone-to-proceed-with-iifl-finance-deal-despite-tax-dispute-640442",
+   "d": "2027-01-01"
+  },
+  "g138edcl": {
+   "t": "에너지 서비스 딜: 투자 대기업 Brookfield, 에드먼턴의 Gregg Distributors를 16억 달러에 인수",
+   "s": "EnergyNow",
+   "u": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQa0RuaXk4X1dMSDNXZXpVZjRPYU85S1IxaHlhemNiVUJkOEwyM0Z6am5vN3c4VU1DTWhtSGJ1STVIWUhEYkRBeS1ZTnNkWnlKWTFWa2hsTkNuT1dLYlRMQm9YUE9yTnFIZ1dCSGFqNjBSMEVMaFNJaWRpQzZvek5GLW93X29IUkhQakl0c2RnWi1fcFhqcmRrb2NuVW9yZHVFNGxPNVhFRlhrMkZuWXFWaW1aV0FUdnB1Mlc4TUtxbE1ybHdvODI0?oc=5",
    "d": "2026-12-31"
   },
-  "gifytqz": {
-   "t": "맥쿼리인프라, 잠실 스포츠·MICE 복합개발에 8000억 투자",
-   "s": "뉴시스",
-   "u": "https://www.newsis.com/view/NISX20261231_0003930440",
-   "d": "2026-12-30"
-  },
-  "gxfppf2": {
-   "t": "맥쿼리인프라, 잠실 MICE 사업에 8000억 투자…사회인프라 첫 진출",
-   "s": "이투데이",
-   "u": "https://www.etoday.co.kr/news/view/2667160",
-   "d": "2026-12-30"
-  },
-  "gijmdlb": {
-   "t": "Stonepeak Opportunities Fund II, 28억 6,000만 달러 모집(Reg D 506(b))",
-   "s": "Crowdfund Insider",
-   "u": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOVVBmZnZuMUVmQXdaZ1QxOFVCN05pT2hhM01HcjgzYU94aW1haklDU2ZodHlTaE84ZE9qbHI5VlVvTFoydEhQcnoyanpPUzdQQW5Tb25EcmNtMjUxbTVranBCOUlpcHB2MC01Vzg3aGhDOUtyR0hucnRpekhoSUhncGZTVVVENDcxS25CM0JRd1ZiZllzU1M0N0VsQThHNktv?oc=5",
+  "g1ottkhc": {
+   "t": "Carlyle, GPI 창업자와 함께 4억3480만 유로에 이탈리아 기업 상장폐지 추진",
+   "s": "Dealroom",
+   "u": "https://app.dealroom.co/news/note/carlyle-gpi-founder-launch-434-8m-bid-to-take-italian-firm-private",
    "d": "2026-12-31"
   },
-  "gdk83s": {
-   "t": "한국 Macquarie 인프라, 잠실 스포츠·MICE 복합단지에 8,000억 원 베팅…첫 사회기반시설 투자",
-   "s": "BigGo Finance",
-   "u": "https://finance.biggo.com/news/8c125916-c544-4d3b-9207-4fb4f5ece19a",
+  "g10egko": {
+   "t": "사모대출, 자신들을 뒤흔든 AI 붐에서 기회를 찾다",
+   "s": "Livemint",
+   "u": "https://www.livemint.com/market/private-credit-finds-opportunity-in-ai-boom-that-rattled-it-11798741950287.html",
    "d": "2026-12-31"
-  },
-  "g114rygd": {
-   "t": "잠실의 미래 현금흐름에 베팅한 맥쿼리…8000억 투자 약정 [fn마켓워치]",
-   "s": "부산파이낸셜뉴스",
-   "u": "http://busan.fnnews.com/news/202612310858375794",
-   "d": "2026-12-31"
-  },
-  "g16mmk25": {
-   "t": "Woodside, Louisiana LNG 지분 40%를 Stonepeak에 57억 달러에 매각",
-   "s": "IntelliNews",
-   "u": "https://www.intellinews.com/woodside-sells-40-stake-in-louisiana-lng-to-investor-stonepeak-for-5-7bn-375839/",
-   "d": "2026-12-30"
-  },
-  "g1f63hk4": {
-   "t": "Brookfield와 CDK, 시간 더 벌어주는 부채 재편 합의",
-   "s": "Bloomberg",
-   "u": "https://www.bloomberg.com/news/articles/2026-12-30/brookfield-and-cdk-reach-debt-revamp-deal-giving-it-more-time",
-   "d": "2026-12-30"
-  },
-  "gwopcw2": {
-   "t": "Ares 사모대출 펀드 환매 요청 감소, 그래도 다수 투자자는 대기해야",
-   "s": "Yahoo Finance",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/withdrawal-requests-fall-ares-private-204916099.html",
-   "d": "2026-12-30"
-  },
-  "g8mfsou": {
-   "t": "Ares 사모대출 펀드 환매 감소에도 투자자 이탈 수요 여전 - Ares Management (NYSE:ARES)",
-   "s": "Benzinga",
-   "u": "https://www.benzinga.com/markets/private-markets/26/12/64519094/withdrawal-requests-fall-at-ares-private-credit-fund-but-many-investors-will-still-have-to-wait",
-   "d": "2026-12-30"
   },
   "g1x3npl8": {
    "t": "AI 붐에 흔들렸던 사모대출, 그 속에서 기회 찾는다",

@@ -11,7 +11,7 @@
 import { readFile, writeFile, mkdir, readdir, unlink, appendFile } from 'fs/promises';
 import { createRequire } from 'module';
 import { fmtSize } from './money.mjs';
-import { openBudget, ask, claudeReady, MODELS, COLLECT_RUN_CAP } from './claude.mjs';
+import { openBudget, ask, claudeReady, MODELS, QUICK, COLLECT_RUN_CAP } from './claude.mjs';
 const require = createRequire(import.meta.url);
 // 본문 정제 규칙은 앱과 같은 파일을 쓴다(article-clean.js) — 기준이 어긋나지 않게.
 const AC = require('../article-clean.js');
@@ -265,10 +265,10 @@ const FUND_SCHEMA = { type: 'object', additionalProperties: false, required: ['f
   strategy: { type: 'string', enum: ['Private Equity', 'Infrastructure', 'Real Estate', 'Private Credit', 'Secondaries', 'Venture Capital', 'Aviation', 'Other'] },
 } };
 const SCHEMAS = { tr: ARR_SCHEMA, fund: FUND_SCHEMA };
-// task: tr(번역) | fund(펀드 정보). 번역·추출은 추론이 필요 없어 thinking 을 끈다(Sonnet 5.5: between_tools)
+// task: tr(번역) | fund(펀드 정보). 번역·추출은 추론이 거의 필요 없어 effort 를 가장 낮게 두고 QUICK 을 붙인다(Sonnet 5.6 은 생각하기를 끌 수 없다)
 async function claudeRaw(prompt, maxTok, task = 'tr') {
-  const r = await ask(BUDGET, { model: MODELS[task], prompt, maxTokens: maxTok, thinking: { type: 'between_tools' }, schema: SCHEMAS[task] });
-  return r ? r.text : null;
+  const r = await ask(BUDGET, { model: MODELS[task], system: QUICK, prompt, maxTokens: maxTok, effort: 'low', schema: SCHEMAS[task] });
+  return r && r.json ? r.text : null;   // 잘리거나 형식이 깨진 답은 쓰지 않고 다음 엔진으로
 }
 
 // LLM 호출 → 응답 텍스트. Claude(키가 있으면) → Gemini(모델 폴백) 순. 실패 시 null.
@@ -384,9 +384,9 @@ async function translateTitles(titles) {
 // 영문 본문 문단 배열 → 한국어 문단 배열(문단 수 동일 — 앱에서 한 문단씩 짝지어 보여 준다)
 async function translateParas(title, paras) {
   const prompt = `${TR_RULES}\n다음은 기사 "${title}"의 본문 문단 배열이다. 각 문단을 한국어로 번역해 입력과 같은 순서·같은 개수의 JSON 문자열 배열만 출력하라(문단을 합치거나 나누지 말 것, 설명·마크다운 금지).\n${JSON.stringify(paras)}`;
-  // 출력 상한은 원문 길이에 맞춘다(한국어 번역은 영어 원문 토큰의 1.3~1.6배) — 예산 사전 점검이 과하게 잡히지 않게
+  // 출력 상한은 원문 길이에 맞춘다(한국어 번역은 영어 원문 토큰의 1.3~1.6배 + 생각할 여유) — 예산 사전 점검이 과하게 잡히지 않게
   const chars = paras.join(' ').length;
-  const out = parseJsonArr(await llmRaw(prompt, Math.min(8192, Math.ceil((chars / 4) * 1.8) + 400), 'tr'));
+  const out = parseJsonArr(await llmRaw(prompt, Math.min(8192, Math.ceil((chars / 4) * 2.2) + 1200), 'tr'));
   if (!out || out.length !== paras.length) return null;
   const res = out.map((x) => String(x || '').trim());
   // 번역되지 않고 영문 그대로 돌아온 문단이 절반을 넘으면 실패로 본다(다음 회차에 다시)
@@ -415,7 +415,7 @@ async function extractFundLLM(a) {
 Article date: ${a.ts ? a.ts.slice(0, 10) : ''}
 TITLE: ${a.ko}
 TEXT: ${body}`;
-  const text = await llmRaw(prompt, 700, 'fund');
+  const text = await llmRaw(prompt, 1500, 'fund');
   if (!text) return null;
   const m = text.match(/\{[\s\S]*\}/);
   try {
@@ -481,7 +481,7 @@ export async function analyzePass(list, budget = null) {
   for (let i = 0; i < cand.length && on(); i += AX_BATCH) {
     const chunk = cand.slice(i, i + AX_BATCH);
     const r = await ask(B, {
-      model: MODELS.analyze, system: AX_SYSTEM, maxTokens: 120 * chunk.length + 300, thinking: { type: 'between_tools' }, schema: AX_SCHEMA,
+      model: MODELS.analyze, system: `${AX_SYSTEM}\n\n${QUICK}`, maxTokens: 200 * chunk.length + 1000, effort: 'low', schema: AX_SCHEMA,
       prompt: JSON.stringify(chunk.map((a) => ({ id: a.id, title: a.ko, source: a.source || '', lead: lead(a) }))),
     });
     if (!r || !r.json || !Array.isArray(r.json.items)) continue;
@@ -2872,7 +2872,7 @@ async function main() {
   console.log(`fund details (본문 추출): ${frxN} articles`);
   await BUDGET.save();
   console.log(BUDGET.summary());
-  console.log(`translation: ${tr.titles} titles, ${tr.bodies} bodies (${BUDGET.spentRun() > 0 ? 'Claude Sonnet 5.5' : 'Gemini'}${tr.gtTitles || tr.gtBodies ? ` + 무료 번역 ${tr.gtTitles || 0}/${tr.gtBodies || 0}` : ''})${llmDone() ? ' — LLM 한도·과부하로 중단' : ''}${GTX_BLOCKED ? ' — 구글 번역 제한' : ''}`);
+  console.log(`translation: ${tr.titles} titles, ${tr.bodies} bodies (${BUDGET.spentRun() > 0 ? 'Claude Sonnet 5.6' : 'Gemini'}${tr.gtTitles || tr.gtBodies ? ` + 무료 번역 ${tr.gtTitles || 0}/${tr.gtBodies || 0}` : ''})${llmDone() ? ' — LLM 한도·과부하로 중단' : ''}${GTX_BLOCKED ? ' — 구글 번역 제한' : ''}`);
   const listing = await splitBodies(merged);
   await writeFile(new URL('../news.json', import.meta.url), JSON.stringify(listing, null, 0));
   console.log(`collected ${all.length} relevant (dead links dropped: ${deadCount}), archive now ${merged.length} articles`);

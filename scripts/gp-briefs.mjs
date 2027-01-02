@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * KB GIS — 주요 해외 GP 주간 동향 요약(gp-briefs.json) — Claude Sonnet 5.5 일괄처리(Batch, 50% 할인)
+ * KB GIS — 주요 해외 GP 주간 동향 요약(gp-briefs.json) — Claude Sonnet 5.6 일괄처리(Batch, 50% 할인)
  *
  * 최근 14일 기사가 많은 해외 운용사 30곳을 골라, 운용사마다 기사(제목·리드)·펀드레이징·투자내역을 모아
  * "최근 2주 동향 2~3문장 + 핵심 포인트 3~4개(근거 기사)"를 만든다. GP 프로필 화면의 '최근 동향' 상자에 쓴다.
@@ -11,13 +11,14 @@
  *   node scripts/gp-briefs.mjs --dry    # 고른 운용사·예상 비용만 출력
  */
 import { readFile, writeFile } from 'node:fs/promises';
-import { openBudget, askBatch, MODELS, claudeReady, maxCost, kstDay } from './claude.mjs';
+import { openBudget, askBatch, MODELS, QUICK, claudeReady, maxCost, kstDay } from './claude.mjs';
 import { numberBag, numbersOk, tidy, _koMoney as koMoney } from './weekly-market.mjs';
 
 const ROOT = new URL('../', import.meta.url);
 const readJson = async (f, d) => { try { return JSON.parse(await readFile(new URL(f, ROOT), 'utf8')); } catch { return d; } };
 const titleOf = (a) => (a.lang === 'en' && a.tko ? a.tko : a.ko) || '';
 const DAYS = 14, TOP = 30, PER_GP = 16;
+const MAX_TOK = 2000;   // 실제 출력은 평균 600 남짓 — 생각할 여유까지
 
 const SYSTEM = `당신은 KB증권 글로벌상품영업부(해외 대체투자 펀드를 국내 기관투자자에게 소개하는 부서)의 운용사 담당 애널리스트입니다.
 한 해외 운용사(GP)에 대한 최근 2주 자료(기사 목록 JSON: id, date, title, lead / 펀드레이징·딜 기록)를 받아, 미팅 준비용 동향을 씁니다.
@@ -51,7 +52,7 @@ async function main() {
     const deals = inv.filter((e) => e.inst === gp && Date.parse(e.ts) >= since).slice(0, 10).map((e) => `${e.kind} ${e.amount || ''} — ${e.title} (${String(e.ts).slice(0, 10)})`);
     const prompt = `운용사: ${gp}\n기사:\n${JSON.stringify(list)}\n펀드레이징 기록:\n${funds.join('\n') || '없음'}\n딜 기록:\n${deals.join('\n') || '없음'}`;
     srcText[gp] = { prompt, ids: new Set(list.map((x) => x.id)), arts };
-    items.push({ id: `gp${items.length}`, gp, system: SYSTEM, prompt, maxTokens: 900, schema: SCHEMA });
+    items.push({ id: `gp${items.length}`, gp, system: `${SYSTEM}\n\n${QUICK}`, prompt, maxTokens: MAX_TOK, schema: SCHEMA });
   }
   const est = items.reduce((n, it) => n + maxCost(MODELS.gp, it.system + it.prompt, it.maxTokens, true), 0);
   console.log(`gp-briefs: 운용사 ${items.length}곳 · 예상 최대 비용 $${est.toFixed(3)}(일괄처리 50% 반영)`);
@@ -59,7 +60,16 @@ async function main() {
   if (!claudeReady()) { console.log('ANTHROPIC_API_KEY 없음 — 건너뜀'); return; }
 
   const budget = await openBudget('gp');
-  const res = await askBatch(budget, items, { model: MODELS.gp, thinking: { type: 'between_tools' } });
+  // 예산은 '최대 비용'으로 잡으므로 한 번에 다 들어가지 않을 수 있다 — 끝난 묶음의 실제 비용으로 정산한 뒤 남은 운용사를 이어서 보낸다
+  const res = new Map(), until = Date.now() + 45 * 60e3;
+  for (let left = items; left.length;) {
+    const waitMin = (until - Date.now()) / 60e3;
+    if (waitMin < 5) break;
+    const r = await askBatch(budget, left, { model: MODELS.gp, effort: 'low', waitMin });
+    for (const [id, v] of r) res.set(id, v);
+    if (!r.sent || !r.size) break;
+    left = left.slice(r.sent);
+  }
   await budget.save();
   console.log(budget.summary());
 

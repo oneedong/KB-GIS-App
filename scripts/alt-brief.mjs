@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * KB GIS — 매일 아침 해외대체 브리핑(alt-brief.json) — Claude Sonnet 5.5
+ * KB GIS — 매일 아침 해외대체 브리핑(alt-brief.json) — Claude Sonnet 5.6
  *
  * 최근 24시간(주말·휴일 다음 날은 최대 72시간) 수집 기사 가운데 중요한 것(펀드레이징·딜·국내 LP·금액 기사)을 골라
  * "오늘의 해외대체 핵심 3~5줄 + 한국 LP 관점"을 만든다. 홈 화면 '오늘의 해외대체' 카드에 쓴다.

@@ -315,7 +315,7 @@ async function main() {
     }
     if (!group.length) break;
     const prompt = group.map((a, k) => `[${k + 1}] 날짜: ${(a.ts || '').slice(0, 10)}\n${texts[k]}`).join('\n\n');
-    const res = await ask(budget, { model: MODELS.people, system: SYSTEM, prompt, maxTokens: 3000, schema: SCHEMA });
+    const res = await ask(budget, { model: MODELS.people, system: SYSTEM, prompt, maxTokens: 4000, effort: 'medium', schema: SCHEMA });
     if (!res) { for (const a of group) delete cache.articles[a.id]; break; }          // 한도·키 오류 → 남은 기사는 다음 회차
     if (!res.json || !Array.isArray(res.json.items)) {                               // 응답 형식 오류 → 이 묶음만 다음에 다시(최대 2번)
       for (const a of group) cache.fail[a.id] = (cache.fail[a.id] || 0) + 1;

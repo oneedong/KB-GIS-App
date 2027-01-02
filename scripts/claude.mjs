@@ -8,13 +8,14 @@
 //  · 호출 전에 '최대 비용'(입력 추정 + max_tokens 를 모두 쓴다고 가정)을 계산해 남은 한도를 넘으면 부르지 않는다
 //    → 호출한 쪽이 무료 엔진(Gemini·구글 번역)으로 넘어간다.
 //  · 호출 후 응답의 실제 사용량(usage)으로 비용을 계산해 usage/<KST 날짜>.<작업>.json 에 쌓는다(워크플로가 커밋).
-// 단가(1M 토큰당 USD, 2026-10 공시가). 캐시 쓰기는 입력의 1.25배, 일괄처리(Batch)는 50%.
+// 단가(1M 토큰당 USD, 2026-12 공시가 — Sonnet 5.6 은 5.5 와 같다). 캐시 쓰기는 입력의 1.25배, 일괄처리(Batch)는 50%.
 import { readFile, writeFile, mkdir, readdir } from 'node:fs/promises';
 import { mkdirSync, writeFileSync } from 'node:fs';
 
 export const PRICES = {
   'claude-haiku-5-5': { in: 0.10, out: 0.50, cr: 0.01, cw: 0.125 },
-  'claude-sonnet-5-5': { in: 2, out: 10, cr: 0.20, cw: 2.5 },
+  'claude-sonnet-5-6': { in: 2, out: 10, cr: 0.10, cw: 2.5 },
+  'claude-sonnet-5-5': { in: 2, out: 10, cr: 0.10, cw: 2.5 },
   'claude-opus-5-5': { in: 4, out: 20, cr: 0.20, cw: 5 },
   'claude-sonnet-5': { in: 2, out: 10, cr: 0.20, cw: 2.5 },
   'claude-opus-5': { in: 5, out: 25, cr: 0.50, cw: 6.25 },
@@ -49,8 +50,13 @@ export function weeklyRoom(job, day, spent = {}) {
 const PACE_STEPS = [[9, 0.55], [17, 0.78], [20, 0.88], [24, 1]];
 const PACE = { collect: PACE_STEPS, hl: PACE_STEPS };
 export const paceOf = (job, hour) => { const t = PACE[job]; return t ? t.find(([h]) => hour < h)[1] : 1; };
-// 작업별 모델 — 번역·기사 분석·펀드 정보 추출·국내 LP 인사 추출(people)은 Sonnet 5.5, 주간 분석은 Opus 5.5, 대량·단순 판독(기관 판독 lp·기사 형광펜 hl)은 Haiku 5.5
-export const MODELS = { tr: 'claude-sonnet-5-5', fund: 'claude-sonnet-5-5', analyze: 'claude-sonnet-5-5', weekly: 'claude-sonnet-5-5', brief: 'claude-sonnet-5-5', gp: 'claude-sonnet-5-5', people: 'claude-sonnet-5-5', lp: 'claude-haiku-5-5', hl: 'claude-haiku-5-5' };
+// 작업별 모델 — 번역·기사 분석·펀드 정보 추출·인사 추출(people)·아침 브리핑·GP 동향·주간 분석은 Sonnet 5.6, 대량·단순 판독(기관 판독 lp·기사 형광펜 hl)은 Haiku 5.5
+// Sonnet 5.6 은 생각하기(thinking)를 끌 수 없다 — between_tools·disabled 는 400. 생각한 토큰도 출력 요금과 max_tokens 에 들어가므로
+// 부르는 쪽에서 effort 를 꼭 적고(안 적으면 medium), max_tokens 는 예상 출력의 2배쯤으로 둔다.
+export const MODELS = { tr: 'claude-sonnet-5-6', fund: 'claude-sonnet-5-6', analyze: 'claude-sonnet-5-6', weekly: 'claude-sonnet-5-6', brief: 'claude-sonnet-5-6', gp: 'claude-sonnet-5-6', people: 'claude-sonnet-5-6', lp: 'claude-haiku-5-5', hl: 'claude-haiku-5-5' };
+// 판단이 거의 필요 없는 대량 작업(번역·추출·분류·GP 동향)의 시스템 프롬프트 끝에 붙인다 — 공식 이전 안내의 문장 그대로.
+// 2027-01-02 같은 기사 2건으로 비교: 번역 비용이 5.5(사고 끔)보다 effort low 만 쓰면 약 15%, 이 문장까지 넣으면 약 4% 늘었고 결과는 같았다.
+export const QUICK = "Use zero thinking. Go on instinct and reply immediately. Even one line of thinking is too slow. The one exception is arithmetic that takes several steps: always work that out in your thinking, using only numbers. Your reply should still be complete. If you're missing information, look it up before you reply.";
 
 const DIR = new URL('../usage/', import.meta.url);
 export const kstDay = (ms = Date.now()) => new Date(ms + 9 * 3600e3).toISOString().slice(0, 10);
@@ -149,7 +155,10 @@ export async function ask(budget, { model, system, prompt, maxTokens, effort, th
     const cost = Math.max(costOf(model, msg.usage), costOf(msg.model || model, msg.usage));
     budget.add(msg.model || model, msg.usage, cost);
     if (msg.stop_reason === 'refusal') return null;
-    const text = msg.content.filter((b) => b.type === 'text').map((b) => b.text).join('');
+    // 끝내 스키마에 맞추지 못한 답(200 으로 온다)은 잘린 JSON 일 수 있어 통째로 버린다 — json 이 null 이면 부른 쪽이 형식 오류로 다룬다
+    const bad = msg.stop_reason === 'schema_enforcement_failed';
+    if (bad) console.warn(`claude ${model}: 스키마에 맞는 답을 내지 못해 버림`);
+    const text = bad ? '' : msg.content.filter((b) => b.type === 'text').map((b) => b.text).join('');
     let json = null;
     if (schema) { try { json = JSON.parse(text); } catch {} }
     return { text, json, model: msg.model || model, cost, stop: msg.stop_reason };
@@ -163,9 +172,10 @@ export async function ask(budget, { model, system, prompt, maxTokens, effort, th
 }
 
 // 일괄처리(Batch, 50% 할인) — 급하지 않은 주간 작업용. items: [{ id, prompt, system?, maxTokens, schema? }]
-// 예산 안에 드는 앞쪽 항목만 보낸다. waitMin 안에 끝나지 않으면 취소하고 끝난 것만 받는다(같은 회차에 정산).
+// 예산 안에 드는 앞쪽 항목만 보낸다(보낸 개수는 결과의 sent). waitMin 안에 끝나지 않으면 취소하고 끝난 것만 받는다(같은 회차에 정산).
 export async function askBatch(budget, items, { model, effort, thinking, waitMin = 45 } = {}) {
   const out = new Map();
+  out.sent = 0;
   if (!claudeReady() || !budget || !items.length) return out;
   let room = budget.remaining();
   const send = [];
@@ -175,6 +185,7 @@ export async function askBatch(budget, items, { model, effort, thinking, waitMin
     room -= est; send.push(it);
   }
   if (!send.length) { budget.allow(Infinity); return out; }
+  out.sent = send.length;
   const c = await sdk();
   const params = (it) => {
     const p = { model, max_tokens: it.maxTokens, messages: [{ role: 'user', content: it.prompt }] };
@@ -200,7 +211,7 @@ export async function askBatch(budget, items, { model, effort, thinking, waitMin
       const msg = r.result.message;
       const cost = Math.max(costOf(model, msg.usage, true), costOf(msg.model || model, msg.usage, true));
       budget.add(msg.model || model, msg.usage, cost);
-      if (msg.stop_reason === 'refusal') continue;
+      if (msg.stop_reason === 'refusal' || msg.stop_reason === 'schema_enforcement_failed') continue;
       const text = msg.content.filter((b) => b.type === 'text').map((b) => b.text).join('');
       let json = null;
       try { json = JSON.parse(text); } catch {}
